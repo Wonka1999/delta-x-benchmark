@@ -7,5 +7,10 @@ __pycache__/
 
 # Clean-room run directories never belong in the repository: the driver refuses
 # to stage one here, and a committed run would also commit the transcript.
+# `delta-x-smoke.*/` is what `make smoke` mktemps under $(WORK), which defaults
+# to the system temp directory; the target refuses a $(WORK) inside the tree
+# before creating anything, so both lines only catch a --work pointed at the
+# checkout by hand.
 delta-x-runs/
+delta-x-smoke.*/
 ENVIRONMENT.md

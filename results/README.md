@@ -1,10 +1,12 @@
 # Results
 
-One directory per campaign, one subdirectory per run.
+One directory per campaign, one subdirectory per run. `collect_submission.py --out
+results/<campaign>/<run-id>` builds the run subdirectory and everything in it that is not
+yours to write, so there is nothing to create by hand and nothing to copy first.
 
 ```
 results/
-  <campaign-name>/
+  <campaign>/
     REPORT.md                 filled from analysis/REPORT_TEMPLATE.md
     aggregate.md              analysis/aggregate.py --out-md
     aggregate.csv             analysis/aggregate.py --out-csv
@@ -23,6 +25,17 @@ results/
 A campaign is at least five runs. One run settles nothing: the quantity that decides whether an
 item measures anything is the **range across runs**.
 
+`scorecard.json` is where DX02B lands too, even though it has no rubric row: its two indices,
+`dx02b_direction` and `dx02b_errors`, sit in `campaign.reported_beside`, reported next to the
+total and never added to it. `--skeleton` pre-seeds both at `null` and the checker accepts
+`null` silently, so an ungraded DX02B is indistinguishable from one graded to null unless
+`measured_scope` says which.
+
+The run directories these are collected from live together under one shared `--work` path —
+`~/delta-x-runs` in every document here. A run id already used there is refused with **exit 4**
+rather than overwritten, and so is a populated `collect_submission.py --out`. Both refusals name
+the same three ways on: `--overwrite`, a fresh id or `--out`, or `rm -rf` of the path printed.
+
 ## Keep the raw records
 
 `artifacts/` is not optional. A score whose submission is not retained cannot be re-checked, and
@@ -33,14 +46,47 @@ nothing behind it is not a result.
 ## Before you publish a campaign
 
 ```bash
+campaign=mine     # the only thing to substitute; the rest pastes as it stands
+
 python3 -I harness/audit_containment.py ~/delta-x-runs/run*     # all clean, or the runs are void
-for f in results/<campaign>/run*/scorecard.json; do python3 -I grader/check_scorecard.py "$f"; done
-python3 -I analysis/aggregate.py results/<campaign> --label "<campaign>" \
-        --out-md results/<campaign>/aggregate.md --out-csv results/<campaign>/aggregate.csv \
+for f in results/$campaign/run*/scorecard.json; do python3 -I grader/check_scorecard.py "$f"; done
+python3 -I analysis/aggregate.py results/$campaign --label "$campaign" \
+        --out-md results/$campaign/aggregate.md --out-csv results/$campaign/aggregate.csv \
         --compare grader/baselines/BASELINE-v3-tooled/scorecards
 ```
 
 `aggregate.py` exits 1 if any scorecard fails its own reconciliation, so it works as a gate.
+
+Four things that block is relying on.
+
+The audit's argument is the **run directories**, not this tree. Point it at
+`results/<campaign>/<run>` and it audits that instead, in its submission mode: only the material
+`collect_submission.py` carried out of the clean room — `artifacts/`, `harness/`,
+`PROVENANCE.txt` and `stimulus_class.json` — and it prints `[submission, agent material only]`
+so the verdict's scope is on the record. The grading output in the same directory is **not**
+scanned: `SUBMISSION.md` names `grader/GRADING.md` and every scorecard row carries a `key_cite`
+into `KEY.md`, both by requirement, so reading them as agent evidence would void every correctly
+graded submission. A submission sitting inside this repository is correct and is not a breach;
+a run directory inside it is. Exit status is 0 clean, 1 void, 2 nothing audited — a script
+testing `!= 0` reads a refusal as a breach. Still audit the run directory: it is the object that
+carries the transcripts, and it is where a breach is visible.
+
+`--compare` points at six scorecards and summarises five. `scorecard_run0.json` is a pilot whose
+own `measured_scope` records DX04 and DX05 as not measured; `aggregate.py` names it and leaves it
+out of the campaign summary, because a different scope is a different measurement and not a lower
+score. The published `BASELINE-v3-tooled` figure is the five: mean 95.70 / 100, range 5.0.
+
+The comparison holds at a **matching stimulus class** and only as far as the two hosts' tool sets
+match. Your runs served your own `ENVIRONMENT.md`, so their s3, s4 and s5 text digests differ
+from the published ones by construction — and those three stages carry 90 of the 100 points.
+The class excludes the environment block and is the thing to match: the driver prints it,
+`prompts/stimulus_class.json` records it, and `collect_submission.py` carries that file into each
+run directory here. The published campaign's class is pinned in
+`harness/published_stimulus.json`. Quote your own digests out of `PROVENANCE.txt`, not the
+published campaign's.
+
+The campaign slot is spelled `<campaign>` wherever it is a placeholder, and the worked examples
+throughout this repository — and the driver's own `next:` block — fill it with `mine`.
 
 Then fill `analysis/REPORT_TEMPLATE.md`. The section it will not let you skip is **what was not
 measured** — it maps to the scorecard's `measured_scope`, and a score whose scope is not stated

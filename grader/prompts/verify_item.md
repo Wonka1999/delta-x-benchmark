@@ -65,3 +65,18 @@ review.
 ```
 
 No prose outside the JSON. `residual_doubt` is required and empty only if nothing is open.
+
+**Where it lands.** This object goes into `verification.rows` of the run's `scorecard.json`,
+unchanged, under the `item_id` the rubric uses for that row. An `overturned` verdict also
+replaces that row's `awarded` in `items[]` **in place**: your `awarded_corrected` becomes the
+published award and `awarded_original` is the only surviving record of what the grader first
+wrote, so an overturn that omits it, or that reports the same number twice, is refused. A row
+nobody verified is named in `verification.rows_not_verified`, a row whose verdict was lost in
+`verification.rows_unrecorded`, and either in `campaign.measured_scope`. Silence is not a form
+the checker accepts.
+
+**This pass is not optional.** `verification.verifier` names who re-derived, and it is not the
+string the card's `grader` field carries. A card with no `verification` block, a card on which
+`rows` holds no verdict at all, and a card whose `verifier` says the pass did not run are each
+refused with exit 1 — the three ways of not running it, all of which were publishable until
+2026-11-11.

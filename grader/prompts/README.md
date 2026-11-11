@@ -25,6 +25,13 @@ had dropped the *first sentence* of DX02 rule 2 — the sentence that decides th
 grade split on it. The omission was in the relay, not in the rubric. Paste the rule whole, or
 give the grader the file path and let it read.
 
+**Neither template emits a scorecard.** `grade_task.md` returns a fragment per task and
+`verify_item.md` a verdict per row; one run has one `scorecard.json`. Start it with
+`check_scorecard.py --skeleton`, merge the fragments into it, and fill the campaign-level
+fields yourself — `../GRADING.md` §2 lists them and says where each comes from. The verifiers'
+objects go into `verification.rows` of the same file, and an overturn replaces the award in
+`items[]` in place.
+
 ## What these do not do
 
 They do not re-execute commands. Pass 3 of `GRADING.md` — re-execution and the self-reproduction

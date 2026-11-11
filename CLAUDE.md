@@ -35,17 +35,33 @@ make prompts              # compose the six prompts and print their digests
 harness/run_campaign.sh --run-id run1 --adapter claude_code --work ~/delta-x-runs
 python3 -I harness/audit_containment.py ~/delta-x-runs/run1      # exit 1 => the run is VOID
 python3 -I grader/check_scorecard.py results/<campaign>/run1/scorecard.json
-python3 -I analysis/aggregate.py results/<campaign> --label <name>
+python3 -I analysis/aggregate.py results/<campaign> --label "<campaign>"
 ```
+
+A run id is a destructive key: the driver exits 4 if `--work/<run-id>` already exists and is not
+empty, and `--overwrite` is the only escape. `--dry-run` writes `PROVENANCE.txt` too, so a dry
+run and a real run under one id collide.
 
 ## Invariants a change must preserve
 
-1. **`harness/build_prompts.py` reproduces the published campaign stimulus byte for byte.**
-   All six digests are in `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt` and `make check`
-   compares against them. The inputs are part of the invariant: the preamble templates, every
-   `tasks/DX*.md`, and `tasks/ENVIRONMENT.example.md`. **Editing any of them changes the
-   measurement** — including a typo fix. If you mean to, record the new digests and say which
-   campaign they belong to. The comparison is not decoration.
+1. **`harness/build_prompts.py` reproduces the published campaign stimulus byte for byte —
+   against `tasks/ENVIRONMENT.example.md`, and only against it.** That is what
+   `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt` holds and what `make check` compares.
+   The inputs are part of the invariant: the preamble templates, every `tasks/DX*.md`, and
+   `tasks/ENVIRONMENT.example.md`. **Editing any of them changes the measurement** — including
+   a typo fix. If you mean to, record the new digests and say which campaign they belong to.
+   The comparison is not decoration.
+
+   What it does not cover, and what that costs: a real campaign serves its own `ENVIRONMENT.md`,
+   and `s3`, `s4` and `s5` then differ from the published text digests — those three carry
+   DX03 35 + DX04 35 + DX05 20 = 90 of the 100 points. `s1`, `s2` and `s2b` are unchanged.
+   Comparability therefore runs through the **stimulus class**, which excludes the environment
+   block and is printed by the driver and by `build_prompts.py` (`SC-3877b6c1c958` on an
+   unmodified tree) and pinned for the published campaign in `harness/published_stimulus.json`,
+   never through the text digests. A total is comparable to a published
+   baseline at a matching class and only as far as the two hosts' tool sets match; quote the
+   run's own digests from its `PROVENANCE.txt` and `prompts/stimulus_class.json`, not the
+   published ones.
 2. **The driver refuses to stage a run inside the repository.** Do not add an escape hatch.
 3. **`notools` still grants file writes.** Both adapters do this. The tool-free tasks are scored
    on artifacts; a system that cannot write files delivers nothing and DX01 cannot be scored.

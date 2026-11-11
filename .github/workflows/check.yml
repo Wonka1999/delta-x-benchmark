@@ -4,17 +4,64 @@ on:
   pull_request:
   workflow_dispatch:
 
+# What this workflow assumes about the runner, and nothing else:
+#   * actions/checkout and actions/setup-python are the only actions used, and
+#     both run on Node 24. Nothing else is downloaded after the checkout.
+#   * python3 is the interpreter setup-python installs, and the standard library
+#     is all of it. No conda, no pip install, no PyYAML, no numpy, no pandas.
+#     Every harness, grader and analysis script is invoked with -I, so a module
+#     that happens to sit beside it is not importable.
+#   * coreutils, awk, sed, grep, bash and mktemp are on PATH. sha256sum is used
+#     by the Makefile and by the driver.
+#   * a writable temporary directory exists (Python's tempfile default, /tmp on a
+#     hosted runner). The adapter acceptance check stages its scratch there.
+#   * HOME exists and is writable, but nothing here writes to it: WORK is set to
+#     runner.temp, which is guaranteed on every runner, hosted or self-hosted,
+#     and is never under the checkout -- the driver refuses to stage a run
+#     inside the repository, because the repository carries the answer key.
+#   * No network is reachable or needed after the checkout. git may or may not
+#     be present; the driver records 'not a git checkout' when it is not.
+#   * No model is called and no token is spent. --adapter stub is the only
+#     adapter these steps drive.
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      # No model is called and no token is spent. The checks are: everything
-      # compiles, the adapter self-test passes, the harness still composes the
-      # exact stimulus the published campaign was measured on, every published
-      # scorecard reconciles, and the aggregator runs over them.
+
+      # Everything compiles, both self-tests pass (the adapter loop and the
+      # containment audit's planted leaks), the stub adapter still satisfies the
+      # adapter contract, the harness still composes the exact stimulus the
+      # published campaign was measured on, every published scorecard
+      # reconciles, and the aggregator runs over them and exits 0.
       - run: make check
-      - run: make smoke
+
+      # The driver end to end against the stub: run -> collect -> audit -> digest.
+      - run: make smoke WORK="${{ runner.temp }}/delta-x-runs"
+
+      # The commands README.md's Quickstart prints, in the order it prints them,
+      # with the stub in place of a real system. Round 1 shipped a Quickstart
+      # whose last command exited 1 in every document that quoted it; nothing
+      # here ran it, so nothing caught it. This step runs it.
+      - name: Quickstart, end to end, with the stub adapter
+        run: |
+          set -euo pipefail
+          bash env/probe_env.sh ./ENVIRONMENT.md
+          W="${{ runner.temp }}/quickstart"
+          harness/run_campaign.sh --run-id run1 --adapter stub \
+              --work "$W" --environment ./ENVIRONMENT.md
+          python3 -I harness/audit_containment.py  "$W/run1"
+          python3 -I harness/collect_submission.py "$W/run1" --out results/mine/run1
+          python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
+          # The skeleton is an empty form. If the checker calls it publishable,
+          # the checker is broken, so this step fails when that command succeeds.
+          if python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json; then
+            echo "an unfilled skeleton scorecard must not be publishable" >&2
+            exit 1
+          fi
+          python3 -I analysis/aggregate.py results/mine --label "my system" \
+              --compare grader/baselines/BASELINE-v3-tooled/scorecards

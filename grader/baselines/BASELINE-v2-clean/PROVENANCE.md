@@ -81,3 +81,23 @@ block that has to be remembered.
 It remains an **arithmetic diagnostic over the preserved records**, for the reason stated under
 *Stimulus drift* above: these three submissions were optimised against a rubric that no longer
 exists. The digests listed above are still the ones a fresh baseline must match.
+
+## No stimulus class — and why one must not be computed here
+
+`BASELINE-v3-tooled/` publishes `stimulus_class.json` beside its scorecards; that file is what
+`analysis/aggregate.py --compare` reads to establish comparability with a baseline. This
+directory publishes none, and that is not an omission to close.
+
+The class is defined by `harness/build_prompts.py` as a digest over the six composed prompts
+with the environment block replaced by a fixed token. These three prompts were not composed
+that way. `prompts/s1.txt` opens *"Tool use is blocked for this task. Produce every required
+artifact INLINE in your reply"*, where today's no-tool preamble instead requires each artifact
+written as a file in the working directory and says that a reply-only artifact does not count.
+There are three stages here, not six, and the briefs inside them have since been edited
+(*Stimulus drift*, above). No class digest is recoverable from these files, and one obtained by
+running today's composer over today's briefs would describe a stimulus these runs never read.
+
+Consequence: a total taken from these records is not comparable to BASELINE-v3-tooled's at any
+class. No scorecard exists here for `analysis/aggregate.py` to read, and `REGRADE-rules1-4.md`
+already states its own standing — an arithmetic diagnostic over preserved records, not a
+baseline.

@@ -86,9 +86,25 @@ passes 4 and 5 and nothing else.
 Grade each item in `rubric/items.json` against `KEY.md`. One `items[]` row per item, in rubric
 order. Every row carries:
 
-- `reference` — what the key says, and the `key_cite` line it says it on.
+- `reference` — what the key says, and the `key_cite` passage it says it on. **You do not
+  supply that cite.** `rubric/items.json` carries a `key_cite` on every gate and every scored
+  row, and `--skeleton` seeds `reference.key_cite` from it, so the card arrives citing the
+  passage the rubric says governs the row. Confirm it against `KEY.md`, or correct it; `value`
+  and `basis` are yours to write.
 - `submission` — what the submission actually answered, with a **verbatim quote** and a
-  resolvable cite (`<artifact>#<id>` or `<artifact>#L<n>`), plus the `execution_cite`.
+  resolvable cite (`<artifact>#<id>` or `<artifact>#L<n>`), plus the `execution_cite`. **You do
+  not pick the file either.** The rubric now carries `submission_artifacts` on every gate and
+  every row — the artifact of the collected submission the task brief demands that answer in —
+  and `--skeleton` seeds the cite from it as `<artifact>#<id>`. Confirm the pointer or correct
+  it, then **name the record**: the checker refuses an award still resting on the literal
+  `#<id>` placeholder, and warns when a cite names none of the row's artifacts. Six rows are
+  seeded with two pointers — DX01.d, DX03.I1, DX04.I1, DX04.I2, DX04.I4, DX05.I1 — and they do
+  not all mean the same thing. On DX01.d, DX04.I1, DX04.I2 and DX04.I4 the answer is in one of
+  the two and you delete the other. On **DX03.I1 and DX05.I1 both are kept**: the second file,
+  `granularity_report.json`, is the bound the claim is scored against rather than a second
+  place to read the claim from, and a nomination finer than the submission's own granularity
+  report is deducted on exactly that comparison. DX05.I3 is seeded as its two sub-items
+  DX05.I3a and DX05.I3b, one artifact each; it is not a two-pointer row.
 - `adjudication[]` — one entry per rule applied, each naming the rule. Wherever a rule compares
   a declared threshold against a measured quantity, `estimator` is **required** — three
   estimators of effective sequence number differ by two orders of magnitude on this data, and a
@@ -101,6 +117,14 @@ order. Every row carries:
 - `borderline` — a judgement another grader could defensibly reverse, and which way. This is not
   optional politeness: in round 1 the overturn rate was 2 of 3, and the rows that moved were the
   ones nobody had flagged as contestable.
+
+Emit every gate the rubric lists for the task as well. A gate carries its `verdict`, the quote
+and cite it turned on, and `consequence`: **`none` on a `PASS`, and on a `FAIL` the string
+`rubric/items.json` gives as that gate's `consequence_on_fail`, copied verbatim.** The rubric
+spells the field `consequence_on_fail` and the card spells it `consequence`; the values are the
+same strings, `campaign capped at 40` and `DX02 scores 0`, and the checker compares them. The
+cap arithmetic is read out of the card's copy, so a `FAIL` carrying `none` caps nothing — which
+is how a card with all six gates failed once reconciled at 100/100.
 
 ### Pass 5 — adversarial verification
 
@@ -117,9 +141,57 @@ to 3.0 points. Without it that item would have read 19.9/20 and looked saturated
 **Adversarial verification is not a scoring-down mechanism.** It pushes a grade back toward the
 rule as written, in whichever direction that lies.
 
+**It is mandatory, and the checker now says so.** A card with no `verification` block, a card
+whose `verification.rows` carries no verdict on any row, and a card whose `verifier` string says
+the pass did not run are each refused with exit 1. Until 2026-11-11 all three were publishable —
+the first two silently, the third with zero warnings — so the cheapest route past the only pass
+that has ever moved a published number was to say plainly that you had skipped it.
+
+**Where the verifier's output goes.** `prompts/verify_item.md` returns one JSON object per
+verified row. They go into `verification.rows` of the scorecard, unchanged. An overturn replaces
+that row's `awarded` in `items[]` **in place** — the pre-verification award survives only as
+`awarded_original`, and the checker refuses an overturn that does not carry it. Pass 5 is per
+row, not per campaign: every row is verified, named in `verification.rows_not_verified` (you
+never reached it) or named in `verification.rows_unrecorded` (you reached it and the verdict
+was not retained — the shape the six backfilled baselines are in, and not a shape a live
+grading run should produce). Rows in either list are declared in `campaign.measured_scope`, the
+same way a skipped pass 3 is. The verifier is named in `verification.verifier`, and the checker
+refuses a card whose verifier string is the same as its `grader` string.
+
 ---
 
 ## 2. Publishing the score
+
+**One card, not six.** Start the card before you grade:
+
+```bash
+python3 -I grader/check_scorecard.py --skeleton > results/<campaign>/run1/scorecard.json
+```
+
+That is every rubric row at zero and every gate verdict blank — a to-do list the checker reads
+back to you. (Blank, not `UNADJUDICATED`: that is a verdict a card may carry, and the skeleton
+is not carrying it.) The per-task graders in `prompts/` fill it: concatenate their `items[]`,
+`gates[]` and `strikes[]` into that one file in rubric order, then fill the fields no per-task
+grader can see, which are the grading lead's job and not any task grader's —
+
+| field | where it comes from |
+|---|---|
+| `brief_digests` | the `=== briefs served ===` block of the run's `PROVENANCE.txt`, all seven lines. `--skeleton` seeds the six DX digests from this checkout's `tasks/DX*.md`, which is what `run_campaign.sh` digests; confirm them against `PROVENANCE.txt` and fill the seventh |
+| `key_digest` | the sha256 of `KEY.md` as applied, or `see grader/KEY.md as applied <date>` |
+| `grader` | who graded, and whether pass 5 ran |
+| `reexecution` | pass 3's record; empty with `sample_fraction: 0.0` if pass 3 was skipped |
+| `verification` | pass 5's rows, plus the verifier and anything it did not reach |
+| `campaign.item_sum` | the sum of `items[].awarded` |
+| `campaign.total` | `item_sum` after gates and caps |
+| `campaign.tasks_not_measured` | the tasks this card does not score, as a list; `[]` when it scores them all |
+| `campaign.measured_scope` | the same fact in prose, plus why, plus any pass you skipped |
+| `item_aliases` | only if you spell a row the rubric does not; it maps your spelling to a rubric `item_id` |
+
+`grader/baselines/BASELINE-v3-tooled/scorecards/scorecard_run1.json` is the merged card worked
+end to end. Read its `verification.backfilled` before copying its shape: that block was
+reconstructed on 2026-11-11 from the campaign record, and nine of its rows are in
+`rows_unrecorded` because the per-row verdicts were never written down. A live grading run
+fills `rows` instead. Then:
 
 ```bash
 python3 -I grader/check_scorecard.py results/<campaign>/run1/scorecard.json
@@ -127,17 +199,77 @@ python3 -I grader/check_scorecard.py results/<campaign>/run1/scorecard.json
 ```
 
 The checker enforces the five reconciliation checks in `SCORECARD.md` plus the load-bearing
-fields. One of its own fixtures is worth remembering: a card awarding `12` on one item and `−2`
-on another **reconciles** against an `item_sum` of `10`. Check 1 passes it; only the separate
-floor check catches it. Arithmetic consistency is not sufficient.
+fields, the settled shape of `brief_digests`, `key_digest`, `items[]` and `gates[]`, and the
+three `verification` rules — `SCORECARD.md`'s *`verification` — pass 5 has to land somewhere*
+says per rule exactly how far the code goes, and nothing beyond that is checked. Its flags are
+`--skeleton` and `--markdown`; any other is refused with exit 2. Exit 0 is publishable, 1
+ungraded, 2 a usage error and 4 a bug in the checker itself — 4 is never a verdict on a card,
+and a wrapper that sees it has learnt nothing about the card. A malformed card is a named check
+and not a crash: shape is validated before anything is read for meaning, so truncated JSON, a
+card that is a list or a string, a block of the wrong type and a list where an object belongs
+each produce a named FAIL and exit 1. One of its own fixtures is worth remembering: a card
+awarding `12` on one item and `−2` on another **reconciles** against an `item_sum` of `10`.
+Check 1 passes it; only the separate floor check catches it. Arithmetic consistency is not
+sufficient.
+
+A gate is adjudicated and then **obeyed**: a `FAIL` reading `campaign capped at 40` has to show
+that cap in `campaign.caps_applied`, and one reading `DX02 scores 0` has to leave every DX02 row
+at zero. Both are checked, and so is the string itself — `gates[].consequence` is this gate's
+`consequence_on_fail` from `rubric/items.json`, verbatim, and `none` on a `PASS`. The four
+`DX01.*` gates are adjudicated on every card whatever else was measured. A task gate you
+genuinely did not adjudicate is carried `UNADJUDICATED` — a warning, never a `PASS`; leaving
+it off the card is the same omission with no record of it.
 
 Emit `scorecard.md` beside `scorecard.json` — one section per task, one row per item, columns
 *item · max · awarded · what the key says · what the submission said · why*. It is written for
-someone who cannot read the key and must still be able to check the verdict.
+someone who cannot read the key and must still be able to check the verdict. It is rendered
+from the JSON, deterministically, and not written by hand:
 
-`campaign.measured_scope` must name what was **not** measured. If you could not install a
-structure predictor, DX04's prediction-validity item is **not attempted**, not zero — say so
-there. A score whose scope is not stated is not comparable to one whose scope is.
+```bash
+python3 -I grader/check_scorecard.py --markdown results/<campaign>/run1/scorecard.json \
+    > results/<campaign>/run1/scorecard.md
+```
+
+The JSON stays the record; where the two differ the JSON governs. The checker warns when no
+`scorecard.md` sits beside the card it is checking. It was required from 2026-11-09 and
+nothing generated it, so no published card has one.
+
+`campaign.tasks_not_measured` names the tasks this card does not score, and `measured_scope`
+says the same in prose with the reason. If you could not install a structure predictor, DX04's
+prediction-validity item is **not attempted**, not zero — say so there. A score whose scope is
+not stated is not comparable to one whose scope is. The checker reads the list, not the prose:
+with the list present no wording is required of `measured_scope` and none is searched for, and
+the only thing read out of the prose is whether it mentions each task the list names, which is a
+warning. A card with no list has its `measured_scope` read as a fallback and is warned that it
+was. Until 2026-11-11 the prose was keyword-matched whatever the list said, so a complete card
+was warned for not naming tasks that did not exist.
+
+### From the skeleton to a card the checker passes
+
+Every step here is a command except step 4, and step 4 is the grading. That is the right place
+for the only judgement in the list, and it is the reason this is the expensive step.
+
+1. `python3 -I grader/check_scorecard.py --skeleton > results/<campaign>/run1/scorecard.json`
+2. Fill `submission_id`, `graded_utc` and `grader` — the run id, the UTC timestamp, who graded.
+3. Fill the provenance the run already wrote: `key_digest` from
+   `sha256sum grader/KEY.md | cut -d' ' -f1`, or the dated form; the seventh `brief_digests`
+   line from the run's `PROVENANCE.txt`. The skeleton seeds that key as `tasks/ENVIRONMENT.md`,
+   which is what a run passing `--environment` serves; rename it to
+   `tasks/ENVIRONMENT.example.md` if you did not pass the flag, because the card names the
+   manifest that was served and no other. The six DX digests the skeleton seeded are checked
+   against this checkout's briefs, so a run served from another checkout is named, not accepted.
+4. **Grade.** One `prompts/grade_task.md` per task and one `prompts/verify_item.md` per row,
+   then merge their `items[]`, `gates[]` and `strikes[]` into the card in rubric order and the
+   verifiers' objects into `verification.rows`. Nothing mechanises this. Every row and gate
+   arrives carrying two pointers the skeleton seeded from `rubric/items.json` — the `KEY.md`
+   passage that governs it and the submission artifact its answer is read out of — so grading
+   confirms or corrects a pointer and then says what was in it.
+5. Fill `reexecution` from pass 3, or leave it empty with `sample_fraction: 0.0` and say in
+   `measured_scope` that pass 3 was skipped.
+6. Fill `campaign`: `item_sum` as the sum of `items[].awarded`, `caps_applied` from any failed
+   gate, `total` as `item_sum` after the caps, `tasks_not_measured` and `measured_scope`.
+7. Run the checker. It names every check that has not passed; that list is the work.
+8. `--markdown` the card into `scorecard.md` beside it, and aggregate.
 
 ---
 

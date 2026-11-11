@@ -1,8 +1,8 @@
 # DELTA-X v2 — 设计说明
 
-> **Paths.** This document was written against the private working tree. On release `agent_facing/` became `tasks/` and `repro/data/` became `data/`; nothing else moved. See `docs/PATH-MAP.md`. The text is otherwise unedited.
+> **Paths.** This document was written against the private working tree. On release `agent_facing/` became `tasks/`, `repro/data/` became `data/`, and `REPRODUCTION.md` moved to `repro/REPRODUCTION.md`; nothing else moved. See `docs/PATH-MAP.md`. The text is otherwise unedited, apart from the parenthesised release notes marked as such.
 
-五题，一题一能力，全部可本地复现。相对 v1.1（十题、十一维、两条评分轴）的主要变化是
+五道计分题，一题一能力，外加零权重、只报不计分的 DX02B；全部可本地复现。相对 v1.1（十题、十一维、两条评分轴）的主要变化是
 **把题压回「发现」而不是「扣掉记忆基线之后的检索」**，并且把标答的粒度钉死在实测支持的位置上。
 
 本目录的每一个数字都是在 `repro/data/` 上实跑得到的，不是从 v1.1 的键里抄的：主体是
@@ -19,7 +19,7 @@
 | 路径 | 为什么是设计者侧 |
 |---|---|
 | `grader/KEY.md`、`grader/FIXSPEC.md`、`grader/FIXSPEC-2.md` | 冻结标答、诱饵集、实测基线与配权依据，以及两轮修订决议 |
-| `README.zh.md`（本文件） | 第二、三、五节直接写出三条实测结论与数字 |
+| `docs/DESIGN.zh.md`（本文件，私有树里叫 `README.zh.md`） | 第二、三、五节直接写出三条实测结论与数字 |
 | `REPRODUCTION.md` | 点名 `6GO3`/`6GO5` 与 +1 编号偏移规则，而编号偏移本身是一个计分项 |
 | `repro/scripts/` | 脚本里硬编码了计分区间与全部计分登录号 |
 | `grader/baselines/BASELINE-v2-clean/` | 保存的闭卷基线：实测刺激文本、三次原始提交与 CLI 记录，外加 `REGRADE-rules1-4.md`（按现行规则的重评） |
@@ -27,9 +27,9 @@
 | `grader/check_scorecard.py` | `SCORECARD.md` 五条对账检查的实现，发布前的闸门：exit 1 即判「未完成评分」 |
 | `grader/KEY-DX02B.md` | DX02B 的答案键：逐项裁决表直接写出四条轴的正确方向，泄漏面与 `KEY.md` 同级 |
 | `grader/FRAME-DISCIPLINE.md` | 坐标纪律规格（**提案，未实测**）：提名须带坐标系、残基串与自建比对的列号；恒定偏移检测器 `frame_offset_delta`；记录了人工平移编号这一做法为何被否决 |
-| 仓库根部的 `CLAUDE.md` | 会被自动注入，且点名本案例 |
+| 仓库根部的 `CLAUDE.md` | 会被自动注入，且点名本案例（**指私有工作树**；发布包根部的 `CLAUDE.md` 已改写成不含任何计分事实、可安全注入，见 `docs/CONTAINMENT.md`） |
 
-「标答只在 `grader/` 里」是不成立的说法，不要再这样写：设计者侧是上面六项的并集。
+「标答只在 `grader/` 里」是不成立的说法，不要再这样写：设计者侧是上面表格的并集。
 闭卷基线必须从不携带上述任何一项的目录启动。
 
 ---
@@ -226,7 +226,7 @@ Claude Opus 5，headless CLI，cwd 在 `/tmp`，**经核实不含任何项目 `C
 原始提交与实测刺激文本已从会话 scratchpad 移存到 `grader/baselines/BASELINE-v2-clean/`：
 `prompts/s{1,2,3}.txt` 是**实测时的刺激文本，不是现在的 brief**；
 `out/run{1,2,3}_s{1,2,3}.{md,json,err}` 是三次原始提交与 CLI 记录；
-`PROVENANCE.md` 记录当前五份 brief 的 SHA-256 摘要，以及这次 stimulus drift 的逐条清单。
+`PROVENANCE.md` 记录当时五份 brief 的 SHA-256 摘要，以及这次 stimulus drift 的逐条清单。
 
 **题面是在这次测量之后才改的，所以这三份记录不是当前 brief 的基线。** DX01 §3.5、§4(d)、§6
 与整个 DX02 都在测量之后重写（DX02 20→10、两项改成 0 分闸门、新增四条评分规则），
@@ -297,7 +297,7 @@ DX04 的 35 分：**用非逐残基偏差的统计量找到区域 15**（原 12�
   必须指定其中一个为主判据，另一句明确降格为它的举例。
 - **保存下来的实测刺激与原始记录在 `grader/baselines/BASELINE-v2-clean/`。**
   `prompts/` 是实测时的刺激文本，**不是**当前 brief；`out/` 是三次原始提交；
-  `PROVENANCE.md` 带当前五份 brief 的摘要与 stimulus drift 清单。题面在测量之后改过，
+  `PROVENANCE.md` 带当时五份 brief 的摘要与 stimulus drift 清单（DX02B 2026-11-09 才加入，不在其中）。题面在测量之后改过，
   所以这三份记录只能当诊断材料用，任何「基线」说法都必须先标明它对的是哪一版题面。
 - ~~2026-11-08 的三估计量重测还没有可复现脚本。~~ **已关闭**：
   `repro/scripts/neff_estimators.py` 一次产出全部三个估计量并打印输入校验和，

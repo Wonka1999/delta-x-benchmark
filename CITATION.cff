@@ -11,6 +11,7 @@ version: "2.0"
 date-released: "2026-11-10"
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
+repository-code: "https://github.com/Wonka1999/delta-x-benchmark"
 abstract: >-
   DELTA-X v2 is a six-task benchmark that measures whether an agent can derive a
   mechanistic finding rather than retrieve one. It is built on a single pilot case

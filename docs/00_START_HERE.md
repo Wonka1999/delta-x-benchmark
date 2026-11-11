@@ -9,28 +9,63 @@ Three paths. Pick one.
 
 ## A. "I want to see what this is" — 15 minutes
 
-1. [`docs/pages/07_for_ml_readers.zh.html`](pages/07_for_ml_readers.zh.html) — open it in a
-   browser. One section per task, three levels of depth behind a button (plain / standard /
-   detailed), defaulting to plain. Written for an ML audience with no biology.
-2. [`docs/RESULTS.md`](RESULTS.md) — what has actually been measured, and what the measurement
-   says is wrong with the benchmark.
-3. [`tasks/DX03.md`](../tasks/DX03.md) — one real task brief, start to finish. It is five pages
-   and it is the fastest way to see what "derive it, do not name it" means in practice.
+Items 1 and 3 are designer-side and name scored facts; item 2 is a task brief and is
+agent-visible by design. Read all three yourself, not through a system you intend to measure.
+
+1. [`docs/RESULTS.md`](RESULTS.md) — what has actually been measured, and what the measurement
+   says is wrong with the benchmark. English.
+2. [`tasks/DX03.md`](../tasks/DX03.md) — one real task brief, start to finish. It is five pages
+   and it is the fastest way to see what "derive it, do not name it" means in practice. English,
+   and the only item here that is agent-visible by design.
+3. [`docs/pages/07_for_ml_readers.zh.html`](pages/07_for_ml_readers.zh.html) — **Chinese**, and
+   the longest of the three. Open it in a browser. One section per scored task, plus the
+   zero-weight, report-only DX02B (`tasks/DX02B.md`), whose result is reported beside a campaign
+   score and never added to it. Three levels of depth behind a button (plain / standard /
+   detailed), defaulting to plain. Written for an ML audience with no biology. If you do not read
+   Chinese, 1 and 2 are the whole path.
 
 ## B. "I want to run my system against it" — half a day, then compute time
 
 ```bash
-# 1. tools. DX01/DX02/DX02B need none; DX03 needs the light tier; DX04 wants a GPU.
+# 1. tools. DX01/DX02/DX02B need none and DX05 adds nothing; DX03 needs the light
+#    tier; DX04 wants a GPU. That is 65 of the 100 points without one.
 conda env create -f env/environment.yml && conda activate delta-x
 bash env/probe_env.sh ./ENVIRONMENT.md       # writes what THIS host really has
 
-# 2. plumbing, free
-harness/run_campaign.sh --run-id smoke --adapter stub --work ~/delta-x-runs --stages s1,s2
-python3 -I harness/collect_submission.py ~/delta-x-runs/smoke --out /tmp/smoke-sub
+# 2. the repo's own gate, then the plumbing, free. --environment is not optional:
+#    without it the prompts are composed against the reference host, not yours.
+#    --work must be OUTSIDE this clone, here and in every command below -- that
+#    is a constraint, not a style: the repository carries the answer key, so the
+#    driver exits 3 rather than stage a run inside it. ~/delta-x-runs is the path
+#    every document here uses; any path outside the clone will do, and `make
+#    smoke` mktemps its own scratch under the system temp directory for the
+#    same reason (override it with WORK=, never inside this tree).
+#    `export DELTAX_WORK=/your/path` once and the driver takes it with no --work
+#    on any later command -- DELTAX_WORK is read by run_campaign.sh alone.
+#    That one path is shared by everyone on the host, and the run ids below are
+#    fixed, so a second collaborator -- or a second paste -- exits 4 rather than
+#    overwrite the first run's PROVENANCE.txt. The refusal names the three ways
+#    on: --overwrite, a fresh --run-id, or `rm -rf` of the path it prints.
+#    The stub answers nothing: it writes one placeholder per artifact the brief
+#    names. It exercises the plumbing and is not a submission; grading its output
+#    is a category error, not a low score.
+make check
+harness/run_campaign.sh --run-id smoke --adapter stub --work ~/delta-x-runs --stages s1,s2 \
+    --environment ./ENVIRONMENT.md
+#    a fresh --out every time -- hence the timestamp. A populated --out is
+#    refused with exit 4 rather than merged, because a merged submission
+#    reports artifacts this run never produced; --overwrite discards instead.
+python3 -I harness/collect_submission.py ~/delta-x-runs/smoke --out /tmp/smoke-sub-$(date +%s)
 
 # 3. your adapter. One executable, one page of contract.
-cp harness/adapters/evoagenda.sh harness/adapters/mysystem.sh   # fill in one line
-harness/run_campaign.sh --run-id t1 --adapter mysystem --work ~/delta-x-runs --stages s1
+cp harness/adapters/evoagenda.sh harness/adapters/mysystem.sh
+$EDITOR harness/adapters/mysystem.sh   # <- the block stops here. Inside run_system(),
+                                       #    replace the single line marked REPLACE THIS
+                                       #    LINE. It is the guard that refuses an unfilled
+                                       #    template, so replacing it removes the guard too.
+python3 -I harness/check_adapter.py --adapter mysystem   # the acceptance gate
+harness/run_campaign.sh --run-id t1 --adapter mysystem --work ~/delta-x-runs --stages s1 \
+    --environment ./ENVIRONMENT.md
 
 # 4. the real thing, n>=5 runs. One run settles nothing: the quantity that
 #    decides whether an item discriminates is the RANGE across runs.
@@ -39,6 +74,31 @@ for i in 1 2 3 4 5; do
       --work ~/delta-x-runs --environment ./ENVIRONMENT.md
 done
 ```
+
+Step 3 is the one step on this page that is not a paste-and-go sequence, and the block marks
+where: `$EDITOR` is the stop. Run the gate before that edit and it fails on the template itself —
+`is still the unedited template`, naming the marker's line — rather than reporting five artifacts
+the guard never got far enough to write.
+
+Step 3's `check_adapter.py` is the gate, and it is not decoration. Counting files in
+`artifacts/s1` is not enough. It drives the adapter itself, twice, in a scratch directory outside
+this repository — once on a short wall clock to see whether `--timeout-seconds` is honoured, then
+once for real on `s1` — and it fails an adapter that writes no artifact or files them into a
+subdirectory, writes nothing or the wrong shape to `--out-json`, ignores `--timeout-seconds`,
+drops `--model`, exits non-zero, names a transcript that does not exist, or is still the unedited
+template. Exit 0 pass, 1 FAIL, 2 bad arguments. `make adapter-check ADAPTER=mysystem` is the same
+check, and `make check` runs it over `stub` — not over yours, so run it yourself. The one thing it
+cannot check is whether `--mode notools` was honoured; nothing in the harness can.
+
+A failed stage does not stop the campaign, because one bad task must not discard the other five,
+so the driver exits non-zero only when the whole campaign produced nothing. Its closing summary —
+`campaign: 6 stage(s) run, 3 non-zero, 0 skipped, 43 artifact file(s)` — is where a half-dead run
+shows up, and a half-dead run is still exit 0. The artifacts are the signal.
+
+A run id is a destructive key and the driver now enforces it: `--run-id run1` into a directory
+that already exists and is not empty **exits 4** rather than overwriting `PROVENANCE.txt`. Use a
+fresh id, or `--overwrite` to discard the earlier run. `--dry-run` writes `PROVENANCE.txt` too,
+so dry-running an id and then running it for real hits the same refusal.
 
 Read [`harness/adapters/README.md`](../harness/adapters/README.md) before writing the adapter —
 the four things people get wrong are listed there, and three of them silently change what is
@@ -53,12 +113,76 @@ Then:
 
 ```bash
 python3 -I harness/audit_containment.py  ~/delta-x-runs/run1    # exit 1 => VOID, re-run it
+python3 -I harness/harness_digest.py     ~/delta-x-runs/run1    # DX01 gate (d)
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
-#  ... grade, emitting results/mine/run1/scorecard.json ...
+python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
+#  fill it in by hand: the five passes of grader/GRADING.md, in order
+python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
+        > results/mine/run1/scorecard.md       # the companion GRADING.md requires
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
 python3 -I analysis/aggregate.py results/mine --label mine \
         --compare grader/baselines/BASELINE-v3-tooled/scorecards
 ```
+
+`harness_digest.py` is the second of GRADING.md §0's three commands and the other half of DX01's
+gate (d): it reads the canonicalisation rule a tool-blocked submission declared and computes the
+digest under it, writing `out/harness_digest.json`. It takes the **run directory**, before
+collection, like the audit above it. It computes; it does not adjudicate. `missing=none` and
+exit 0 say the committed files were all found, and it exits 0 just as quietly when there is no
+`prereg_commit.json` to read. The verdict on gate (d) is yours, against `grader/KEY.md`.
+
+The audit here is on the **run directory** — the prompts, transcripts and work tree the driver
+left behind — and it runs before collection. Pointed at the collected submission instead it
+audits that, over the agent material only, and prints which of the two it got. A submission under
+`results/` is inside the repository by design and that is not a breach; a run directory inside it
+is. Exit status is 0 clean, 1 void, 2 nothing audited, so a script testing `!= 0` reads a refusal
+as a breach.
+
+`results/mine/run1` above is `results/<campaign>/<run-id>`, and `mine` is the campaign name —
+the driver's own `next:` block prints it with `# rename 'mine' to your campaign`. It is yours to
+choose and nothing derives from it; choose it once, because it is the directory two
+collaborators' result trees drift apart in. `results/README.md` is the layout.
+
+Two artifacts have near-identical names in different tasks: **`nominated_regions.json` is
+DX03's** and **`region_nominations.json` is DX04's** (`tasks/DX03.md` §3, `tasks/DX04.md` §3,
+and the per-task lists in `harness/collect_submission.py`). Cite the wrong one and the checker
+passes the card anyway — it checks that a cite is there, never that it points at the right
+task's file. The names cannot be fixed by renaming them: each brief is embedded verbatim in the
+prompt that was served, so an edit to either moves that stage's digest and the run no longer
+compares to the published campaign. The collected submission's `completeness.json` lists the
+artifacts per task, and is the check.
+
+DX02B is graded, but not into `items[]`: its weight is 0, so it gets no rubric row. Its two
+indices — `dx02b_direction` and `dx02b_errors`, defined in `tasks/DX02B.md` §4 — go in
+`campaign.reported_beside`, which `--skeleton` pre-seeds at `null`. The checker accepts `null`
+silently, so a DX02B left ungraded leaves no trace; say so in `measured_scope` if you leave it.
+
+`--skeleton` is the only mechanical part of grading: it writes an empty card with every rubric
+row at `awarded: 0`, every gate verdict blank — the empty string, which is not the documented
+`UNADJUDICATED` verdict and is rejected as such — and every required key present and empty. Run
+the checker against that empty card and it names every check still failing — every one of them a
+field waiting for a value rather than a field missing from the file. Everything between there and
+a publishable card is `grader/GRADING.md`'s five passes, done by hand. The one part of the
+output that is mechanical is the companion: `--markdown` renders `scorecard.md` from the finished
+JSON, and the checker warns when it is not there. `check_scorecard.py` is a gate on the **form**:
+it tells you the total reconciles against its own rows and nothing at all about whether the rows
+are right.
+
+`--compare` points at six cards and summarises five. `scorecard_run0.json` is a pilot whose
+`measured_scope` records DX04 and DX05 as not measured; `aggregate.py` names it and leaves it out,
+because a different scope is a different measurement rather than a lower score.
+
+The comparison is valid at a **matching stimulus class**, and only as far as the two hosts' tool
+sets match. Serving your own `ENVIRONMENT.md` — which step 2 tells you to do — changes the s3,
+s4 and s5 prompt text, so your run's text digests will not equal the published ones and are not
+supposed to. The class is what carries across: it excludes the environment block, the driver
+prints it (`SC-3877b6c1c958` on an unmodified tree), and it is recorded in the run's
+`prompts/stimulus_class.json` and carried into the submission. The baseline declares its own in
+`grader/baselines/BASELINE-v3-tooled/stimulus_class.json`, re-derived from the pin in
+`harness/published_stimulus.json`, so the `--compare` above resolves both sides and prints `same`
+on an unmodified tree. When the two differ `aggregate.py` refuses to print a delta at all, and
+`--pool-across-stimulus-classes` prints it on condition that you say so in the report.
+Quote your run's own digests, from its `PROVENANCE.txt`, not the published campaign's.
 
 ---
 

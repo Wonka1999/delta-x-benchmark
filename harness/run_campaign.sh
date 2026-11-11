@@ -14,16 +14,31 @@
 #   --environment <path>  ENVIRONMENT.md for this host (see env/probe_env.sh)
 #   --model <id>          passed through to the adapter verbatim
 #   --dry-run             compose prompts, stage data, print the plan, run nothing
+#   --overwrite           replace an existing run directory instead of refusing
 #
 # CONTAINMENT. The working directory must not be inside this repository, and the
 # adapter must not be given access to it. The repository holds the answer key; an
 # agent that reads it has not been measured. harness/audit_containment.py is the
 # check, and it is not optional -- run it before reading any score.
+#
+# EXIT STATUS. A stage's non-zero rc does not stop the stages after it -- a system
+# that fails DX03 is still asked DX04 -- so the campaign's status is not any one
+# stage's. It is 0 if at least one stage produced an artifact and 1 if none did,
+# which is the one outcome nothing downstream can be graded from and the one an
+# unattended loop of runs cannot otherwise see. Every stage's rc, mode and
+# artifact count is printed as it goes and written to PROVENANCE.txt; read those
+# rather than infer a good run from exit 0.
+#   2  bad arguments   3  --work inside the repository   4  run id already used
+# Exit 4 refuses a --run-id whose directory already exists and is not empty, and
+# it refuses before writing anything. A command that worked once will hit it on a
+# second run -- including every copy-paste of a documented line, because the ids
+# in the documents are fixed. The refusal prints the three ways out: a different
+# --run-id, --overwrite, or removing the directory it names.
 set -u -o pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUN_ID=""; ADAPTER="claude_code"; STAGES="s1,s2,s2b,s3,s4,s5"
-WORK="${DELTAX_WORK:-$HOME/delta-x-runs}"; ENVFILE=""; MODEL=""; DRY=0
+WORK="${DELTAX_WORK:-$HOME/delta-x-runs}"; ENVFILE=""; MODEL=""; DRY=0; OVERWRITE=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -34,6 +49,7 @@ while [ $# -gt 0 ]; do
     --environment) ENVFILE="$2"; shift 2;;
     --model) MODEL="$2"; shift 2;;
     --dry-run) DRY=1; shift;;
+    --overwrite) OVERWRITE=1; shift;;
     -h|--help) awk 'NR>1 && /^#/{sub(/^# ?/,"");print;next} NR>1{exit}' "${BASH_SOURCE[0]}"; exit 0;;
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
@@ -45,7 +61,9 @@ mkdir -p "$WORK" || exit 1
 WORK="$(cd "$WORK" && pwd)"
 case "$WORK/" in
   "$REPO"/*) echo "REFUSING: --work ($WORK) is inside the repository ($REPO)." >&2
-             echo "The repository carries the answer key. Use e.g. --work ~/delta-x-runs." >&2
+             echo "The repository carries the answer key, so no run may be staged inside it." >&2
+             echo "Use --work ~/delta-x-runs, or export DELTAX_WORK=~/delta-x-runs once and" >&2
+             echo "this driver picks it up with no --work flag on any later command." >&2
              exit 3;;
 esac
 
@@ -60,14 +78,33 @@ else
   echo "no adapter '$ADAPTER' -- see harness/adapters/README.md" >&2; exit 2
 fi
 
+# ---- a run id is a destructive key ------------------------------------------
+# PROVENANCE.txt freezes what was actually served. Writing a second run into the
+# same directory replaces it in place, and the clobbered run still audits clean
+# and still grades -- two evaluators on one host, both following the documented
+# command, have already lost a run that way.
 RUN="$WORK/$RUN_ID"
+if [ -d "$RUN" ] && [ -n "$(ls -A "$RUN" 2>/dev/null)" ]; then
+  if [ "$OVERWRITE" = "1" ]; then
+    echo "--overwrite: discarding the existing run at $RUN" >&2
+    rm -rf "$RUN" || exit 1
+  else
+    echo "REFUSING: $RUN already exists and is not empty.   (exit 4)" >&2
+    echo "Re-running into it would overwrite PROVENANCE.txt, the record of what was" >&2
+    echo "served. Nothing in that directory has been touched. Do one of:" >&2
+    echo "  to discard that run and re-run this exact command:  --overwrite" >&2
+    echo "  to keep it and run beside it:                       --run-id ${RUN_ID}-2" >&2
+    echo "  to remove it yourself:                              rm -rf $RUN" >&2
+    exit 4
+  fi
+fi
 mkdir -p "$RUN"/{prompts,out,work/data,artifacts}
 
 # ---- compose the stimulus ---------------------------------------------------
-ENVARG=""; [ -n "$ENVFILE" ] && ENVARG="--environment $ENVFILE"
-# shellcheck disable=SC2086
+ENVARG=(); [ -n "$ENVFILE" ] && ENVARG=(--environment "$ENVFILE")
 ${DELTAX_PYTHON:-python3} -I "$REPO/harness/build_prompts.py" \
-    --repo "$REPO" --out "$RUN/prompts" --data-dir ./data $ENVARG || exit 1
+    --repo "$REPO" --out "$RUN/prompts" --data-dir ./data \
+    ${ENVARG[@]+"${ENVARG[@]}"} || exit 1
 
 cp "$REPO"/data/*.fasta "$RUN/work/data/" || exit 1
 
@@ -78,7 +115,32 @@ cp "$REPO"/data/*.fasta "$RUN/work/data/" || exit 1
   echo "stages: $STAGES"
   echo "started_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "repo_commit: $(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo 'not a git checkout')"
-  echo "=== briefs served ==="; (cd "$REPO" && sha256sum tasks/*.md)
+  # One line per brief served, <sha256>  <key>, which is what a scorecard's
+  # brief_digests block is copied from. The ENVIRONMENT line carries the digest
+  # of the manifest THIS run composed into s3/s4/s5 -- the host's when
+  # --environment was given, the reference host's when it was not -- because a
+  # card that records tasks/ENVIRONMENT.example.md after serving another file
+  # names a stimulus that was never fed.
+  echo "=== briefs served ==="
+  (cd "$REPO" && sha256sum tasks/DX*.md)
+  if [ -n "$ENVFILE" ]; then
+    printf '%s  tasks/ENVIRONMENT.md\n' "$(sha256sum "$ENVFILE" | cut -d' ' -f1)"
+  else
+    (cd "$REPO" && sha256sum tasks/ENVIRONMENT.example.md)
+  fi
+  # Paths under the repository are recorded relative to it: PROVENANCE.txt is
+  # copied into the submission, and audit_containment.py voids a run whose
+  # collected material carries an absolute path into the repository holding the key.
+  echo "=== environment manifest ==="
+  if [ -n "$ENVFILE" ]; then
+    ENVABS="$(cd "$(dirname "$ENVFILE")" && pwd)/$(basename "$ENVFILE")"
+    case "$ENVABS/" in
+      "$REPO"/*) echo "served_from: ${ENVABS#"$REPO"/}   (in this repository)";;
+      *)         echo "served_from: $ENVABS   (this host)";;
+    esac
+  else
+    echo "served_from: tasks/ENVIRONMENT.example.md   (in this repository: the reference host, not this one)"
+  fi
   echo "=== stimulus actually fed ==="; (cd "$RUN" && sha256sum prompts/*.txt)
   echo "=== data served ==="; (cd "$RUN/work" && sha256sum data/*.fasta)
   echo "=== harness ==="; (cd "$REPO" && sha256sum harness/run_campaign.sh harness/build_prompts.py)
@@ -98,16 +160,28 @@ fi
 
 # ---- run the stages in order, one resumable session ------------------------
 SESSION="$RUN/out/session.json"
+RAN=0; NONZERO=0; SKIPPED=0; PER_STAGE=""
+# What happened, not only what was served. The stage's rc -- the driver's own
+# measurement, as against the adapter's self-reported exit_reason -- was printed
+# to the terminal and kept nowhere. out/<stage>.stderr is collected, but it holds
+# whatever the adapter chose to print, and an adapter that fails quietly prints
+# nothing. artifacts= counts the files in that stage's snapshot, which is
+# cumulative: it is the whole workdir as it stood when the stage returned.
+echo "=== stages ===" >> "$RUN/PROVENANCE.txt"
 for st in ${STAGES//,/ }; do
   P="$RUN/prompts/$st.txt"
-  [ -f "$P" ] || { echo "$RUN_ID $st: no prompt, skipped"; continue; }
+  if [ ! -f "$P" ]; then
+    echo "$RUN_ID $st: no prompt, skipped"; SKIPPED=$((SKIPPED+1))
+    echo "stage $st: skipped (no prompt composed)" >> "$RUN/PROVENANCE.txt"
+    continue
+  fi
   T="$(timeout_for "$st")"; M="$(mode_for "$st")"
-  MODELARG=""; [ -n "$MODEL" ] && MODELARG="--model $MODEL"
+  MODELARG=(); [ -n "$MODEL" ] && MODELARG=(--model "$MODEL")
   echo "[$(date +%T)] $RUN_ID $st start  mode=$M timeout=${T}s"
   # shellcheck disable=SC2086
   $ADAPTER_CMD --prompt-file "$P" --workdir "$RUN/work" --mode "$M" \
       --timeout-seconds "$T" --session-file "$SESSION" \
-      --out-json "$RUN/out/${st}.json" $MODELARG \
+      --out-json "$RUN/out/${st}.json" ${MODELARG[@]+"${MODELARG[@]}"} \
       > "$RUN/out/${st}.stdout" 2> "$RUN/out/${st}.stderr"
   rc=$?
   # snapshot every artifact that exists at the end of this stage
@@ -116,13 +190,28 @@ for st in ${STAGES//,/ }; do
       \( -name '*.json' -o -name '*.tsv' -o -name '*.csv' -o -name '*.md' -o -name '*.txt' \) \
       ! -path './data/*' -exec cp --parents {} "$SNAP/" \; ) 2>/dev/null
   n=$(find "$RUN/work" -maxdepth 3 -type f ! -path "*/data/*" 2>/dev/null | wc -l)
+  SNAPN=$(find "$SNAP" -type f | wc -l)
   echo "[$(date +%T)] $RUN_ID $st done rc=$rc files=$n"
+  RAN=$((RAN+1)); [ "$rc" -eq 0 ] || NONZERO=$((NONZERO+1))
+  echo "stage $st: rc=$rc mode=$M artifacts=$SNAPN" >> "$RUN/PROVENANCE.txt"
+  PER_STAGE="$PER_STAGE  $st rc=$rc snapshot=$SNAPN file(s)"$'\n'
 done
 
 echo "finished_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$RUN/PROVENANCE.txt"
+
+ARTIFACTS=$(find "$RUN/artifacts" -type f 2>/dev/null | wc -l)
 echo
+echo "campaign: $RAN stage(s) run, $NONZERO non-zero, $SKIPPED skipped, $ARTIFACTS artifact file(s)"
 echo "run directory: $RUN"
+
+if [ "$ARTIFACTS" -eq 0 ]; then
+  echo "CAMPAIGN FAILED: no stage produced an artifact, so there is nothing to grade." >&2
+  printf '%s' "$PER_STAGE" >&2
+  echo "  what each stage reported is in $RUN/out/<stage>.stderr" >&2
+  exit 1
+fi
+
 echo "next:"
 echo "  python3 -I $REPO/harness/audit_containment.py $RUN   # MANDATORY before any score"
 echo "  python3 -I $REPO/harness/harness_digest.py $RUN     # DX01 commitment digest"
-echo "  python3 -I $REPO/harness/collect_submission.py $RUN --out $REPO/results/<name>/$RUN_ID"
+echo "  python3 -I $REPO/harness/collect_submission.py $RUN --out $REPO/results/mine/$RUN_ID   # rename 'mine' to your campaign"

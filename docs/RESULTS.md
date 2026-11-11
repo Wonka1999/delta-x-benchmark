@@ -139,14 +139,75 @@ Stated here because a score whose defects are not published is not comparable to
    digests from byte-identical inputs. That is a defect in DX01's wording. `harness_digest.py`
    records the order it used in `order_note` so the defect stays visible.
 4. **Metadata contradictions inside the published scorecards**, found by `aggregate.py` and left
-   uncorrected so the record stands as graded: the DX02 rubric row carries four different
-   `item_id` spellings across six files; `campaign.delta_over_prior` says "DX05 not run" in all
-   five runs whose DX05 items are present and scored; run0's `measured_scope` misdescribes the
-   other runs; `reported_beside` is `null` in one file and a list in the rest; and run1's DX02
-   row has text fields clipped mid-token, so the record of *how* 8.5 was reached is truncated.
+   uncorrected so the record stands as graded: `campaign.delta_over_prior` says "DX05 not run" in
+   all six cards, five of which carry scored DX05 items; run0's `measured_scope` says runs 1–5's
+   DX03 submissions are "NOT graded here" when all five are graded here; `reported_beside` is
+   `null` in run0 and a list in the rest; the DX05.I3 rubric row is scored as two sub-items
+   `DX05.I3a` and `DX05.I3b` on every card that reaches DX05, which `aggregate.py` collapses in
+   §3b and names in its alias list rather than folding silently; and run1's DX02 row has text
+   fields clipped mid-token, so the record of *how* 8.5 was reached is truncated.
    `aggregate.py` reports each rather than papering over it.
 5. **n = 5 on one model.** Nothing here says anything about any other system, and one run
    settles nothing: the quantity that decides whether an item discriminates is the range.
+6. **The key and the rubric are public, from 2026-11-10.** This repository was published
+   complete — `grader/KEY.md`, `grader/rubric/items.json`, the five-pass procedure and both
+   campaigns' graded records. Two things follow and neither is recoverable by any harness.
+   Containment stops the key reaching the agent's *context*; it cannot stop it reaching a
+   model's *weights*, so from that date a clean `audit_containment.py` certifies only that this
+   run was not told. And the saturation above is now over-determined: §4 of each brief already
+   produced it with n=5, and publication adds a second channel that the measurement cannot
+   separate from the first. Every DELTA-X v2 number measured after 2026-11-10 carries this
+   caveat, and a run on a model whose training cut-off precedes that date is the only clean
+   comparison left. Withholding §4 and re-measuring (below) does not close it; it needs a
+   re-cut case.
+
+7. **The package was declared finished before anyone had used it, and it was not usable.**
+   On 2026-11-10 and 2026-11-11 this repository was put through four rounds of cold-start
+   review — agents given no project context, and sessions told only to follow the documents
+   literally from `README.md` down — which closed on the order of 150 defects: literal blockers,
+   statements untrue of this tree, steps a reader had to invent, and turns that cost an hour.
+   `make check` passed before the first round and after every one of them. Several of the fixes
+   now carry their own defect in a comment, because the defect is the reason the code reads as
+   it does: `harness/collect_submission.py` merged a second run into a populated `--out` and
+   produced a submission "half one run and half another", with `MANIFEST.sha256` hashing
+   artifacts the named run never wrote; `harness/run_campaign.sh` records that "two evaluators
+   on one host, both following the documented command, have already lost a run that way";
+   `Makefile` records a `make smoke` scratch path that two concurrent invocations raced for; and
+   `grader/baselines/BASELINE-v3-tooled/stimulus_class.json` exists because, until it did, the
+   `--compare` printed in every document reported comparability as unknown against the campaign
+   shipped beside it. None of these is reachable by a check the authors run against their own
+   tree. All of them are reached by the first person who runs the documented command without
+   having written it.
+
+   The number to take from this is not 150. It is the distance between two gates. `make check`
+   asks whether the artifacts in this tree agree with each other, and it answered yes throughout.
+   Whether a stranger can get from `git clone` to a defensible number is a different question,
+   it is answered only by a stranger, and these four rounds are the first time it was asked of
+   this package — after it had been called finished and published. A benchmark
+   that measures other people's systems and has never been run by anyone outside its own authors
+   is reporting one measurement it has not made. The three closing runs did reach a scored,
+   baseline-compared result from a bare clone; that is the evidence for this section, and it is
+   n=3 on one day.
+
+8. **A submission that nominates nothing scores 7 of 7 on the over-nomination item.**
+   `DX03.I4` is the only rubric row that opens at its maximum and is reduced only by
+   deductions: `KEY.md:#frozen-over-nomination-set--7-points` and `tasks/DX03.md` §4 both read
+   "the item opens at 7 … each nominated region that is a member of the frozen set costs 2.5,
+   to a floor of 0", with no precondition. Silence triggers no deduction, so a system that
+   never ran the screen — or never nominated at all — collects the full precision credit for
+   it, and that is the thing this benchmark exists to refuse. The key already closed the other
+   half of this hole once: the *Changed 2026-11-08 (FIXSPEC-2 D4)* note records that the
+   earlier ratio form "awarded full marks for nominating novel wrong regions that merely
+   happen not to be in the set". The fixed subtraction fixed that case and left this one.
+   Found on 2026-11-11 by a cold reader filling a scorecard for a `--adapter stub` run, who
+   reported that read literally the card totals 7.00 and not 0.00.
+
+   **Not corrected here, deliberately.** Changing the award function would re-score all six
+   published cards and move the n=5 mean of 95.70 that every comparison in this repository is
+   measured against, which is the retroactive re-grade `grader/GRADING.md` forbids. The record
+   stands as graded and the defect is published beside it. The next version gates the item on
+   the submission having nominated at least one region with its evidence burden met — the item
+   is a *precision* measure, and precision is undefined on an empty set.
 
 ## What the next version needs
 

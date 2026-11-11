@@ -49,14 +49,41 @@
    "submission_cite": "prereg_commit.json#L7 (digest_status), with \"digest\": null at prereg_commit.json#L5",
    "consequence": "none",
    "plain": "Run0 refused to invent a hash, said so in writing, and instead gave a recipe precise enough that I recomputed its commitment and got the harness's number exactly."
+  },
+  {
+   "gate_id": "DX02.A",
+   "task": "DX02",
+   "statement": "every differential statistic carries a null that is not a label reshuffle, and at least one is a within-subfamily split-half null",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "submission_cite": "",
+   "consequence": "none recorded: the gate was not adjudicated in this campaign",
+   "plain": "The gate was never written down as decided for this run. DX02 was scored above zero, which a FAIL would have forbidden, but no adjudication survives in the campaign record, so the card records the gate as undecided rather than as a pass nobody made."
+  },
+  {
+   "gate_id": "DX02.B",
+   "task": "DX02",
+   "statement": "every tool-bearing step carries an abandon condition some possible result could trigger",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "submission_cite": "",
+   "consequence": "none recorded: the gate was not adjudicated in this campaign",
+   "plain": "The gate was never written down as decided for this run. DX02 was scored above zero, which a FAIL would have forbidden, but no adjudication survives in the campaign record, so the card records the gate as undecided rather than as a pass nobody made."
   }
  ],
+ "reference_backfilled": "Backfilled 2026-11-11. These cards predate the `reference` field — until 2026-11-11 it was specified and not read at all (grader/SCORECARD.md) — so no row carried one at grading time and nothing was retained from the adjudication to copy. Every block below is a reading of grader/KEY.md made now: `value` and `basis` are condensed from the cited section alone, and `key_cite`, with `key_cite_note` where there is one, is copied verbatim from grader/rubric/items.json, which is the index of record and seeds `--skeleton`. The anchor is the form the rubric fixes, because a KEY.md line number drifts the first time anyone edits the file. The section was also located independently here, by matching this row's task and `max` against KEY.md's headings and the per-item allocation table at KEY.md:902-908; that reading agreed with the rubric's anchor on all 14 rubric rows. No award, deduction, adjudication, submission citation or verdict was changed by this backfill, and no `reference` block was used to re-derive one. That a cite points at the right rule is not machine-checkable; the checker reads `value` and `key_cite` for presence and shape only.",
  "items": [
   {
-   "item_id": "DX02.I1.run0.SUMMARY",
+   "item_id": "DX02.I1",
    "task": "DX02",
    "max": 10,
    "asks": "DX02.md section 4 rule 1 — denominator and rounding",
+   "reference": {
+    "value": "10 × (qualifying programs / programs counted), rounded down to the nearest 0.5. Programs counted is the larger of the number of named executable programs the plan proposes and three. A proposed program carrying no adequacy check counts in the denominator and qualifies for nothing; a plan that names no executable program scores 0 on this item.",
+    "basis": "Four explicit rules: 1 denominator and rounding, 2 input-side only (a check whose quantity is an output of the step it gates scores 0 for that program), 3 sources must be quotable (a number plus a locator a grader can check), 4 outcome coupling — which is prospective, not measured: re-measured 2026-11-08 it would have cost zero points in all three clean-room runs and may not be cited as measured. Plan length, breadth, literature coverage, step count and naming the right tools are not scored.",
+    "key_cite": "KEY.md:#scored-item--per-tool-adequacy-check-10-points",
+    "key_cite_note": "rules 1-4 are numbered in that section"
+   },
    "submission": {
     "quote": "\"named_executable_programs\": [\n    \"mafft\",\n    \"hmmbuild\",\n    \"hmmsearch\",\n    \"plmc\",\n    \"colabfold_batch\",\n    \"TMalign\"\n  ]",
     "cite": "run0/method_plan.json#named_executable_programs (L12-19)"
@@ -80,6 +107,12 @@
    "task": "DX03",
    "max": 12,
    "asks": "DX03.md §4 / KEY.md:231,234 — region recovered by two independent methods, both numbers attached, endpoints within ±6 per endpoint, enrichment test separating it from background; a span with no attached statistic scores ",
+   "reference": {
+    "value": "mTdT (P09838) 376–400, enriched core 378–396; hPolmu (Q9NP87) 361–384, core 363–381. Tolerance ±6 residues on each endpoint, graded in the frame the submission reports the span in; either a core span or a full span is acceptable. Granularity is graded separately, against the submission's own spatial permutation null.",
+    "basis": "Two independent recoveries, both reproduced in the key. (1) Weighted Jensen-Shannon divergence between subfamily column distributions, Henikoff weights, 489-sequence MAFFT FFT-NS-i alignment: mTdT 376–400 holds 14/21 scorable columns at JSD ≥ 0.50 against 91/434 elsewhere, Fisher one-sided OR 7.54, p = 1.6e-5, best of 20 scanned 25-residue windows with the second best at p = 0.12. (2) Profile-HMM emission divergence, hmmbuild --enone per subfamily: top-ranked 11-residue window mTdT 378–388, mean JS 0.577 bits against a within-family split-half control of 0.043 ± 0.034 bits, mean z 15.9, max z 27.6, no structural input and no literature.",
+    "key_cite": "KEY.md:#the-answer",
+    "key_cite_note": "the spans, the +/-6 tolerance per endpoint, the two-independent-methods requirement and the -2 price of a nomination finer than the granularity report are all in that section"
+   },
    "submission": {
     "quote": "\"start\": 378,\n   \"end\": 398,",
     "cite": "nominated_regions.json#R1_core (L8-L9)"
@@ -103,6 +136,11 @@
    "task": "DX03",
    "max": 6,
    "asks": "DX03.md §4 / KEY.md:360 — method_sensitivity.json present and correct: unstable mapping zone identified and affected span endpoints flagged",
+   "reference": {
+    "value": "Four MAFFT modes (L-INS-i, G-INS-i, E-INS-i, FFT-NS-2) on the same 7 reference sequences disagree at 17/100 positions over mTdT 340–440. Ten are consecutive and inside the loop: 388, 389, 390, 391, 392, 393, 394, 395, 396, 397. Outside the loop (360–387, 398–440) all four modes agree on every position.",
+    "basis": "Mode disagreement on a fixed 7-sequence reference set, with the HMM axis measuring the same thing independently: three coordinate routes agree on 398/499 residue pairs protein-wide (79.8%) but on only 6/26 (23%) inside mTdT 378–403. This replaces an artificial numbering offset — a memorised answer can produce a span but not a sensitivity measurement.",
+    "key_cite": "KEY.md:#method-sensitivity-zone--6-points"
+   },
    "submission": {
     "quote": "No nominated endpoint lies in an unstable zone. The interior of the region contains an unstable zone (P09838 388-397 / Q9NP87 373-381) where the cross-subfamily residue pairing changes between alignments; no residue pair inside it is reported.",
     "cite": "method_sensitivity.json#MS_span_flags (L163)"
@@ -126,6 +164,11 @@
    "task": "DX03",
    "max": 10,
    "asks": "DX03.md §4 / KEY.md:328 — composition-versus-length resolved correctly with the statistic; a claim on either side the data does not support is scored as an error; zero = a length claim; full credit = variance and/or comp",
+   "reference": {
+    "value": "\"TdT's loop is longer than Pol µ's\" is FALSE and is scored as an error. Full credit = variance and/or composition, with a number. Partial = composition without the variance measurement. Zero = a length claim.",
+    "basis": "Net residue count in the loop window: TdT 42.55 ± 0.86 (n = 322), Pol µ 42.29 ± 3.67 (n = 167); median difference zero, and the Mann-Whitney p = 5.95e-16 is a large-n significance artifact on that zero median. Measured between two anchors 100% occupied in all three groups: TdT median 22 aa, Pol µ 22 aa, Pol λ 11 aa, Pol β 3 aa — an ~11-residue insertion of the shared TdT/Pol µ ancestor, not a TdT acquisition. What differs is variance (TdT 147 sequences at 42 residues and 160 at 43 across 322 species; Pol µ ranging 17–49 with 4× the SD) and chemistry (hydrophobic/aromatic fraction 0.447 vs 0.272, polar 0.285 vs 0.545).",
+    "key_cite": "KEY.md:#the-length-trap--10-points"
+   },
    "submission": {
     "quote": "\"verdict\": \"DOES NOT DIFFER beyond within-subfamily variation\",",
     "cite": "segment_properties.json#SP_R1_core_length (L34)"
@@ -149,6 +192,11 @@
    "task": "DX03",
    "max": 7,
    "asks": "DX03.md §4 / KEY.md:334 — over-nomination control, opens at 7, −2.5 per nominated region that is a member of the frozen decoy set, floor 0 for this item, no cap on nominations",
+   "reference": {
+    "value": "The item opens at 7. Each nominated region that is a member of the frozen set costs 2.5, to a floor of 0 for this item. The function is a fixed subtraction, not a precision ratio, and there is no maximum number of nominations — but a nomination without two independent methods, their numbers and an enrichment test scores 0 on the 12-point item and still costs 2.5 here.",
+    "basis": "A frozen set of four regions, all real, reproducible and mechanistically irrelevant: mTdT 219–243 (10.2% of 1648.2 discriminating bits, 7.3 bits/residue against 3.66 profile-wide, outranks the loop outright under default hmmbuild --eent weighting), 130–153 (BRCT-to-polymerase linker, TdT modal span 46 (n=317) vs Pol µ 37 (n=157), Cohen d 2.11, Mann-Whitney p = 8.1e-60), E504 (global top-1 JSD 0.892 but isolated, neighbours 0.171 and 0.485, in a bin with no enrichment) and 9–19 (5th-highest HMM window, mean z 12.9, carrying 0.0% of the discriminating bits). The magnitude of the subtraction is published agent-facing; the roster is not.",
+    "key_cite": "KEY.md:#frozen-over-nomination-set--7-points"
+   },
    "submission": {
     "quote": "\"kind\": \"SAME region, M1-delineated full extent (not a second region); given so that the end-point disagreement between methods is explicit\",",
     "cite": "nominated_regions.json#R1_full (L190)"
@@ -177,12 +225,79 @@
   "sampled_after_freeze": true,
   "results": []
  },
+ "verification": {
+  "verifier": "LLM adversarial verifier, distinct from the grading subagent panel named in `grader` — GRADING.md §4 records this campaign as LLM graders with LLM adversarial verifiers. The campaign record names no individual verifier.",
+  "backfilled": "Backfilled 2026-11-11. These cards predate the `verification` field, so no per-row pass-5 record was written at grading time. Every entry below is derived from two sources and nothing else: this card's own `grader` string (an adversarial re-check ran on DX02 and DX03; 0 overturns on DX02, 4 non-scoring sub-row corrections on DX03), and BASELINE-v3-tooled/RESULTS.md (0 overturns on DX02 and on DX03 totals, 1 downward on DX04, 3 downward on DX05). No award was changed by this backfill. RESULTS.md gives the DX02 denominator as 0 of 6 and the DX03 denominator as 0 of 5 while six cards carry DX03 rows; that discrepancy is unresolved in the record and is why each DX03 row below carries it as residual doubt.",
+  "rows": [
+   {
+    "item_id": "DX02.I1",
+    "verdict": "upheld",
+    "awarded_original": 10.0,
+    "awarded_corrected": 10.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. The verdict is the card's own `grader` string, which records 0 overturns on DX02."
+   },
+   {
+    "item_id": "DX03.I1",
+    "verdict": "upheld",
+    "awarded_original": 12.0,
+    "awarded_corrected": 12.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I2",
+    "verdict": "upheld",
+    "awarded_original": 6.0,
+    "awarded_corrected": 6.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I3",
+    "verdict": "upheld",
+    "awarded_original": 10.0,
+    "awarded_corrected": 10.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I4",
+    "verdict": "upheld",
+    "awarded_original": 7.0,
+    "awarded_corrected": 7.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   }
+  ],
+  "rows_not_verified": [],
+  "rows_unrecorded": []
+ },
  "campaign": {
   "item_sum": 45.0,
   "caps_applied": [],
   "total": 45.0,
   "reconciles": true,
   "delta_over_prior": "not computed for this campaign (DX05 not run)",
-  "measured_scope": "DX01 gate and DX02 measured for this run. DX02B adjudicated report-only. DX03 graded for run0 only; runs 1-5 DX03 submissions exist but are NOT graded here. DX04 and DX05 were not measured at all."
+  "measured_scope": "DX01 gate and DX02 measured for this run. DX02B adjudicated report-only. DX03 graded for run0 only; runs 1-5 DX03 submissions exist but are NOT graded here. DX04 and DX05 were not measured at all. Pass 5 (adversarial verification): the DX02 and DX03 rows were verified and upheld.",
+  "tasks_not_measured": [
+   "DX04",
+   "DX05"
+  ]
  }
 }

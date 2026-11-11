@@ -1,23 +1,37 @@
 # DELTA-X v2 — release checks. Nothing here calls a model or spends a token.
 PY      ?= python3
-WORK    ?= $(HOME)/delta-x-runs
 TMP     := $(CURDIR)/.make-tmp
 BASE    := grader/baselines/BASELINE-v3-tooled
+# Where `make smoke` puts its scratch. It defaulted to $(HOME)/delta-x-runs/.smoke,
+# a second meaning for the directory campaigns are run in, and `rmdir` on that
+# parent fails silently whenever anything is left in it, so the parent accumulated.
+# The default is now the system temp directory and the scratch is one mktemp'd
+# directory directly under it: no parent to leave behind, printed as the run
+# starts, removed on success. README.md and README.zh.md describe the old default
+# by name and have to be corrected with this.
+WORK    ?= $(if $(TMPDIR),$(TMPDIR),/tmp)
 
-.PHONY: help check compile selftest digests scorecards aggregate smoke prompts clean
+.PHONY: help check compile selftest adapter-check digests scorecards aggregate smoke prompts clean
 
 help:
-	@echo "make check       compile + self-tests + stimulus digests + scorecards + aggregation"
+	@echo "make check       compile + self-tests + adapter acceptance + stimulus digests"
+	@echo "                 + scorecards + aggregation"
 	@echo "make smoke       full pipeline end to end with the stub adapter (no model, no tokens)"
+	@echo "                 writes one scratch directory per invocation, $(WORK)/delta-x-smoke.XXXXXX,"
+	@echo "                 prints its path as it starts, removes it on success and keeps it on"
+	@echo "                 failure. Nothing is written inside the repository."
+	@echo "                 Override the location with WORK=/some/dir (never inside this tree)."
+	@echo "make adapter-check  drive one adapter and read what it returns (default: stub)"
+	@echo "                 override with ADAPTER=./harness/adapters/mysystem.sh"
 	@echo "make prompts     compose the six prompts into .make-tmp and print their digests"
 	@echo "make digests     verify the composed prompts still match the published campaign"
 	@echo "make scorecards  run grader/check_scorecard.py over every published scorecard"
 	@echo "make aggregate   run analysis/aggregate.py over the published campaign"
-	@echo "make clean       remove .make-tmp"
+	@echo "make clean       remove .make-tmp and any smoke scratch kept by a failed run"
 	@echo
 	@echo "To run a real campaign:  harness/run_campaign.sh --run-id run1 --adapter claude_code"
 
-check: compile selftest digests scorecards aggregate
+check: compile selftest adapter-check digests scorecards aggregate
 	@echo
 	@echo "all checks passed"
 
@@ -30,9 +44,25 @@ compile:
 	           t=sum(i['max'] for i in d['items']); assert t==d['total'], t; print('   rubric sums to', t)"
 	@echo "   ok"
 
+# Both self-tests exit non-zero when a case fails, and both are verbose, so the
+# output is captured and only the verdict printed -- a pipe would discard the
+# exit status, which is the whole signal.
 selftest:
-	@echo "== adapter self-test =="
-	@$(PY) -I harness/adapters/openai_agent.py --self-test | tail -1
+	@echo "== self-tests =="
+	@out=$$($(PY) -I harness/adapters/openai_agent.py --self-test) \
+	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
+	@out=$$($(PY) -I harness/audit_containment.py --self-test) \
+	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
+
+# The adapter contract has had no automated reader: a change that broke stub.sh's
+# --out-json record passed every check there was. This drives the stub for real,
+# on one stage, in a scratch directory of its own outside the repository.
+ADAPTER ?= stub
+
+adapter-check:
+	@echo "== adapter acceptance ($(ADAPTER)) =="
+	@out=$$($(PY) -I harness/check_adapter.py --adapter $(ADAPTER) 2>&1) \
+	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
 
 digests: prompts
 	@echo "== stimulus digests vs the published campaign =="
@@ -58,19 +88,48 @@ scorecards:
 	    else echo "   $$(basename $$f)  UNGRADED"; fail=1; fi; done; \
 	exit $$fail
 
+# Section 1 is printed by terminator, not by a line count: a seventh run, or any
+# line added above the table, used to truncate this mid-table. The report is
+# written to a file first so that a non-zero exit from the aggregator -- which is
+# how a run that does not reconcile is reported -- is not swallowed by a pipe.
 aggregate:
 	@echo "== aggregation =="
-	@$(PY) -I analysis/aggregate.py $(BASE)/scorecards --label BASELINE-v3-tooled | sed -n '1,14p'
+	@mkdir -p $(TMP)
+	@$(PY) -I analysis/aggregate.py $(BASE)/scorecards --label BASELINE-v3-tooled \
+	   > $(TMP)/aggregate.txt || { cat $(TMP)/aggregate.txt; exit 1; }
+	@awk '/^2\. /{exit} {print}' $(TMP)/aggregate.txt
 
+# The driver refuses a --work inside the repository, and it is right to: the repo
+# carries the answer key. It refuses only after creating the directory, though, so
+# the same test is made here first and an offer of a scratch inside the tree is
+# turned away before anything is written.
+#
+# Every invocation gets its own mktemp'd root directly under $(WORK), and the path
+# is printed before the run starts. One fixed path was shared by every `make smoke`
+# on the host, so two concurrent invocations raced -- one deleted the other's run
+# mid-flight, and after the driver learned to refuse a populated run directory the
+# loser failed outright. The scratch is self-contained: it leaves no parent
+# directory behind, and on success nothing of it remains.
 smoke:
 	@echo "== offline pipeline check: driver -> collect -> audit -> digest =="
-	@rm -rf $(TMP)/runs
-	@bash harness/run_campaign.sh --run-id smoke --adapter stub --work $(TMP)/runs --stages s1,s2,s2b
-	@$(PY) -I harness/collect_submission.py $(TMP)/runs/smoke --out $(TMP)/smoke-submission
-	@$(PY) -I harness/audit_containment.py  $(TMP)/runs/smoke
-	@$(PY) -I harness/harness_digest.py     $(TMP)/runs/smoke
-	@echo "   the stub's artifacts are not a submission; this checks plumbing only"
+	@case "$(abspath $(WORK))/" in "$(CURDIR)/"*) \
+	   echo "REFUSING: the smoke scratch root ($(abspath $(WORK))) is inside the repository." >&2; \
+	   echo "The repository carries the answer key. Use e.g. make smoke WORK=/tmp." >&2; \
+	   exit 3;; esac
+	@mkdir -p "$(WORK)" || exit 1
+	@d=$$(mktemp -d "$(WORK)/delta-x-smoke.XXXXXX") || exit 1; \
+	 echo "   scratch: $$d  (outside the repository; removed on success, kept on failure)"; \
+	 if bash harness/run_campaign.sh --run-id smoke --adapter stub --work "$$d" --stages s1,s2,s2b \
+	    && $(PY) -I harness/collect_submission.py "$$d/smoke" --out "$$d/smoke-submission" \
+	    && $(PY) -I harness/audit_containment.py  "$$d/smoke" \
+	    && $(PY) -I harness/harness_digest.py     "$$d/smoke"; then \
+	   rm -rf "$$d"; \
+	   echo "   the stub's artifacts are not a submission; this checks plumbing only"; \
+	 else \
+	   echo "   smoke FAILED -- the run is left at $$d for inspection" >&2; exit 1; \
+	 fi
 
 clean:
 	@rm -rf $(TMP)
+	@if [ -n "$(strip $(WORK))" ]; then rm -rf $(WORK)/delta-x-smoke.*; fi
 	@find . -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true

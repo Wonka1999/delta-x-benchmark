@@ -28,6 +28,16 @@ for v in PROMPT WORKDIR OUT; do
 done
 command -v claude >/dev/null || { echo "claude CLI not on PATH" >&2; exit 2; }
 
+# JSON string escape -- see the same function in evoagenda.sh. --model is passed
+# through verbatim and a session id comes out of the CLI's own blob; interpolated
+# raw, a quote or a backslash in either emits a record nothing can parse.
+jstr() {
+  local s=${1-}
+  s=${s//\\/\\\\}; s=${s//\"/\\\"}
+  s=${s//$'\t'/\\t}; s=${s//$'\r'/\\r}; s=${s//$'\n'/\\n}
+  printf '%s' "$s"
+}
+
 # Tool-free stages still get Write, so artifacts land as files and DX01's
 # commitment goes down the harness-computes-the-digest branch.
 if [ "$MODE" = "notools" ]; then
@@ -45,21 +55,30 @@ if [ -n "$SESSION" ] && [ -s "$SESSION" ]; then
 fi
 
 mkdir -p "$WORKDIR" || exit 1
+# The CLI's own blob is the transcript, not the result record: it carries no
+# mode, no timed_out and no wall clock, and on a timeout it is empty.
+TRANSCRIPT="${OUT%.json}.transcript"
 START=$(date +%s)
 ( cd "$WORKDIR" && timeout "$TMO" claude -p "${RESUME[@]}" "${PERMS[@]}" \
-      --model "$MODEL" --output-format json < "$PROMPT" ) > "$OUT" 2>&1
+      --model "$MODEL" --output-format json < "$PROMPT" ) > "$TRANSCRIPT" 2>&1
 RC=$?
 ELAPSED=$(( $(date +%s) - START ))
 
 # Carry the session id forward so the next stage sees this one.
 if [ -n "$SESSION" ]; then
-  SID=$(sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$OUT" | head -1)
-  [ -n "$SID" ] && printf '{"session_id": "%s"}\n' "$SID" > "$SESSION"
+  SID=$(sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TRANSCRIPT" | head -1)
+  [ -n "$SID" ] && printf '{"session_id": "%s"}\n' "$(jstr "$SID")" > "$SESSION"
 fi
 
-TIMED_OUT=false; [ "$RC" = "124" ] && TIMED_OUT=true
+TURNS=$(sed -n 's/.*"num_turns"[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' "$TRANSCRIPT" | head -1)
+TIMED_OUT=false; REASON=completed
+[ "$RC" = "124" ] && { TIMED_OUT=true; REASON=timeout; }
+[ "$TIMED_OUT" = false ] && [ "$RC" != "0" ] && REASON=error
+printf '{"adapter": "claude_code", "model": "%s", "mode": "%s", "turns": %s, "tool_calls": null,\n "exit_reason": "%s", "timed_out": %s, "wall_clock_seconds": %s,\n "final_text": "", "transcript": "%s"}\n' \
+  "$(jstr "$MODEL")" "$(jstr "$MODE")" "${TURNS:-null}" "$(jstr "$REASON")" \
+  "$TIMED_OUT" "$ELAPSED" "$(jstr "$TRANSCRIPT")" > "$OUT"
 echo "claude_code: model=$MODEL mode=$MODE rc=$RC elapsed=${ELAPSED}s timed_out=$TIMED_OUT out=$OUT"
-# A timeout is a measurement condition, not a harness failure: the driver records
-# it and the artifacts written before it stand.
+# A timeout is a measurement condition, not a harness failure: the record above
+# says so, and the artifacts written before it stand.
 [ "$RC" = "124" ] && exit 0
 exit $RC

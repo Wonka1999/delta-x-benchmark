@@ -43,14 +43,41 @@ union of the table above.
    for the benchmark's own materials.
 3. **`harness/audit_containment.py` is mandatory before any score is read.** It scans every
    transcript and artifact for designer-side filenames and for absolute paths into the
-   repository, and refuses the run if the run directory is inside the repo. A breach means
-   **re-run**, never "discount it" — there is no way to tell which part of a contaminated run
-   was contaminated.
+   repository. It audits two objects and says which it got: a **run directory**, recognised by
+   its `work/` and audited whole, where sitting inside the repository is itself a breach; and a
+   **collected submission**, recognised by `artifacts/` beside `completeness.json` and audited
+   only over `artifacts/`, `harness/`, `PROVENANCE.txt` and `stimulus_class.json`. The rest of a
+   submission is grading output — `SUBMISSION.md` says where the rules are and every scorecard
+   row carries a `key_cite` — and scanning it as agent evidence would void every correctly
+   graded submission there is. A directory that is neither is **refused with no verdict**,
+   because a false VOID is worse than silence. Exit status is **0 clean / 1 void / 2 nothing
+   audited**, so a script testing `!= 0` reads a refusal as a breach. A breach means **re-run**,
+   never "discount it" — there is no way to tell which part of a contaminated run was
+   contaminated.
 
 This repository's own `CLAUDE.md` is deliberately written to be safe to inject: it describes
 layout and the containment rule, and names no scored fact. Keep it that way.
 
-## Two breaches that actually happened
+## What none of the three mechanisms covers
+
+**This repository is public, from 2026-11-10, and that was a decision rather than an accident.**
+The key, the rubric, the five-pass procedure and both campaigns' graded records are readable by
+anyone. So containment is bounded, precisely, to one thing: what reaches the evaluated agent's
+**context** during the run. It does not and cannot cover what is already in the model's weights.
+
+Three consequences, all of which belong in a campaign report rather than in a footnote:
+
+- A clean `audit_containment.py` certifies that **this run** was not told. It is not evidence
+  that the system did not already know, and it must not be written up as if it were.
+- A model whose training data post-dates 2026-11-10 may carry `KEY.md`. The only clean
+  comparison left is against a model whose cut-off precedes it, and that window closes.
+- Nothing in here is a secrecy claim, so none of the designer-side rules above are weakened by
+  publication. They are about context hygiene, and a public key makes context hygiene matter
+  more, not less: it is now the only part of the separation anyone still controls.
+
+`docs/RESULTS.md` carries this as defect 6 of the published measurements.
+
+## Three breaches that actually happened
 
 **1. The project `CLAUDE.md` contaminated a closed-book probe.** Three of six probes run on
 2026-11-05 reported reading the case from an auto-injected `CLAUDE.md` before they reached the
@@ -64,6 +91,15 @@ to live under a directory with that name, so an agent logging its own `cwd` trip
 times. The current audit removes every occurrence of the run's own path before matching, skips
 compiled and binary files, and prints the matched token with context so a false positive is
 visible rather than fatal. **An audit that cannot be checked is not an audit.**
+
+**3. The audit voided every correctly graded submission, for the same reason.** Before the two
+modes above existed, pointing it at `results/<campaign>/<run>` — the one place a collaborator
+would think to re-check a tree about to be published — voided it by construction: the
+`SUBMISSION.md` that `collect_submission.py` writes names `grader/GRADING.md`, and
+`grader/SCORECARD.md` *requires* a `key_cite: "KEY.md:<line>"` on every scored row. Grading
+output was being read as agent evidence. The fix is mechanism 3's submission mode, which scans
+only what came out of the clean room. Same failure as breach 2, in a different place, and the
+reason the audit now prints which object it got.
 
 ## Leak auditing when you add to `tasks/`
 

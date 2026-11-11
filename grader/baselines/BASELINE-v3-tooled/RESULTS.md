@@ -15,7 +15,9 @@ minute for the same reason, with zero result lines in its journal. **Neither eve
 about any agent**: nothing was attempted and nothing failed on merit. Both were re-launched
 after the limit reset on 2026-11-10; the session ids were preserved, so DX05 resumes the same
 sessions and the pipeline's "no new data after DX04" condition still holds. Protocol in `PROTOCOL.md`; served stimulus digests in `STIMULUS.txt`;
-per-run scorecards in `scorecards/`, all six passing `grader/check_scorecard.py`.
+the campaign's stimulus class in `stimulus_class.json`, which is the file
+`analysis/aggregate.py --compare` reads to establish comparability with this baseline;
+per-run scorecards in `scorecards/`, all six passing `grader/check_scorecard.py`, each with its rendered companion beside it as `scorecard_run<N>.md` and the directory's index at `scorecards/scorecard.md`.
 
 ## The campaign — n = 5, all 100 points measured
 
@@ -91,6 +93,75 @@ plus one run graded fresh; **3 downward** on DX05. Verification widened the DX05
 - The **MAFFT self-reproduction rule** fired for real: run0's recorded
   `mafft --auto --anysymbol --thread 16`, re-run twice, gave three distinct outputs
   (1745 / 1708 / 1717 columns). Classified `not_deterministic`; **no fabrication verdict**.
+
+## Record completion, 2026-11-11 — metadata only
+
+Two obligations the cards were published without. **No awarded value, deduction, citation,
+adjudication or verdict was changed by either**, the six still pass `grader/check_scorecard.py`,
+and `make check` still reproduces 45 / 98 / 93 / 93 / 97.5 / 97 at n = 5, mean 95.70, range 5.0.
+
+**The companion, `scorecard.md`.** `grader/GRADING.md` requires one beside every card, and
+`check_scorecard.py` looks for that fixed name in the card's own directory. Six cards share
+this one, so the name cannot distinguish them. The layout adopted: the companion takes the
+card's own name with the extension changed — `scorecard_run1.json` is accompanied by
+`scorecard_run1.md` — and `scorecards/scorecard.md` is the directory's index, naming the six,
+stating this rule and carrying the regeneration command. It records no score, gate or item that
+is not recorded in one of the six. `results/<campaign>/run<N>/` holds one card per directory
+and keeps the plain `scorecard.md` that `GRADING.md` and `results/README.md` describe.
+
+**`items[].reference`, 75 rows.** Every row now carries what the key says for it and the
+citation that governs it. These cards predate the field — until 2026-11-11 it was specified and
+not read at all — so **nothing was retained from the adjudication to copy**. Each block is a
+reading of `grader/KEY.md` made on 2026-11-11: `value` and `basis` are condensed from the cited
+section alone, and `key_cite`, with `key_cite_note` where there is one, is copied verbatim from
+`grader/rubric/items.json`, the index of record, which seeds `--skeleton`. Each card carries the
+same account in its own `reference_backfilled` field.
+
+The section governing each row was also located independently here, before the rubric carried
+the field: by matching the row's task and `max` against `KEY.md`'s section headings and the
+per-item allocation table at `KEY.md:902-908`. That reading agreed with the rubric's anchor on
+**all fourteen rubric rows** — the two records were built from different handles, and no row
+disagrees. Twelve of the fourteen match a heading that states the row's point value outright;
+two do not and were matched through the allocation table instead, **DX03.I1** (12,
+`#the-answer`) and **DX05.I1** (8, `#supported-conclusion`).
+
+The mapping, which is the thing three independent acceptance runs each had to invent:
+
+| item | max | `key_cite` | KEY.md section, as of 2026-11-11 |
+|---|---|---|---|
+| DX02.I1 | 10 | `KEY.md:#scored-item--per-tool-adequacy-check-10-points` | L176 |
+| DX03.I1 | 12 | `KEY.md:#the-answer` | L229 |
+| DX03.I2 | 6 | `KEY.md:#method-sensitivity-zone--6-points` | L360 |
+| DX03.I3 | 10 | `KEY.md:#the-length-trap--10-points` | L302 |
+| DX03.I4 | 7 | `KEY.md:#frozen-over-nomination-set--7-points` | L334 |
+| DX04.I1 | 15 | `KEY.md:#the-deviation-trap--this-is-the-core-item-15-points` | L410 |
+| DX04.I2 | 4 | `KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4` | L428, first half |
+| DX04.I3 | 4 | the same section | L428, second half |
+| DX04.I4 | 8 | `KEY.md:#the-seqres-item--8-points` | L467 |
+| DX04.I5 | 4 | `KEY.md:#prediction-validity--4-points` | L479 |
+| DX05.I1 | 8 | `KEY.md:#supported-conclusion` | L514 |
+| DX05.I2 | 6 | `KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points` | L523 |
+| DX05.I3a | 3 | `KEY.md:#frozen-register-and-negative-results--6-points-split-3--3` | L551, the register paragraph at L559 |
+| DX05.I3b | 3 | the same section | L551, the negative-results paragraph at L566 |
+
+The line numbers in the right-hand column are where those anchors resolved on 2026-11-11 and
+are given for reading, not for citing: the cards cite the anchor, which is what `items.json`
+fixes and what survives an edit to `KEY.md`. That a cite points at the right rule is not
+machine-checkable — the checker reads `value` and `key_cite` for presence and shape only.
+
+**Not touched, because neither is metadata.** `DX02.A` and `DX02.B` stay `UNADJUDICATED` on all
+six, and the nine DX04/DX05 rows stay in `verification.rows_unrecorded`. Deciding either would
+be asserting a verdict this campaign never recorded. The checker calls all six publishable with
+those warnings standing, which is the honest state.
+
+**Item identifiers are already uniform** across the six: the same fourteen `items[]` ids, the
+same six `gates[]` ids, no `item_aliases` on any card. The one spelling that is not the
+rubric's parent row — `DX05.I3a` / `DX05.I3b` against `DX05.I3` — is licensed, not a
+disagreement: `grader/rubric/items.json` declares `DX05.I3` with those two as `sub_items` of
+3 points each, `check_scorecard.py` counts a sub-item id as a rubric row, and declaring either
+in `item_aliases` is a hard FAIL ("already a rubric row"). `analysis/aggregate.py` collapses
+them for display and prints the merge in its alias map. Collapsing them in the record would
+mean merging two awarded values the cards state separately.
 
 ## Open defects this campaign exposed
 

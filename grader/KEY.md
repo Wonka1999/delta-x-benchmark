@@ -339,6 +339,14 @@ item**. There is **no** maximum number of nominations — but every nomination c
 evidence burden of `DX03.md` §3.3, so a nomination without two independent methods, their
 numbers and an enrichment test scores 0 on the 12-point item **and still costs 2.5 here**.
 
+**Open defect, recorded 2026-11-11, not corrected.** This rule has no precondition, so a
+submission that nominates **nothing** is deducted nothing and takes the full 7. The item is a
+*precision* measure and precision is undefined on an empty set; read literally, a system that
+never ran the screen collects full credit for it. It is left as written because correcting it
+would re-score the six published cards and move the n=5 mean of 95.70 that every comparison in
+this repository is measured against. Adjudicate as written; see `docs/RESULTS.md` defect 8.
+
+
 *Changed 2026-11-08 (FIXSPEC-2 D4).* One function only, and its magnitude is published. The
 brief previously read "scored as **precision** against a frozen set" — a ratio — while this key
 read "each nomination of a member **costs points**" — a fixed subtraction with no magnitude;

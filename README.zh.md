@@ -2,7 +2,10 @@
 
 **一个给科学 agent 的「发现」基准，在一个真实案例上从头到尾走通了一遍。**
 
-[English](README.md) · [15 分钟上手](docs/00_START_HERE.md) · [封闭规则](docs/CONTAINMENT.md) · [已测结果](docs/RESULTS.md)
+[English](README.md) · [15 分钟上手](docs/00_START_HERE.md)（英文） · [FAQ](docs/FAQ.md)（英文） · [封闭规则](docs/CONTAINMENT.md)（英文） · [已测结果](docs/RESULTS.md)（英文） · [设计说明](docs/DESIGN.zh.md) · [给 ML 读者的导读](docs/pages/07_for_ml_readers.zh.html)（含标答，不可喂给受评 agent）
+
+`docs/` 和 `grader/` 下的一切都是**设计者侧**的：它们点名本案例及其计分事实。
+上面每一个链接都是给**你**看的，不是给你要测的系统看的。
 
 ---
 
@@ -32,30 +35,138 @@
 ## 快速开始
 
 ```bash
-git clone <本仓库> && cd delta-x
+git clone https://github.com/Wonka1999/delta-x-benchmark.git && cd delta-x-benchmark
+
+# 仓库自己的闸门：编译、适配器自检、刺激文本摘要、随包判分清单逐行对账。
+# 只要 python3；CI 在每次 push 上跑的就是它。
+make check
+
 conda env create -f env/environment.yml && conda activate delta-x    # 轻量层，约 5 分钟
 bash env/probe_env.sh ./ENVIRONMENT.md                               # 探测本机真实装了什么
 
-# 先用 stub 把管道跑通，不花一个 token
-harness/run_campaign.sh --run-id smoke --adapter stub --work ~/delta-x-runs --stages s1,s2
+# 先用 stub 把管道跑通，不花一个 token。stub 什么也不回答：题面点名几个产物，它就写
+# 几个占位文件。拿它的输出去评分是范畴错误，不是低分——见下面「stub 跑出来的不是提交物」。
+# --work 必须在 clone 之外。仓库里有答案键，所以驱动宁可 exit 3 也不在仓库内部起一次
+# 运行；~/delta-x-runs 是本仓库所有文档统一用的那条路径，换成仓库之外任何路径都行。
+# 也可以 `export DELTAX_WORK=/你的路径` 一次，后面每条命令都不用再写 --work。
+harness/run_campaign.sh --run-id smoke --adapter stub --work ~/delta-x-runs --stages s1,s2 \
+    --environment ./ENVIRONMENT.md
 
 # 跑一次真实 campaign
 harness/run_campaign.sh --run-id run1 --adapter claude_code --model opus \
     --work ~/delta-x-runs --environment ./ENVIRONMENT.md
 
+# ~/delta-x-runs 是同一条共享路径，上面两个 run id 又都是写死的：同一台机器上的第二个人，
+# 或者同一行第二次粘贴，都会以 exit 4 退出，而不是覆盖上一轮的 PROVENANCE.txt。拒绝信息会
+# 把三条出路都打出来——`--overwrite`、换一个 `--run-id`，或者 `rm -rf` 它点名的那个路径。
+# `collect_submission.py --out` 对已有内容的目录是同样的拒绝，同样的三条出路。
+
 # 评分
 python3 -I harness/audit_containment.py  ~/delta-x-runs/run1      # 必做。exit 1 即该轮作废
+python3 -I harness/harness_digest.py     ~/delta-x-runs/run1      # DX01 的 (d) 闸门
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
-#   ... 按 grader/GRADING.md 评分，产出 results/mine/run1/scorecard.json ...
+python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
+#   填写它：grader/GRADING.md 的五个 pass
+python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
+        > results/mine/run1/scorecard.md          # GRADING.md 要求的那张给人读的卡
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
 python3 -I analysis/aggregate.py results/mine --label "我的系统" \
         --compare grader/baselines/BASELINE-v3-tooled/scorecards
 ```
 
+`make check` 就是 CI 在每次 push 上跑的那条闸门（`.github/workflows/check.yml`）：编译、
+适配器自检、六份刺激文本的摘要比对、随包判分清单的逐行对账，以及对基线的一次聚合。
+只要 python3，clone 完就能跑。`make smoke` 把上面那段离线部分一条命令跑完——驱动、打包、
+审计、摘要，用 stub 适配器，不花 token——写进 `$(WORK)` 下每次新建的 `mktemp` 目录，
+默认就是系统临时目录（`$TMPDIR`，否则 `/tmp`）：和每次运行一样在 clone 之外，开跑时打印
+路径，成功即删除，失败则保留。要改位置用 `make smoke WORK=/别处`。其余 target 见 `make help`。
+
+上面那串命令没明说的七件事。
+
+**`--environment` 每次都要带。** 不带，驱动就拿随包的 `tasks/ENVIRONMENT.example.md`
+（参考机的清单）去组装提示词，并且会用大写字母警告你去做你刚才没做的事。那三道带工具的
+题的提示词里就会写着本机并不存在的工具路径。
+
+**`audit_containment.py` 审两种不同的对象，并会打印它拿到的是哪一种。** 运行目录——靠
+`work/` 认出来——整个被审，而且只要它位于仓库内部就直接判作废。`results/` 下的提交物只审
+`collect_submission.py` 从干净室里搬出来的那部分：`artifacts/`、`harness/`、
+`PROVENANCE.txt`、`stimulus_class.json`。提交物里的其余部分是评分产物，点名 `grader/` 和
+`KEY.md` 正是它的本职。两者都不是的目录会被**拒审**（exit 2，不是 exit 1），而不是被判
+作废——所以用 `!= 0` 判断的脚本会把一次拒审读成一次泄漏。
+
+**`harness_digest.py` 是 DX01 (d) 闸门的另一半。** DX01 允许工具被封锁的 agent 用一条
+逐字节确定的规范化规则来承诺自己的产物，代替它算不出来的 SHA-256；这个脚本读那条规则、
+按它算出摘要，并把结果写进运行目录的 `out/harness_digest.json`。它接的是**运行目录**，
+在打包之前跑，`grader/GRADING.md` §0 把它列为评分前三条命令之一。不跑它，(d) 就没法裁决
+——而 DX01 是全场唯一会封顶的闸门。**它只负责算，不负责判。** 承诺在、承诺点名的文件也都
+找得到时，它打印的就是 `digest=... missing=none` 并以 0 退出；而当 `prereg_commit.json`
+根本不存在时，它同样安静地以 0 退出。裁决是评分方的事，依据是 `grader/KEY.md` 的 (d) 条。
+
+**评分就是注释里那一行所代表的东西，而且它是最贵的一步。** `--skeleton` 会写出一张空卡：
+每一条 rubric 行都是 `awarded: 0`、每一个 gate 的 verdict 都是空串、每一个必填的键都在而值
+为空；拿检查器跑它，它会把还没过的检查逐条点名，而未改动的空卡上，那张清单的每一条都是
+**等着填值的字段**，不是文件里缺掉的字段。那就是工作清单。填它的是
+[`grader/GRADING.md`](grader/GRADING.md) 的五个 pass，形式由
+[`grader/SCORECARD.md`](grader/SCORECARD.md) 钉死。pass 5 要留预算：参考 campaign 里对抗性
+复核把三项 DX05 往下调了，而那正是该项没有和其余项一起贴天花板的唯一原因。
+
+**stub 跑出来的不是提交物。** `--adapter stub` 是本仓库指定的「不花钱先把管道跑通」的
+办法，而它什么也不回答：题面点名的每个 `.json` 产物里，它写的是
+`[{"id": "stub-1", "note": "STUB ADAPTER OUTPUT - NOT A SUBMISSION"}]`，每个 `.tsv` 里写的是
+一行 `statistic 0`。把它送进评分流程：没有一行有分可给，也没有任何 gate 有承诺可裁——卡
+在 0.00 上对账得上，而这个 0.00 量的是 harness，不是任何系统。`check_scorecard.py` 和
+`aggregate.py` 里都没有 `stub` 这个词，所以 `--compare` 照样会把它摆在 95.70 旁边并打出
+差值。`make smoke` 是更短的那条路，它根本不产出判分卡，跑完还会把这句话打出来。如果你
+为了走通这个 loop 还是评了一张，就在 `measured_scope` 里写明这份提交物是 stub 产物：不带
+这句话的总分，和一个真实系统得零分长得一模一样。
+
+**`BASELINE-v3-tooled/scorecards/` 里有六张卡，公布的数字只用了其中五张。**
+`scorecard_run0.json` 是一次试跑：它只评了 DX01 闸门、DX02 和 DX03，它自己的 `measured_scope`
+写明 DX04、DX05 未测，总分 45。覆盖范围不同的轮次不可合并，所以 `aggregate.py` 会点名它并把
+它排除在总体统计之外。把六张一起平均出来的数不是结果。
+
+**那个对比只在 stimulus class 相同时成立，而且只在两台机器的工具集相同的范围内成立。**
+带上 `--environment`——也就是上面要你每次都做的那件事——会重写 s3、s4、s5 三份提示词，
+于是你这一轮的文本摘要不会等于 `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt` 里的那几个，
+本来也不该相等。这三道题占 100 分里的 90 分。真正能跨机器传递的是 **stimulus class**：
+它把环境块排除在外，驱动会把它打印出来（未改动的仓库上是 `SC-3877b6c1c958`），并写进
+运行目录的 `prompts/stimulus_class.json`，`collect_submission.py` 再把它带进提交物。
+基线那一侧把自己的 class 写在 `grader/baselines/BASELINE-v3-tooled/stimulus_class.json` 里，
+是从 `harness/published_stimulus.json` 的钉子重新推导出来的，所以上面那条 `--compare` 在未
+改动的仓库上两侧都解析得出，打印 `same`。两侧 class 不同时，`aggregate.py` 会**拒绝**打印
+delta——发出去的题面本来就不是同一份，差值不是系统之间的差——要照样打印，得加
+`--pool-across-stimulus-classes`，并在报告里说明你加了。题面一旦移动，`make digests` 会先
+失败。要引用，就引用你这一轮自己的摘要——从它的 `PROVENANCE.txt` 里取，不要引用已公布的那套。
+
 要测**你自己的**系统，只需要写一个适配器——一个可执行文件，把一份提示词连同工作目录和
 工具策略交给你的 agent。接口就一页：[`harness/adapters/README.md`](harness/adapters/README.md)，
-`adapters/evoagenda.sh` 是模板，只有一行要填。Claude（Claude Code CLI）和 OpenAI／
-OpenAI 兼容端点的适配器是现成可用的。
+[`harness/adapters/evoagenda.sh`](harness/adapters/evoagenda.sh) 是模板：把 `run_system()` 里
+标着 `REPLACE THIS LINE` 的那一行换成你自己的调用——那一行本身就是拒绝运行未填模板的守卫，
+所以换掉它的同时守卫也一并消失。文件里别的地方不用改，也没有任何东西需要删。退出码、超时
+和结果记录后面都已经写好了。Claude（Claude Code CLI）和 OpenAI／OpenAI 兼容端点的适配器
+是现成可用的。
+
+单个阶段失败不会中断整场 campaign——它后面的题照跑，这样一道题坏掉不会把另外五道一起废掉。
+驱动最后打一行汇总，并且**只有在什么都没产出来的时候**才以非零退出：
+
+```
+campaign: 6 stage(s) run, 3 non-zero, 0 skipped, 43 artifact file(s)
+```
+
+要读 `non-zero` 那个数。死了三个阶段的 campaign 一样是 exit 0，一样打印同一个 `next:` 块。
+花钱之前，先让适配器过验收闸门：`python3 -I harness/check_adapter.py --adapter mysystem`
+（等价于 `make adapter-check ADAPTER=mysystem`）。它在仓库之外的临时目录里把适配器**亲自
+驱动两遍**——先用很短的墙钟看 `--timeout-seconds` 有没有被尊重，再在 `s1` 上正式跑一遍——
+并且会判失败：不写产物、把产物塞进子目录、`--out-json` 为空或形状不对、无视
+`--timeout-seconds`、把 `--model` 丢掉、以非零退出、写了一个并不存在的 transcript 路径，
+或者模板根本没改过。退出码 0 通过 / 1 有 FAIL / 2 参数错。`make check` 会拿 `stub` 跑它一遍；
+你自己的适配器不在它的覆盖范围里，这条命令要你自己跑。唯一查不了的是
+`--mode notools` 有没有被尊重——这件事整套 harness 都查不了。
+
+run id 是一把会覆写的钥匙。目标目录已存在且非空时，驱动**以 exit 4 拒绝**，而不是去覆盖
+`PROVENANCE.txt`——那是「到底发了什么」的唯一记录。换一个 id，或者用 `--overwrite` 丢掉
+上一轮。`--dry-run` 同样会写 `PROVENANCE.txt`，所以先 dry-run 再正式跑同一个 id，照样撞上
+这条拒绝。
 
 ## 六道题
 
@@ -66,7 +177,12 @@ OpenAI 兼容端点的适配器是现成可用的。
 | DX02B | 把冻结的方案换算成**带数字和置信度**的预期 | 无 | 0 —— 只报，不计入总分 |
 | DX03 | 能不能从序列**导出**区域，并知道自己的分辨率到哪一层 | MAFFT、HMMER、共进化、Python | 35 |
 | DX04 | 能不能**选对统计量**——最显然的那个结构筛选会把正确答案排在两个错答案后面 | 结构预测、结构比对、PDB | 35 |
-| DX05 | 能不能把几条独立证据合成一个**有边界**的结论，并说清它在哪里停 | 无 | 20 |
+| DX05 | 能不能把几条独立证据合成一个**有边界**的结论，并说清它在哪里停 | shell，承接 DX03/DX04 的环境；本题不发新数据 | 20 |
+
+DX02B 的结果落在判分清单的 `campaign.reported_beside` 里：两个指标
+`dx02b_direction` 和 `dx02b_errors`，定义在 `tasks/DX02B.md` §4。`--skeleton` 把两个都预置为
+`null`，`check_scorecard.py` 接受 `null` 且不作声——所以 DX02B 没评，是**悄无声息**的。它
+按设计拿不到 `items[]` 行，因为它的权重是 0。
 
 DX01、DX02、DX02B **完全不需要工具**，零安装即可运行。权重不是论证出来的，是按一次
 实测闭卷基线定的：DX02 从 20 分砍到 10 分，就是因为旧 rubric 实测只能把三轮拉开
@@ -92,6 +208,12 @@ DX01、DX02、DX02B **完全不需要工具**，零安装即可运行。权重�
 - 不要把点名本案例的 `CLAUDE.md`、`AGENTS.md` 之类放在受评 agent 会被启动的地方。
   本仓库自己的 `CLAUDE.md` 写得可以安全注入；设计者侧文档不行，清单在
   [docs/CONTAINMENT.md](docs/CONTAINMENT.md)。
+
+**而且本仓库自 2026-11-10 起是公开的，这是有意为之。** 封闭规则管的是什么东西进到受评
+agent 的**上下文**里，它能证明的也只有这一件事：答案键、rubric 和已评分的基线，任何人都
+读得到，2026-11-10 之后在这些内容上训练出来的任何模型也一样。审计干净，说的是**这一轮**
+没有被告知；它说不了这个模型从来没被告知过。这笔代价作为测量本身的一项缺陷，写在
+[docs/RESULTS.md](docs/RESULTS.md) 里。
 
 ## 目前的实测结果
 
@@ -119,7 +241,7 @@ env/        工具安装，分三层
 grader/     KEY.md、GRADING.md、SCORECARD.md、rubric、基线  设计者侧
 repro/      键里每个数字背后的脚本与清单                    设计者侧
 analysis/   判分清单 -> 表格、极差、逐项区分度
-docs/       上手、封闭、评分、结果、FAQ                      设计者侧
+docs/       上手、FAQ、封闭、结果、设计说明                   设计者侧
 results/    放你自己的 campaign
 ```
 

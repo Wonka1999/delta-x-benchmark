@@ -7,7 +7,18 @@ rows rather than trusting the stored one, and reports the number the benchmark a
 steers on: per-item discrimination, range / max.
 
     python3 -I analysis/aggregate.py <scorecard.json ...|dir> [--out-md P] [--out-csv P]
-                                     [--label NAME] [--compare DIR] [--no-gate]
+                                     [--label NAME] [--compare DIR]
+                                     [--compare-label NAME] [--no-gate]
+                                     [--pool-across-stimulus-classes]
+
+A directory is walked, so both layouts work: results/<campaign>/run<N>/scorecard.json as
+results/README.md mandates, and the flat scorecard_run<N>.json of the baselines.
+
+Three rules decide what the campaign mean covers, and all three live in analysis/scope.py:
+a run that did not reconcile is reported ungraded and never averaged; a run carrying
+different task columns is a different measurement, not a lower score; and runs served
+different stimulus classes are not pooled at all without an explicit flag. Every run left
+out is named with its reason.
 
 Exit 0 = every scorecard reconciles. Exit 1 = at least one did not, or nothing was read;
 the run that did not is named. --no-gate always exits 0.
@@ -23,45 +34,39 @@ import re
 import statistics
 import sys
 
-TOL = 1e-6
+# Run by path under `python3 -I` from any working directory, which on 3.11+ leaves the
+# script's own directory off sys.path. Put it back so the sibling module resolves.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scope import (MISSING, TOL, UNKNOWN, campaign_identity,  # noqa: E402
+                   campaign_stats, class_caveat, class_label, comparison_blocked, fmt,
+                   fx, num, read_stimulus_class, render_comparison_refusal,
+                   render_exclusions, render_summary, scope_prose_notes)
+
 SCHEMA_EXPECTED = "delta-x-v2/scorecard/1"
 # item_id components that identify the run or the grader's bookkeeping, not the rubric row
 NOISE_PART = re.compile(r"^(run\d+|summary|total)$", re.I)
 SUBITEM = re.compile(r"^(I\d+)[a-z]$")
-MISSING = "--"
-
-
-def num(x):
-    """True for a real number; bool is not a number here."""
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
-
-
-def fmt(x, nd=2):
-    if x is None:
-        return MISSING
-    if num(x):
-        s = ("%%.%df" % nd) % float(x)
-        return s.rstrip("0").rstrip(".") if "." in s else s
-    return str(x)
-
-
-def fx(x, nd=2):
-    """Fixed decimals, for statistics where trailing zeros carry precision."""
-    return ("%%.%df" % nd) % float(x) if num(x) else MISSING
 
 
 # --------------------------------------------------------------------------- loading
 
 
 def collect_paths(inputs):
-    """Expand files and directories into a sorted list of candidate scorecard paths."""
+    """Expand files and directories into a sorted list of candidate scorecard paths.
+
+    A directory is walked, not listed: results/README.md puts the card one level down,
+    at results/<campaign>/run<N>/scorecard.json. artifacts/ is pruned — it holds the
+    evaluated system's own output, which is not a grading record.
+    """
     paths, missing = [], []
     for raw in inputs:
         p = os.path.abspath(os.path.expanduser(raw))
         if os.path.isdir(p):
-            for name in sorted(os.listdir(p)):
-                if name.endswith(".json") and "scorecard" in name.lower():
-                    paths.append(os.path.join(p, name))
+            for root, dirs, names in os.walk(p):
+                dirs[:] = sorted(d for d in dirs if d != "artifacts")
+                for name in sorted(names):
+                    if name.endswith(".json") and "scorecard" in name.lower():
+                        paths.append(os.path.join(root, name))
         elif os.path.isfile(p):
             paths.append(p)
         else:
@@ -93,6 +98,7 @@ class Run(object):
         self.fabrications = 0
         self.reported_beside = []
         self.measured_scope = ""
+        self.stimulus_class = None  # None = unknown, which is not a match
 
     @property
     def total(self):
@@ -140,6 +146,10 @@ def load_run(path):
     _load_gates(r, gates)
     _load_integrity(r, sc)
     _load_campaign(r, sc.get("campaign"))
+
+    r.stimulus_class, _src, note = read_stimulus_class(path)
+    if note:
+        r.notes.append(note)
 
     r.ok = True
     r.reconciles = not r.problems
@@ -403,21 +413,6 @@ def presence_report(runs, stats):
     return gaps
 
 
-def campaign_stats(runs):
-    tots = [r.total for r in runs if num(r.total)]
-    if not tots:
-        return None
-    return {
-        "n": len(tots),
-        "mean": statistics.fmean(tots),
-        "median": statistics.median(tots),
-        "min": min(tots),
-        "max": max(tots),
-        "range": max(tots) - min(tots),
-        "sd": statistics.stdev(tots) if len(tots) > 1 else None,
-    }
-
-
 # ------------------------------------------------------------------------- rendering
 
 
@@ -439,7 +434,8 @@ def table(headers, rows, md=False):
     return "\n".join(out)
 
 
-def render(runs, label, compare=None, compare_label="compare", md=False):
+def render(runs, label, compare=None, compare_label="compare", md=False,
+           compare_source=None, pool_across_classes=False):
     L = []
     h1 = (lambda s: "# " + s) if md else (lambda s: s + "\n" + "=" * len(s))
     h2 = (lambda s: "## " + s) if md else (lambda s: "\n" + s + "\n" + "-" * len(s))
@@ -447,22 +443,28 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
     L.append("")
     usable = [r for r in runs if r.ok]
     broken = [r for r in runs if not r.ok]
+    st = campaign_stats(usable, pool_across_classes)
+    pooled = set(st["kept"]) if st else set()
 
     # 1. per-run totals
     L.append(h2("1. Per-run totals (每轮总分)"))
     tasks = sorted({t for r in usable for t in r.task_totals})
-    headers = ["run", "DX01 gate"] + tasks + ["item_sum", "total", "reconciles"]
+    headers = ["run", "DX01 gate"] + tasks + ["item_sum", "total", "reconciles",
+                                              "in summary"]
     rows = []
     for r in usable:
         row = [r.run_id, r.gate_label]
         row += [fmt(r.task_totals.get(t)) if t in r.task_totals else MISSING for t in tasks]
         row += [fmt(r.item_sum_computed), fmt(r.total),
-                "yes" if r.reconciles else "NO -- see §1a"]
+                "yes" if r.reconciles else "NO -- see §1a",
+                "yes" if r.run_id in pooled else
+                ("no -- see §1a" if not r.reconciles else "no -- see §2")]
         rows.append(row)
     L.append(table(headers, rows, md) if rows else "_no usable scorecards_")
     L.append("")
     L.append("item_sum and total are recomputed from items[] and caps_applied; the stored "
-             "values are checked against them, not trusted.")
+             "values are checked against them, not trusted. `in summary` says whether the "
+             "run is one of section 2's n; a run that does not reconcile never is.")
 
     flagged = [r for r in runs if r.problems]
     if flagged:
@@ -479,23 +481,18 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
                  "(grader/SCORECARD.md)." if md else
                  "A run listed here is reported ungraded, not as a score (SCORECARD.md).")
     notes = [(r, n) for r in runs for n in r.notes]
-    if notes:
+    prose = scope_prose_notes(usable, md)
+    if notes or prose:
         L.append("")
         L.append(h2("1b. Schema notes (结构提示)"))
         for r, n in notes:
             L.append("  - %s: %s" % (r.run_id, n) if md else "   - %s: %s" % (r.run_id, n))
+        L += prose
 
     # 2. campaign summary
     L.append("")
     L.append(h2("2. Campaign summary (总体统计)"))
-    st = campaign_stats(usable)
-    if st:
-        L.append(table(["n", "mean", "median", "min", "max", "range", "sd (sample)"],
-                       [[st["n"], fx(st["mean"]), fmt(st["median"]), fmt(st["min"]),
-                         fmt(st["max"]), fmt(st["range"]),
-                         fx(st["sd"]) if st["sd"] is not None else "n/a (n=1)"]], md))
-    else:
-        L.append("_no totals could be recomputed_")
+    L += render_summary(st, table, md)
 
     # 3. per-item discrimination
     for canon, title in ((False, "3. Per-item discrimination (逐项区分度)"),
@@ -510,10 +507,20 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
                          fmt(s["disc"], 3) if s["disc"] is not None else MISSING,
                          s["label"] or "", "%d/%d" % (s["n"], len(usable))])
         L.append(table(["item", "task", "max", "mean", "range", "discrimination",
-                        "note", "runs"], rows, md) if rows else "_no items_")
+                        "note", "runs (of %d usable)" % len(usable)], rows, md)
+                 if rows else "_no items_")
         L.append("")
         L.append("discrimination = range / max. An item with range 0 carried no "
                  "information in this campaign.")
+        L.append("The two denominators on this page are counted over different things. "
+                 "`runs` here is out of the %d usable scorecard(s) of section 1, because "
+                 "an item is reported wherever it was scored and never dropped. Section "
+                 "2's n is %s: only the runs pooled into the campaign mean."
+                 % (len(usable), st["n"] if st else 0))
+        left_out = len((st["excluded"] + st["ungraded"]) if st else [])
+        if left_out:
+            L.append("So these rows span %d run(s) that section 2 left out, named there "
+                     "with the reason." % left_out)
         if canon and aliases:
             L.append("")
             L.append("Aliases merged into a rubric row (每个合并都在此列出):")
@@ -582,17 +589,33 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
     # 7. comparison
     if compare is not None:
         L.append("")
-        L.append(h2("7. Beside %s (对照)" % compare_label))
-        a_st, b_st = campaign_stats(usable), campaign_stats([r for r in compare if r.ok])
-        if a_st and b_st:
-            L.append(table(["campaign", "n", "mean", "range"],
-                           [[label, a_st["n"], fx(a_st["mean"]), fmt(a_st["range"])],
+        L.append(h2("7. %s beside %s (对照)" % (label, compare_label)))
+        b_usable = [r for r in compare if r.ok]
+        a_st, b_st = st, campaign_stats(b_usable, pool_across_classes)
+        a_cls = a_st["class"] if a_st else class_label(usable)
+        b_cls = b_st["class"] if b_st else class_label(b_usable)
+        blocked = comparison_blocked(a_st, b_st, pool_across_classes)
+        if blocked:
+            L += render_comparison_refusal(label, a_st, compare_label, b_st)
+        elif a_st and b_st:
+            L.append(table(["campaign", "n", "mean", "range", "scope", "stimulus class"],
+                           [[label, a_st["n"], fx(a_st["mean"]), fmt(a_st["range"]),
+                             ", ".join(a_st["tasks"]) or MISSING, a_cls],
                             [compare_label, b_st["n"], fx(b_st["mean"]),
-                             fmt(b_st["range"])],
+                             fmt(b_st["range"]), ", ".join(b_st["tasks"]) or MISSING,
+                             b_cls],
                             ["delta", "", fx(a_st["mean"] - b_st["mean"]),
-                             fmt(a_st["range"] - b_st["range"])]], md))
-        a_items, _ = build_item_stats(usable, canonical=True)
-        b_items, _ = build_item_stats([r for r in compare if r.ok], canonical=True)
+                             fmt(a_st["range"] - b_st["range"]),
+                             "same" if a_st["tasks"] == b_st["tasks"]
+                             else "NOT THE SAME SCOPE",
+                             "same" if (a_cls == b_cls and a_cls != UNKNOWN)
+                             else "NOT ESTABLISHED"]], md))
+            for cav in (class_caveat(a_cls, label), class_caveat(b_cls, compare_label)):
+                if cav:
+                    L.append(cav)
+            L += render_exclusions(b_st, md, compare_label)
+        a_items, _ = ([], None) if blocked else build_item_stats(usable, canonical=True)
+        b_items, _ = ([], None) if blocked else build_item_stats(b_usable, canonical=True)
         bmap = {s["key"]: s for s in b_items}
         rows = []
         for s in a_items:
@@ -609,11 +632,20 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
             o = bmap[key]
             rows.append([key, MISSING, fx(o["mean"]), MISSING, MISSING,
                          fmt(o["range"]), MISSING, "absent from %s" % label])
-        L.append("")
-        L.append(table(["item", "mean A", "mean B", "d mean", "range A", "range B",
-                        "d range", "note"], rows, md) if rows else "_no items_")
-        L.append("")
-        L.append("A = %s, B = %s. Rubric-row keys; see the alias map in 3b." % (label, compare_label))
+        if not blocked:
+            L.append("")
+            L.append(table(["item", "mean A", "mean B", "d mean", "range A", "range B",
+                            "d range", "note"], rows, md) if rows else "_no items_")
+            L.append("")
+            mixed = sum(len(s["excluded"]) + len(s["ungraded"])
+                        for s in (a_st, b_st) if s)
+            L.append("A = %s (n=%s), B = %s (n=%s%s).%s Rubric-row keys; see the alias "
+                     "map in 3b."
+                     % (label, a_st["n"] if a_st else MISSING, compare_label,
+                        b_st["n"] if b_st else MISSING,
+                        ", read from %s" % compare_source if compare_source else "",
+                        " The item means above span every usable run on each side, the "
+                        "%d that section 2 left out included." % mixed if mixed else ""))
 
     if broken:
         L.append("")
@@ -623,17 +655,24 @@ def render(runs, label, compare=None, compare_label="compare", md=False):
     return "\n".join(L) + "\n"
 
 
-def write_csv(path, runs):
+def write_csv(path, runs, st):
+    """Tidy long format. Every row carries whether its run is in the campaign summary."""
+    kept = set(st["kept"]) if st else set()
+    why = dict(st["excluded"] + st["ungraded"]) if st else {}
     with open(path, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["run", "item_id", "task", "max", "awarded"])
+        w.writerow(["run", "item_id", "task", "max", "awarded",
+                    "in_campaign_summary", "excluded_because"])
         for r in runs:
             if not r.ok:
                 continue
+            inside = r.run_id in kept
+            reason = "" if inside else why.get(r.run_id, "no total could be recomputed")
             for it in r.items:
                 w.writerow([r.run_id, it["item_id"], it["task"],
                             "" if it["max"] is None else it["max"],
-                            "" if it["awarded"] is None else it["awarded"]])
+                            "" if it["awarded"] is None else it["awarded"],
+                            "yes" if inside else "no", reason])
 
 
 # ------------------------------------------------------------------------------ main
@@ -650,8 +689,9 @@ def load_all(inputs, stream):
     for r in runs:  # two files may carry the same submission_id; never conflate them
         if seen[r.run_id] > 1:
             r.notes.append("submission_id %r is used by more than one file; the run is "
-                           "labelled by filename here" % r.run_id)
-            r.run_id = "%s [%s]" % (r.run_id, r.name)
+                           "labelled by its directory here" % r.run_id)
+            r.run_id = "%s [%s]" % (r.run_id, os.path.join(
+                os.path.basename(os.path.dirname(r.path)), r.name))
     return runs, missing
 
 
@@ -663,14 +703,24 @@ def main(argv=None):
     ap.add_argument("--out-md", help="write the markdown report here")
     ap.add_argument("--out-csv", help="write tidy long-format CSV here")
     ap.add_argument("--compare", help="a second directory of scorecards to put beside")
+    ap.add_argument("--compare-label",
+                    help="what to call the --compare campaign; the default is the "
+                         "campaign its own scorecards name, then the directory")
     ap.add_argument("--no-gate", action="store_true", help="always exit 0")
+    ap.add_argument("--pool-across-stimulus-classes", action="store_true",
+                    help="average runs, or compare campaigns, that were served "
+                         "different stimulus classes; refused by default because the "
+                         "briefs differ")
     args = ap.parse_args(argv)
+    across = args.pool_across_stimulus_classes
 
     runs, missing = load_all(args.inputs, sys.stderr)
     compare_runs, compare_label = None, "compare"
     if args.compare:
         compare_runs, _ = load_all([args.compare], sys.stderr)
-        compare_label = os.path.basename(os.path.normpath(args.compare)) or "compare"
+        compare_label = (args.compare_label or campaign_identity(compare_runs)
+                         or os.path.basename(os.path.normpath(args.compare))
+                         or "compare")
         for r in compare_runs:
             if r.problems:
                 print("!! %s (compare set): %s" % (r.run_id, "; ".join(r.problems)),
@@ -682,13 +732,16 @@ def main(argv=None):
               file=sys.stderr)
         return 0 if args.no_gate else 1
 
-    sys.stdout.write(render(runs, args.label, compare_runs, compare_label, md=False))
+    sys.stdout.write(render(runs, args.label, compare_runs, compare_label, md=False,
+                            compare_source=args.compare, pool_across_classes=across))
     if args.out_md:
         with open(args.out_md, "w", encoding="utf-8") as fh:
-            fh.write(render(runs, args.label, compare_runs, compare_label, md=True))
+            fh.write(render(runs, args.label, compare_runs, compare_label, md=True,
+                            compare_source=args.compare, pool_across_classes=across))
         print("\nwrote markdown: %s" % args.out_md)
     if args.out_csv:
-        write_csv(args.out_csv, runs)
+        write_csv(args.out_csv, runs,
+                  campaign_stats([r for r in runs if r.ok], across))
         print("wrote csv: %s" % args.out_csv)
 
     checked = runs + [r for r in (compare_runs or [])]
@@ -698,7 +751,16 @@ def main(argv=None):
               % (len(failed), len(checked), ", ".join(failed)), file=sys.stderr)
     if missing:
         print("GATE: %d input(s) did not exist" % len(missing), file=sys.stderr)
-    return 0 if (args.no_gate or not (failed or missing)) else 1
+
+    # a refused pool or a refused comparison published no number; that is not a pass
+    st = campaign_stats([r for r in runs if r.ok], across)
+    b_st = campaign_stats([r for r in (compare_runs or []) if r.ok], across)
+    refused = bool(st and st["pool_refused"]) or (
+        compare_runs is not None and comparison_blocked(st, b_st, across))
+    if refused:
+        print("GATE: refused to pool or compare across stimulus classes; see §2/§7",
+              file=sys.stderr)
+    return 0 if (args.no_gate or not (failed or missing or refused)) else 1
 
 
 if __name__ == "__main__":

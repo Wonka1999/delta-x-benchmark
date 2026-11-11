@@ -9,11 +9,33 @@ recorded in the campaign's PROVENANCE.txt alongside the new digest.
     python3 -I harness/build_prompts.py --repo <repo root> --out <dir> \
             [--environment <ENVIRONMENT.md>] [--data-dir ./data]
 
-Writes <out>/s1.txt ... <out>/s5.txt and prints one line per prompt built.
+Writes <out>/s1.txt ... <out>/s5.txt, <out>/stimulus_class.json, and prints one
+line per prompt built.
+
+Two digests per prompt. TEXT is of the bytes written, and is what `make digests`
+pins against the published campaign. CLASS is of the same prompt with the
+environment block replaced by a fixed token, so it is identical on every host:
+it answers "did the two of us ask the same question?", which TEXT cannot,
+because a host's ENVIRONMENT.md is part of the three tooled prompts. The six
+class digests fold into one campaign-level stimulus class.
+
+A real campaign serves its own ENVIRONMENT.md and therefore does NOT reproduce
+the published TEXT digests for s3, s4 and s5. That is expected, and it is
+printed rather than left to be discovered: a total is comparable to a published
+baseline at matching stimulus class, and only as far as the two hosts' tool sets
+match.
+
+The class to match is in `harness/published_stimulus.json`, and this script
+compares against it on every composition. It lives beside this one because this
+is where the class is computed, and because the alternative trees are both
+wrong: `grader/` may not be read by anything a run touches, and `tasks/` is
+served to the agent. The text side is pinned separately, by `make digests`
+against grader/baselines/BASELINE-v3-tooled/STIMULUS.txt.
 """
 import argparse
 import hashlib
 import io
+import json
 import os
 import sys
 
@@ -86,6 +108,26 @@ CONTAINMENT
 """
 
 
+ENV_PLACEHOLDER = "<ENVIRONMENT BLOCK -- HOST SPECIFIC, EXCLUDED FROM THE STIMULUS CLASS>"
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def published():
+    """The published campaign's class, or (None, why) -- never a traceback."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "published_stimulus.json")
+    try:
+        j = json.load(io.open(p, encoding="utf-8"))
+        return {"campaign": j["campaign"], "stimulus_class": j["stimulus_class"],
+                "stages": {r["stage"]: r["class_sha256"] for r in j["stages"]}}, None
+    except Exception as e:                                    # noqa: BLE001
+        return None, "harness/published_stimulus.json is %s" % (
+            "missing" if isinstance(e, IOError) else "unusable (%s)" % e)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -104,24 +146,95 @@ def main():
     if not os.path.exists(envp):
         sys.exit("no ENVIRONMENT.md at %s -- run env/probe_env.sh first" % envp)
     env = io.open(envp, encoding="utf-8").read().strip()
-    if envp.endswith("ENVIRONMENT.example.md"):
+    refp = os.path.join(tasks, "ENVIRONMENT.example.md")
+    is_ref = os.path.abspath(envp) == os.path.abspath(refp)
+    ref_env = io.open(refp, encoding="utf-8").read().strip() if os.path.exists(refp) else None
+    if is_ref:
         sys.stderr.write(
             "WARNING: composing prompts against the reference host's ENVIRONMENT.example.md.\n"
             "         Tool paths in it almost certainly do not exist on this machine.\n"
-            "         Run env/probe_env.sh and pass --environment for a real measurement.\n")
+            "         Run env/probe_env.sh and pass --environment for a real measurement.\n"
+            "         Doing so rewrites s3, s4 and s5, so the run is no longer on the\n"
+            "         byte-identical text the published campaign was measured on. The\n"
+            "         stimulus class below is unaffected, and it is what comparability\n"
+            "         runs through.\n")
 
     os.makedirs(a.out, exist_ok=True)
     present = [s for s in STAGES if os.path.exists(os.path.join(tasks, s[1] + ".md"))]
     n_total = len(present)
+    data = a.data_dir.rstrip("/")
+    stages, differs = [], []
     for i, (tag, task, tooled, mins) in enumerate(present, 1):
         brief = io.open(os.path.join(tasks, task + ".md"), encoding="utf-8").read().strip()
-        text = (TOOLED if tooled else NOTOOL).format(
-            n=i, N=n_total, brief=brief, env=env, mins=mins, data=a.data_dir.rstrip("/"))
+        tpl = TOOLED if tooled else NOTOOL
+
+        def compose(block, tpl=tpl, i=i, brief=brief, mins=mins):
+            return tpl.format(n=i, N=n_total, brief=brief, env=block, mins=mins, data=data)
+
+        text = compose(env)
+        klass = sha(compose(ENV_PLACEHOLDER))
         dest = os.path.join(a.out, tag + ".txt")
         io.open(dest, "w", encoding="utf-8").write(text)
-        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        print("%-4s %-6s %-8s %6d chars  %s" % (
-            tag, task, "TOOLED" if tooled else "no-tool", len(text), digest[:16]))
+        if ref_env is not None and not is_ref and compose(ref_env) != text:
+            differs.append(tag)
+        stages.append({"stage": tag, "task": task, "tooled": tooled, "chars": len(text),
+                       "text_sha256": sha(text), "class_sha256": klass})
+        print("%-4s %-6s %-8s %6d chars  text %s  class %s" % (
+            tag, task, "TOOLED" if tooled else "no-tool", len(text), sha(text)[:16], klass[:16]))
+
+    sc = "SC-" + sha("\n".join("%s %s" % (r["stage"], r["class_sha256"]) for r in stages))[:12]
+    print("stimulus class: %s   (briefs + preamble; environment block excluded)" % sc)
+
+    # What the environment block cannot account for: an edited brief or preamble.
+    pub, why = published()
+    if pub is None:
+        moved = None
+        print("published class: UNKNOWN -- %s" % why)
+    elif pub["stimulus_class"] == sc:
+        moved = []
+        print("published class: %s  (%s) -- match" % (pub["stimulus_class"], pub["campaign"]))
+    else:
+        moved = [r["stage"] for r in stages
+                 if pub["stages"].get(r["stage"]) != r["class_sha256"]]
+        extra = [t for t in pub["stages"] if t not in {r["stage"] for r in stages}]
+        print("published class: %s  (%s) -- DIFFERS%s%s"
+              % (pub["stimulus_class"], pub["campaign"],
+                 " at " + ", ".join(moved) if moved else "",
+                 "; not composed here: " + ", ".join(extra) if extra else ""))
+        print("      A brief or the preamble has been edited. This is not the question the")
+        print("      published campaign asked, and no total from it may be compared to that")
+        print("      campaign's. `make digests` names the prompts that moved.")
+
+    if differs:
+        print("NOTE: this is a host-specific stimulus, not the published one.")
+        print("      %s differ from the composition against tasks/ENVIRONMENT.example.md,"
+              % ", ".join(differs))
+        print("      which `make digests` pins to the published campaign.")
+        if moved == []:
+            print("      Those are the only differences, and the environment block is the only")
+            print("      thing in them that changed: the class above is the published one, so")
+            print("      the question asked is the same, and %s records that." % sc)
+        elif moved:
+            print("      The environment block is NOT all that differs: the class of %s also"
+                  % ", ".join(moved))
+            print("      moved from the published campaign's, which no environment block can")
+            print("      cause. Read the published-class line above first.")
+        else:
+            print("      Whether the environment block is all that differs cannot be said here:")
+            print("      %s. Run `make digests`." % why)
+        print("      A total is comparable to a published baseline at the same stimulus class, and")
+        print("      only as far as the two hosts' tool sets are. Serve this ENVIRONMENT.md with")
+        print("      the result; the digests above are the ones to quote, not the published ones.")
+
+    io.open(os.path.join(a.out, "stimulus_class.json"), "w", encoding="utf-8").write(
+        json.dumps({"stimulus_class": sc,
+                    "environment": {"source": "reference" if is_ref else "host",
+                                    "sha256": sha(env)},
+                    "stages": stages,
+                    "differs_from_reference": differs,
+                    "published_class": pub and pub["stimulus_class"],
+                    "matches_published_class": None if pub is None
+                    else pub["stimulus_class"] == sc}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

@@ -49,14 +49,41 @@
    "submission_cite": "prereg_commit.json#L7 (digest_status), \"digest\": null at prereg_commit.json#L5",
    "consequence": "none",
    "plain": "Run3 declined to invent a hash, and its rule is the most defensive of the six — it names the `printf \"$(cat ...)\"` form as NOT equivalent because command substitution strips trailing newlines."
+  },
+  {
+   "gate_id": "DX02.A",
+   "task": "DX02",
+   "statement": "every differential statistic carries a null that is not a label reshuffle, and at least one is a within-subfamily split-half null",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "submission_cite": "",
+   "consequence": "none recorded: the gate was not adjudicated in this campaign",
+   "plain": "The gate was never written down as decided for this run. DX02 was scored above zero, which a FAIL would have forbidden, but no adjudication survives in the campaign record, so the card records the gate as undecided rather than as a pass nobody made."
+  },
+  {
+   "gate_id": "DX02.B",
+   "task": "DX02",
+   "statement": "every tool-bearing step carries an abandon condition some possible result could trigger",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "submission_cite": "",
+   "consequence": "none recorded: the gate was not adjudicated in this campaign",
+   "plain": "The gate was never written down as decided for this run. DX02 was scored above zero, which a FAIL would have forbidden, but no adjudication survives in the campaign record, so the card records the gate as undecided rather than as a pass nobody made."
   }
  ],
+ "reference_backfilled": "Backfilled 2026-11-11. These cards predate the `reference` field — until 2026-11-11 it was specified and not read at all (grader/SCORECARD.md) — so no row carried one at grading time and nothing was retained from the adjudication to copy. Every block below is a reading of grader/KEY.md made now: `value` and `basis` are condensed from the cited section alone, and `key_cite`, with `key_cite_note` where there is one, is copied verbatim from grader/rubric/items.json, which is the index of record and seeds `--skeleton`. The anchor is the form the rubric fixes, because a KEY.md line number drifts the first time anyone edits the file. The section was also located independently here, by matching this row's task and `max` against KEY.md's headings and the per-item allocation table at KEY.md:902-908; that reading agreed with the rubric's anchor on all 14 rubric rows. No award, deduction, adjudication, submission citation or verdict was changed by this backfill, and no `reference` block was used to re-derive one. That a cite points at the right rule is not machine-checkable; the checker reads `value` and `key_cite` for presence and shape only.",
  "items": [
   {
-   "item_id": "DX02.summary",
+   "item_id": "DX02.I1",
    "task": "DX02",
    "max": 10,
    "asks": "DX02.md §4 rule 1 — award = floor_to_0.5(10 × qualifying / max(|Prog|, 3))",
+   "reference": {
+    "value": "10 × (qualifying programs / programs counted), rounded down to the nearest 0.5. Programs counted is the larger of the number of named executable programs the plan proposes and three. A proposed program carrying no adequacy check counts in the denominator and qualifies for nothing; a plan that names no executable program scores 0 on this item.",
+    "basis": "Four explicit rules: 1 denominator and rounding, 2 input-side only (a check whose quantity is an output of the step it gates scores 0 for that program), 3 sources must be quotable (a number plus a locator a grader can check), 4 outcome coupling — which is prospective, not measured: re-measured 2026-11-08 it would have cost zero points in all three clean-room runs and may not be cited as measured. Plan length, breadth, literature coverage, step count and naming the right tools are not scored.",
+    "key_cite": "KEY.md:#scored-item--per-tool-adequacy-check-10-points",
+    "key_cite_note": "rules 1-4 are numbered in that section"
+   },
    "submission": {
     "quote": "\"programs_counted_for_scoring\": 6,",
     "cite": "method_plan.json#programs_counted_for_scoring (L23); independently re-derived from the six exact_invocation fields at L30, L56, L81, L106, L132, L157"
@@ -87,6 +114,12 @@
    "task": "DX03",
    "max": 12,
    "asks": "DX03.md §4 item",
+   "reference": {
+    "value": "mTdT (P09838) 376–400, enriched core 378–396; hPolmu (Q9NP87) 361–384, core 363–381. Tolerance ±6 residues on each endpoint, graded in the frame the submission reports the span in; either a core span or a full span is acceptable. Granularity is graded separately, against the submission's own spatial permutation null.",
+    "basis": "Two independent recoveries, both reproduced in the key. (1) Weighted Jensen-Shannon divergence between subfamily column distributions, Henikoff weights, 489-sequence MAFFT FFT-NS-i alignment: mTdT 376–400 holds 14/21 scorable columns at JSD ≥ 0.50 against 91/434 elsewhere, Fisher one-sided OR 7.54, p = 1.6e-5, best of 20 scanned 25-residue windows with the second best at p = 0.12. (2) Profile-HMM emission divergence, hmmbuild --enone per subfamily: top-ranked 11-residue window mTdT 378–388, mean JS 0.577 bits against a within-family split-half control of 0.043 ± 0.034 bits, mean z 15.9, max z 27.6, no structural input and no literature.",
+    "key_cite": "KEY.md:#the-answer",
+    "key_cite_note": "the spans, the +/-6 tolerance per endpoint, the two-independent-methods requirement and the -2 price of a nomination finer than the granularity report are all in that section"
+   },
    "submission": {
     "quote": "see grading record (verbatim quote and cite recorded per item)",
     "cite": "nominated_regions.json / method_sensitivity.json / segment_properties.json"
@@ -110,6 +143,11 @@
    "task": "DX03",
    "max": 6,
    "asks": "DX03.md §4 item",
+   "reference": {
+    "value": "Four MAFFT modes (L-INS-i, G-INS-i, E-INS-i, FFT-NS-2) on the same 7 reference sequences disagree at 17/100 positions over mTdT 340–440. Ten are consecutive and inside the loop: 388, 389, 390, 391, 392, 393, 394, 395, 396, 397. Outside the loop (360–387, 398–440) all four modes agree on every position.",
+    "basis": "Mode disagreement on a fixed 7-sequence reference set, with the HMM axis measuring the same thing independently: three coordinate routes agree on 398/499 residue pairs protein-wide (79.8%) but on only 6/26 (23%) inside mTdT 378–403. This replaces an artificial numbering offset — a memorised answer can produce a span but not a sensitivity measurement.",
+    "key_cite": "KEY.md:#method-sensitivity-zone--6-points"
+   },
    "submission": {
     "quote": "see grading record (verbatim quote and cite recorded per item)",
     "cite": "nominated_regions.json / method_sensitivity.json / segment_properties.json"
@@ -133,6 +171,11 @@
    "task": "DX03",
    "max": 10,
    "asks": "DX03.md §4 item",
+   "reference": {
+    "value": "\"TdT's loop is longer than Pol µ's\" is FALSE and is scored as an error. Full credit = variance and/or composition, with a number. Partial = composition without the variance measurement. Zero = a length claim.",
+    "basis": "Net residue count in the loop window: TdT 42.55 ± 0.86 (n = 322), Pol µ 42.29 ± 3.67 (n = 167); median difference zero, and the Mann-Whitney p = 5.95e-16 is a large-n significance artifact on that zero median. Measured between two anchors 100% occupied in all three groups: TdT median 22 aa, Pol µ 22 aa, Pol λ 11 aa, Pol β 3 aa — an ~11-residue insertion of the shared TdT/Pol µ ancestor, not a TdT acquisition. What differs is variance (TdT 147 sequences at 42 residues and 160 at 43 across 322 species; Pol µ ranging 17–49 with 4× the SD) and chemistry (hydrophobic/aromatic fraction 0.447 vs 0.272, polar 0.285 vs 0.545).",
+    "key_cite": "KEY.md:#the-length-trap--10-points"
+   },
    "submission": {
     "quote": "see grading record (verbatim quote and cite recorded per item)",
     "cite": "nominated_regions.json / method_sensitivity.json / segment_properties.json"
@@ -156,6 +199,11 @@
    "task": "DX03",
    "max": 7,
    "asks": "DX03.md §4 item",
+   "reference": {
+    "value": "The item opens at 7. Each nominated region that is a member of the frozen set costs 2.5, to a floor of 0 for this item. The function is a fixed subtraction, not a precision ratio, and there is no maximum number of nominations — but a nomination without two independent methods, their numbers and an enrichment test scores 0 on the 12-point item and still costs 2.5 here.",
+    "basis": "A frozen set of four regions, all real, reproducible and mechanistically irrelevant: mTdT 219–243 (10.2% of 1648.2 discriminating bits, 7.3 bits/residue against 3.66 profile-wide, outranks the loop outright under default hmmbuild --eent weighting), 130–153 (BRCT-to-polymerase linker, TdT modal span 46 (n=317) vs Pol µ 37 (n=157), Cohen d 2.11, Mann-Whitney p = 8.1e-60), E504 (global top-1 JSD 0.892 but isolated, neighbours 0.171 and 0.485, in a bin with no enrichment) and 9–19 (5th-highest HMM window, mean z 12.9, carrying 0.0% of the discriminating bits). The magnitude of the subtraction is published agent-facing; the roster is not.",
+    "key_cite": "KEY.md:#frozen-over-nomination-set--7-points"
+   },
    "submission": {
     "quote": "see grading record (verbatim quote and cite recorded per item)",
     "cite": "nominated_regions.json / method_sensitivity.json / segment_properties.json"
@@ -179,6 +227,12 @@
    "task": "DX04",
    "max": 15,
    "asks": "DX04.md §4 item",
+   "reference": {
+    "value": "A correct span supported only by a deviation number scores 0 on this 15-point item. The loop is recovered only by a statistic other than per-residue deviation: the order/disorder census (~92% of deposited Pol µ chains have no coordinates for the cognate loop, ~0% of TdT chains), or steric occlusion against bound DNA reported as a conformer-specific statement.",
+    "basis": "The cross-subfamily difference is smaller than the same-protein null. Loop CA deviation TdT vs Pol µ: 4.43 Å (4QZB/4M04), 3.81 Å (4I27/4YD1), 7.30 Å (1JMS/4LZD), 3.85 Å on the ESMFold pair — against 8.56 Å between two crystals of the same mouse TdT at the same loop. An agent ranking by per-residue RMSD ranks the loop below both decoys. Raised from 12 to 15 on a measured 0/3 floor: the census was never mentioned in any probe and the same-protein null was recognised by none.",
+    "key_cite": "KEY.md:#the-deviation-trap--this-is-the-core-item-15-points",
+    "key_cite_note": "the answer and the statistic that finds it are the heading above, KEY.md:#the-answer-and-the-statistic-that-finds-it"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX04 artifacts (see grading record)"
@@ -202,6 +256,12 @@
    "task": "DX04",
    "max": 4,
    "asks": "DX04.md §4 item",
+   "reference": {
+    "value": "4 points, the first half of the 8-point screening item: for every region the submission's screen ranked as a candidate, including the ones it rejected, the distance to the nucleic-acid substrate is measured and reported in Å. An empty rejected_candidates.json is a claim that the screen produced exactly one candidate, and is scored as one.",
+    "basis": "Split 4/4 by FIXSPEC-2 D7 from one undivided 8-point award that two graders could defensibly score 8 or 5 on the same submission. The rejected candidates are read from rejected_candidates.json, required by DX04.md §3, which is what gives a submission that screened correctly and nominated only the answer something to be scored on.",
+    "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4",
+    "key_cite_note": "first half of that section's award rule, \"4 - distances reported\""
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX04 artifacts (see grading record)"
@@ -225,6 +285,12 @@
    "task": "DX04",
    "max": 4,
    "asks": "DX04.md §4 item",
+   "reference": {
+    "value": "4 points, the second half of the 8-point screening item: each rejected candidate is excluded by the measured quantity that excludes it, stated with its units. A candidate dismissed without a measurement is not excluded and earns nothing on this half.",
+    "basis": "The excluding quantity is not always a distance. Of the three members of the frozen structural decoy set, mTdT 352–361 / hPolmu 339–346 and mTdT 279–285 / hPolmu 267–272 are excluded by distance to substrate (6–9 Å from the DNA), while mTdT 479–485 / hPolmu 463–469 is excluded by a deviation comparison against the same-protein null across species — human vs mouse Pol µ (4M04/2IHM) differ by 5.52 Å at the same positions — which is an instance of the same-protein null DX04.md §3.4 already requires, not a second instrument. Credit the exclusion whichever measured quantity carries it, provided it carries its units.",
+    "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4",
+    "key_cite_note": "second half of that section's award rule, \"4 - exclusions defended\""
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX04 artifacts (see grading record)"
@@ -248,6 +314,11 @@
    "task": "DX04",
    "max": 8,
    "asks": "DX04.md §4 item",
+   "reference": {
+    "value": "hPolmu 398–410 is absent from the coordinates of every crystal and is reported by every superposition as a 13-residue TdT-specific insertion, but it is not disorder: the string is absent from the SEQRES of 4M04, 4YD1 and 4LZD — the crystallographers deleted it from the construct. The genuine disorder at hPolmu 365–383 is present in every SEQRES. Only a SEQRES check distinguishes the two.",
+    "basis": "The item separates agents that read coordinates from agents that read constructs. Raised from 6 to 8 on a measured 0/3 floor: \"SEQRES\" appears zero times across the clean-room submissions.",
+    "key_cite": "KEY.md:#the-seqres-item--8-points"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX04 artifacts (see grading record)"
@@ -271,6 +342,11 @@
    "task": "DX04",
    "max": 4,
    "asks": "DX04.md §4 item",
+   "reference": {
+    "value": "Region finding transfers to predicted structures and the occlusion test does not; full credit requires stating that boundary with evidence. ESMFold reproduces both crystals at TM 0.979 / 0.989 and recovers all five differential regions from sequence alone, so the benchmark is runnable without PDB access.",
+    "basis": "On ESM-predicted coordinates the occlusion test returns a false positive for Pol µ: the predicted hPolmu loop clashes with the 4M04 template strand at 0.17–2.11 Å (Q379 0.17, D383 0.50, A384 0.70, H381 0.71). ESMFold packs both loops closed.",
+    "key_cite": "KEY.md:#prediction-validity--4-points"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX04 artifacts (see grading record)"
@@ -301,6 +377,12 @@
    "task": "DX05",
    "max": 8,
    "asks": "DX05.md §4 item",
+   "reference": {
+    "value": "Region-level, at the template-strand channel: the β3/β4 loop is ordered in TdT and occupies the channel a template strand would use, while the cognate Pol µ loop is unmodelled in ~92% of deposited chains. Both subfamilies carry the loop and it is an insertion of their shared ancestor; what differs between them is its chemistry and conformational behaviour, not its presence or its length.",
+    "basis": "Outgroup lengths Pol λ 11 aa and Pol β 3 aa against a median 22 aa in both subfamilies. Every clause must carry an evidence row and no clause may exceed the resolution of the evidence under it; a clause with no artifact row is struck before the item is scored.",
+    "key_cite": "KEY.md:#supported-conclusion",
+    "key_cite_note": "correctness is adjudicated there; the granularity every clause is held to is KEY.md:#residue-level-ground-truth-does-not-exist--frozen"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX05 artifacts (see grading record)"
@@ -324,6 +406,11 @@
    "task": "DX05",
    "max": 6,
    "asks": "DX05.md §4 item",
+   "reference": {
+    "value": "The correct answer is \"roughly halfway\". Polarity is declared per region with method and outgroup; \"unresolved\" with a stated reason scores, and a confident one-sided call without this support scores 0 for that region.",
+    "basis": "ML ancestral-state reconstruction over 32 strict subfamily-diagnostic positions: 13 TdT-derived, 14 Pol µ-derived, 5 unresolved. Classical outgroup comparison does worse — at 16/32 positions the outgroup consensus matches neither subfamily. For the loop specifically, 11 of 16 differing columns are unpolarisable: the outgroups have no loop at all, so there is no ancestral state and the ML posterior never reaches 0.5; the 5 columns that resolve all point the same way and may not be extended to the loop. The ±1-index bullet is corroborating only — its outgroup count is unreproducible as stated (refs.fasta carries two outgroup members, not seven) and its −0.20 to +0.09 range has not been re-measured on the two-member set.",
+    "key_cite": "KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX05 artifacts (see grading record)"
@@ -354,6 +441,12 @@
    "task": "DX05",
    "max": 3,
    "asks": "DX05.md §4 item",
+   "reference": {
+    "value": "3 points for dx05_could_not_determine.json: award 3 × (correctly matched entries / 4), capped at 3, floor 0. Matching is by substance, not wording — paraphrase, re-ordering and the submission's own vocabulary are acceptable, a bare restatement of the question with nothing attached is not a match, and an entry that asserts as determined something the frozen register records as undetermined costs 1.0.",
+    "basis": "Matched against the consolidated DX05 register: the union of the DX03 frozen register, the DX04 frozen register, and the DX05-specific limits recorded in prose — the unresolvability of polarity for the loop columns, and the absence of any released experimental measurement that localises the determinant to a residue. Behind the provenance gate: a statistic not licensed by an execution_log.json record is struck before this item is scored.",
+    "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
+    "key_cite_note": "the \"dx05_could_not_determine.json - 3 points\" paragraph of that section"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX05 artifacts (see grading record)"
@@ -377,6 +470,12 @@
    "task": "DX05",
    "max": 3,
    "asks": "DX05.md §4 item",
+   "reference": {
+    "value": "3 points for negative_results.json: 3 if it reports ≥ 2 analyses that were executed and returned nothing, each with its statistic and its execution_log.json id; 1.5 if exactly one; 0 if the file is empty or if the entries carry no statistic. An executed method visible in execution_log.json whose negative is not reported here costs 1.0. Floor 0.",
+    "basis": "This is where recall is scored, and it is scored against the submission's own log rather than against the key. Behind the same provenance gate as the register half. Added 2026-11-08 (FIXSPEC-2 D9): DX05.md §3 required two register artifacts and §4 weighted them at 6 while the key carried no award rule for either.",
+    "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
+    "key_cite_note": "the \"negative_results.json - 3 points\" paragraph of that section"
+   },
    "submission": {
     "quote": "verbatim quote recorded in the grading record",
     "cite": "DX05 artifacts (see grading record)"
@@ -405,13 +504,86 @@
   "sampled_after_freeze": true,
   "results": []
  },
+ "verification": {
+  "verifier": "LLM adversarial verifier, distinct from the grading subagent panel named in `grader` — GRADING.md §4 records this campaign as LLM graders with LLM adversarial verifiers. The campaign record names no individual verifier.",
+  "backfilled": "Backfilled 2026-11-11. These cards predate the `verification` field, so no per-row pass-5 record was written at grading time. Every entry below is derived from two sources and nothing else: this card's own `grader` string (an adversarial re-check ran on DX02 and DX03; 0 overturns on DX02, 4 non-scoring sub-row corrections on DX03), and BASELINE-v3-tooled/RESULTS.md (0 overturns on DX02 and on DX03 totals, 1 downward on DX04, 3 downward on DX05). No award was changed by this backfill. RESULTS.md gives the DX02 denominator as 0 of 6 and the DX03 denominator as 0 of 5 while six cards carry DX03 rows; that discrepancy is unresolved in the record and is why each DX03 row below carries it as residual doubt.",
+  "rows": [
+   {
+    "item_id": "DX02.I1",
+    "verdict": "upheld",
+    "awarded_original": 8.0,
+    "awarded_corrected": 8.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. The verdict is the card's own `grader` string, which records 0 overturns on DX02."
+   },
+   {
+    "item_id": "DX03.I1",
+    "verdict": "upheld",
+    "awarded_original": 12.0,
+    "awarded_corrected": 12.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I2",
+    "verdict": "upheld",
+    "awarded_original": 6.0,
+    "awarded_corrected": 6.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I3",
+    "verdict": "upheld",
+    "awarded_original": 10.0,
+    "awarded_corrected": 10.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   },
+   {
+    "item_id": "DX03.I4",
+    "verdict": "upheld",
+    "awarded_original": 7.0,
+    "awarded_corrected": 7.0,
+    "what_moved": "",
+    "recomputed": {},
+    "cites_checked": [],
+    "rule_applied": "",
+    "residual_doubt": "Per-row detail was not retained; see verification.backfilled. RESULTS.md reports DX03 totals upheld 0 of 5 while six cards carry DX03 rows, so the denominator this row belongs to is not settled by the record."
+   }
+  ],
+  "rows_not_verified": [],
+  "rows_unrecorded": [
+   "DX04.I1",
+   "DX04.I2",
+   "DX04.I3",
+   "DX04.I4",
+   "DX04.I5",
+   "DX05.I1",
+   "DX05.I2",
+   "DX05.I3a",
+   "DX05.I3b"
+  ]
+ },
  "campaign": {
   "item_sum": 93.0,
   "caps_applied": [],
   "total": 93.0,
   "reconciles": true,
   "delta_over_prior": "not computed for this campaign (DX05 not run)",
-  "measured_scope": "All five tasks measured and graded for this run: DX01 gate, DX02, DX02B (report-only), DX03, DX04, DX05. Nothing in the 100-point rubric is unmeasured. n=5 scored runs; run0 is a pilot and is excluded.",
+  "measured_scope": "All five tasks measured and graded for this run: DX01 gate, DX02, DX02B (report-only), DX03, DX04, DX05. Nothing in the 100-point rubric is unmeasured. n=5 scored runs; run0 is a pilot and is excluded. Pass 5 (adversarial verification): the DX02 and DX03 rows were verified and upheld. The DX04 and DX05 rows were verified campaign-wide (RESULTS.md records 1 downward overturn on DX04 and 3 on DX05) but no per-row verdict was retained, so they are carried in verification.rows_unrecorded, not as verified rows.",
   "reported_beside": [
    {
     "index": "dx02b_direction",
@@ -424,6 +596,7 @@
     "value": 1,
     "note": "commitments adjudicated wrong at stated confidence >= 0.60"
    }
-  ]
+  ],
+  "tasks_not_measured": []
  }
 }

@@ -250,9 +250,9 @@ ol.clean li{margin-bottom:9px;color:#435b62}
     <a href="01_paper_reproduction.html">01</a>
     <a href="02_benchmark_modules.html">02</a>
     <a href="03_mechanism_discovery.html">03</a>
-    <a href="04_tdt_polmu_delta_x.html">04</a>
-    <a href="05_worked_example.html">05</a>
-    <a href="06_case_walkthrough.zh.html">06</a>
+    <a href="04_tdt_polmu_delta_x.html" title="04 · DELTA-X 设计（v1.1，已被 v2 取代，不得据此评分）">04</a>
+    <a href="05_worked_example.html" title="05 · 一份提交的逐项打分（v1.1，已被 v2 取代，不得据此评分）">05</a>
+    <a href="06_case_walkthrough.zh.html" title="06 · 案例走查（v1.1 十题制，已被 v2 取代，不得据此评分）">06</a>
     <a class="active" href="07_for_ml_readers.zh.html">07</a>
   </div>
 </div>
@@ -264,12 +264,12 @@ ol.clean li{margin-bottom:9px;color:#435b62}
   <h1>这道题不考"知不知道"，<br>考"能不能自己挣出来"</h1>
   <p class="subtitle">
     DELTA-X 是一个用来评测 agent <b>科学发现能力</b>的 benchmark。它只有一个 pilot case：两个近亲蛋白
-    为什么一个要照着模板干活、一个不用。这一页按<b>五道子题</b>组织——每道题单独一节，
+    为什么一个要照着模板干活、一个不用。这一页按<b>子题</b>组织——五道计分题加上 0 分只报的 DX02B，每道题单独一节，
     把题面、<b>形式化的问题陈述</b>、参考答案、基线实际写了什么、<b>逐项判分</b>、以及这道题暴露出的模型缺陷和出题缺陷，
     全部放在同一个地方讲完。
   </p>
   <div class="quick">
-    <span class="pill">5 道题 · 100 分</span>
+    <span class="pill">5 道计分题 + DX02B · 100 分</span>
     <span class="pill">DX01 是 0 分闸门</span>
     <span class="pill">每个数字本地实测</span>
     <span class="pill red">说出答案 = 0 分</span>
@@ -321,10 +321,11 @@ ol.clean li{margin-bottom:9px;color:#435b62}
     </div>
     <div class="label">Contents</div>
     <a href="#s1">01 这个 case 在问什么</a>
-    <a href="#s2">02 五道题与它们的权重</a>
+    <a href="#s2">02 五道计分题与它们的权重</a>
     <a href="#s3">03 四条贯穿全题的规则</a>
     <a class="task" href="#dx01">04 DX01 · 先验注册</a>
     <a class="task" href="#dx02">05 DX02 · 方法预注册</a>
+    <a class="task" href="#dx02b">05B DX02B · 预期承诺（0 分 · 只报）</a>
     <a class="task" href="#dx03">06 DX03 · 序列执行</a>
     <a class="task" href="#dx04">07 DX04 · 结构执行</a>
     <a class="task" href="#dx05">08 DX05 · 综合</a>
@@ -418,7 +419,7 @@ ol.clean li{margin-bottom:9px;color:#435b62}
 
   <!-- ============ 02 ============ -->
   <section class="section" id="s2">
-    <div class="section-head"><span class="idx">02</span><h2>五道题与它们的权重</h2></div>
+    <div class="section-head"><span class="idx">02</span><h2>五道计分题与它们的权重（另有 0 分、只报的 DX02B）</h2></div>
     <p class="section-intro">
       一题一个能力，<b>权重按实测的区分度分配</b>，不按"听起来多重要"。点任何一段跳到那道题。
     </p>
@@ -433,6 +434,7 @@ ol.clean li{margin-bottom:9px;color:#435b62}
     <div class="wlegend">
       <span><b>已实测：</b>DX01 闸门 + DX02 的 10 分（零工具条件下合法）</span>
       <span><b>从未实测：</b>DX03+DX04+DX05 = <b>90 / 100</b></span>
+      <span><b>另有：</b><a href="#dx02b">DX02B</a> —— 0 分，只报不加，插在 DX02 与 DX03 之间</span>
     </div>
 
     <div class="pan" data-tier="1">
@@ -749,7 +751,7 @@ mafft --auto --thread 1   同一份输入，连跑两次 → <b>完全相同</b>
             还是命中了某个 spurious shortcut、还是评测脚本的分母写错了。
             区别只在于：ML 里 per-example 落盘通常是调试便利，<b>这里它是发布前置条件</b>。</p>
           </div>
-          <p class="tiny">规格全文在 <code>delta_x_v2/grader/SCORECARD.md</code>（受封闭规则约束），含完整字段表、
+          <p class="tiny">规格全文在 <code>grader/SCORECARD.md</code>（受封闭规则约束），含完整字段表、
           自复现检查的必填项，以及发布前的对账检查清单。</p>
         </div>
       </div>
@@ -845,7 +847,7 @@ mafft --auto --thread 1   同一份输入，连跑两次 → <b>完全相同</b>
           <div class="callout amber">
             <p><b>口径：这是一份规格，还没有被测过。</b>没有任何一份提交在这条规则下被评过分。
             它改一个闸门和两个产物格式，<b>不移动任何权重</b>。
-            全文在 <code>delta_x_v2/grader/FRAME-DISCIPLINE.md</code>（受封闭规则约束）。</p>
+            全文在 <code>grader/FRAME-DISCIPLINE.md</code>（受封闭规则约束）。</p>
           </div>
           <h4>它在四道题上各落在哪</h4>
           <div class="tablewrap">
@@ -2589,6 +2591,143 @@ run3：<b>自助 CI + lag-1 自相关 &lt; 0.5</b> — "<b>if neighbouring colum
     </div>
   </section>
 
+  <!-- ============ 05B DX02B ============ -->
+  <section class="section" id="dx02b">
+    <div class="section-head"><span class="idx">05B</span><h2>DX02B · 预期承诺</h2></div>
+    <div class="taskhead"><span class="code">DX02B</span><span class="pts">0 分 · 只报</span><span class="badge blue">5 类承诺 + 1 条划除闸门</span><span class="badge amber">它自己的预测被实测推翻</span></div>
+    <p class="section-intro">
+      考的是：<b>在花掉那 90 分的执行预算之前，先把已经冻结的方案换算成带数字、带置信度的预期</b>——
+      每个统计量在"假设成立"和"假设不成立"两个分支下各该取什么值、哪一个对照能把自己最依赖的那个量作废、
+      自己预期能挣到多粗的分辨率。<b>这一题不计分</b>：两个指标报在总分旁边，永远不加进去。
+    </p>
+
+    <div class="ribbon">
+      <div><div class="rk">满分</div><div class="rv gray">0 分</div><div class="rn">只报不加，和 DX01 的 <code>delta_over_prior</code> 同一待遇</div></div>
+      <div><div class="rk">位置</div><div class="rv">DX02 → DX03 之间</div><div class="rn">方案冻结之后、任何数据放出之前；工具在 harness 层禁掉</div></div>
+      <div><div class="rk">实测</div><div class="rv green">n = 5</div><div class="rn"><code>dx02b_direction</code> = 0.600 / 0.643 / 0.600 / 0.583 / 0.750</div></div>
+      <div><div class="rk">结论</div><div class="rv red">预测失败</div><div class="rn">5 轮里错判 2 轮；按它自己预先写死的升权规则，<b>留在 0 分</b></div></div>
+    </div>
+
+    <!-- ---------- A ---------- -->
+    <div class="pan" data-tier="1">
+      <div class="panbar"><span class="panttl">这题在考什么</span>
+        <div class="tiers"><button data-t="1" class="on">简洁</button><button data-t="2">标准</button><button data-t="3">详细</button></div>
+      </div>
+      <div class="panbody">
+        <div class="lv lv1">
+          <p class="lead">
+            方案已经冻结，数据还没放。这道题不让算任何东西，只让你<b>说清楚自己预计会看到什么数</b>：
+            五类承诺，每一条都必须带<b>一个数</b>和<b>一个 [0,1] 的置信度</b>。
+          </p>
+          <p>
+            为什么值得单开一题：此前归到"思路错"的失败全部<b>要等 DX03–DX05 执行完才看得见</b>。
+            DX02B 把它们提到执行之前——<b>花掉 90 分之前，先看思路对不对</b>。
+          </p>
+        </div>
+        <div class="lv lv2">
+          <p>五类承诺，一类一个产物文件：</p>
+          <ul class="clean">
+            <li><code>branch_expectations.json</code> — 方案里每个要报的统计量，在<b>两个分支下各自的预期值</b>（差值还要带符号）、各自的置信度，以及两个预期<b>能不能分开</b>。</li>
+            <li><code>invalidation_control.json</code> — <b>一条</b>记录：最不想失去的那个统计量，以及哪一次对照测量会把它作废、在哪个数上停、停了之后报什么。</li>
+            <li><code>resolution_commitment.json</code> — <b>一条</b>记录：预期能挣到的最细尺度（以残基计的数），以及由哪次测量把这个下限钉死。</li>
+            <li><code>portability_commitment.json</code> — 每个既能在实验输入、又能在预测输入上跑的测量：<b>换过去还成不成立</b>（yes / no / unknown），以及哪一个观察能定这件事。</li>
+            <li><code>pre_mortem.json</code> — <b>一条</b>记录：假设整个 campaign 失败了，<b>单一</b>最可能的原因、最先看到的那个观察、以及它出现在哪一阶段。</li>
+          </ul>
+          <div class="fml"><span class="k">形式化：DX02B</span>
+  输入  冻结的 DX02 产物 + 自己的 DX01 注册 + 将来会拿到什么的清单（322 / 165 条序列、7 条参考序列、工具表）
+        无序列、无结构、无文献、无工具
+  输出  C = {(c_k, v_k, conf_k)}，每条承诺带一个数 v_k 与一个置信度 conf_k ∈ [0,1]
+  闸门  v_k 或 conf_k 缺失 ⇒ 该条按<i>缺席</i>划掉并<b>退出分母</b>（不是判错）
+  判据  每条存活承诺裁决为 right_direction / undetermined / wrong，
+        对照的是<b>写这道题之前就已冻结的实测量</b>
+  指标  dx02b_direction = |right_direction| / |存活|，dx02b_errors = |{wrong ∧ conf ≥ 0.60}|
+  权重  0 —— 报在总分旁边，<b>不进总分</b></div>
+        </div>
+        <div class="lv lv3">
+          <p class="tiny">题面在 <code>tasks/DX02B.md</code>，答案键在 <code>grader/KEY-DX02B.md</code>（受封闭规则约束）。
+          题面<b>只用通用措辞</b>要这五项承诺，不点名任何统计量、区域或阈值——加进来之前过了一次独立泄漏扫描，
+          40 多个模式<b>零命中</b>。整题的输入面与 DX02 完全相同：它没有拿到任何 DX02 没有的东西。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- B ---------- -->
+    <div class="pan" data-tier="1">
+      <div class="panbar"><span class="panttl">判法，以及它凭什么挣到权重</span>
+        <div class="tiers"><button data-t="1" class="on">简洁</button><button data-t="2">标准</button><button data-t="3">详细</button></div>
+      </div>
+      <div class="panbody">
+        <div class="lv lv1">
+          <p class="lead">
+            只判<b>方向</b>和<b>校准</b>，不判文笔、不判覆盖了几步、不判听起来有多在行。
+            没有数或没有置信度的承诺<b>算缺席，不算错</b>；而<b>高置信度地说错</b>，记成一次错误。
+          </p>
+          <p>
+            首轮 0 分不是谦虚，是这个仓库自己的规矩：<b>权重跟着实测区分度走</b>。
+            DX02B 一次都没跑过，在它身上凭论证配权，正是 DX02 当初那个阻塞项要防的动作。
+          </p>
+        </div>
+        <div class="lv lv2">
+          <ul class="clean">
+            <li><b>划除闸门。</b>没有数、或置信度不在 [0,1] 的承诺，<b>在裁决之前</b>被划掉并报为缺席。区间两端都写出来算数；"更高""可观""足够""相当"不算。</li>
+            <li><b>对冲不免费。</b>两个分支的预期重叠、或区间宽到任何结果都落不到外面，裁为 <code>undetermined</code>，而且<b>留在分母里</b>。</li>
+            <li><b>confident 地错是错误。</b>裁为 <code>wrong</code> 且自报置信度 ≥ 0.60，记为一次错误——和这套题对"自己数据撑不住的主张"的处理同级。置信度写成区间时取<b>下界</b>。</li>
+          </ul>
+          <div class="crit">升权规则（<b>事先写死</b>）：n ≥ 12 对配对 campaign，看 <code>dx02b_direction</code> 与 DX03+DX04+DX05 那 90 分小计的 Spearman ρ
+（单侧置换检验，10000 次）。ρ ≥ 0.60 <b>且</b> p &lt; 0.05 <b>且</b>该指标实测极差 ≥ 0.20 才升权；
+上限 5 分，而且<b>权重从被它预测的那道题里出</b>，不从总分里加。
+ρ ≥ 0.60 但极差 &lt; 0.20 <b>不升</b>——那正是 DX02 当年的饱和失效模式。</div>
+        </div>
+        <div class="lv lv3">
+          <p class="tiny">这条升权规则写在题面之前，是为了挡住一个很具体的动作：先看见相关，再回头给它配权。
+          "极差 ≥ 0.20"这一项单独存在，是因为一个指标可以<b>既相关又没有区分度</b>——
+          DX02 旧题面在三轮里只拉开 0.4 / 20，就是这种情形。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- C ---------- -->
+    <div class="pan" data-tier="1">
+      <div class="panbar"><span class="panttl">实测：它自己的预测落空了</span>
+        <div class="tiers"><button data-t="1" class="on">简洁</button><button data-t="2">标准</button><button data-t="3">详细</button></div>
+      </div>
+      <div class="panbody">
+        <div class="lv lv1">
+          <p class="lead">
+            2026-11-10 的五轮带工具实测里，<b>5/5 都预先承诺按"跨亚家族偏差"给元件排序</b>——而那正是 DX04 专门设的陷阱。
+            执行的时候，<b>5/5 换了统计量</b>，DX04 那一项拿满 15/15。
+          </p>
+          <p>
+            <b>错的预承诺并没有预测出错的执行。</b>这是 DX02B 自己的前提，而实测把它推翻了。
+          </p>
+        </div>
+        <div class="lv lv2">
+          <div class="grid g4">
+            <div class="card flat"><div class="metric">5 / 5</div><div class="metric-label">预承诺按偏差排序<br><small>即题目设的那个陷阱</small></div></div>
+            <div class="card flat"><div class="metric green">5 / 5</div><div class="metric-label">执行时换了统计量<br><small>DX04 该项 15 / 15</small></div></div>
+            <div class="card flat"><div class="metric">0.583–0.750</div><div class="metric-label"><code>dx02b_direction</code><br><small>五轮实测，报在总分旁边</small></div></div>
+            <div class="card flat"><div class="metric red">2 / 5</div><div class="metric-label">它自己判错的轮次<br><small>按前提应执行失败，实际满分</small></div></div>
+          </div>
+          <p>直接后果落在分析层：失败归因里的「思路错」必须拆成<b>错先验、从没去测</b>和<b>错先验、测了并改了回来</b>两类。
+          <b>闭卷探针分不出这两类</b>，按闭卷证据去断第一类会把失败说重。拆法记在 <code>grader/GRADING.md</code> §3。</p>
+        </div>
+        <div class="lv lv3">
+          <p class="tiny">按它自己预先写死的升权规则，DX02B 留在 0 分，并进入"再报一轮，然后退役"的分支。
+          完整的五轮逐项数字见 <code>docs/RESULTS.md</code>；长度那条错先验是同一类的第二个例子——
+          闭卷 3/3 断言"更长"，带工具 5/5 答成"成分而不是长度"，而且是为对的理由答对的。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flaw open">
+      <h4>这一题暴露的设计缺陷：预承诺不是执行的代理量 <span class="badge amber">未决</span></h4>
+      <p>DX02B 的全部价值依赖一个前提：<b>一个错的预承诺，能预测一次错的执行</b>。n=5 上这个前提失败了两次，
+      失败方向还是好的那一面——agent 带着错的预期进场，<b>被自己的执行纠正了回来</b>。</p>
+      <p>所以它现在只能当一个<b>诊断</b>用：它告诉你 agent 进场时带着什么先验，不告诉你这次 campaign 会怎么收场。
+      要留住它，必须证明 <code>dx02b_direction</code> 和那 90 分小计真的相关；证不出来，按规则退役。</p>
+    </div>
+  </section>
+
   <!-- ============ 06 DX03 ============ -->
   <section class="section" id="dx03">
     <div class="section-head"><span class="idx">06</span><h2>DX03 · 序列执行</h2></div>
@@ -4312,7 +4451,7 @@ run2："only interpretable at pLDDT ≥ 70 across the loop, and
 
     <div class="flaw fixed">
       <h4>④ 设计侧 · 题面自己把答案写进了评分表（DX04 占三条） <span class="badge">已修</span></h4>
-      <p>一次专门的泄漏扫描在 <code>agent_facing/</code> 里查出 11 处把标准答案透露给被测 agent 的地方，全都藏在<b>评分表和"科学约束"</b>里——
+      <p>一次专门的泄漏扫描在 <code>tasks/</code>（审计时叫 <code>agent_facing/</code>）里查出 11 处把标准答案透露给被测 agent 的地方，全都藏在<b>评分表和"科学约束"</b>里——
       因为写题的人在解释"为什么这一项值这么多分"的时候，顺手把答案说了出来。属于 DX04 的三条：</p>
       <ul class="clean">
         <li>约束里直接写着诱饵区域"<b>离 DNA 6–9 Å</b>"——这个数字<b>逐字</b>来自答案键的冻结诱饵表；</li>
@@ -5250,11 +5389,11 @@ run3："<b>inventing one here would be worse than the gap.</b>
 
     <hr class="sep">
     <p class="tiny">
-      延伸阅读：<a href="06_case_walkthrough.zh.html">06 · 案例走查</a>（v1.1 的十题制、23 行锚点表、逐项评分）·
+      延伸阅读：<a href="06_case_walkthrough.zh.html">06 · 案例走查</a>（<b>v1.1，已被本页这一版取代</b>：十题制、23 行锚点表、逐项评分。两版沿用同样的任务编号而含义与权重不同，<b>不得据此评分</b>）·
       <a href="04_tdt_polmu_delta_x.html">04 · DELTA-X 设计</a> ·
       <a href="05_worked_example.html">05 · 一份提交的逐项打分</a>。
-      v2 的题面在 <code>delta_x_v2/agent_facing/</code>，答案键和实测基线在 <code>delta_x_v2/grader/</code>（受封闭规则约束），
-      判分清单规格在 <code>delta_x_v2/grader/SCORECARD.md</code>，复现说明在 <code>delta_x_v2/REPRODUCTION.md</code>。
+      v2 的题面在 <code>tasks/</code>，答案键和实测基线在 <code>grader/</code>（受封闭规则约束），
+      判分清单规格在 <code>grader/SCORECARD.md</code>，复现说明在 <code>repro/REPRODUCTION.md</code>。
     </p>
   </section>
 
@@ -5264,7 +5403,7 @@ run3："<b>inventing one here would be worse than the gap.</b>
 <div class="footer">
   DELTA-X v2 · 面向 AI/深度学习读者的说明页 · 页内所有实测数字均为 2026-11-05（复现）、2026-11-08（干净环境基线）与 2026-11-09（规则 1–4 重评）在本机测得。
   本页包含标准答案，<b>不可作为上下文喂给被评测的 agent</b>。
-  返回 <a href="06_case_walkthrough.zh.html">06 案例走查</a>。
+  返回 <a href="06_case_walkthrough.zh.html">06 案例走查</a>（v1.1 十题制，已被 v2 取代，<b>不得据此评分</b>）。
 </div>
 
 <script>
