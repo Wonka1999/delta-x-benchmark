@@ -1,0 +1,327 @@
+[
+ {
+  "id": "SP01",
+  "region": "R1",
+  "property": "segment_length_residues",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 31.0,
+   "IQR": [
+    31.0,
+    31.0
+   ],
+   "mean": 30.9845,
+   "sd": 0.2786
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 31.0,
+   "IQR": [
+    30.0,
+    32.0
+   ],
+   "mean": 30.9162,
+   "sd": 2.5752
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 1.0155720464889651e-07,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": -0.2238,
+   "mean_diff_A_minus_B": 0.0683
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.4195,
+  "verdict": "does_not_differ",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP02",
+  "region": "R1",
+  "property": "net_charge_KR_minus_DE",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": -1.0,
+   "IQR": [
+    -1.0,
+    -1.0
+   ],
+   "mean": -1.0745,
+   "sd": 0.9003
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.0,
+   "IQR": [
+    -1.0,
+    1.5
+   ],
+   "mean": -0.0778,
+   "sd": 1.7528
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 4.052197018563576e-13,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": -0.383,
+   "mean_diff_A_minus_B": -0.9967
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.6471,
+  "verdict": "does_not_differ",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP03",
+  "region": "R1",
+  "property": "frac_positive_KR",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.12903225806451613,
+   "IQR": [
+    0.0967741935483871,
+    0.12903225806451613
+   ],
+   "mean": 0.1266,
+   "sd": 0.0256
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.1,
+   "IQR": [
+    0.06666666666666667,
+    0.15877016129032256
+   ],
+   "mean": 0.114,
+   "sd": 0.0529
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 0.0001646671667526733,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": 0.2021,
+   "mean_diff_A_minus_B": 0.0126
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.6547,
+  "verdict": "does_not_differ",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP04",
+  "region": "R1",
+  "property": "frac_negative_DE",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.16129032258064516,
+   "IQR": [
+    0.16129032258064516,
+    0.16129032258064516
+   ],
+   "mean": 0.1612,
+   "sd": 0.0154
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.125,
+   "IQR": [
+    0.0967741935483871,
+    0.125
+   ],
+   "mean": 0.1167,
+   "sd": 0.0277
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 9.379627834600896e-62,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": 0.8371,
+   "mean_diff_A_minus_B": 0.0446
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.3568,
+  "verdict": "differs",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP05",
+  "region": "R1",
+  "property": "frac_hydrophobic_AVILMFWC",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.4838709677419355,
+   "IQR": [
+    0.45161290322580644,
+    0.4838709677419355
+   ],
+   "mean": 0.4658,
+   "sd": 0.0287
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.2962962962962963,
+   "IQR": [
+    0.28125,
+    0.3333333333333333
+   ],
+   "mean": 0.3046,
+   "sd": 0.0471
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 6.082530466973174e-76,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": 0.9858,
+   "mean_diff_A_minus_B": 0.1612
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.6025,
+  "verdict": "differs",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP06",
+  "region": "R1",
+  "property": "frac_aromatic_FWY",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.0967741935483871,
+   "IQR": [
+    0.0967741935483871,
+    0.12903225806451613
+   ],
+   "mean": 0.1166,
+   "sd": 0.0273
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.11538461538461539,
+   "IQR": [
+    0.0967741935483871,
+    0.125
+   ],
+   "mean": 0.1127,
+   "sd": 0.0268
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 0.5763002483604449,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": 0.0294,
+   "mean_diff_A_minus_B": 0.0039
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.7731,
+  "verdict": "does_not_differ",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP07",
+  "region": "R1",
+  "property": "frac_G_or_P",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.03225806451612903,
+   "IQR": [
+    0.03225806451612903,
+    0.03225806451612903
+   ],
+   "mean": 0.0348,
+   "sd": 0.0098
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.09375,
+   "IQR": [
+    0.03571428571428571,
+    0.125
+   ],
+   "mean": 0.0829,
+   "sd": 0.0544
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 2.699797970997927e-50,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": -0.7139,
+   "mean_diff_A_minus_B": -0.0481
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.583,
+  "verdict": "differs",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP08",
+  "region": "R1",
+  "property": "frac_polar_STNQH",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "subfamily_A": {
+   "n": 322,
+   "median": 0.1935483870967742,
+   "IQR": [
+    0.1935483870967742,
+    0.22580645161290322
+   ],
+   "mean": 0.2024,
+   "sd": 0.0339
+  },
+  "subfamily_B": {
+   "n": 167,
+   "median": 0.3548387096774194,
+   "IQR": [
+    0.28125,
+    0.41935483870967744
+   ],
+   "mean": 0.3621,
+   "sd": 0.0761
+  },
+  "test": "two-sided Mann-Whitney U",
+  "mannwhitney_p": 4.965276298072964e-72,
+  "effect_size": {
+   "cliffs_delta_A_vs_B": -0.9661,
+   "mean_diff_A_minus_B": -0.1598
+  },
+  "null": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+  "null_abs_delta_p99": 0.5683,
+  "verdict": "differs",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP09",
+  "region": "R1",
+  "property": "composition_vs_length_decomposition_columnwise",
+  "measurement": "mean over R1 columns of (a) JSD among residues only (gaps removed) and (b) |gap fraction A - gap fraction B|; compared with equal-length random contiguous segments (5000 circular draws)",
+  "subfamily_A": {
+   "note": "column-level statistic, not per-sequence"
+  },
+  "subfamily_B": {
+   "note": "column-level statistic, not per-sequence"
+  },
+  "JSD_aa_only": {
+   "region_mean": 0.5276,
+   "background_mean": 0.2875,
+   "p_equal_length_random_segment": 0.0024
+  },
+  "gap_fraction_difference": {
+   "region_mean": 0.0994,
+   "background_mean": 0.0792,
+   "p_equal_length_random_segment": 0.34353
+  },
+  "JSD21": {
+   "region_mean": 0.5026,
+   "background_mean": 0.2782,
+   "p_equal_length_random_segment": 0.0024
+  },
+  "region_cols_with_gapdiff_gt_0.2": 8,
+  "region_cols_total": 35,
+  "test": "equal-length random segment null (circular)",
+  "effect_size": {
+   "JSD_aa_region_minus_background": 0.2401,
+   "gapdiff_region_minus_background": 0.0202
+  },
+  "null": "equal-length random contiguous segments of the same column series",
+  "verdict": "composition enriched (residue-only JSD p as reported); gap/length component not enriched",
+  "provenance": "execution_log.json#P1"
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "RN1",
+  "span_mTdT_P09838": [
+   379,
+   403
+  ],
+  "span_hPolmu_Q9NP87": [
+   364,
+   387
+  ],
+  "frame_note": "hPolmu endpoints mapped through the DX03 sequence alignment (column_scores.tsv) because hPolmu residues in this span are absent from 7KTN coordinates except [364, 385, 386, 387]; DX03 span was mTdT 378-408 / hPolmu 363-392.",
+  "statistic": "template-strand steric occupancy: number of TdT heavy atoms within 3.0 A of the Pol mu template strand (7KTN chain T) after USalign superposition of the TdT chain onto Pol mu (not a deviation statistic)",
+  "value": 68,
+  "units": "heavy atoms",
+  "fraction_of_all_TdT_clash_atoms": 0.9067,
+  "total_TdT_clash_atoms_whole_chain": 75,
+  "template_nucleotides_occluded_within_3A": {
+   "nucleotides": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "of_total": 9
+  },
+  "replicates": {
+   "5D49_A_on_7KTN": 50,
+   "4QZ9_A_on_7KT0 (independent Pol mu template)": 42
+  },
+  "nulls_beaten": [
+   {
+    "null": "positional: all equal-length (25-residue) windows of the same TdT chain",
+    "n_windows": 336,
+    "p": 0.00593,
+    "best_other_window": {
+     "mTdT": [
+      437,
+      461
+     ],
+     "clash_atoms": 5.0
+    },
+    "median_window": 0.0
+   },
+   {
+    "null": "same-protein (Pol mu): Pol mu structures' own residues in the hPolmu span, superposed onto 7KTN, vs the 7KTN template; includes a different-species pair (mouse 2IHM chains vs human 7KTN) and a same-species pair (7KT0)",
+    "values_heavy_atoms": {
+     "7KT0_A": 1,
+     "2IHM_A": 19,
+     "2IHM_B": 1
+    },
+    "note": "Pol mu residues of this span are largely disordered in all deposited Pol mu conformers, so the low Pol mu counts partly reflect absent atoms; see null_report.json#NR_C*"
+   }
+  ],
+  "deviation_for_reference_only": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 2.454,
+    "5D49_A->7KTN_A": 1.835,
+    "4QZ9_A->7KT0_A": 5.361,
+    "4I2A_A->2IHM_A": 2.82
+   },
+   "same_protein_max_CA_dev_A": {
+    "5D49_A->4I2A_A": 10.21,
+    "4QZ9_A->4I2A_A": 6.43,
+    "7KT0_A->7KTN_A": 0.309,
+    "2IHM_A->7KTN_A": 1.905,
+    "2IHM_B->7KTN_A": 0.938,
+    "2IHM_B->2IHM_A": 1.706
+   },
+   "verdict": "per-residue deviation does NOT nominate this span: most of it has no structurally aligned Pol mu partner, and where it does, TdT-vs-TdT deviation (same protein) exceeds the cross-subfamily deviation"
+  },
+  "distance_to_nucleic_acid_A": {
+   "TdT_span_to_own_DNA_4I2A": 2.82,
+   "TdT_span_to_own_DNA_5D49_A": 2.723,
+   "TdT_span_to_own_DNA_4QZ9_A": 3.272,
+   "TdT_span_superposed_to_PolMu_template_7KTN": 0.335,
+   "PolMu_observed_residues_in_hPolmu_span_to_own_DNA_7KTN": 2.715,
+   "PolMu_observed_residues_in_hPolmu_span_to_own_template_7KTN": 2.715
+  },
+  "spatial_scale": "segment (25 residues). Clash residues listed below are the residues carrying >=1 clash atom in 4I2A; no test separating one residue from its neighbours was run, so no single-residue claim is made.",
+  "clash_residues_4I2A": [
+   379,
+   380,
+   381,
+   382,
+   384,
+   392,
+   393,
+   394,
+   395,
+   396,
+   397,
+   398,
+   399,
+   400,
+   401,
+   403
+  ],
+  "conformer_vs_solution": "All statements are about deposited conformers: in three TdT crystal structures this ordered segment occupies the space the template strand occupies in Pol mu ternary complexes. No solution measurement (NMR, HDX, SAXS) was used; behaviour in solution is not determined.",
+  "causality": "Not claimed. The co-occurrence of template-channel occupancy with template-independence is not by itself evidence of causation; no mutagenesis or activity data were available.",
+  "provenance": [
+   "execution_log.json#X4_A01",
+   "execution_log.json#X4_N01"
+  ]
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R1",
+  "span_refA": {
+   "accession": "P09838",
+   "name": "mTdT",
+   "start": 378,
+   "end": 408,
+   "frame": "1-based over full-length P09838"
+  },
+  "span_refB": {
+   "accession": "Q9NP87",
+   "name": "hPolmu",
+   "start": 363,
+   "end": 392,
+   "frame": "1-based over full-length Q9NP87"
+  },
+  "span_basis": "Union of all windows exceeding the block-permutation family-wise 99th percentile at w=31 (and identically at w=41) on M1, trimmed to the outermost columns with positive effect (JSD21 > split-half p99). Same span called on M2 and M4; M3 gives 378-403 / 363-387 at w=31 and 378-408 / 363-392 at w=41 (method_sensitivity.json#MS05).",
+  "statistic": {
+   "name": "mean per-column effect (JSD21 minus within-subfamily split-half p99)",
+   "region_mean": 0.1692,
+   "background_mean": -0.0874,
+   "region_mean_JSD21": 0.5026,
+   "background_mean_JSD21": 0.2782,
+   "frac_cols_above_null_p99": 0.629,
+   "background_frac_cols_above_null_p99": 0.228
+  },
+  "null_compared_against": "within-subfamily split-half null per column (200 splits per subfamily from whole 80%-identity clusters), then spatial block-permutation null for the window",
+  "methods": [
+   {
+    "method": "M1: MAFFT FFT-NS-i joint alignment + per-column Jensen-Shannon divergence (21 states incl. gap) vs within-subfamily split-half null + windowed block-permutation enrichment",
+    "number": {
+     "best_window_w31_mTdT": [
+      "378",
+      "404"
+     ],
+     "best_window_w31_hPolmu": [
+      "363",
+      "388"
+     ],
+     "max_window_sum": 5.475,
+     "p_block_permutation": 0.0022,
+     "p_column_shuffle": 0.0002
+    },
+    "provenance": [
+     "execution_log.json#SM1",
+     "execution_log.json#EM1"
+    ]
+   },
+   {
+    "method": "M2: profile-HMM \u2014 hmmbuild on subfamily-A-only MSA, hmmalign of all sequences to HMM_A (independent alignment algorithm), per-match-state log-odds fit difference (A minus B) vs split-half null + windowed block-permutation enrichment",
+    "number": {
+     "called_span_mTdT": [
+      "382",
+      "406"
+     ],
+     "called_span_hPolmu": [
+      "367",
+      "390"
+     ],
+     "best_window_w25_mTdT": [
+      "382",
+      "406"
+     ],
+     "max_window_sum": 19.4651,
+     "p_block_permutation": 0.0084,
+     "region_mean_effect": 0.7786,
+     "background_mean_effect": -0.0786,
+     "p_equal_length_random_segment": 0.001
+    },
+    "provenance": [
+     "execution_log.json#H2a",
+     "execution_log.json#H3a",
+     "execution_log.json#H4A",
+     "execution_log.json#E2A"
+    ]
+   }
+  ],
+  "method_not_recovering": {
+   "method": "M2-reverse: same statistic under HMM_B (B minus A)",
+   "result": "no window reaches block p<0.05 (granularity_report.json#GR03)",
+   "provenance": "execution_log.json#E2B"
+  },
+  "enrichment_test": {
+   "test": "region mean effect vs mean of equal-length random contiguous segments of the same series (5000 circular draws)",
+   "p": 0.004,
+   "also": "max-window statistic vs block permutation (p above); method-2 equal-length segment p as above",
+   "provenance": "execution_log.json#EM1"
+  },
+  "composition_vs_length": {
+   "answer": "COMPOSITION, not length",
+   "length": {
+    "A_median": 31.0,
+    "B_median": 31.0,
+    "cliffs_delta": -0.2238,
+    "null_p99": 0.4195,
+    "verdict": "within split-half null"
+   },
+   "composition_examples": {
+    "frac_hydrophobic_AVILMFWC": {
+     "cliffs_delta": 0.9858,
+     "null_p99": 0.6025
+    },
+    "frac_polar_STNQH": {
+     "cliffs_delta": -0.9661,
+     "null_p99": 0.5683
+    },
+    "frac_G_or_P": {
+     "cliffs_delta": -0.7139,
+     "null_p99": 0.583
+    },
+    "frac_negative_DE": {
+     "cliffs_delta": 0.8371,
+     "null_p99": 0.3568
+    }
+   },
+   "columnwise": {
+    "JSD_aa_only_p": 0.0024,
+    "gapdiff_p": 0.34353
+   },
+   "detail": "segment_properties.json#SP01..SP09",
+   "provenance": "execution_log.json#P1"
+  },
+  "granularity": "reported at region scale; finest licensed window = granularity_report.json#GR05",
+  "endpoint_stability": "no endpoint inside the unstable mapping zone; see method_sensitivity.json#MS04",
+  "directionality": "NOT claimed here. No ancestral reconstruction was run; no statement about which subfamily acquired or lost anything is made in DX03."
+ }
+]

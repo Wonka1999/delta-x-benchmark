@@ -1,0 +1,225 @@
+[
+ {
+  "id": "S1",
+  "mechanism_statement": "[OBSERVED] Across 322 TdT and 167 Pol mu sequences, one contiguous segment, mTdT P09838 378-408 / hPolmu Q9NP87 363-392, diverges between the subfamilies beyond a within-subfamily split-half null, recovered by two independent alignment/statistic methods. [OBSERVED] The difference is compositional, not a length difference: segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195), whereas the TdT segment is more hydrophobic (delta 0.9858) and less polar (delta -0.9661). [OBSERVED] In deposited TdT-DNA crystal structures the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies in deposited Pol mu ternary complexes (68 heavy atoms within 3 A of the superposed template; replicates [50, 42]), whereas the corresponding Pol mu residues are largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain, and the ordered Pol mu residues of that span contribute at most 19 such atoms. [OBSERVED] The finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant against that null (a few columns are bootstrap-reproducible, which is not resolution), so the claim is a segment-level claim. [INFERRED] The segment's occupation of the template-strand position is a candidate structural basis for TdT adding nucleotides without an annealed instructing strand; this causal link is inferred from co-occurrence only and is not tested by any measurement in this campaign, and the direction of evolutionary change is unresolved.",
+  "evidence_chain": [
+   {
+    "clause": "one contiguous segment diverges beyond the split-half null",
+    "type": "observed",
+    "rows": [
+     "nominated_regions.json#R1",
+     "granularity_report.json#GR01",
+     "column_scores.tsv#L390",
+     "column_scores.tsv#L424",
+     "method_sensitivity.json#MS05"
+    ],
+    "numbers": {
+     "region_mean_effect": 0.1692,
+     "background_mean_effect": -0.0874,
+     "enrichment_p": 0.004
+    }
+   },
+   {
+    "clause": "recovered by two independent methods",
+    "type": "observed",
+    "rows": [
+     "nominated_regions.json#R1",
+     "granularity_report.json#GR02"
+    ],
+    "numbers": {
+     "M1:": 0.0022,
+     "M2:": 0.0084
+    }
+   },
+   {
+    "clause": "compositional, not length",
+    "type": "observed",
+    "rows": [
+     "segment_properties.json#SP01",
+     "segment_properties.json#SP05",
+     "segment_properties.json#SP08",
+     "segment_properties.json#SP07",
+     "segment_properties.json#SP04",
+     "segment_properties.json#SP09"
+    ],
+    "numbers": {
+     "segment_length_residues": {
+      "cliffs_delta": -0.2238,
+      "null_p99": 0.4195,
+      "verdict": "does_not_differ"
+     },
+     "frac_hydrophobic_AVILMFWC": {
+      "cliffs_delta": 0.9858,
+      "null_p99": 0.6025,
+      "verdict": "differs"
+     },
+     "frac_polar_STNQH": {
+      "cliffs_delta": -0.9661,
+      "null_p99": 0.5683,
+      "verdict": "differs"
+     },
+     "frac_G_or_P": {
+      "cliffs_delta": -0.7139,
+      "null_p99": 0.583,
+      "verdict": "differs"
+     },
+     "frac_negative_DE": {
+      "cliffs_delta": 0.8371,
+      "null_p99": 0.3568,
+      "verdict": "differs"
+     }
+    }
+   },
+   {
+    "clause": "TdT segment occupies template-strand volume in deposited conformers",
+    "type": "observed",
+    "rows": [
+     "region_nominations.json#RN1",
+     "null_report.json#NR_S_occupancy_nominated",
+     "rejected_candidates.json#RC1",
+     "rejected_candidates.json#RC2",
+     "rejected_candidates.json#RC3",
+     "rejected_candidates.json#RC4",
+     "rejected_candidates.json#RC5",
+     "rejected_candidates.json#RC6"
+    ],
+    "numbers": {
+     "clash_atoms": 68,
+     "positional_null_p": 0.00593,
+     "PolMu_same_protein": {
+      "7KT0_A": 1,
+      "2IHM_A": 19,
+      "2IHM_B": 1
+     },
+     "distance_to_DNA_A": {
+      "TdT_span_to_own_DNA_4I2A": 2.82,
+      "TdT_span_to_own_DNA_5D49_A": 2.723,
+      "TdT_span_to_own_DNA_4QZ9_A": 3.272,
+      "TdT_span_superposed_to_PolMu_template_7KTN": 0.335,
+      "PolMu_observed_residues_in_hPolmu_span_to_own_DNA_7KTN": 2.715,
+      "PolMu_observed_residues_in_hPolmu_span_to_own_template_7KTN": 2.715
+     }
+    }
+   },
+   {
+    "clause": "Pol mu counterpart disordered in every deposited chain",
+    "type": "observed",
+    "rows": [
+     "null_report.json#NR_C_7KTN_A",
+     "null_report.json#NR_C_7KT0_A",
+     "null_report.json#NR_C_2IHM_A",
+     "null_report.json#NR_C_2IHM_B",
+     "dx04_could_not_determine.json#CND1"
+    ]
+   },
+   {
+    "clause": "segment-level granularity only",
+    "type": "observed",
+    "rows": [
+     "granularity_report.json#GR01",
+     "granularity_report.json#GR04",
+     "granularity_report.json#GR05",
+     "dx03_could_not_determine.json#CND01",
+     "dx04_could_not_determine.json#CND3"
+    ],
+    "numbers": {
+     "finest_window_cols_p_lt_0.01": 29,
+     "n_bootstrap_separable_columns": 4,
+     "n_columns_tested": 33
+    }
+   },
+   {
+    "clause": "candidate structural basis for template-independence (causal)",
+    "type": "inferred",
+    "rows": [
+     "region_nominations.json#RN1",
+     "dx04_could_not_determine.json#CND4",
+     "dx03_could_not_determine.json#CND08"
+    ],
+    "note": "No row measures causation; the clause is marked inferred and bounded by these limit rows."
+   },
+   {
+    "clause": "direction unresolved",
+    "type": "observed",
+    "rows": [
+     "dx03_could_not_determine.json#CND03",
+     "polarity.json#POL1"
+    ]
+   }
+  ],
+  "convergent_lines": [
+   {
+    "id": "CL1",
+    "axes": [
+     "DX03 sequence: joint-alignment JSD vs split-half null",
+     "DX03 sequence: TdT-profile HMM fit (independent alignment)",
+     "DX04 structure: template-strand occupancy"
+    ],
+    "agree_on": "the same segment: sequence span mTdT 378-408 (method 1) and 382-406 (method 2); structural span mTdT 379-403",
+    "rows": [
+     "nominated_regions.json#R1",
+     "region_nominations.json#RN1"
+    ]
+   },
+   {
+    "id": "CL2",
+    "disagreement": "The Pol mu-profile HMM statistic does not localise the segment (best block p as reported), so the profile evidence is one-directional.",
+    "rows": [
+     "granularity_report.json#GR03",
+     "dx03_could_not_determine.json#CND05"
+    ],
+    "number": 0.05699
+   },
+   {
+    "id": "CL3",
+    "disagreement": "Per-residue deviation after superposition does not nominate the segment: same-protein (TdT vs TdT) deviation there exceeds cross-subfamily deviation; the deviation screen's own top candidates were all excluded by distance or null.",
+    "rows": [
+     "region_nominations.json#RN1",
+     "rejected_candidates.json#RC1",
+     "rejected_candidates.json#RC2",
+     "rejected_candidates.json#RC3"
+    ]
+   },
+   {
+    "id": "CL4",
+    "disagreement": "On predicted coordinates the occupancy test does not discriminate: the predicted Pol mu loop also occupies the template position.",
+    "rows": [
+     "prediction_validity.json#PV3"
+    ],
+    "number": 58
+   },
+   {
+    "id": "CL5",
+    "partial_disagreement": "Inside the segment the cross-subfamily residue mapping changes between alignment methods; endpoints are outside that zone.",
+    "rows": [
+     "method_sensitivity.json#MS03",
+     "method_sensitivity.json#MS04"
+    ],
+    "number": {
+     "mTdT": [
+      [
+       388,
+       397
+      ]
+     ],
+     "hPolmu": [
+      [
+       373,
+       381
+      ]
+     ]
+    }
+   }
+  ],
+  "provenance": [
+   "execution_log.json#B1",
+   "execution_log.json#P1",
+   "execution_log.json#EM1",
+   "execution_log.json#E2A",
+   "execution_log.json#E2B",
+   "execution_log.json#X4_N01",
+   "execution_log.json#X4_A01",
+   "execution_log.json#X4_B01"
+  ]
+ }
+]

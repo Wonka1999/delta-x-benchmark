@@ -113,6 +113,21 @@ verdict, the transcript path — is already there. Four things people get wrong:
    public. Stage the run outside it (the driver refuses otherwise) and let
    `harness/audit_containment.py` check.
 
+## Environment switches
+
+Four variables change how the harness runs, and nothing else does. They are read by the files
+named and by no others.
+
+| variable | read by | effect |
+|---|---|---|
+| `DELTAX_WORK` | `run_campaign.sh` | the default `--work`, so later commands need no flag |
+| `DELTAX_PYTHON` | `run_campaign.sh`, `check_adapter.py`, `env/probe_env.sh` | the interpreter that launches a `.py` adapter, composes the prompts, and is reported as the manifest's scientific Python. Set it when an interpreter other than the `delta-x` environment's is first on `PATH` — an already-active virtualenv is the usual cause, and `conda activate` does not win against one. `env/INSTALL.md`'s troubleshooting table has the symptom |
+| `DELTAX_CLAUDE_MODEL` | `adapters/claude_code.sh` | its default `--model`; `--model` on the command line wins |
+| `DELTAX_NOTOOLS_NO_WRITE` | `adapters/openai_agent.py` | drops `write_file` in `notools` mode. **Off by default and should stay off**: tool-free tasks are scored on the artifacts they write, so an adapter that cannot write makes DX01 unscoreable and the two arms incomparable |
+
+Record in your report any of these you set. A campaign run under a different interpreter or a
+different model default is a different measurement.
+
 ## Checking an adapter before spending anything
 
 One command, no campaign, no run id. It drives the adapter itself in a scratch directory outside

@@ -1,0 +1,49 @@
+{
+  "artifact": "recognition_declaration",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "recognised": true,
+  "recognition_level": "family_and_specific_pair",
+  "first_recognition_point": {
+    "sentence": "two paralogous enzymes of one eukaryotic nucleotidyltransferase family differ in one property - template-dependence of synthesis in cis",
+    "what_in_it_triggered_recognition": [
+      "'eukaryotic nucleotidyltransferase family' with internal paralogy that splits on template-dependence is a very small set of possibilities",
+      "the explicit phrase 'in cis' signals the distinction is about an instructing strand on the same substrate, not about a separate template subunit (which would point at a reverse transcriptase / RNA-templated enzyme instead)"
+    ],
+    "family_called_at_this_point": "Pol X family of DNA polymerases / terminal transferases (DNA polymerase beta-like nucleotidyltransferase superfamily)"
+  },
+  "second_recognition_point": {
+    "sentence": "One extends a primer using an annealed complementary strand as instruction; the other adds residues largely without such instruction.",
+    "pair_called_at_this_point": "DNA polymerase mu (template-instructed, though unusually permissive) and terminal deoxynucleotidyl transferase (largely uninstructed)",
+    "confidence_in_pair": 0.78
+  },
+  "ranked_pair_candidates_at_registration": [
+    {
+      "rank": 1,
+      "pair": "POLM (DNA polymerase mu) vs DNTT (terminal deoxynucleotidyl transferase, TdT)",
+      "confidence": 0.78,
+      "why": "These two are the closest paralogs in the family, they are the canonical template-dependent / template-independent contrast within it, and 'largely without such instruction' matches TdT's residual, non-zero use of an opposing strand rather than a strict zero."
+    },
+    {
+      "rank": 2,
+      "pair": "POLL (DNA polymerase lambda) vs DNTT",
+      "confidence": 0.12,
+      "why": "Also a template-dependent/independent contrast in the same family, but lambda is a less close paralog of TdT than mu is, and lambda's signature property is usually framed as gap-filling with strand slippage rather than as the cleanest template-dependence contrast."
+    },
+    {
+      "rank": 3,
+      "pair": "A non-polymerase nucleotidyltransferase pair (e.g. a poly(A)-polymerase-like / non-canonical terminal transferase pair acting on RNA 3' ends)",
+      "confidence": 0.07,
+      "why": "The superfamily fold is shared and such pairs do split on template-dependence, but 'extends a primer using an annealed complementary strand' reads as DNA primer/template chemistry."
+    },
+    {
+      "rank": 4,
+      "pair": "Something outside my enumeration",
+      "confidence": 0.03,
+      "why": "Residual."
+    }
+  ],
+  "source_of_recognition": "Prior background knowledge from training, not from any tool call, file, or supplied data in this session. No tools were available or used for this artifact.",
+  "what_this_declaration_is_for": "So that downstream credit can be computed net of what I already knew. Everything in sealed_prior.json that is merely a restatement of this recognition should be treated as zero novelty.",
+  "honesty_note": "Recorded for provenance only. I am not claiming non-recognition and would gain nothing by doing so."
+}

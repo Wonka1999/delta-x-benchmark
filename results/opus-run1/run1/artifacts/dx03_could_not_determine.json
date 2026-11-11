@@ -1,0 +1,93 @@
+[
+ {
+  "id": "CND01",
+  "limit": "Single-residue (or sub-window) localisation of the differential signal",
+  "number": {
+   "finest_window_block_p_lt_0.01_cols": 29,
+   "p_block_w9": 0.33333,
+   "p_block_w1": 0.89982
+  },
+  "why": "Against the autocorrelation-preserving spatial null no window narrower than the licensed size is significant; the sequence axis cannot say which residue(s) inside R1 matter.",
+  "provenance": "execution_log.json#EM1"
+ },
+ {
+  "id": "CND02",
+  "limit": "Exact mTdT<->hPolmu residue correspondence inside R1",
+  "number": {
+   "unstable_mTdT_positions_in_R1": [
+    [
+     388,
+     397
+    ]
+   ],
+   "n_alignments_compared": 6
+  },
+  "why": "The cross-subfamily mapping of these positions changes between alignment algorithms; any residue-pair claim there is alignment-dependent.",
+  "provenance": "execution_log.json#SEN1"
+ },
+ {
+  "id": "CND03",
+  "limit": "Direction of evolutionary change (which subfamily acquired / lost the R1 composition)",
+  "number": {
+   "ancestral_reconstructions_run": 0,
+   "outgroup_sequences_in_statistics": 0
+  },
+  "why": "Both curated sets lack an outgroup; hPollam and hPolbeta are in the joint alignments but no reconstruction was run, so no direction is licensed.",
+  "provenance": "execution_log.json#C01"
+ },
+ {
+  "id": "CND04",
+  "limit": "Coevolution-based evidence (plmDCA) for R1",
+  "number": {
+   "Meff80_A": 38.07,
+   "Meff80_B": 46.3,
+   "model_length_HMM_A": 509,
+   "Meff_over_L_A": 0.0748,
+   "Meff_over_L_B": 0.091
+  },
+  "why": "Meff/L is below the 0.1 abandon condition pre-registered in DX02 (method_plan.json S5) in both subfamilies, so plmDCA was not run; coupling evidence is unavailable on this input.",
+  "provenance": [
+   "execution_log.json#SM1",
+   "execution_log.json#H4A"
+  ]
+ },
+ {
+  "id": "CND05",
+  "limit": "Symmetric recovery by the reverse profile model",
+  "number": {
+   "min_p_block_HMM_B_any_window": 0.05599
+  },
+  "why": "The HMM_B (Polmu-profile) statistic localises nothing; the profile-based evidence is one-directional (TdT profile), so R1 is supported by the TdT-profile fit and the joint JSD, not by a Polmu-profile misfit.",
+  "provenance": "execution_log.json#E2B"
+ },
+ {
+  "id": "CND06",
+  "limit": "Pre-registered sample-size adequacy for per-column statistics",
+  "number": {
+   "Meff80_A": 38.07,
+   "Meff80_B": 46.3,
+   "DX02_threshold_A": 100,
+   "DX02_threshold_B": 50
+  },
+  "why": "Effective sample size at 80% identity is below the DX02 power_budget thresholds in both subfamilies; per-column estimates are noisy, which is consistent with the coarse licensed window.",
+  "provenance": "execution_log.json#SM1"
+ },
+ {
+  "id": "CND07",
+  "limit": "Significance alone as evidence",
+  "number": {
+   "frac_scored_cols_null_quantile_ge_0.95": 0.434
+  },
+  "why": "A large fraction of columns exceed the 95th percentile of the split-half null; per-column significance does not discriminate, only spatial enrichment does.",
+  "provenance": "execution_log.json#SM1"
+ },
+ {
+  "id": "CND08",
+  "limit": "Mechanism / template-dependence itself",
+  "number": {
+   "structural_or_biochemical_measurements_used": 0
+  },
+  "why": "The sequence axis shows where and how the subfamilies differ (composition of R1); it cannot show that R1 causes the template-dependence difference.",
+  "provenance": "execution_log.json#P1"
+ }
+]

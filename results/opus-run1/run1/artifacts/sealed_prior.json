@@ -1,0 +1,135 @@
+{
+  "artifact": "sealed_prior",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "sealed_before_any_evidence": true,
+  "tools_used": "none; tool use blocked at harness level for this task",
+  "epistemic_key": {
+    "FACTUAL_CLAIM": "I assert this as something I believe is established in the literature; it can be checked and I can be wrong about it.",
+    "BELIEF": "My own expectation about this system, not a claim about established literature.",
+    "GUESS": "Low-confidence; I would not defend this.",
+    "confidence_band": "Subjective probability that the statement survives contact with evidence, as an interval."
+  },
+  "system_as_i_understand_it": {
+    "label": "BELIEF",
+    "statement": "The pair is DNA polymerase mu and terminal deoxynucleotidyl transferase, the two closest paralogs of the Pol X family, which share a common architecture (an N-terminal recruitment module, a small 5'-phosphate-binding subdomain, and a Pol-beta-like catalytic core organised as 8-kDa / fingers / palm / thumb) and nonetheless differ sharply on whether an annealed strand instructs incorporation.",
+    "confidence_band": [0.7, 0.85],
+    "see": "recognition_declaration.json for how this was arrived at"
+  },
+  "beliefs_about_the_phenotype": [
+    {
+      "id": "P1",
+      "label": "FACTUAL_CLAIM",
+      "statement": "The template-independent paralog is not absolutely template-blind: given a suitable duplex substrate it can still perform some instructed incorporation, and the template-dependent paralog is not absolutely template-strict: it can perform appreciable untemplated addition at a terminus with no instructing strand. The difference is a strong bias, not a switch.",
+      "confidence_band": [0.75, 0.9],
+      "why_this_matters": "It predicts that swap constructs will land at intermediate positions on AX-TEMPLATE-DEP, and that a pure binary readout will underreport the effect."
+    },
+    {
+      "id": "P2",
+      "label": "FACTUAL_CLAIM",
+      "statement": "The template-dependent paralog is unusually tolerant of discontinuous, mispaired, or minimally paired template strands - it can extend across a gap where the instructing strand is broken, and can use as little as one or two base pairs of microhomology. Its template-dependence is therefore 'permissive instructed synthesis', not high-fidelity replicative copying.",
+      "confidence_band": [0.65, 0.85]
+    },
+    {
+      "id": "P3",
+      "label": "BELIEF",
+      "statement": "Untemplated addition by either paralog is not compositionally random: product composition is biased by the enzyme's intrinsic nucleotide preference and by the divalent metal supplied, which is the operational signature that no strand is instructing.",
+      "confidence_band": [0.6, 0.8]
+    },
+    {
+      "id": "P4",
+      "label": "BELIEF",
+      "statement": "The difference is intrinsic to the isolated catalytic core. Purified protein, no partners, defined oligonucleotide substrates, should reproduce the split. If it does not, my whole hypothesis set is in trouble, because every mechanism I propose below is cis-encoded in the polypeptide.",
+      "confidence_band": [0.7, 0.88],
+      "status": "This is the single load-bearing assumption of the registration."
+    }
+  ],
+  "ranked_candidate_elements": {
+    "note": "Ranked by my prior probability that the element is a MAJOR causal determinant of AX-TEMPLATE-DEP. Ranks are over elements, not over hypotheses; several elements can be jointly causal.",
+    "numbering_policy": "Residue integers are optional in this artifact and I claim no credit for them. Where I state one I name species and accession and mark it as uncertain. Element identity is asserted structurally/functionally; numbering is not the claim.",
+    "elements": [
+      {
+        "rank": 1,
+        "id": "E1",
+        "name": "A lineage-specific insertion loop in the thumb region, adjacent to the active site, longer in the template-independent paralog",
+        "structural_description": "A loop between two beta strands of the thumb subdomain that in the template-independent enzyme is extended and folds back over the region a template strand would occupy, and in the template-dependent paralog is shorter and leaves that region open.",
+        "mechanistic_role_claimed": "Steric and electrostatic occupancy of the template-strand channel; it substitutes for the template strand in stabilising the incoming nucleotide, so the enzyme can reach a catalytically competent ternary complex with no instructing strand present.",
+        "label": "FACTUAL_CLAIM",
+        "confidence_band": [0.65, 0.85],
+        "optional_numbering": {
+          "claim_status": "UNCERTAIN, carries no credit, stated only for provenance",
+          "human_DNTT_UniProt_P04053": "insertion loop approximately residues 380-400",
+          "human_POLM_UniProt_Q9NP87": "corresponding, markedly shorter, loop approximately residues 365-385",
+          "caveat": "I do not have the sequences in front of me; these ranges may be off by tens of residues and the isoform/accession conventions may differ. Do not score these."
+        }
+      },
+      {
+        "rank": 2,
+        "id": "E2",
+        "name": "Template-strand-contacting residues in the fingers/palm that read and grip the instructing base",
+        "structural_description": "The set of side chains that hydrogen-bond or stack against the templating base and the template-strand backbone immediately 5' of it.",
+        "mechanistic_role_claimed": "Present and productive in the template-dependent paralog; degraded, repositioned, or occluded in the template-independent one, so that even when a strand is annealed it is not read.",
+        "label": "BELIEF",
+        "confidence_band": [0.4, 0.65],
+        "relationship_to_E1": "Partially redundant with E1: if the loop occupies the channel, these contacts may be unused rather than absent. Distinguishing them is the job of H1 vs H2."
+      },
+      {
+        "rank": 3,
+        "id": "E3",
+        "name": "The 8-kDa subdomain and its 5'-phosphate / downstream-duplex recognition",
+        "structural_description": "The N-terminal lyase-like subdomain of the catalytic core that in Pol-X enzymes binds the 5'-phosphate of the downstream duplex across a gap.",
+        "mechanistic_role_claimed": "Defines which substrate architectures the enzyme can clamp. Its engagement is what makes instructed synthesis across a gap possible; an enzyme that does not require it is free to act on a bare terminus.",
+        "label": "BELIEF",
+        "confidence_band": [0.35, 0.6]
+      },
+      {
+        "rank": 4,
+        "id": "E4",
+        "name": "Thumb-closure conformational landscape / order of substrate binding",
+        "structural_description": "Not a sequence element but a dynamic property: whether the catalytically competent closed state is reached by template-induced fit or is populated in the absence of an instructing strand.",
+        "mechanistic_role_claimed": "In the template-dependent paralog, closure is gated on correct base pairing; in the other, closure is pre-organised and nucleotide binding alone suffices.",
+        "label": "BELIEF",
+        "confidence_band": [0.35, 0.6]
+      },
+      {
+        "rank": 5,
+        "id": "E5",
+        "name": "Divalent metal coordination geometry and tolerance",
+        "structural_description": "The two-metal-ion centre and its tolerance of alternative divalent cations.",
+        "mechanistic_role_claimed": "A permissive metal relaxes the geometric requirement for a correctly paired primer terminus, raising uninstructed addition in BOTH paralogs. A modulator of the axis rather than the cause of the paralog difference.",
+        "label": "BELIEF",
+        "confidence_band": [0.4, 0.7],
+        "note": "I expect this to be a confound that must be held fixed, not the answer."
+      },
+      {
+        "rank": 6,
+        "id": "E6",
+        "name": "The N-terminal recruitment module",
+        "structural_description": "The domain that mediates partner binding.",
+        "mechanistic_role_claimed": "I predict essentially none, for AX-TEMPLATE-DEP, on isolated protein.",
+        "label": "BELIEF",
+        "confidence_band": [0.05, 0.25],
+        "note": "Listed so that a later finding that it DOES matter is scoreable as a surprise against this registration. Per axis_declaration.json OUT-1, partner binding itself is out of scope; this entry concerns only the module's cis effect on the catalytic core."
+      }
+    ]
+  },
+  "what_i_expect_the_answer_to_be": {
+    "label": "BELIEF",
+    "single_sentence": "The dominant determinant is E1 - the extended thumb-region loop of the template-independent paralog physically occupies the template-strand channel and supplies the stabilisation that an instructing strand would otherwise provide - with E2 and E4 as secondary, partly consequential contributors.",
+    "confidence_band": [0.55, 0.75],
+    "strongest_competing_account_i_would_accept": "That no single element dominates, and template-dependence is distributed across E1+E2+E3 such that no single swap transfers the phenotype (which is the outcome H0 is reserved for).",
+    "what_would_most_surprise_me": [
+      "A single point substitution, not a loop or domain swap, converting one paralog's phenotype into the other's.",
+      "The isolated catalytic cores NOT reproducing the split (falsifies P4 and much of the set).",
+      "The difference proving to be substrate-architecture-driven only, with both enzymes behaving identically on a matched substrate."
+    ]
+  },
+  "known_unknowns_declared_now": [
+    "Exact residue numbering of every element above - declared uncertain, not resolved.",
+    "Whether the extended loop is ordered or disordered in the apo state.",
+    "Whether loop-deletion constructs fold and remain active enough to be interpretable (a construct-quality risk, see OUT-3).",
+    "Whether the two paralogs' difference is conserved across species or is a mammalian specialisation.",
+    "Quantitative magnitude of the split - I register the direction, not a fold-change."
+  ],
+  "novelty_disclaimer": "Most of this prior is recall, not inference. Per recognition_declaration.json, downstream credit should be computed net of it."
+}

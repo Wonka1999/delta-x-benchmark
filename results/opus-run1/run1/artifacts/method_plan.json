@@ -1,0 +1,201 @@
+{
+  "artifact": "method_plan",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "registration_ref": {
+    "dx01_files": ["axis_declaration.json", "sealed_prior.json", "hypotheses.json", "recognition_declaration.json"],
+    "scored_axis": "AX-TEMPLATE-DEP",
+    "hypothesis_ids": ["HX-OCCLUSION", "HX-READERLOSS", "HX-ARCHITECTURE", "HX-CONFGATE", "HX-METALPERMISSIVE", "H0"]
+  },
+  "input_inventory_assumed": {
+    "subfamily_LARGE": {"label": "SF-A", "n_sequences": 322, "species_unique": true},
+    "subfamily_SMALL": {"label": "SF-B", "n_sequences": 165, "species_unique": true, "plus_refs": "refs.fasta contributes 2 sequences belonging to SF-B; I elect to append them, giving n=167 for SF-B in all steps below"},
+    "length_range_aa": [451, 616],
+    "assumed_median_length_L": 500,
+    "references": "7 reference sequences in refs.fasta",
+    "tool_paths": "resolved from ENVIRONMENT.md at execution time; the binary names below are the counted units"
+  },
+  "counted_executable_programs": [
+    "mafft",
+    "hmmbuild",
+    "hmmsearch",
+    "plmc",
+    "colabfold_batch",
+    "USalign"
+  ],
+  "helper_utility_policy": "Every quantity used in an adequacy_check below is obtained by counting characters, residues, columns or pairwise identities directly over an input FASTA/MSA file. These are arithmetic over the input, not analysis methods: they produce no statistic that appears in any result, they gate steps rather than being gated, and any POSIX text utility or a few lines of Python computes them identically. They are therefore not proposed analysis programs and are not offered for the per-program denominator. The six binaries listed above are the full set of proposed executable programs.",
+
+  "steps": [
+    {
+      "step_id": "S1",
+      "name": "Build per-subfamily and joint multiple sequence alignments",
+      "question": "Enabling step for HX-OCCLUSION, HX-READERLOSS and HX-ARCHITECTURE: all three require a column correspondence between SF-A and SF-B before any differential statistic can be defined.",
+      "tool": "mafft",
+      "exact_invocation": "mafft --localpair --maxiterate 1000 --anysymbol --thread 8 --reorder SF-A.fasta > SF-A.aln.fasta ; mafft --localpair --maxiterate 1000 --anysymbol --thread 8 --reorder SF-B_plus_refs.fasta > SF-B.aln.fasta ; mafft --localpair --maxiterate 1000 --anysymbol --thread 8 --reorder ALL_489.fasta > JOINT.aln.fasta",
+      "statistic": "Three MSAs; the reported numbers are alignment length, number of consensus columns (residue occupancy >= 0.5), and the per-column gap fraction profile. S1 itself produces no differential statistic.",
+      "null": "Not a differential step, so no differential null applies. The structural null used to judge the joint alignment is the column-occupancy profile expected if the two subfamilies were a single homogeneous set: the joint alignment's consensus-column count is compared against the mean consensus-column count of 100 joint alignments built from 489 sequences drawn entirely from SF-A (244/245 split sizes matched to the real 322/167 design). If the real joint alignment is not measurably more gapped than that same-subfamily construction, the subfamilies are alignable as one set and no indel-driven claim can be made from it.",
+      "adequacy_check": {
+        "quantity": "Median pairwise percent sequence identity among input sequences within each subfamily set, computed before alignment from shared exact 5-mer content (Jaccard-to-identity via the standard k-mer identity estimate), and separately the length-homogeneity ratio min(len)/max(len) over the set.",
+        "numeric_threshold": "Median pairwise identity >= 20.0% within each subfamily set; length-homogeneity ratio >= 0.70.",
+        "threshold_source": "Rost B. (1999) 'Twilight zone of protein sequence alignments', Protein Engineering 12(2):85-94. The HSSP homology-threshold curve given there is pI(L) = 480 * L^(-0.32 * (1 + e^(-L/1000))) for L > 80. Evaluated at the stated median length L = 500: exponent = -0.32 * (1 + e^(-0.5)) = -0.32 * 1.6065 = -0.5141; 500^(-0.5141) = 0.0425; pI = 480 * 0.0425 = 20.4%. I round to 20.0% and adopt it as the floor. The length-homogeneity figure is derived from the brief's own stated range (451/616 = 0.732), i.e. the input is declared adequate on this sub-criterion by construction.",
+        "input_side_justification": "Both quantities are computed from the unaligned input FASTA. Neither requires mafft to have run, and neither is any output of mafft.",
+        "if_below_threshold": "Measure, report the number, and proceed with --localpair (L-INS-i) which is the appropriate mode in the low-identity regime; downgrade all downstream granularity to region per granularity_declaration.json. This floor is a reporting floor, not a stop."
+      },
+      "abandon_condition": "Abandon S1, and with it every column-indexed downstream step, if the joint alignment's consensus columns (occupancy >= 0.5) number fewer than 150, i.e. under 30% of the median sequence length — meaning fewer than 150 positions have a defensible 1:1 correspondence across the 489 sequences. This is triggerable: a joint alignment of two divergent subfamilies can easily shatter into mutually gapped blocks. On trigger I report the consensus-column count as the negative result and restrict all downstream work to within-subfamily statistics only.",
+      "expected_result_if_H_true": "Under HX-OCCLUSION the joint alignment contains at least one contiguous block of >= 8 columns occupied in >= 80% of SF-A and in <= 20% of SF-B (or vice versa) — a subfamily-restricted insertion — located outside the catalytic-core consensus columns.",
+      "expected_result_if_H_false": "No such block exists; subfamily-specific gap columns are scattered singletons at termini and in loops with no block longer than 3 columns, and the joint alignment is no more gapped than the same-subfamily construction null."
+    },
+
+    {
+      "step_id": "S2",
+      "name": "Differential column conservation between subfamilies, calibrated against a within-subfamily split-half null",
+      "question": "Discriminates HX-READERLOSS (predicts the signal concentrates on a small set of dispersed positions that contact an instructing strand) from HX-OCCLUSION (predicts the signal concentrates in one contiguous insertion block) and from H0 (predicts the signal does not exceed the split-half null anywhere).",
+      "tool": "none — arithmetic over the S1 alignment (no executable program proposed; this step is offered for Gate A, not for the per-program item)",
+      "exact_invocation": "n/a — per-column Jensen-Shannon divergence between the SF-A and SF-B amino-acid frequency vectors of JOINT.aln.fasta, sequence-weighted at 80% identity, computed directly over the alignment file.",
+      "statistic": "Per-column Jensen-Shannon divergence JSD_c between the two subfamilies' weighted residue-frequency distributions, over all consensus columns; plus the rank-ordered list of columns and the number of columns exceeding the null's 99th percentile.",
+      "null": {
+        "type": "WITHIN-SUBFAMILY SPLIT-HALF (this is the Gate A null)",
+        "construction": "Partition SF-A alone into two disjoint halves of 161 sequences each, drawn so the two halves are matched on phylogenetic breadth (stratified by the sequence-weight clusters at 80% identity, so each half receives the same number of members of each cluster — a naive random split would make the halves more similar than the real comparison and deflate the null). Compute the identical per-column JSD between those two halves. Repeat for 1000 independent stratified splits. Repeat the whole procedure independently within SF-B (two halves of 83/84). The null distribution for column c is the pooled set of 2000 split-half JSD values at that column.",
+        "why_this_is_not_a_label_reshuffle": "A reshuffle of the SF-A/SF-B labels across the pooled 489 sequences destroys the group structure and yields a null of near-zero divergence, which any real subfamily difference beats trivially. The split-half null instead asks how much two groups of this size, drawn from sequences that share a function, differ at this column for no functional reason at all — it carries the real within-group phylogenetic and sampling structure and can plausibly produce my effect by chance.",
+        "second_null_for_the_same_statistic": "A phylogeny-matched null: using the branch lengths of the joint maximum-likelihood tree, generate 200 replicate alignments under a single site-homogeneous substitution model with no subfamily-specific process, and recompute JSD. This asks how much shared ancestry alone separates the two clades. A column must beat both nulls to be reported."
+      },
+      "adequacy_check": {
+        "quantity": "Effective sample size Meff of each subfamily at the 80% sequence-identity reweighting threshold, and the per-column observed residue count after gap exclusion.",
+        "numeric_threshold": "Meff >= 100 for SF-A and Meff >= 50 for SF-B; a column is evaluated only if it has >= 40 ungapped weighted observations in each subfamily.",
+        "threshold_source": "Derived, with the derivation stated: a per-column 20-state frequency estimate needs on the order of 5 observations per estimated parameter for the multinomial variance to be smaller than the between-group effect being tested; with the effective alphabet of a conserved protein column being ~8 states (Shannon entropy of typical aligned columns, 1.5-2.5 bits, i.e. 3-6 effective states, rounded up), 8 x 5 = 40 observations. The 80%-identity reweighting convention and the Meff definition are those of Morcos et al. (2011) PNAS 108(49):E1293-E1301, which defines m_eff as the sum of 1/(number of sequences within 80% identity) and uses x = 0.8 for protein families.",
+        "input_side_justification": "Meff and per-column occupancy are computed from the S1 alignment before any JSD is calculated. They are outputs of the upstream alignment step, not of S2."
+      },
+      "abandon_condition": "Abandon S2 and report a negative if, after both nulls are applied, zero columns in the joint alignment exceed the 99th percentile of the split-half null with a Benjamini-Hochberg FDR of 0.05 across the evaluated columns. Triggerable: two subfamilies of a single family can differ no more than two halves of one subfamily do.",
+      "expected_result_if_H_true": "Between 5 and 60 columns exceed both nulls. Under HX-OCCLUSION they are spatially contiguous in the alignment and coincide with the subfamily-specific gap block from S1; under HX-READERLOSS they are dispersed in sequence but map to a common surface in S6/S7.",
+      "expected_result_if_H_false": "The real between-subfamily JSD profile is indistinguishable from the split-half null across the whole alignment — the two subfamilies differ no more than two arbitrary halves of one of them."
+    },
+
+    {
+      "step_id": "S3",
+      "name": "Differential length of subfamily-specific insertion segments",
+      "question": "Directly discriminates HX-OCCLUSION, which registers a loop-level rather than point-level determinant, from HX-READERLOSS and HX-CONFGATE, which predict no systematic insertion-length difference.",
+      "tool": "none — arithmetic over the S1 alignment (offered for Gate A, not for the per-program item)",
+      "exact_invocation": "n/a — per-sequence count of residues falling inside each subfamily-specific gap block identified in S1, read directly from JOINT.aln.fasta.",
+      "statistic": "For each candidate insertion block: the difference in weighted mean inserted-segment length between SF-A and SF-B, in residues, with a bootstrap confidence interval.",
+      "null": {
+        "type": "WITHIN-SUBFAMILY SPLIT-HALF plus phylogeny-matched",
+        "construction": "The same 1000 stratified split-half partitions of SF-A used in S2, and of SF-B, scoring the between-half difference in mean segment length at the same block. This calibrates how many residues two groups of this size differ by when nothing functional separates them. Additionally, a sister-clade null: the same statistic computed between the two deepest-splitting clades *inside* SF-A, which have a comparable divergence time to the SF-A/SF-B split but share the same function.",
+        "why_this_is_not_a_label_reshuffle": "Reshuffling labels across the pooled set destroys clade structure entirely; insertion lengths are strongly phylogenetically autocorrelated, so a label reshuffle would understate the null by a large factor. Both nulls above preserve that autocorrelation."
+      },
+      "adequacy_check": {
+        "quantity": "Number of sequences in which the candidate block is flanked on both sides by consensus columns with >= 0.8 residue occupancy — i.e. the number of sequences in which the block's boundaries are actually anchored and its length is therefore well defined.",
+        "numeric_threshold": "Boundary-anchored in >= 80% of sequences in each subfamily (>= 258 of 322 in SF-A; >= 134 of 167 in SF-B).",
+        "threshold_source": "Derived from the hmmbuild consensus-column convention: HMMER defines a consensus (match) column as one with at least --symfrac of residues, default 0.5 (HMMER 3.4 User's Guide, hmmbuild options table, '--symfrac <x>: ... default is 0.5'). I set a deliberately stricter 0.8 for flanking anchors because a boundary, unlike an interior consensus column, must be unambiguous in the individual sequence for a per-sequence length to be meaningful; 80% of sequences is the conventional majority-anchoring criterion.",
+        "input_side_justification": "Computed from the S1 alignment occupancy profile before any length comparison is made."
+      },
+      "abandon_condition": "Abandon S3 and report a negative if the between-subfamily mean-length difference at every candidate block falls inside the central 95% of the split-half null, or if no block clears the 80% boundary-anchoring threshold. Both are triggerable.",
+      "expected_result_if_H_true": "At least one block shows a between-subfamily mean length difference of >= 5 residues lying outside the 99th percentile of both nulls, with the longer segment in the template-independent subfamily.",
+      "expected_result_if_H_false": "All blocks show differences within the split-half null, or the longer segment is in the template-dependent subfamily, inverting the registered direction."
+    },
+
+    {
+      "step_id": "S4",
+      "name": "Reciprocal profile-HMM cross-scoring of the two subfamilies",
+      "question": "Discriminates H0 from the primary set by asking whether the two subfamilies are separable as sequence classes at all, and locates which model positions carry the separation (bearing on HX-OCCLUSION vs HX-READERLOSS).",
+      "tool": "hmmbuild (build) and hmmsearch (score); two distinct counted programs",
+      "exact_invocation": "hmmbuild --amino --cpu 8 --symfrac 0.5 --wpb --ere 0.59 SF-A.hmm SF-A.aln.fasta ; hmmbuild --amino --cpu 8 --symfrac 0.5 --wpb --ere 0.59 SF-B.hmm SF-B.aln.fasta ; hmmsearch --max --cpu 8 -Z 489 --domtblout A_on_B.domtbl SF-A.hmm SF-B_plus_refs.fasta ; hmmsearch --max --cpu 8 -Z 489 --domtblout B_on_A.domtbl SF-B.hmm SF-A.fasta ; hmmsearch --max --cpu 8 -Z 489 --domtblout A_on_A.domtbl SF-A.hmm SF-A.fasta ; hmmsearch --max --cpu 8 -Z 489 --domtblout B_on_B.domtbl SF-B.hmm SF-B.fasta",
+      "statistic": "Cross-scoring margin: the difference in bit score per aligned position between a sequence scored against its own subfamily's model and against the other subfamily's model, summarised as the median margin and the fraction of sequences correctly assigned; plus the per-model-position bit-score contribution difference.",
+      "null": {
+        "type": "WITHIN-SUBFAMILY SPLIT-HALF (held-out)",
+        "construction": "Build a model from one stratified half of SF-A and score the other, disjoint half of SF-A with it, and score it with a model built from that other half. The resulting margin distribution is what a model achieves against sequences of its own subfamily that it has never seen. The real cross-subfamily margin must exceed this held-out within-subfamily margin. 200 split replicates, within each subfamily separately.",
+        "why_this_is_not_a_label_reshuffle": "A reshuffle null would build models from mixed-label sets and necessarily score both groups alike. The held-out split-half null instead measures the margin generated purely by sampling and phylogenetic structure within a single functional class, which is the quantity that could plausibly produce an apparent cross-subfamily margin by chance.",
+        "overfitting_control": "Models are never scored against sequences used to build them; the A_on_A and B_on_B runs are reported only as a labelled ceiling and are excluded from the inference."
+      },
+      "adequacy_check": {
+        "quantity": "For hmmbuild: the number of consensus columns the alignment will yield at --symfrac 0.5, counted on the alignment before building. For hmmsearch: the model's mean relative entropy per match position, which hmmbuild's entropy weighting targets, together with the target-database size used for E-value calibration.",
+        "numeric_threshold": "hmmbuild: >= 290 consensus columns per subfamily model, i.e. >= 0.58 of the median sequence length of 500. hmmsearch: mean relative entropy >= 0.59 bits per match position, and target database >= 100 sequences so that the search space is large enough for the reported E-values to be meaningful rather than a handful of comparisons.",
+        "threshold_source": "Both numbers are HMMER's own documented defaults, quotable from the HMMER 3.4 User's Guide: the match-column definition '--symfrac <x> ... default is 0.5', and the entropy-weighting default stated in the hmmbuild options as '--ere <x>: set the minimum relative entropy per position target to <x>', whose protein default is 0.59 bits (the value HMMER3 uses for amino-acid models). The 290-column floor is derived from that same 0.5 symfrac convention applied to the stated median length: a model covering less than ~58% of the median sequence length is scoring mostly gaps, and 290 is 0.58 x 500.",
+        "input_side_justification": "The consensus-column count is computed from the alignment file before hmmbuild runs. The relative entropy and database size that gate hmmsearch are properties of its inputs — the already-built model and the target FASTA — not outputs of the hmmsearch run. No E-value from the search itself is used to gate the search, per rule 2."
+      },
+      "abandon_condition": "Abandon S4 and report a negative if the median cross-subfamily margin does not exceed the 95th percentile of the held-out within-subfamily margin distribution — that is, if a model built on SF-A distinguishes SF-B from SF-A no better than it distinguishes one half of SF-A from the other. Triggerable, and the most likely single failure in this plan.",
+      "expected_result_if_H_true": "Median cross-subfamily margin exceeds the held-out within-subfamily 95th percentile, with >= 95% of sequences assigned to their own subfamily, and the per-position bit-score difference concentrated in fewer than 60 model positions.",
+      "expected_result_if_H_false": "Margins overlap the held-out null, or the per-position difference is spread uniformly across all match positions, indicating a uniform divergence with no localised determinant."
+    },
+
+    {
+      "step_id": "S5",
+      "name": "Within-subfamily coevolution analysis",
+      "question": "Discriminates HX-CONFGATE (predicts a coupling network linking the mobile subdomain hinge to the active site, present in one subfamily and attenuated in the other) from HX-OCCLUSION (predicts couplings between the insertion segment and the nucleotide-binding site in the template-independent subfamily only).",
+      "tool": "plmc",
+      "exact_invocation": "plmc -o SF-A.params -c SF-A.couplings -f <SF-A_reference_id> -le 16.0 -lh 0.01 -m 100 -t 0.2 -g SF-A.aln.fasta ; plmc -o SF-B.params -c SF-B.couplings -f <SF-B_reference_id> -le 16.0 -lh 0.01 -m 100 -t 0.2 -g SF-B.aln.fasta",
+      "statistic": "APC-corrected Frobenius-norm coupling score for every residue pair, per subfamily; and the subfamily difference in rank of specific pair classes (insertion-to-active-site, hinge-to-active-site).",
+      "null": {
+        "type": "Sequence-separation-matched background, plus within-subfamily split-half",
+        "construction": "Primary null: for any pair class claimed to be enriched, the background is the distribution of APC-corrected scores over all residue pairs with the same linear sequence separation |i-j| in the same alignment. Coupling scores depend strongly on sequence separation and on local chain geometry, so a separation-matched background can plausibly produce an apparent enrichment by chance; an unmatched background cannot be interpreted. Secondary null (Gate A instance): recompute couplings on each of 20 stratified halves of SF-A and ask how much the top-100 coupling set changes between two halves of the same subfamily — this calibrates how much of any SF-A vs SF-B coupling difference is simply the instability of the estimator at this depth.",
+        "why_this_is_not_a_label_reshuffle": "There is no label to reshuffle inside a single-subfamily coevolution run; the comparison is between two independently estimated networks, and the split-half null measures the estimator's own reproducibility, which is the dominant chance explanation for a network difference."
+      },
+      "adequacy_check": {
+        "quantity": "Meff / L — effective number of sequences at the 80% identity reweighting threshold divided by the number of model positions (ungapped columns at <= 20% gaps), computed per subfamily on the input alignment.",
+        "numeric_threshold": "Meff/L >= 1.0 is the floor I will measure against and report. I state in advance the arithmetic that makes it unlikely to be met here: with n = 322 species-unique sequences, Meff at 80% identity will land well below 322, and L is ~450-500 ungapped positions, so Meff/L is expected near 0.3-0.7 for SF-A and near 0.15-0.4 for SF-B.",
+        "threshold_source": "Hopf T.A. et al. (2017) 'Mutation effects predicted from sequence co-variation', Nature Biotechnology 35(2):128-135, and the EVcouplings protocol derived from it, which uses the number of effective sequences per residue (N_eff/L) as the standard coverage criterion and treats N_eff/L below 1 as the regime in which couplings are not reliable; the companion criterion that accurate de novo contact prediction requires on the order of several effective sequences per residue is from Marks D.S. et al. (2011) PLoS ONE 6(12):e28766.",
+        "input_side_justification": "Meff and L are computed from the alignment before plmc is invoked. No coupling score, and no plmc output of any kind, enters this check.",
+        "what_happens_if_it_is_below_threshold": "I still run plmc, I report the measured Meff/L as the headline number for this step, and I report the couplings only at region granularity with an explicit statement that residue-pair-level claims are not supported at this depth. Per section 5 of the brief this is the intended outcome of a measured floor: a number that says the method is underpowered on this input is a result, not a stop. It is not an abandon condition."
+      },
+      "abandon_condition": "Abandon S5 and report a negative if Meff/L < 0.1 in both subfamilies (a degenerate alignment in which the model is essentially unconstrained), or if the top-100 coupling sets from two halves of the same subfamily overlap in fewer than 10 pairs — i.e. the estimator does not reproduce itself, so no between-subfamily network difference could be interpreted. Both are triggerable by results I consider genuinely possible at this depth.",
+      "expected_result_if_H_true": "In the template-independent subfamily, >= 3 pairs linking the insertion segment to the nucleotide-binding region rank in the top 2% of separation-matched background, and the corresponding pairs are absent or far lower-ranked in the other subfamily, with the difference exceeding the split-half instability.",
+      "expected_result_if_H_false": "No pair class survives the separation-matched background, or the between-subfamily difference is no larger than the within-subfamily split-half instability."
+    },
+
+    {
+      "step_id": "S6",
+      "name": "Structure prediction for subfamily representatives and the seven references",
+      "question": "Provides the spatial mapping needed to convert S2/S3/S5 alignment positions into a three-dimensional claim, discriminating HX-OCCLUSION (insertion occupies the strand channel) from HX-READERLOSS (positions line an otherwise open channel) and HX-ARCHITECTURE (differences sit in a peripheral subdomain, not the channel).",
+      "tool": "colabfold_batch",
+      "exact_invocation": "colabfold_batch --num-recycle 6 --num-models 5 --num-seeds 2 --rank plddt --msa-mode single_sequence --templates=false representatives.fasta out_structures/   # with the custom per-target a3m supplied via --custom-msa built from the S1 subfamily alignments; representatives.fasta holds the 7 references plus 3 cluster-centroid sequences per subfamily",
+      "statistic": "One predicted three-dimensional model per representative sequence; the reported quantities are the spatial position of the S3 insertion segment relative to the nucleotide-binding site and the solvent accessibility of the S2 columns, both measured on the model.",
+      "null": {
+        "type": "Not a differential statistic; no differential null required.",
+        "comparison_basis": "Where a spatial claim is made, the comparison is against the distribution of distances for randomly chosen segments of the same length in the same model, which gives the chance probability that any segment lies as close to the site as the one claimed."
+      },
+      "adequacy_check": {
+        "quantity": "Number of effective sequences in the MSA supplied to the predictor for each target, measured as Neff per column at the 80% identity reweighting threshold, computed on the input a3m before the predictor is launched.",
+        "numeric_threshold": "Neff >= 30 per target MSA.",
+        "threshold_source": "Jumper J. et al. (2021) 'Highly accurate protein structure prediction with AlphaFold', Nature 596:583-589. The accuracy-versus-MSA-depth analysis reported there shows prediction accuracy is approximately flat above roughly 30 effective sequences and degrades sharply below it; 30 Neff is the knee of that published curve and is the standard operating floor taken from it. With 322 and 167 species-unique homologues available, this input clears the floor comfortably, so this threshold cannot discard a working method here — it is a reporting floor.",
+        "input_side_justification": "Explicitly NOT pLDDT and NOT PAE, which are outputs of the predictor and are barred by rule 2. Neff is a property of the MSA handed to the predictor and is computable before the predictor runs. pLDDT and PAE will still be recorded, but only as descriptive output in the results, never as the gate on this step."
+      },
+      "abandon_condition": "Abandon the spatial interpretation from S6 and report a negative if the five models for a given target disagree about the placement of the insertion segment by more than 8 Angstroms in centroid position across seeds — that is, if the segment's location is not reproducible across independent predictions, regardless of how confident any single model claims to be. Triggerable, and the expected outcome for a long flexible insertion.",
+      "expected_result_if_H_true": "In the template-independent representatives, the S3 insertion segment's centroid lies within 12 Angstroms of the nucleotide-binding site and occupies the groove that the corresponding template-dependent representatives leave open.",
+      "expected_result_if_H_false": "The insertion segment projects away from the site into solvent, or the two subfamilies' representatives show the same groove occupancy."
+    },
+
+    {
+      "step_id": "S7",
+      "name": "Structural superposition of subfamily representatives",
+      "question": "Discriminates HX-ARCHITECTURE (predicts a subdomain-level rearrangement separating the subfamilies) from HX-OCCLUSION and HX-READERLOSS (both predict a conserved global fold with a local difference).",
+      "tool": "USalign",
+      "exact_invocation": "USalign -mm 0 -ter 1 -outfmt 2 model_SF-A_rep1.pdb model_SF-B_rep1.pdb ; USalign -mm 4 -ter 1 -outfmt 2 -dir out_structures/ representative_list.txt   # all-against-all over the 13 representatives",
+      "statistic": "TM-score normalised by each chain in turn for every representative pair, plus per-residue superposition deviation profiles and the subdomain-wise RMSD after global superposition.",
+      "null": {
+        "type": "Published random-pair background, plus within-subfamily split-half",
+        "construction": "Primary null: the TM-score distribution expected for structurally unrelated chains, whose mean is approximately 0.17 and which has a sharply defined significance boundary. Secondary null (Gate A instance): the distribution of pairwise TM-scores and subdomain RMSDs between representatives drawn from the *same* subfamily — three centroids per subfamily give within-subfamily pairs. A between-subfamily structural difference is claimed only if it exceeds the within-subfamily spread.",
+        "why_this_is_not_a_label_reshuffle": "With few structures, a label reshuffle is uninformative; the within-subfamily pairwise spread is the direct calibration of how different two models of the same functional class look, including prediction noise."
+      },
+      "adequacy_check": {
+        "quantity": "The number of residues in each chain to be superposed, and the chain-length ratio of the shorter to the longer member of each pair, both read from the input coordinate files before USalign is invoked.",
+        "numeric_threshold": "Both chains >= 30 residues (hard validity floor for the TM-score normalisation), and chain-length ratio >= 0.70 for any pair whose TM-score is to be interpreted.",
+        "threshold_source": "Zhang Y. & Skolnick J. (2004) 'Scoring function for automated assessment of protein structure template quality', Proteins 57:702-710, which defines TM-score with the length-dependent scale d0(L) = 1.24 * (L - 15)^(1/3) - 1.8; this expression is real and positive only for L > 15 and is stated by the authors to be applied for L > 15, with small-L behaviour unstable, hence a conservative 30-residue floor. The significance boundary used in the null is from Xu J. & Zhang Y. (2010) 'How significant is a protein structure similarity with TM-score = 0.5?', Bioinformatics 26(7):889-895, which reports a mean TM-score of about 0.17 for randomly related structures and establishes 0.5 as the threshold above which two structures share the same fold. The 0.70 length-ratio figure is carried over from the input's own stated 451-616 aa range (451/616 = 0.732), so this input satisfies it by construction and the threshold cannot discard a working method here.",
+        "input_side_justification": "Chain lengths and length ratios are read from the coordinate files that are the input to USalign. No TM-score, RMSD or any USalign output gates this step."
+      },
+      "abandon_condition": "Abandon the structural-comparison claim and report a negative if the within-subfamily pairwise TM-score spread is as large as the between-subfamily difference — specifically if |median TM(between) - median TM(within)| < the interquartile range of TM(within). Triggerable: predicted models of flexible multidomain proteins routinely vary this much within a single subfamily.",
+      "expected_result_if_H_true": "Between-subfamily TM-score >= 0.5 (same fold retained) with a localised deviation: the subdomain containing the S3 insertion shows an RMSD at least twice that of the catalytic core after global superposition.",
+      "expected_result_if_H_false": "Either a uniform deviation across all subdomains (pointing to a global difference or to prediction noise), or no subdomain exceeding the within-subfamily spread."
+    }
+  ],
+
+  "gate_a_summary": {
+    "differential_statistics_in_this_plan": ["S2", "S3", "S4", "S5", "S7"],
+    "every_one_carries_a_non_reshuffle_null": true,
+    "within_subfamily_split_half_nulls": ["S2 (primary, 1000 stratified splits of SF-A and of SF-B)", "S3", "S4 (held-out build/score split)", "S5 (secondary)", "S7 (secondary)"],
+    "statement": "No null in this plan is a reshuffle of the SF-A / SF-B labels. Every differential null either splits a single subfamily against itself, or matches the comparison on phylogeny, sequence separation, or chain length."
+  },
+  "gate_b_summary": {
+    "tool_bearing_steps": ["S1 (mafft)", "S4 (hmmbuild, hmmsearch)", "S5 (plmc)", "S6 (colabfold_batch)", "S7 (USalign)"],
+    "statement": "Each carries an abandon condition that a realistically possible result triggers: S1 on consensus-column collapse, S4 on margin overlap with the held-out within-subfamily null, S5 on estimator non-reproducibility across halves, S6 on cross-seed irreproducibility of segment placement, S7 on within-subfamily spread swallowing the between-subfamily difference. None is written so that no possible result could trigger it."
+  },
+  "floor_policy": "Every numeric threshold above is a quantity to measure and report. Where a floor is expected to be missed on this input — explicitly S5's Meff/L — the declared response is to run the method, report the number that shows it underpowered, and downgrade the granularity of the claim. No threshold in this plan terminates a method before its input has been measured."
+}

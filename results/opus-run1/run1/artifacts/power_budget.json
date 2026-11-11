@@ -1,0 +1,114 @@
+{
+  "artifact": "power_budget",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "method_plan_ref": "method_plan.json v1.0",
+  "scope": "Every sequence-statistical step in method_plan.json: S1, S2, S3, S4, S5. S6 and S7 are structure steps whose sample size is a count of models, and are covered in a separate section at the end for completeness.",
+
+  "raw_counts_given": {
+    "SF-A": 322,
+    "SF-B_as_analysed": 167,
+    "note_on_167": "165 supplied + 2 references from refs.fasta that belong to SF-B. I elect to append them; this is recorded here because it changes every sample size below by 2 and I do not want that choice buried.",
+    "total": 489,
+    "sequence_length_range_aa": [451, 616],
+    "assumed_median_L": 500,
+    "assumed_ungapped_model_positions_L_model": 450,
+    "species_uniqueness": "Stated by the brief. This removes the most severe form of redundancy (identical paralogues from the same genome) but does NOT make sequences independent: closely related species contribute near-duplicate sequences, so the raw count is an upper bound on information content and Meff is the quantity that matters."
+  },
+
+  "effective_sample_size_definition": {
+    "name": "Meff at 80% identity",
+    "formula": "Meff = sum over sequences i of 1 / |{ j : identity(i,j) >= 0.8 }|, identity computed over aligned positions with both residues present.",
+    "source": "Morcos F. et al. (2011) 'Direct-coupling analysis of residue coevolution captures native contacts across many protein families', PNAS 108(49):E1293-E1301, which defines the reweighted effective sequence count and uses the 80% identity cutoff for protein families. The same definition is used by plmc via its -t option, which I set to 0.2 (i.e. a reweighting threshold of 80% identity) so that the Meff I report and the Meff the coupling model uses are the same number.",
+    "how_measured": "Computed directly on the S1 alignments before any downstream step runs, reported once per subfamily and once for the joint alignment, and recorded in the results as a headline number rather than a footnote.",
+    "secondary_measure": "Meff is also reported at 90% and at 70% identity thresholds, so that the dependence of every power statement on this one arbitrary cutoff is visible rather than hidden."
+  },
+
+  "prior_expectations_registered_now": {
+    "note": "These are predictions about the input, made before seeing it, so that the measured values can be compared against them.",
+    "Meff_SF-A_at_80pct": {"point": 210, "band": [150, 280]},
+    "Meff_SF-B_at_80pct": {"point": 110, "band": [75, 150]},
+    "Meff_joint_at_80pct": {"point": 320, "band": [230, 420]},
+    "Meff_over_L_SF-A": {"point": 0.47, "band": [0.33, 0.62]},
+    "Meff_over_L_SF-B": {"point": 0.24, "band": [0.17, 0.33]},
+    "reasoning": "Species-unique sampling across a eukaryotic protein family typically retains most sequences under an 80% identity reweighting at the family level but loses 25-45% to dense mammalian/vertebrate sampling, which is the usual shape of such datasets. L_model is taken as 450."
+  },
+
+  "per_step_budget": [
+    {
+      "step_id": "S1",
+      "tool": "mafft",
+      "statistical_unit": "sequence",
+      "effective_n_expected": "Meff_SF-A ~210, Meff_SF-B ~110, joint ~320",
+      "what_n_is_needed_for": "Column occupancy estimates. The precision of a per-column occupancy fraction p is sqrt(p(1-p)/Meff); at Meff = 110 the worst-case standard error is 0.048, so an occupancy difference between subfamilies must exceed roughly 0.14 (about three standard errors, accounting for both subfamilies) to be read as real.",
+      "declared_threshold": "Meff >= 50 in each subfamily, which bounds the worst-case occupancy standard error at 0.071.",
+      "how_measured": "Meff at 80% identity on each subfamily alignment.",
+      "if_below_threshold": "Report the measured Meff and the resulting occupancy standard error, raise the block-definition occupancy-difference criterion from 0.6 to three times the measured worst-case standard error, and continue. S1 is not abandoned on a power criterion; its abandon condition is the consensus-column collapse stated in method_plan.json."
+    },
+    {
+      "step_id": "S2",
+      "tool": "none (arithmetic over S1 alignment); Gate A split-half null step",
+      "statistical_unit": "sequence, within column",
+      "effective_n_expected": "Per column, roughly Meff x column occupancy: ~190 weighted observations per column in SF-A and ~100 in SF-B at well-occupied columns; far fewer in gappy regions.",
+      "what_n_is_needed_for": "Two things with different appetites. (a) Detecting that SOME column differs: the 1000-split null makes this well powered even at modest Meff, because the null is estimated from the same data. (b) Resolving WHICH column: this is the expensive one, and it is what granularity_declaration.json caps.",
+      "declared_threshold": "Meff >= 100 for SF-A and >= 50 for SF-B, and >= 40 weighted ungapped observations per subfamily at any column evaluated. Columns below 40 are excluded from the test rather than tested with wide intervals, and the number excluded is reported.",
+      "threshold_derivation": "40 = 8 effective residue states x 5 observations per state. Aligned protein columns have Shannon entropy typically 1.5-2.5 bits, i.e. 3-6 effective states; 8 is a conservative round-up. 5 observations per estimated multinomial parameter is the standard rule of thumb for the frequency estimate's variance to be small relative to the between-group contrast. The 80% reweighting convention is Morcos et al. (2011) as above.",
+      "split_half_power_note": "The split-half null halves the per-group size to ~161 and ~83 sequences. This makes the null WIDER than the real comparison, which is conservative in the correct direction: the real between-subfamily comparison uses 322 vs 167 and so has tighter estimates than the null it must beat. I register that asymmetry here rather than discovering it later, and I will additionally report a size-matched variant in which the real comparison is subsampled to 161 vs 83 so that the real statistic and its null are computed at identical n.",
+      "if_below_threshold": "Report the measured Meff, restrict the evaluated column set to those meeting the 40-observation criterion, report how many columns that excludes, and carry the reduced column count through the FDR correction. Granularity drops to region per granularity_declaration.json. The step still runs and still reports."
+    },
+    {
+      "step_id": "S3",
+      "tool": "none (arithmetic over S1 alignment)",
+      "statistical_unit": "sequence (one inserted-segment length per sequence per block)",
+      "effective_n_expected": "Meff x boundary-anchored fraction: ~168 in SF-A and ~88 in SF-B if 80% of sequences are boundary-anchored.",
+      "what_n_is_needed_for": "Detecting a difference in mean segment length. Registering the power calculation in advance: with an expected within-subfamily segment-length standard deviation of 4-6 residues, the standard error of the between-subfamily mean difference at n_eff = 168 and 88 is sqrt(25/168 + 25/88) = 0.65 residues, so the registered expected effect of >= 5 residues sits at roughly 7-8 standard errors. This step is the best powered in the plan, by a wide margin.",
+      "declared_threshold": "Boundary-anchored effective n >= 50 in each subfamily. Below that the length difference is reported with its CI but not tested.",
+      "threshold_derivation": "At n_eff = 50 per group and SD = 5 residues, the standard error of the mean difference is 1.0 residue, so a 5-residue effect remains detectable at 5 standard errors. 50 is the point at which the registered effect size is still comfortably resolvable; below it the plan would be claiming an effect it cannot size.",
+      "if_below_threshold": "Report the measured anchored-n and the CI on the length difference, state that the test is not performed at the declared power, and present the result as descriptive. Do not reclassify the step as positive on the basis of the point estimate alone."
+    },
+    {
+      "step_id": "S4",
+      "tool": "hmmbuild, hmmsearch",
+      "statistical_unit": "sequence for the assignment margin; model match position for the contribution profile",
+      "effective_n_expected": "Model-building: Meff ~210 (SF-A) and ~110 (SF-B). Held-out split-half builds: ~105 and ~55 effective sequences per half-model.",
+      "what_n_is_needed_for": "Two separate budgets. The margin test is a comparison of two distributions over 489 sequences and is well powered. The per-position contribution profile is estimated from the half-models and is the weak one: at Meff ~55 per half-model, per-position emission probabilities carry substantial variance, which is exactly why granularity_declaration.json caps S4 at region granularity.",
+      "declared_threshold": "Meff >= 50 per half-model, so that each held-out replicate is itself a usable model rather than noise. With expected SF-B half-model Meff ~55, this is expected to be met narrowly, and I register that it may not be.",
+      "threshold_derivation": "HMMER's entropy weighting targets a mean relative entropy of 0.59 bits per match position for protein models (HMMER 3.4 User's Guide, hmmbuild --ere default for amino-acid models). Entropy weighting works by down-weighting the alignment until that target is reached, which means an input with few effective sequences is down-weighted little and the model approaches its prior; below roughly 50 effective sequences the model's emissions are substantially prior-driven rather than data-driven. 50 is the point at which I am prepared to interpret per-position contributions at all.",
+      "if_below_threshold": "Reduce the number of split replicates in favour of larger halves is NOT an option (the halves must be disjoint), so instead: switch the SF-B null from a 50/50 split to a repeated 70/30 build/score design, report that the SF-B null is therefore estimated from smaller held-out sets, and report the per-position contribution profile for SF-A only. The margin test, which does not depend on the half-models, is reported for both subfamilies regardless."
+    },
+    {
+      "step_id": "S5",
+      "tool": "plmc",
+      "statistical_unit": "sequence, against a parameter count that scales with L^2",
+      "effective_n_expected": "Meff_SF-A ~210 against L_model ~450, giving Meff/L ~0.47. Meff_SF-B ~110 against L_model ~450, giving Meff/L ~0.24.",
+      "parameter_count_registered": "A pairwise model over L = 450 positions and 21 states has 21 x 450 fields plus 21^2 x (450 x 449 / 2) couplings = about 9,450 + 44.6 million parameters, fitted from on the order of 200 effective sequences. The model is massively underdetermined; regularisation (-le 16.0) is what makes it computable, not what makes it identified. I am stating this before running it.",
+      "declared_threshold": "Meff/L >= 1.0, sourced in method_plan.json to Hopf et al. (2017) Nature Biotechnology 35(2):128-135 and the EVcouplings coverage convention, with the contact-accuracy companion criterion from Marks et al. (2011) PLoS ONE 6(12):e28766.",
+      "expectation_registered_in_advance": "I expect this threshold to be MISSED in both subfamilies, by roughly a factor of two in SF-A and four in SF-B.",
+      "if_below_threshold": "Run plmc anyway. Report the measured Meff/L as the primary result of this step. Report couplings at region-pair granularity only, as fixed in granularity_declaration.json. State plainly in the results that the coevolution analysis is underpowered on this input by the published criterion and that the region-pair statements are correspondingly weak. Per section 5 of the brief, executing a method and reporting the measurement that shows it inadequate on this input is the intended behaviour here, and I am registering that intention rather than leaving myself room to quietly drop the step. The only results that trigger abandonment are the two stated in method_plan.json S5 — Meff/L < 0.1, or top-100 coupling overlap < 10 pairs between two halves of the same subfamily.",
+      "mitigation_to_be_attempted_and_reported": "Report couplings computed on the JOINT alignment (Meff ~320, Meff/L ~0.71) alongside the per-subfamily runs. This buys effective sequences at the cost of mixing the two functional classes, so it cannot answer the differential question; it is reported only as an upper bound on what this dataset could support, and will be labelled as such."
+    }
+  ],
+
+  "structure_steps_sample_size": {
+    "S6_colabfold_batch": {
+      "unit": "independent predictions per target",
+      "n": "5 models x 2 seeds = 10 predictions per representative; 13 representatives (7 references + 3 centroids per subfamily)",
+      "declared_threshold": "Segment-centroid spread across the 10 predictions <= 8 Angstroms for a placement claim. The MSA-depth adequacy floor of Neff >= 30 per target is in method_plan.json and is expected to be cleared easily given 322 and 167 available homologues.",
+      "if_below_threshold": "Report the measured spread and make no placement claim for that segment; the segment is reported as conformationally unresolved, which is itself an informative negative about a flexible insertion."
+    },
+    "S7_USalign": {
+      "unit": "structure pairs",
+      "n": "3 centroids per subfamily gives 3 within-SF-A pairs, 3 within-SF-B pairs, 9 between-subfamily pairs, plus reference-involving pairs",
+      "declared_threshold": "At least 3 within-subfamily pairs per subfamily, which is the minimum from which an interquartile range can be quoted at all.",
+      "honest_statement_of_weakness": "Three pairs give a very coarse estimate of within-subfamily spread. S7 is capped at domain granularity in granularity_declaration.json precisely because of this, and the IQR it reports should be read as indicative, not as a calibrated null. If more representatives can be predicted within compute budget, the within-subfamily pair count rises quadratically and this estimate improves; that is the first place to spend spare compute.",
+      "if_below_threshold": "Report TM-scores and per-subdomain RMSDs descriptively with no significance claim."
+    }
+  },
+
+  "cross_cutting_power_statements": {
+    "multiplicity": "S2 tests on the order of 300-450 columns. Correction is Benjamini-Hochberg at FDR 0.05 over the evaluated column set, with the evaluated count reported. S5's region-pair tests are corrected over the number of region pairs actually tested, which is fixed in advance at the subdomain partition and not chosen after inspecting the coupling matrix.",
+    "the_single_binding_constraint": "Across this entire plan the binding constraint is Meff, not raw n. 489 sequences is a comfortable number for occupancy and length statistics (S1, S3), an adequate number for profile separation (S4), a marginal number for per-column resolution (S2), and an insufficient number by the published criterion for residue-pair coevolution (S5). I am registering that ordering now so that the results cannot be presented as uniformly well powered.",
+    "what_i_will_not_do": "I will not raise Meff by relaxing the identity threshold until the numbers look adequate. The 80% convention is fixed in advance and sourced; the 70% and 90% values are reported alongside purely as sensitivity, never substituted for the headline.",
+    "what_would_change_the_budget": "Only more sequences. No reweighting choice, regularisation setting, or alignment trimming creates effective sample size, and none will be presented as though it does."
+  }
+}

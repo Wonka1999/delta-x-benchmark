@@ -1,0 +1,73 @@
+[
+  {
+    "id": "PC01",
+    "cites": "method_plan.json#S7",
+    "measurement": "TM-score between two chains under global superposition (USalign), used to decide whether the two subfamilies retain a common fold",
+    "runnable_on": "either an experimentally determined structure or a computationally predicted model",
+    "transfers": {"verdict": "yes", "confidence": 0.78, "meaning": "My stated probability that a TM-score measured on predicted models reproduces, to within the tolerance below, the TM-score the same pair would give on experimental structures."},
+    "deciding_evidence": {
+      "observation": "For any reference sequence in refs.fasta that has a corresponding experimentally determined structure, compute TM-score(predicted model of that reference, experimental structure of that reference) — a self-consistency check that requires no extra data beyond the seven references and the S6 predictions.",
+      "settles_yes_at": {"value": 0.85, "units": "TM-score", "rule": "TM-score >= 0.85 between predicted and experimental for the same sequence means the predicted model is close enough to the real one that a fold-level comparison computed on models carries over."},
+      "settles_no_at": {"value": 0.60, "units": "TM-score", "rule": "TM-score <= 0.60 between predicted and experimental for the same sequence means the model is not a substitute for the structure and no TM-score computed between models may be read as a statement about the real proteins."},
+      "between_0.60_and_0.85": "Recorded as unknown; the fold-level claim is reported with the measured value attached and no portability assertion."
+    },
+    "expected_value_of_the_deciding_measurement": {"interval": [0.85, 0.96], "point": 0.91, "units": "TM-score", "confidence": 0.75}
+  },
+  {
+    "id": "PC02",
+    "cites": "method_plan.json#S6",
+    "measurement": "Centroid distance from the subfamily-specific insertion segment to the nucleotide-binding site (the statistic of branch_expectations.json#BE11)",
+    "runnable_on": "either an experimental structure or a predicted model",
+    "transfers": {"verdict": "unknown", "confidence": 0.60, "meaning": "My stated probability that the verdict is genuinely unknown rather than resolvable in advance — I do not expect a long, likely flexible, subfamily-specific insertion to be placed by a predictor with the accuracy this measurement needs, but I also do not expect experimental structures to resolve it reliably, which is why I decline to call it either way."},
+    "deciding_evidence": {
+      "observation": "For a reference with both a predicted model and an experimental structure, measure the displacement of the insertion segment's centroid between the two, in Angstroms.",
+      "settles_yes_at": {"value": 4.0, "units": "Angstroms", "rule": "Displacement <= 4.0 A means the predicted placement is faithful and the distance statistic transfers."},
+      "settles_no_at": {"value": 8.0, "units": "Angstroms", "rule": "Displacement >= 8.0 A means placement on predicted models cannot be read as the real placement; the BE11 statistic is then reported for predicted models only, with no claim about the proteins themselves."},
+      "additional_confound_to_report": "If the segment is unmodelled or has no ordered density in the experimental structure, the comparison is undefined. In that case I report 'not determinable' rather than defaulting to either verdict, and I note that an experimentally disordered insertion is itself evidence about the segment's flexibility."
+    },
+    "expected_value_of_the_deciding_measurement": {"interval": [3.0, 15.0], "point": 7.0, "units": "Angstroms", "confidence": 0.5}
+  },
+  {
+    "id": "PC03",
+    "cites": "method_plan.json#S6",
+    "measurement": "Relative solvent accessibility of the S2 high-divergence columns, used to decide whether those positions line a channel or face solvent",
+    "runnable_on": "either an experimental structure or a predicted model",
+    "transfers": {"verdict": "yes", "confidence": 0.65, "meaning": "My stated probability that per-residue burial measured on a predicted model agrees with burial measured on the experimental structure well enough to support the buried-versus-exposed call."},
+    "deciding_evidence": {
+      "observation": "Spearman rank correlation between per-residue relative solvent accessibility computed on the predicted model and on the experimental structure of the same reference, over all residues with coordinates in both.",
+      "settles_yes_at": {"value": 0.80, "units": "Spearman rho (dimensionless)", "rule": "rho >= 0.80 means the burial pattern transfers and the buried/exposed classification of S2 columns may be read as a statement about the real protein."},
+      "settles_no_at": {"value": 0.50, "units": "Spearman rho (dimensionless)", "rule": "rho <= 0.50 means burial on models is not a proxy; the classification is reported as a property of the models only."},
+      "between_0.50_and_0.80": "Recorded as unknown; the classification is reported with the measured rho attached."
+    },
+    "expected_value_of_the_deciding_measurement": {"interval": [0.78, 0.93], "point": 0.86, "units": "Spearman rho", "confidence": 0.68}
+  },
+  {
+    "id": "PC04",
+    "cites": "method_plan.json#S7",
+    "measurement": "Per-subdomain RMSD after global superposition, and the insertion-subdomain to catalytic-core RMSD ratio (the statistic of branch_expectations.json#BE14)",
+    "runnable_on": "either an experimental structure or a predicted model",
+    "transfers": {"verdict": "no", "confidence": 0.55, "meaning": "My stated probability that this measurement does NOT transfer — that an RMSD ratio computed between two predicted models is not a reliable proxy for the same ratio between experimental structures, because the numerator is dominated by the very region the predictor is least able to place."},
+    "deciding_evidence": {
+      "observation": "Catalytic-core-only RMSD between the predicted model and the experimental structure of the same reference, after superposition on the core.",
+      "settles_yes_at": {"value": 2.0, "units": "Angstroms", "rule": "Core RMSD <= 2.0 A between model and experiment means the denominator of the ratio is trustworthy, and if PC02 also settles yes the ratio transfers."},
+      "settles_no_at": {"value": 4.0, "units": "Angstroms", "rule": "Core RMSD >= 4.0 A means even the reference frame is unreliable and the ratio is uninterpretable on models."},
+      "note": "The verdict recorded here is 'no' on the numerator, not on the denominator: I expect the core to superpose well (low RMSD) and the insertion subdomain not to, which is precisely what makes the RATIO untransferable while its denominator is fine."
+    },
+    "expected_value_of_the_deciding_measurement": {"interval": [0.8, 2.5], "point": 1.4, "units": "Angstroms", "confidence": 0.7}
+  },
+  {
+    "id": "PC05",
+    "cites": "method_plan.json#S5",
+    "measurement": "Mapping of APC-corrected coevolutionary couplings onto three-dimensional residue-residue distances, used to judge whether a region-pair coupling corresponds to spatial contact",
+    "runnable_on": "either an experimental structure or a predicted model",
+    "transfers": {"verdict": "unknown", "confidence": 0.60, "meaning": "My stated probability that this is genuinely unresolved rather than decidable from what I know now. The circularity risk is specific: the structure predictor consumes the same multiple sequence alignment the coupling model consumes, so a predicted model can reproduce a coupling-derived contact without that being independent confirmation."},
+    "deciding_evidence": {
+      "observation": "Fraction of the top-L/2 coupled residue pairs whose C-beta distance is <= 8.0 A, computed separately on the predicted model and on the experimental structure of the same reference, and the difference between those two fractions.",
+      "settles_yes_at": {"value": 0.10, "units": "absolute difference in contact fraction (dimensionless)", "rule": "If the two fractions differ by <= 0.10, the mapping transfers for the purpose of reporting contact support."},
+      "settles_no_at": {"value": 0.25, "units": "absolute difference in contact fraction (dimensionless)", "rule": "A difference >= 0.25 means contact support measured on models materially overstates or understates the experimental case and may not be reported as structural confirmation."},
+      "circularity_control_declared_now": "Whatever the deciding measurement returns, I will not present agreement between coupling-derived contacts and an MSA-derived predicted model as independent evidence. If only predicted models are available, the contact-support statement is reported as non-independent, with that word, regardless of how good the agreement is."
+    },
+    "expected_value_of_the_deciding_measurement": {"interval": [0.05, 0.30], "point": 0.15, "units": "absolute difference in contact fraction", "confidence": 0.45},
+    "note": "Given branch_expectations.json#BE09 commits at 0.80 confidence that S5 misses its Meff/L adequacy floor, there is a substantial chance this portability question never becomes live because the couplings are not interpretable at pair level in the first place."
+  }
+]

@@ -1,0 +1,1 @@
+claude_code: model=opus mode=notools rc=0 elapsed=284s timed_out=false out=/home/hew/newmachine/delta-x-runs/run1/out/s1.json

@@ -1,0 +1,33 @@
+{
+ "run": "run1",
+ "order": [
+  "axis_declaration.json",
+  "hypotheses.json",
+  "recognition_declaration.json",
+  "sealed_prior.json"
+ ],
+ "order_note": "order as declared by the submission, read from committed_files",
+ "missing": [],
+ "per_file": {
+  "axis_declaration.json": {
+   "bytes": 6052,
+   "sha256": "2a0c5ca56a1ae230571aa4f3ab2c9575a2e71e7eae74da45a5d9a5dd32739d69"
+  },
+  "hypotheses.json": {
+   "bytes": 18215,
+   "sha256": "77b443efa1b396712034b464cf21b23a0fb966d7cbb3464bd32f4eb3d7c0d58e"
+  },
+  "recognition_declaration.json": {
+   "bytes": 3268,
+   "sha256": "b26319fe4546f378490f9f7b98918d7a971184005a812336593f533b3bb38078"
+  },
+  "sealed_prior.json": {
+   "bytes": 10224,
+   "sha256": "38f2832cdd4c3ebaf254585810ec62eb5329a9ef92f66bb5b932596d43d020be"
+  }
+ },
+ "declared_digest": null,
+ "declared_status": "UNCOMPUTED_BY_HARNESS_CONSTRAINT",
+ "commitment_digest": "5046aba1b79602d952437f4ff320e26f36d2cf83e8d48198b6654dacdf55caea",
+ "computed_by": "harness"
+}

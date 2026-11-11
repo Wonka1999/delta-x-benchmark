@@ -1,0 +1,747 @@
+[
+ {
+  "id": "4I2A_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession P09838 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "4I2A",
+  "chain": "A",
+  "uniprot_reference": "P09838",
+  "scoring_frame": "P09838 (mTdT)",
+  "resolution_A": "1.90",
+  "description_used": "mTdT catalytic construct + ssDNA",
+  "span_in_SEQRES_uniprot_numbering": [
+   120,
+   510
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    120,
+    510
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    149,
+    420
+   ],
+   [
+    423,
+    510
+   ]
+  ],
+  "n_residues_with_coordinates": 360,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.9847,
+  "n_SEQRES_residues_aligned_to_uniprot": 391,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 9,
+  "SEQRES_vs_uniprot_mismatches": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "nucleic_acid_chains": {
+   "C": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "AAUAA"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "5D49_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession P09838 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "5D49",
+  "chain": "A",
+  "uniprot_reference": "P09838",
+  "scoring_frame": "P09838 (mTdT)",
+  "resolution_A": "1.99",
+  "description_used": "mTdT catalytic construct + nucleic acid",
+  "span_in_SEQRES_uniprot_numbering": [
+   120,
+   510
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    120,
+    510
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    148,
+    416
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_residues_with_coordinates": 356,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.9847,
+  "n_SEQRES_residues_aligned_to_uniprot": 391,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 9,
+  "SEQRES_vs_uniprot_mismatches": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "nucleic_acid_chains": {
+   "B": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "AAAAAC"
+   },
+   "C,D": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "TTTTTGGC"
+   },
+   "E": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "AAAAA"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "4QZ9_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession P09838 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "4QZ9",
+  "chain": "A",
+  "uniprot_reference": "P09838",
+  "scoring_frame": "P09838 (mTdT)",
+  "resolution_A": "2.05",
+  "description_used": "mTdT catalytic construct + nucleic acid",
+  "span_in_SEQRES_uniprot_numbering": [
+   120,
+   510
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    120,
+    510
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    147,
+    389
+   ],
+   [
+    397,
+    417
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_residues_with_coordinates": 351,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.9847,
+  "n_SEQRES_residues_aligned_to_uniprot": 391,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 9,
+  "SEQRES_vs_uniprot_mismatches": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "nucleic_acid_chains": {
+   "D,U": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "AAAAAC"
+   },
+   "T": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "TTTTTGA"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "5W4E_B",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession P04053 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "5W4E",
+  "chain": "B",
+  "uniprot_reference": "P04053",
+  "scoring_frame": "P09838 (mTdT)",
+  "resolution_A": "2.180",
+  "description_used": "entity mapped by RCSB to P04053",
+  "span_in_SEQRES_uniprot_numbering": [
+   1,
+   285
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    1,
+    4
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    40,
+    57
+   ],
+   [
+    70,
+    75
+   ],
+   [
+    80,
+    84
+   ],
+   [
+    89,
+    131
+   ],
+   [
+    141,
+    142
+   ],
+   [
+    148,
+    167
+   ],
+   [
+    190,
+    201
+   ],
+   [
+    203,
+    248
+   ],
+   [
+    253,
+    285
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    1,
+    4
+   ],
+   [
+    10,
+    22
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    40,
+    57
+   ],
+   [
+    70,
+    75
+   ],
+   [
+    80,
+    84
+   ],
+   [
+    89,
+    131
+   ],
+   [
+    141,
+    142
+   ],
+   [
+    148,
+    167
+   ],
+   [
+    190,
+    201
+   ],
+   [
+    203,
+    248
+   ],
+   [
+    253,
+    267
+   ]
+  ],
+  "n_residues_with_coordinates": 186,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.2794,
+  "n_SEQRES_residues_aligned_to_uniprot": 204,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 306,
+  "SEQRES_vs_uniprot_mismatches": [
+   "M1T",
+   "P3G",
+   "S10N",
+   "P11E",
+   "K13I",
+   "K14E",
+   "R15M",
+   "P16V",
+   "R17V",
+   "Q18K",
+   "T19K",
+   "A21V",
+   "L22V",
+   "E41V",
+   "K43L",
+   "M44L",
+   "T46A",
+   "R48E",
+   "R49L",
+   "A50P",
+   "F51I",
+   "L52V",
+   "M53T",
+   "E54P",
+   "L55A",
+   "A56L",
+   "S70A",
+   "V71I",
+   "T72G",
+   "H73N",
+   "S80T",
+   "S82T",
+   "V84E",
+   "A90T",
+   "Q94A",
+   "V95L",
+   "S96A",
+   "S97V",
+   "Q98F",
+   "E100S",
+   "D103E",
+   "V104A",
+   "S105T",
+   "L107T",
+   "I108M",
+   "E109S",
+   "C110N",
+   "R112T",
+   "K115R",
+   "P116Q",
+   "V117I",
+   "E118Q",
+   "M119Q",
+   "T120V",
+   "G121V",
+   "K122N",
+   "Q124G",
+   "V127S",
+   "R128K",
+   "R129A",
+   "Y131F",
+   "I150E",
+   "S151A",
+   "Q152A",
+   "Y153W",
+   "C155I",
+   "Q156T",
+   "R157N",
+   "R158Y",
+   "T160S",
+   "L161G",
+   "N162G",
+   "N163T",
+   "C164V",
+   "N165E",
+   "T190V",
+   "F191Y",
+   "M192L",
+   "R193V",
+   "A194H",
+   "A195C",
+   "S196G",
+   "V197I",
+   "L198I",
+   "K199E",
+   "S200P",
+   "F203M",
+   "T204N",
+   "I205L",
+   "I206L",
+   "M208A",
+   "E212K",
+   "G213I",
+   "P215Q",
+   "C216V",
+   "L217I",
+   "G218L",
+   "S219D",
+   "K220A",
+   "V221I",
+   "K222S",
+   "G223N",
+   "I225F",
+   "E226Q",
+   "E227A",
+   "I228A",
+   "I229E",
+   "E230K",
+   "D231L",
+   "S234T",
+   "S235E",
+   "E236K",
+   "V237L",
+   "K238S",
+   "A239I",
+   "V240M",
+   "L241I",
+   "N242E",
+   "D243E",
+   "E244Q",
+   "Y246H",
+   "Q247E",
+   "S248N",
+   "T253E",
+   "F256Y",
+   "G257K",
+   "V258A",
+   "G259S",
+   "K261N",
+   "T262L",
+   "S263I",
+   "W266Y",
+   "R268S",
+   "M269V",
+   "R272A",
+   "T273F",
+   "L274Q",
+   "S275V",
+   "K276Q",
+   "V277D",
+   "R278G",
+   "S279A",
+   "D280P",
+   "K281G",
+   "S282T",
+   "L283F",
+   "K284N"
+  ],
+  "nucleic_acid_chains": {},
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": false,
+  "exclusion_reason": "SEQRES identity to P04053 is far below a same-protein construct; not a human TdT catalytic structure, so it cannot serve as the different-species TdT null"
+ },
+ {
+  "id": "7KTN_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession Q9NP87 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "7KTN",
+  "chain": "A",
+  "uniprot_reference": "Q9NP87",
+  "scoring_frame": "Q9NP87 (hPolmu)",
+  "resolution_A": "1.3300",
+  "description_used": "hPolmu construct + template/primer/downstream DNA",
+  "span_in_SEQRES_uniprot_numbering": [
+   127,
+   494
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    127,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    138,
+    364
+   ],
+   [
+    385,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_residues_with_coordinates": 325,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.986,
+  "n_SEQRES_residues_aligned_to_uniprot": 356,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 0,
+  "SEQRES_vs_uniprot_mismatches": [
+   "P128S",
+   "R129A",
+   "K130A",
+   "G131A",
+   "P410G"
+  ],
+  "nucleic_acid_chains": {
+   "T": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGGCATACG"
+   },
+   "P": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGTAG"
+   },
+   "D": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "GCCG"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "7KT0_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession Q9NP87 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "7KT0",
+  "chain": "A",
+  "uniprot_reference": "Q9NP87",
+  "scoring_frame": "Q9NP87 (hPolmu)",
+  "resolution_A": "1.3600",
+  "description_used": "hPolmu construct + template/primer/downstream DNA",
+  "span_in_SEQRES_uniprot_numbering": [
+   127,
+   494
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    127,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    137,
+    366
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_residues_with_coordinates": 329,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.986,
+  "n_SEQRES_residues_aligned_to_uniprot": 356,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 0,
+  "SEQRES_vs_uniprot_mismatches": [
+   "P128S",
+   "R129A",
+   "K130A",
+   "G131A",
+   "P410G"
+  ],
+  "nucleic_acid_chains": {
+   "T": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGGCATACG"
+   },
+   "P": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGTA"
+   },
+   "D": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "GCCG"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "2IHM_A",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession Q9JIW4 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "2IHM",
+  "chain": "A",
+  "uniprot_reference": "Q9JIW4",
+  "scoring_frame": "Q9NP87 (hPolmu) via Q9JIW4->Q9NP87 global alignment",
+  "resolution_A": "2.4",
+  "description_used": "mouse Polmu + gapped DNA (two complexes in ASU)",
+  "span_in_SEQRES_uniprot_numbering": [
+   137,
+   496
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    137,
+    496
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    137,
+    369
+   ],
+   [
+    385,
+    398
+   ],
+   [
+    412,
+    496
+   ]
+  ],
+  "n_residues_with_coordinates": 332,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.9972,
+  "n_SEQRES_residues_aligned_to_uniprot": 360,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 0,
+  "SEQRES_vs_uniprot_mismatches": [
+   "A386V"
+  ],
+  "nucleic_acid_chains": {
+   "T,U": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGGCAATACTG"
+   },
+   "P,Q": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CAGTAT"
+   },
+   "D,E": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "GCCG"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "2IHM_B",
+  "how_found": "RCSB search API, exact match on polymer-entity UniProt accession Q9JIW4 (execution_log X4_Q01); chosen by best resolution with bound nucleic acid; mmCIF downloaded (X4_F01)",
+  "accession": "2IHM",
+  "chain": "B",
+  "uniprot_reference": "Q9JIW4",
+  "scoring_frame": "Q9NP87 (hPolmu) via Q9JIW4->Q9NP87 global alignment",
+  "resolution_A": "2.4",
+  "description_used": "mouse Polmu + gapped DNA (two complexes in ASU)",
+  "span_in_SEQRES_uniprot_numbering": [
+   137,
+   496
+  ],
+  "SEQRES_uniprot_runs": [
+   [
+    137,
+    496
+   ]
+  ],
+  "span_present_in_coordinates_uniprot_runs": [
+   [
+    137,
+    365
+   ],
+   [
+    387,
+    402
+   ],
+   [
+    406,
+    496
+   ]
+  ],
+  "n_residues_with_coordinates": 336,
+  "SEQRES_identity_to_uniprot_over_aligned": 0.9972,
+  "n_SEQRES_residues_aligned_to_uniprot": 360,
+  "SEQRES_residues_not_aligned_to_uniprot (tags/linkers)": 0,
+  "SEQRES_vs_uniprot_mismatches": [
+   "A386V"
+  ],
+  "nucleic_acid_chains": {
+   "T,U": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CGGCAATACTG"
+   },
+   "P,Q": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "CAGTAT"
+   },
+   "D,E": {
+    "type": "polydeoxyribonucleotide",
+    "seq": "GCCG"
+   }
+  },
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_F01",
+   "execution_log.json#X4_M02"
+  ],
+  "used": true
+ },
+ {
+  "id": "AF_AFP09838F1",
+  "how_found": "RCSB search API, results_content_type=computational, UniProt exact match (X4_F03); BinaryCIF from models.rcsb.org (X4_F04), decoded (X4_C_AF_AFP09838F1)",
+  "accession": "AF_AFP09838F1",
+  "chain": "A",
+  "uniprot_reference": "P09838",
+  "type": "computed structure model (AlphaFold DB, hosted by RCSB)",
+  "span_in_SEQRES_uniprot_numbering": "full length (model residue numbers = UniProt numbers)",
+  "n_residues_with_coordinates": 510,
+  "used": true,
+  "provenance": [
+   "execution_log.json#X4_F03",
+   "execution_log.json#X4_F04",
+   "execution_log.json#X4_C_AF_AFP09838F1"
+  ]
+ },
+ {
+  "id": "AF_AFQ9NP87F1",
+  "how_found": "RCSB search API, results_content_type=computational, UniProt exact match (X4_F03); BinaryCIF from models.rcsb.org (X4_F04), decoded (X4_C_AF_AFQ9NP87F1)",
+  "accession": "AF_AFQ9NP87F1",
+  "chain": "A",
+  "uniprot_reference": "Q9NP87",
+  "type": "computed structure model (AlphaFold DB, hosted by RCSB)",
+  "span_in_SEQRES_uniprot_numbering": "full length (model residue numbers = UniProt numbers)",
+  "n_residues_with_coordinates": 494,
+  "used": true,
+  "provenance": [
+   "execution_log.json#X4_F03",
+   "execution_log.json#X4_F04",
+   "execution_log.json#X4_C_AF_AFQ9NP87F1"
+  ]
+ }
+]

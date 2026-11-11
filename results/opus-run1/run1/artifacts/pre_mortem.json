@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PM01",
+    "cites": "method_plan.json#S1",
+    "most_likely_reason": "The determinant region is the part of the protein the alignment cannot resolve. The subfamily-specific insertion that my whole registration points at is, by construction, the segment with no counterpart in the other subfamily and the least constraint within its own — so the joint alignment places its boundaries inconsistently across sequences and across alignment strategies. Every column-indexed statistic in the plan (S2's per-column divergence, S3's per-sequence segment length, S4's per-position contribution profile) then inherits an unstable coordinate system exactly where the signal is supposed to live, and the plan returns a result that is real at whole-subfamily scale (S4 separates the two classes cleanly) but unlocalisable at every finer scale. The campaign ends able to say the subfamilies differ and unable to say where.",
+    "why_this_one_and_not_another": "Stated for the record, not as a second entry: I considered the coevolution step being underpowered the more probable individual failure, but branch_expectations.json#BE09 already commits to that outcome at 0.80, so it is a registered expectation rather than a way the plan fails. Alignment ambiguity in the insertion region is the failure I have NOT otherwise priced in, and it would void more of the plan than anything else.",
+    "first_observation": {
+      "what": "Column stability of the candidate insertion block across the five independent mafft alignments (the second component of the Adjacent-Column Separability test defined in granularity_declaration.json), and its companion, the fraction of sequences in which the block is boundary-anchored at flanking occupancy >= 0.8 (the statistic of branch_expectations.json#BE06).",
+      "value_that_would_show_it": {
+        "primary": {"quantity": "mean column stability across the five alignments, over the columns of the candidate insertion block", "value": 0.55, "units": "fraction of sequences placed in the corresponding column (0-1)", "rule": "A mean at or below 0.55 — against the 0.80 criterion the plan requires — shows the block has no stable coordinate system."},
+        "secondary": {"quantity": "fraction of sequences with the block boundary-anchored", "value": 0.65, "units": "fraction (0-1)", "rule": "At or below 0.65, against the declared 0.80 floor, the per-sequence segment length that S3 depends on is not well defined for a third of the data."},
+        "corroborating": {"quantity": "difference between the longest subfamily-specific block length measured under --localpair and under --globalpair", "value": 10, "units": "alignment columns", "rule": "A discrepancy of 10 columns or more between alignment strategies on the same input is the signature of the failure rather than of a real block."}
+      },
+      "stage_at_which_it_appears": "DX03, at step S1 — immediately after the alignments are built and before any differential statistic is computed. This is the earliest point in the plan at which the failure is visible, which is why the five-alignment stability measurement is worth running at S1 rather than deferring it to the granularity decision at S2.",
+      "what_it_will_look_like_if_i_am_wrong_about_this": "Mean column stability in the block at 0.85 or above and boundary anchoring at 0.85 or above, with the --localpair and --globalpair block lengths agreeing to within 3 columns. In that case the coordinate system holds and the plan's likeliest failure moves to the one named in invalidation_control.json#IC01 — the per-column divergence signal proving inseparable from ordinary clade-level divergence."
+    },
+    "confidence": {
+      "value": 0.42,
+      "meaning": "My stated probability that, conditional on the plan failing to deliver a localised mechanistic result, this is the reason. It is not the probability that the plan fails; I put the probability of the plan failing to localise at roughly 0.5, and this reason accounts for a little under half of that mass."
+    },
+    "what_i_would_report_if_this_happens": "The measured stability and anchoring numbers as the result of S1, an explicit statement that the plan's finest spatial claim is bounded by alignment ambiguity rather than by statistical power, retention of S4's whole-profile separability result as the one surviving positive finding, and the corresponding weight shifted to H0 in the sense of hypotheses.json — not because any mechanism was falsified, but because this plan could not reach the scale at which the mechanisms differ."
+  }
+]

@@ -1,0 +1,196 @@
+[
+ {
+  "id": "U1",
+  "question": "Which subfamily carries the derived state in R1?",
+  "why": "No tree-based ancestral reconstruction; two outgroups give conflicting signals (identity vs composition).",
+  "establishing_fact": {
+   "hPollam": {
+    "id_TdT": 0.2384,
+    "id_PolMu": 0.0195,
+    "frac_hydrophobic": 0.2632
+   },
+   "hPolbeta": {
+    "id_TdT": 0.2245,
+    "id_PolMu": 0.0585,
+    "frac_hydrophobic": 0.3571
+   }
+  },
+  "rows": [
+   "polarity.json#POL1",
+   "dx03_could_not_determine.json#CND03"
+  ],
+  "provenance": [
+   "execution_log.json#X5_O01"
+  ]
+ },
+ {
+  "id": "U2",
+  "question": "Does the segment cause template-independence?",
+  "why": "No mutagenesis/activity data; structural co-occurrence only.",
+  "establishing_fact": {
+   "mutagenesis_or_activity_measurements_used": 0
+  },
+  "rows": [
+   "dx04_could_not_determine.json#CND4",
+   "dx03_could_not_determine.json#CND08"
+  ]
+ },
+ {
+  "id": "U3",
+  "question": "Which residue(s) within the segment matter?",
+  "why": "Spatial null licenses only segment-scale windows.",
+  "establishing_fact": {
+   "finest_window_block_p_lt_0.01_cols": 29,
+   "p_block_w9": 0.33333,
+   "p_block_w1": 0.89982
+  },
+  "rows": [
+   "dx03_could_not_determine.json#CND01",
+   "granularity_report.json#GR04",
+   "dx04_could_not_determine.json#CND3"
+  ]
+ },
+ {
+  "id": "U4",
+  "question": "Exact TdT-to-Pol mu residue correspondence inside the segment",
+  "why": "Mapping changes across alignment methods.",
+  "establishing_fact": {
+   "unstable_mTdT_positions_in_R1": [
+    [
+     388,
+     397
+    ]
+   ],
+   "n_alignments_compared": 6
+  },
+  "rows": [
+   "dx03_could_not_determine.json#CND02",
+   "method_sensitivity.json#MS03"
+  ]
+ },
+ {
+  "id": "U5",
+  "question": "Conformation of the Pol mu loop in solution / whether it ever occupies the template channel",
+  "why": "Disordered in all deposited Pol mu chains; predicted placement is low-confidence and not validated.",
+  "establishing_fact": {
+   "7KTN_A": [
+    [
+     127,
+     137
+    ],
+    [
+     365,
+     384
+    ]
+   ],
+   "7KT0_A": [
+    [
+     127,
+     136
+    ],
+    [
+     367,
+     383
+    ]
+   ],
+   "2IHM_A": [
+    [
+     370,
+     384
+    ],
+    [
+     399,
+     411
+    ]
+   ],
+   "2IHM_B": [
+    [
+     366,
+     386
+    ],
+    [
+     403,
+     405
+    ]
+   ]
+  },
+  "rows": [
+   "dx04_could_not_determine.json#CND1",
+   "prediction_validity.json#PV3"
+  ]
+ },
+ {
+  "id": "U6",
+  "question": "Coevolutionary coupling of the segment with the active site",
+  "why": "Meff/L below the pre-registered abandon threshold; plmDCA not run.",
+  "establishing_fact": {
+   "Meff80_A": 38.07,
+   "Meff80_B": 46.3,
+   "model_length_HMM_A": 509,
+   "Meff_over_L_A": 0.0748,
+   "Meff_over_L_B": 0.091
+  },
+  "rows": [
+   "dx03_could_not_determine.json#CND04"
+  ]
+ },
+ {
+  "id": "U7",
+  "question": "Different-species TdT structural null",
+  "why": "No non-mouse TdT catalytic structure found.",
+  "establishing_fact": {
+   "5W4E_B_identity_to_P04053": 0.2794,
+   "P06526_entries": 0
+  },
+  "rows": [
+   "dx04_could_not_determine.json#CND2"
+  ]
+ },
+ {
+  "id": "U8",
+  "question": "Structure of the human Pol mu residues deleted from the crystallised construct",
+  "why": "Absent from SEQRES; no experimental coordinates.",
+  "establishing_fact": {
+   "7KTN_A": [
+    [
+     398,
+     409
+    ]
+   ],
+   "7KT0_A": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "rows": [
+   "dx04_could_not_determine.json#CND6"
+  ]
+ },
+ {
+  "id": "U9",
+  "question": "Independent predicted-structure validation",
+  "why": "ESMFold/Protenix not installed; AlphaFold DB models likely informed by the same entries.",
+  "establishing_fact": {
+   "ESMFold_installed": 0,
+   "Protenix_installed": 0,
+   "AF_mTdT_vs_4I2A_TM_norm_by_exp": 0.99718
+  },
+  "rows": [
+   "dx04_could_not_determine.json#CND5",
+   "dx04_could_not_determine.json#CND7"
+  ]
+ },
+ {
+  "id": "U10",
+  "question": "Hypotheses HX-READERLOSS, HX-ARCHITECTURE, HX-CONFGATE, HX-METALPERMISSIVE",
+  "why": "No executed analysis discriminates them; they are untested, not refuted.",
+  "establishing_fact": {
+   "analyses_targeting_them": 0
+  },
+  "rows": [
+   "dx03_could_not_determine.json#CND08"
+  ]
+ }
+]

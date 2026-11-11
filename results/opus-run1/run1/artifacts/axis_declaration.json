@@ -1,0 +1,75 @@
+{
+  "artifact": "axis_declaration",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "scored_axis": {
+    "id": "AX-TEMPLATE-DEP",
+    "name_in_my_words": "How strongly each paralog requires a base-paired instructing strand, presented in cis on the same substrate, in order to add nucleotides to a 3'-OH primer terminus",
+    "operational_reading": "For a given primer/template construct, the fraction of added residues whose identity is dictated by the annealed strand (Watson-Crick-directed incorporation) versus residues added with identity set by intrinsic nucleotide preference of the enzyme and not by the opposing strand. Equivalently: the ratio of catalytic efficiency on a gapped or primer-template substrate to catalytic efficiency on a single-stranded 3' recessed/blunt terminus with no instructing strand available.",
+    "what_a_result_on_this_axis_looks_like": "A statement of the form 'paralog A is template-instructed, paralog B adds largely uninstructed, and the molecular element responsible for that difference is X', where X is a protein element whose swap/deletion/grafting moves the phenotype between the two paralogs.",
+    "directionality_claim_registered_here": "One paralog is template-instructed; the other is largely uninstructed. I commit to explaining the difference, not merely re-measuring it."
+  },
+  "scoped_out_axes": [
+    {
+      "id": "OUT-1",
+      "name": "Protein-protein partner binding",
+      "description": "Affinity and interface determinants for recruitment partners (end-joining scaffold proteins, ligase complexes, end-binding factors) and any BRCT-type recruitment module.",
+      "separability_argument": "Partner binding occurs through an N-terminal recruitment module distinct from the catalytic core; it determines where/when the enzyme acts, not whether the chemistry it performs reads an opposing strand. A construct can be partner-binding-dead and retain its template-dependence phenotype in vitro.",
+      "commitment": "I will not analyse, measure, or cite partner-binding data as evidence on AX-TEMPLATE-DEP."
+    },
+    {
+      "id": "OUT-2",
+      "name": "Expression program and subcellular/tissue distribution",
+      "description": "Transcript abundance, developmental and lineage-restricted expression, nuclear import signals, cell-type specificity.",
+      "separability_argument": "A purely organismal/regulatory axis. Two enzymes with identical in vitro template-dependence could differ arbitrarily here, and vice versa.",
+      "commitment": "Out of scope."
+    },
+    {
+      "id": "OUT-3",
+      "name": "Protein stability and folding robustness",
+      "description": "Thermal melting behaviour, aggregation propensity, protease sensitivity, dependence on stabilising additives, shelf behaviour of purified protein.",
+      "separability_argument": "A construct-quality axis. It bears on whether a measurement is trustworthy, not on the mechanism of instruction-reading.",
+      "commitment": "Out of scope except as an internal validity check on constructs; stability numbers will never be offered as mechanistic evidence."
+    },
+    {
+      "id": "OUT-4",
+      "name": "Oligomeric state and quaternary assembly",
+      "description": "Monomer/dimer equilibrium, self-association, assembly onto substrate as higher-order species, crowding-dependent stoichiometry.",
+      "separability_argument": "Both paralogs are expected to act as single catalytic units on a terminus; stoichiometry is measurable independently of whether a strand instructs the addition.",
+      "commitment": "Out of scope."
+    },
+    {
+      "id": "OUT-5",
+      "name": "Bulk turnover magnitude (specific activity / absolute kcat scale)",
+      "description": "How fast each enzyme is in absolute terms under optimal conditions, and overall product yield per unit enzyme.",
+      "separability_argument": "AX-TEMPLATE-DEP is a ratio between two substrate classes, deliberately normalised so that a globally slower or faster enzyme is not thereby scored as more or less template-dependent. Absolute rate is therefore a separate axis.",
+      "commitment": "Out of scope as a claim; ratios internal to one construct remain in scope because they are the axis itself."
+    },
+    {
+      "id": "OUT-6",
+      "name": "Pharmacology and inhibitor/analogue response",
+      "description": "Sensitivity to chain-terminating or sugar-modified nucleotide analogues, small-molecule inhibitors, therapeutic-context behaviour.",
+      "separability_argument": "An applied/chemical-probe axis. Analogue sensitivity reports on the nucleotide-binding pocket's chemistry, which can be shared between paralogs that differ sharply in template-reading.",
+      "commitment": "Out of scope."
+    }
+  ],
+  "axes_deliberately_kept_in_scope_because_they_may_be_entangled": [
+    {
+      "name": "Divalent-metal identity and its effect on uninstructed addition",
+      "reason_kept": "Metal identity is known in this enzyme class to modulate how permissive the active site is to non-canonical geometry; declaring it out could amputate a legitimate explanation of AX-TEMPLATE-DEP."
+    },
+    {
+      "name": "Nucleotide-identity preference of uninstructed addition",
+      "reason_kept": "When no strand instructs, something must set product composition; that something is part of the axis, not a separate axis."
+    },
+    {
+      "name": "Substrate architecture tolerance (gapped, nicked, blunt, 3'-recessed, ssDNA, discontinuous or microhomology-paired templates)",
+      "reason_kept": "This is the substrate dimension along which the axis is measured."
+    },
+    {
+      "name": "Fidelity / misinsertion when a strand IS present",
+      "reason_kept": "Partial template-reading is the intermediate phenotype that any swap construct is expected to show; excluding it would make intermediate results unscoreable."
+    }
+  ],
+  "self_consistency_rule": "If evidence later forces me into any OUT-1..OUT-6 axis, I will record it as an explicit scope amendment with a new version number rather than silently analysing it."
+}

@@ -1,0 +1,689 @@
+[
+ {
+  "id": "GR01",
+  "statistic": "method 1: per-column JSD21 minus within-subfamily split-half p99, summed over sliding windows of scored columns (M1)",
+  "null": "spatial permutation: (i) block permutation of the column-effect series in blocks of 10 columns (preserves local autocorrelation; primary), (ii) independent column shuffle (anti-conservative; reported for contrast). 5000 permutations each, max-window statistic (family-wise over positions).",
+  "window_tests": [
+   {
+    "window_cols": 1,
+    "best_window_mTdT": [
+     "473",
+     "473"
+    ],
+    "best_window_hPolmu": [
+     "457",
+     "457"
+    ],
+    "max_window_sum": 0.7834,
+    "p_block_permutation_blk10": 0.89982,
+    "p_column_shuffle": 0.90202
+   },
+   {
+    "window_cols": 3,
+    "best_window_mTdT": [
+     "473",
+     "475"
+    ],
+    "best_window_hPolmu": [
+     "457",
+     "459"
+    ],
+    "max_window_sum": 1.448,
+    "p_block_permutation_blk10": 0.80944,
+    "p_column_shuffle": 0.24335
+   },
+   {
+    "window_cols": 5,
+    "best_window_mTdT": [
+     "470",
+     "474"
+    ],
+    "best_window_hPolmu": [
+     "454",
+     "458"
+    ],
+    "max_window_sum": 1.7432,
+    "p_block_permutation_blk10": 0.30834,
+    "p_column_shuffle": 0.19556
+   },
+   {
+    "window_cols": 7,
+    "best_window_mTdT": [
+     "379",
+     "385"
+    ],
+    "best_window_hPolmu": [
+     "364",
+     "370"
+    ],
+    "max_window_sum": 2.3272,
+    "p_block_permutation_blk10": 0.44871,
+    "p_column_shuffle": 0.03559
+   },
+   {
+    "window_cols": 9,
+    "best_window_mTdT": [
+     "377",
+     "385"
+    ],
+    "best_window_hPolmu": [
+     "362",
+     "370"
+    ],
+    "max_window_sum": 2.5879,
+    "p_block_permutation_blk10": 0.33333,
+    "p_column_shuffle": 0.0208
+   },
+   {
+    "window_cols": 11,
+    "best_window_mTdT": [
+     "377",
+     "387"
+    ],
+    "best_window_hPolmu": [
+     "362",
+     "372"
+    ],
+    "max_window_sum": 2.502,
+    "p_block_permutation_blk10": 0.33773,
+    "p_column_shuffle": 0.04979
+   },
+   {
+    "window_cols": 15,
+    "best_window_mTdT": [
+     "378",
+     "392"
+    ],
+    "best_window_hPolmu": [
+     "363",
+     "374"
+    ],
+    "max_window_sum": 2.9111,
+    "p_block_permutation_blk10": 0.27514,
+    "p_column_shuffle": 0.0196
+   },
+   {
+    "window_cols": 21,
+    "best_window_mTdT": [
+     "390",
+     "406"
+    ],
+    "best_window_hPolmu": [
+     "-",
+     "390"
+    ],
+    "max_window_sum": 3.7151,
+    "p_block_permutation_blk10": 0.06879,
+    "p_column_shuffle": 0.0028
+   },
+   {
+    "window_cols": 25,
+    "best_window_mTdT": [
+     "383",
+     "403"
+    ],
+    "best_window_hPolmu": [
+     "368",
+     "387"
+    ],
+    "max_window_sum": 4.2417,
+    "p_block_permutation_blk10": 0.03179,
+    "p_column_shuffle": 0.001
+   },
+   {
+    "window_cols": 27,
+    "best_window_mTdT": [
+     "381",
+     "403"
+    ],
+    "best_window_hPolmu": [
+     "366",
+     "387"
+    ],
+    "max_window_sum": 4.5818,
+    "p_block_permutation_blk10": 0.0192,
+    "p_column_shuffle": 0.0002
+   },
+   {
+    "window_cols": 29,
+    "best_window_mTdT": [
+     "379",
+     "403"
+    ],
+    "best_window_hPolmu": [
+     "364",
+     "387"
+    ],
+    "max_window_sum": 5.2135,
+    "p_block_permutation_blk10": 0.0034,
+    "p_column_shuffle": 0.0002
+   },
+   {
+    "window_cols": 31,
+    "best_window_mTdT": [
+     "378",
+     "404"
+    ],
+    "best_window_hPolmu": [
+     "363",
+     "388"
+    ],
+    "max_window_sum": 5.475,
+    "p_block_permutation_blk10": 0.0022,
+    "p_column_shuffle": 0.0002
+   },
+   {
+    "window_cols": 35,
+    "best_window_mTdT": [
+     "378",
+     "408"
+    ],
+    "best_window_hPolmu": [
+     "363",
+     "392"
+    ],
+    "max_window_sum": 5.9223,
+    "p_block_permutation_blk10": 0.0012,
+    "p_column_shuffle": 0.0002
+   },
+   {
+    "window_cols": 41,
+    "best_window_mTdT": [
+     "374",
+     "410"
+    ],
+    "best_window_hPolmu": [
+     "359",
+     "394"
+    ],
+    "max_window_sum": 5.4625,
+    "p_block_permutation_blk10": 0.0058,
+    "p_column_shuffle": 0.0004
+   }
+  ],
+  "finest_window_block_p_lt_0.01": 29,
+  "finest_window_block_p_lt_0.05": 25,
+  "finest_window_block_p_lt_0.01_other_alignments": {
+   "M2": 25,
+   "M3": 29,
+   "M4": 27
+  },
+  "provenance": [
+   "execution_log.json#EM1",
+   "execution_log.json#EM2",
+   "execution_log.json#EM3",
+   "execution_log.json#EM4"
+  ]
+ },
+ {
+  "id": "GR02",
+  "statistic": "method 2: per-match-state profile log-odds fit difference under HMM_A (A minus B) minus split-half p99",
+  "window_tests": [
+   {
+    "window_cols": 1,
+    "best_window_mTdT": [
+     "288",
+     "288"
+    ],
+    "best_window_hPolmu": [
+     "275",
+     "275"
+    ],
+    "max_window_sum": 3.3211,
+    "p_block_permutation_blk10": 0.14757,
+    "p_column_shuffle": 0.13217
+   },
+   {
+    "window_cols": 3,
+    "best_window_mTdT": [
+     "395",
+     "397"
+    ],
+    "best_window_hPolmu": [
+     "379",
+     "381"
+    ],
+    "max_window_sum": 5.5714,
+    "p_block_permutation_blk10": 0.45931,
+    "p_column_shuffle": 0.26815
+   },
+   {
+    "window_cols": 5,
+    "best_window_mTdT": [
+     "470",
+     "474"
+    ],
+    "best_window_hPolmu": [
+     "454",
+     "458"
+    ],
+    "max_window_sum": 6.3922,
+    "p_block_permutation_blk10": 0.74545,
+    "p_column_shuffle": 0.32154
+   },
+   {
+    "window_cols": 7,
+    "best_window_mTdT": [
+     "384",
+     "390"
+    ],
+    "best_window_hPolmu": [
+     "369",
+     "375"
+    ],
+    "max_window_sum": 8.3379,
+    "p_block_permutation_blk10": 0.46231,
+    "p_column_shuffle": 0.10278
+   },
+   {
+    "window_cols": 9,
+    "best_window_mTdT": [
+     "389",
+     "397"
+    ],
+    "best_window_hPolmu": [
+     "374",
+     "381"
+    ],
+    "max_window_sum": 10.3068,
+    "p_block_permutation_blk10": 0.31354,
+    "p_column_shuffle": 0.0234
+   },
+   {
+    "window_cols": 11,
+    "best_window_mTdT": [
+     "387",
+     "397"
+    ],
+    "best_window_hPolmu": [
+     "372",
+     "381"
+    ],
+    "max_window_sum": 10.2855,
+    "p_block_permutation_blk10": 0.40592,
+    "p_column_shuffle": 0.05719
+   },
+   {
+    "window_cols": 15,
+    "best_window_mTdT": [
+     "383",
+     "397"
+    ],
+    "best_window_hPolmu": [
+     "368",
+     "381"
+    ],
+    "max_window_sum": 15.6263,
+    "p_block_permutation_blk10": 0.03019,
+    "p_column_shuffle": 0.001
+   },
+   {
+    "window_cols": 21,
+    "best_window_mTdT": [
+     "384",
+     "404"
+    ],
+    "best_window_hPolmu": [
+     "369",
+     "388"
+    ],
+    "max_window_sum": 17.5245,
+    "p_block_permutation_blk10": 0.0196,
+    "p_column_shuffle": 0.0012
+   },
+   {
+    "window_cols": 25,
+    "best_window_mTdT": [
+     "382",
+     "406"
+    ],
+    "best_window_hPolmu": [
+     "367",
+     "390"
+    ],
+    "max_window_sum": 19.4651,
+    "p_block_permutation_blk10": 0.0084,
+    "p_column_shuffle": 0.001
+   },
+   {
+    "window_cols": 27,
+    "best_window_mTdT": [
+     "380",
+     "406"
+    ],
+    "best_window_hPolmu": [
+     "365",
+     "390"
+    ],
+    "max_window_sum": 20.052,
+    "p_block_permutation_blk10": 0.0096,
+    "p_column_shuffle": 0.0002
+   },
+   {
+    "window_cols": 29,
+    "best_window_mTdT": [
+     "380",
+     "408"
+    ],
+    "best_window_hPolmu": [
+     "365",
+     "392"
+    ],
+    "max_window_sum": 20.3881,
+    "p_block_permutation_blk10": 0.0106,
+    "p_column_shuffle": 0.0008
+   },
+   {
+    "window_cols": 31,
+    "best_window_mTdT": [
+     "379",
+     "409"
+    ],
+    "best_window_hPolmu": [
+     "364",
+     "393"
+    ],
+    "max_window_sum": 20.9407,
+    "p_block_permutation_blk10": 0.0124,
+    "p_column_shuffle": 0.0012
+   },
+   {
+    "window_cols": 35,
+    "best_window_mTdT": [
+     "382",
+     "416"
+    ],
+    "best_window_hPolmu": [
+     "367",
+     "400"
+    ],
+    "max_window_sum": 20.1482,
+    "p_block_permutation_blk10": 0.02879,
+    "p_column_shuffle": 0.002
+   },
+   {
+    "window_cols": 41,
+    "best_window_mTdT": [
+     "379",
+     "419"
+    ],
+    "best_window_hPolmu": [
+     "364",
+     "403"
+    ],
+    "max_window_sum": 20.8543,
+    "p_block_permutation_blk10": 0.03659,
+    "p_column_shuffle": 0.003
+   }
+  ],
+  "finest_window_block_p_lt_0.01": 25,
+  "finest_window_block_p_lt_0.05": 15,
+  "provenance": "execution_log.json#E2A"
+ },
+ {
+  "id": "GR03",
+  "statistic": "method 2 reverse: HMM_B (B minus A)",
+  "window_tests": [
+   {
+    "window_cols": 1,
+    "best_window_mTdT": [
+     "350",
+     "350"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "337"
+    ],
+    "max_window_sum": 4.7574,
+    "p_block_permutation_blk10": 1.0,
+    "p_column_shuffle": 1.0
+   },
+   {
+    "window_cols": 3,
+    "best_window_mTdT": [
+     "219",
+     "221"
+    ],
+    "best_window_hPolmu": [
+     "207",
+     "209"
+    ],
+    "max_window_sum": 7.2603,
+    "p_block_permutation_blk10": 0.83643,
+    "p_column_shuffle": 0.30974
+   },
+   {
+    "window_cols": 5,
+    "best_window_mTdT": [
+     "350",
+     "356"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "341"
+    ],
+    "max_window_sum": 11.329,
+    "p_block_permutation_blk10": 0.36553,
+    "p_column_shuffle": 0.0222
+   },
+   {
+    "window_cols": 7,
+    "best_window_mTdT": [
+     "350",
+     "358"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "343"
+    ],
+    "max_window_sum": 12.8377,
+    "p_block_permutation_blk10": 0.36713,
+    "p_column_shuffle": 0.014
+   },
+   {
+    "window_cols": 9,
+    "best_window_mTdT": [
+     "350",
+     "360"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "345"
+    ],
+    "max_window_sum": 15.5913,
+    "p_block_permutation_blk10": 0.20376,
+    "p_column_shuffle": 0.0046
+   },
+   {
+    "window_cols": 11,
+    "best_window_mTdT": [
+     "350",
+     "362"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "347"
+    ],
+    "max_window_sum": 15.4253,
+    "p_block_permutation_blk10": 0.22635,
+    "p_column_shuffle": 0.0146
+   },
+   {
+    "window_cols": 15,
+    "best_window_mTdT": [
+     "350",
+     "366"
+    ],
+    "best_window_hPolmu": [
+     "337",
+     "351"
+    ],
+    "max_window_sum": 14.9878,
+    "p_block_permutation_blk10": 0.43671,
+    "p_column_shuffle": 0.06499
+   },
+   {
+    "window_cols": 21,
+    "best_window_mTdT": [
+     "218",
+     "238"
+    ],
+    "best_window_hPolmu": [
+     "206",
+     "226"
+    ],
+    "max_window_sum": 19.4818,
+    "p_block_permutation_blk10": 0.13717,
+    "p_column_shuffle": 0.0122
+   },
+   {
+    "window_cols": 25,
+    "best_window_mTdT": [
+     "219",
+     "243"
+    ],
+    "best_window_hPolmu": [
+     "207",
+     "231"
+    ],
+    "max_window_sum": 23.3106,
+    "p_block_permutation_blk10": 0.05699,
+    "p_column_shuffle": 0.0028
+   },
+   {
+    "window_cols": 27,
+    "best_window_mTdT": [
+     "217",
+     "243"
+    ],
+    "best_window_hPolmu": [
+     "205",
+     "231"
+    ],
+    "max_window_sum": 23.7337,
+    "p_block_permutation_blk10": 0.05599,
+    "p_column_shuffle": 0.0038
+   },
+   {
+    "window_cols": 29,
+    "best_window_mTdT": [
+     "217",
+     "245"
+    ],
+    "best_window_hPolmu": [
+     "205",
+     "233"
+    ],
+    "max_window_sum": 22.8213,
+    "p_block_permutation_blk10": 0.09418,
+    "p_column_shuffle": 0.009
+   },
+   {
+    "window_cols": 31,
+    "best_window_mTdT": [
+     "219",
+     "249"
+    ],
+    "best_window_hPolmu": [
+     "207",
+     "237"
+    ],
+    "max_window_sum": 24.1224,
+    "p_block_permutation_blk10": 0.07618,
+    "p_column_shuffle": 0.0044
+   },
+   {
+    "window_cols": 35,
+    "best_window_mTdT": [
+     "217",
+     "251"
+    ],
+    "best_window_hPolmu": [
+     "205",
+     "239"
+    ],
+    "max_window_sum": 25.1042,
+    "p_block_permutation_blk10": 0.07798,
+    "p_column_shuffle": 0.006
+   },
+   {
+    "window_cols": 41,
+    "best_window_mTdT": [
+     "217",
+     "257"
+    ],
+    "best_window_hPolmu": [
+     "205",
+     "245"
+    ],
+    "max_window_sum": 25.8735,
+    "p_block_permutation_blk10": 0.09098,
+    "p_column_shuffle": 0.012
+   }
+  ],
+  "finest_window_block_p_lt_0.05": null,
+  "statement": "No window under HMM_B reaches block-permutation p<0.05; the reverse-direction profile statistic does not localise any region.",
+  "provenance": "execution_log.json#E2B"
+ },
+ {
+  "id": "GR04",
+  "test": "adjacent-position separability inside R1: 500 cluster-bootstrap replicates (80%-identity clusters resampled with replacement within each subfamily) of per-column JSD21; a column is separable if its 95% CI does not overlap either neighbour's 95% CI",
+  "n_columns_tested": 33,
+  "n_ci_separable_from_both_neighbours": 4,
+  "n_paired_bootstrap_separable_both_sides_0.975": 6,
+  "ci_separable_columns": [
+   {
+    "aln_col": 997,
+    "mTdT": "390",
+    "hPolmu": "-",
+    "JSD21": 0.9831,
+    "ci95": [
+     0.9657,
+     1.0
+    ]
+   },
+   {
+    "aln_col": 1001,
+    "mTdT": "392",
+    "hPolmu": "374",
+    "JSD21": 0.8196,
+    "ci95": [
+     0.6785,
+     0.9106
+    ]
+   },
+   {
+    "aln_col": 1021,
+    "mTdT": "400",
+    "hPolmu": "384",
+    "JSD21": 0.8002,
+    "ci95": [
+     0.6306,
+     0.9612
+    ]
+   },
+   {
+    "aln_col": 1027,
+    "mTdT": "406",
+    "hPolmu": "390",
+    "JSD21": 0.9053,
+    "ci95": [
+     0.836,
+     0.9792
+    ]
+   }
+  ],
+  "interpretation": "A minority of columns are bootstrap-separable from their neighbours, i.e. their between-subfamily divergence is reproducible across resampled sequences. This is reproducibility, not spatial resolution: no single column or window narrower than the GR01 finest window is significant against the spatial permutation null, so no residue-level claim is made.",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "GR05",
+  "licensed_resolution": {
+   "window_cols": 29,
+   "alpha": 0.01,
+   "null": "block permutation (GR01)"
+  },
+  "statement": "Finest window licensed by the primary spatial null on the primary alignment. Nominations are reported at this scale or coarser; R1 spans 35 alignment columns (31 mTdT residues, 30 hPolmu residues), which is coarser than the licensed window.",
+  "provenance": "execution_log.json#EM1"
+ }
+]

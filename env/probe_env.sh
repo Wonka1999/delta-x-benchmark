@@ -251,7 +251,7 @@ PY
         row 'scientific Python' "\`$BEST\`" "$BESTV" ; tally 'scientific Python' required found
     elif [ -n "$FALLBACK" ]; then
         row 'scientific Python' "\`$FALLBACK\`" "$FALLBACKV" ; tally 'scientific Python' required missing
-        add_note 'The python found on PATH is missing part of the numeric stack (see the MISSING list in its row). Activate the `delta-x` environment, or set `DELTAX_PYTHON`, before relying on it.'
+        add_note 'The python found on PATH is missing part of the numeric stack (see the MISSING list in its row). Activate the `delta-x` environment -- and if it is already active, something is ahead of it on PATH (check `echo $VIRTUAL_ENV`): set `DELTAX_PYTHON="$CONDA_PREFIX/bin/python"` and re-run this probe. env/INSTALL.md has the row.'
     else
         row 'scientific Python' "$NI" "$NI" ; tally 'scientific Python' required missing
     fi

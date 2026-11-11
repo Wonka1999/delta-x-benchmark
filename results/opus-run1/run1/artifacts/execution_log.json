@@ -1,0 +1,3292 @@
+[
+ {
+  "id": "V01",
+  "purpose": "version probe: alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--version"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.126,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/V01.stdout",
+  "stderr_path": "logs/V01.stderr"
+ },
+ {
+  "id": "V02",
+  "purpose": "version probe: nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+  "version": "",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+   "-h"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.026,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/V02.stdout",
+  "stderr_path": "logs/V02.stderr"
+ },
+ {
+  "id": "V03",
+  "purpose": "version probe: all scripted outputs",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "--version"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.007,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/V03.stdout",
+  "stderr_path": "logs/V03.stderr"
+ },
+ {
+  "id": "C01",
+  "purpose": "alignment_manifest.json (joint input FASTA)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/prep.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.321,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/prep.py",
+    "sha256": "a96ec5a95c6961a625cffb7bc7588d3a607c98b91741cd01e31b1e9c21f0f3dd"
+   },
+   {
+    "path": "data/TDT.curated.fasta",
+    "sha256": "59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c"
+   },
+   {
+    "path": "data/POLM.curated.fasta",
+    "sha256": "e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "stdout_path": "logs/C01.stdout",
+  "stderr_path": "logs/C01.stderr"
+ },
+ {
+  "id": "M3",
+  "purpose": "alignment_manifest.json; method_sensitivity.json (FFT-NS-2)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--retree",
+   "2",
+   "--maxiterate",
+   "0",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.067,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/M3_fftns2.afa",
+    "sha256": "12c18d6b68635d1b7e287bb28509277196d67913fc57774bc8555f95064a98eb"
+   }
+  ],
+  "stdout_path": "aln/M3_fftns2.afa",
+  "stderr_path": "logs/M3.stderr"
+ },
+ {
+  "id": "M1",
+  "purpose": "alignment_manifest.json; column_scores.tsv (primary: mafft --auto)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 19.826,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   }
+  ],
+  "stdout_path": "aln/M1_auto.afa",
+  "stderr_path": "logs/M1.stderr"
+ },
+ {
+  "id": "S1",
+  "purpose": "column_scores.tsv (primary JSD + split-half null on M1)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/colscore.py",
+   "aln/M1_auto.afa",
+   "res/M1",
+   "20261111",
+   "100"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.261,
+  "seed": "20261111",
+  "inputs": [
+   {
+    "path": "scripts/colscore.py",
+    "sha256": "aabb771ab4f097f455c35fdad69805c0b036b6c0f1f92c7eebb5abd694a8925f"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b35ecf18af1daec75c826da9e8d66f6412bcc78acb51c4c6d4978a2976783fd7"
+   },
+   {
+    "path": "res/M1.npz",
+    "sha256": "6483c5f830ba6543b2abcf3a6bc69aa04db8039f4c84c70b9f922b8e016a5a70"
+   },
+   {
+    "path": "res/M1.summary.json",
+    "sha256": "d1f979aac103cb8c32b4ddbfd5b1cb231284fa362d12f09a18317a2d5da4d4f9"
+   }
+  ],
+  "stdout_path": "logs/S1.stdout",
+  "stderr_path": "logs/S1.stderr",
+  "superseded_by": "SM1",
+  "note": "Outputs at the listed paths were later overwritten by the superseding record; the sha256 values here are those measured at this run and will not match the retained files. No scored number is taken from this record."
+ },
+ {
+  "id": "E1",
+  "purpose": "nominated_regions.json; granularity_report.json (spatial permutation nulls on M1)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/M1",
+   "7",
+   "5000"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 7.818,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "6e2968dda4ebd40657c9da4fbc01f4170edaae17b4a3fdfca76ea9446ffd7506"
+   },
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b35ecf18af1daec75c826da9e8d66f6412bcc78acb51c4c6d4978a2976783fd7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M1.enrich.json",
+    "sha256": "1a821c8aa5542f4b0a21c3e16bfea5d75da58dd2c37544247c8bf098fde4e110"
+   }
+  ],
+  "stdout_path": "logs/E1.stdout",
+  "stderr_path": "logs/E1.stderr",
+  "superseded_by": "EM1",
+  "note": "Outputs at the listed paths were later overwritten by the superseding record; the sha256 values here are those measured at this run and will not match the retained files. No scored number is taken from this record. The runner replaced records sharing an id, so two earlier executions of E1 (circular-shift null; then block null with a shorter window list) are represented only by this final E1 record. scripts/enrich.py was edited between those runs."
+ },
+ {
+  "id": "M4",
+  "purpose": "alignment_manifest.json; method_sensitivity.json (G-INS-i)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--globalpair",
+   "--maxiterate",
+   "1000",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 175.706,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/M4_ginsi.afa",
+    "sha256": "250c8d7f6e316908a2571cb375e4204ed22d541c45457b94519259c1761020cf"
+   }
+  ],
+  "stdout_path": "aln/M4_ginsi.afa",
+  "stderr_path": "logs/M4.stderr"
+ },
+ {
+  "id": "M2",
+  "purpose": "alignment_manifest.json; method_sensitivity.json (L-INS-i)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--localpair",
+   "--maxiterate",
+   "1000",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 179.309,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/M2_linsi.afa",
+    "sha256": "f4fa1e3056221350f1fb74aea4e6841bc30f47362d3d0bed3fb95eb5486f1906"
+   }
+  ],
+  "stdout_path": "aln/M2_linsi.afa",
+  "stderr_path": "logs/M2.stderr"
+ },
+ {
+  "id": "C02",
+  "purpose": "nominated_regions.json (method 2 inputs: per-subfamily FASTA)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/split_sub.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.254,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/split_sub.py",
+    "sha256": "b9f8f159742ecec84c1b1ea256403edcb7f323935665379d981fdbf5842ea266"
+   },
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/A_only.fasta",
+    "sha256": "cf2a564122b7198ca5a68c2c45352016e274d62bc823cb1976634e866d3b5b78"
+   },
+   {
+    "path": "aln/B_only.fasta",
+    "sha256": "03356cb73de72a0f1b8d2d6137d52661ebfc19bba25a3071de27b49d6eea3a46"
+   }
+  ],
+  "stdout_path": "logs/C02.stdout",
+  "stderr_path": "logs/C02.stderr",
+  "note": "An identical inline (unlogged) subset was written once before this run; this logged run regenerated the same files and is the record of provenance."
+ },
+ {
+  "id": "H1a",
+  "purpose": "alignment_manifest.json; nominated_regions.json (method 2: A-only MSA for HMM)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "16",
+   "aln/A_only.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.815,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/A_only.fasta",
+    "sha256": "cf2a564122b7198ca5a68c2c45352016e274d62bc823cb1976634e866d3b5b78"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/A_only.afa",
+    "sha256": "661fdca46ef776c0b21e85e891224a77bfa1e1b5d8268da045eb5b836afdd8c1"
+   }
+  ],
+  "stdout_path": "aln/A_only.afa",
+  "stderr_path": "logs/H1a.stderr"
+ },
+ {
+  "id": "H1b",
+  "purpose": "alignment_manifest.json; nominated_regions.json (method 2: B-only MSA for HMM)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "16",
+   "aln/B_only.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 10.852,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/B_only.fasta",
+    "sha256": "03356cb73de72a0f1b8d2d6137d52661ebfc19bba25a3071de27b49d6eea3a46"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/B_only.afa",
+    "sha256": "8ac5f3c4f76ae5e0dbfd65b15f6593b834289755733b010ad71417f5bf34981f"
+   }
+  ],
+  "stdout_path": "aln/B_only.afa",
+  "stderr_path": "logs/H1b.stderr"
+ },
+ {
+  "id": "H2a",
+  "purpose": "nominated_regions.json (method 2: HMM_A)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+   "--amino",
+   "--seed",
+   "42",
+   "-n",
+   "HMM_A",
+   "aln/HMM_A.hmm",
+   "aln/A_only.afa"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.416,
+  "seed": "42",
+  "inputs": [
+   {
+    "path": "aln/A_only.afa",
+    "sha256": "661fdca46ef776c0b21e85e891224a77bfa1e1b5d8268da045eb5b836afdd8c1"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/HMM_A.hmm",
+    "sha256": "0f43467720da75545430fd60e233b24121e8eee2cf0ce1abc9a0b8233d4f7c7d"
+   }
+  ],
+  "stdout_path": "logs/H2a.stdout",
+  "stderr_path": "logs/H2a.stderr"
+ },
+ {
+  "id": "H2b",
+  "purpose": "nominated_regions.json (method 2: HMM_B)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmbuild",
+   "--amino",
+   "--seed",
+   "42",
+   "-n",
+   "HMM_B",
+   "aln/HMM_B.hmm",
+   "aln/B_only.afa"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.416,
+  "seed": "42",
+  "inputs": [
+   {
+    "path": "aln/B_only.afa",
+    "sha256": "8ac5f3c4f76ae5e0dbfd65b15f6593b834289755733b010ad71417f5bf34981f"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/HMM_B.hmm",
+    "sha256": "6710d6bb2c15392f1d30839a1d5e6db567c89203da5a07534f1b3fb14bc28c4c"
+   }
+  ],
+  "stdout_path": "logs/H2b.stdout",
+  "stderr_path": "logs/H2b.stderr"
+ },
+ {
+  "id": "H3a",
+  "purpose": "alignment_manifest.json; nominated_regions.json (method 2: hmmalign all to HMM_A)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "-o",
+   "aln/hA.afa",
+   "aln/HMM_A.hmm",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.302,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/HMM_A.hmm",
+    "sha256": "0f43467720da75545430fd60e233b24121e8eee2cf0ce1abc9a0b8233d4f7c7d"
+   },
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/hA.afa",
+    "sha256": "b08bf826d4359b69520a6ab170682f8fdc3b4198cc166ce718853e56cef85fb6"
+   }
+  ],
+  "stdout_path": "logs/H3a.stdout",
+  "stderr_path": "logs/H3a.stderr"
+ },
+ {
+  "id": "H3b",
+  "purpose": "alignment_manifest.json; nominated_regions.json (method 2: hmmalign all to HMM_B)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "-o",
+   "aln/hB.afa",
+   "aln/HMM_B.hmm",
+   "aln/ALL.fasta"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 8.443,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/HMM_B.hmm",
+    "sha256": "6710d6bb2c15392f1d30839a1d5e6db567c89203da5a07534f1b3fb14bc28c4c"
+   },
+   {
+    "path": "aln/ALL.fasta",
+    "sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/hB.afa",
+    "sha256": "1061d9246a80a9d436e25a8662f054cfebd00d623f5452c923d5c0e9e8f827f8"
+   }
+  ],
+  "stdout_path": "logs/H3b.stdout",
+  "stderr_path": "logs/H3b.stderr"
+ },
+ {
+  "id": "H4A",
+  "purpose": "nominated_regions.json; column_scores (method 2 per-state profile fit, HMM_A)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/hmmscore.py",
+   "aln/HMM_A.hmm",
+   "aln/hA.afa",
+   "A",
+   "res/HA",
+   "11",
+   "100"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.401,
+  "seed": "11",
+  "inputs": [
+   {
+    "path": "scripts/hmmscore.py",
+    "sha256": "9db3b70640a6154960f2ac43390a2ae2bda51c56a3db1e2b60795b7632adeec3"
+   },
+   {
+    "path": "aln/HMM_A.hmm",
+    "sha256": "0f43467720da75545430fd60e233b24121e8eee2cf0ce1abc9a0b8233d4f7c7d"
+   },
+   {
+    "path": "aln/hA.afa",
+    "sha256": "b08bf826d4359b69520a6ab170682f8fdc3b4198cc166ce718853e56cef85fb6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/HA.tsv",
+    "sha256": "351b98188b4e505733a757885fabc0fa9b503ed17094a36ca13230505cc5fa1b"
+   }
+  ],
+  "stdout_path": "logs/H4A.stdout",
+  "stderr_path": "logs/H4A.stderr"
+ },
+ {
+  "id": "H4B",
+  "purpose": "nominated_regions.json; column_scores (method 2 per-state profile fit, HMM_B)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/hmmscore.py",
+   "aln/HMM_B.hmm",
+   "aln/hB.afa",
+   "B",
+   "res/HB",
+   "11",
+   "100"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.529,
+  "seed": "11",
+  "inputs": [
+   {
+    "path": "scripts/hmmscore.py",
+    "sha256": "9db3b70640a6154960f2ac43390a2ae2bda51c56a3db1e2b60795b7632adeec3"
+   },
+   {
+    "path": "aln/HMM_B.hmm",
+    "sha256": "6710d6bb2c15392f1d30839a1d5e6db567c89203da5a07534f1b3fb14bc28c4c"
+   },
+   {
+    "path": "aln/hB.afa",
+    "sha256": "1061d9246a80a9d436e25a8662f054cfebd00d623f5452c923d5c0e9e8f827f8"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/HB.tsv",
+    "sha256": "5634231c9cc30a0909fa39f2770fdb3bc61ebe433e50685c81e7d5d3c16bbcb9"
+   }
+  ],
+  "stdout_path": "logs/H4B.stdout",
+  "stderr_path": "logs/H4B.stderr"
+ },
+ {
+  "id": "E2A",
+  "purpose": "nominated_regions.json; granularity_report.json (method 2 spatial enrichment, HMM_A)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/HA",
+   "7",
+   "5000",
+   "stat",
+   "null_p99"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.239,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/HA.tsv",
+    "sha256": "351b98188b4e505733a757885fabc0fa9b503ed17094a36ca13230505cc5fa1b"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/HA.enrich.json",
+    "sha256": "e5183164b3558af7954f62d24744b77211322921774aec8b42eec933b8f15e64"
+   }
+  ],
+  "stdout_path": "logs/E2A.stdout",
+  "stderr_path": "logs/E2A.stderr"
+ },
+ {
+  "id": "E2B",
+  "purpose": "nominated_regions.json; granularity_report.json (method 2 spatial enrichment, HMM_B)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/HB",
+   "7",
+   "5000",
+   "stat",
+   "null_p99"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.25,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/HB.tsv",
+    "sha256": "5634231c9cc30a0909fa39f2770fdb3bc61ebe433e50685c81e7d5d3c16bbcb9"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/HB.enrich.json",
+    "sha256": "45beae3da847ffc8b48f336e6617aacf1fa5278f624aa1200d0d47c0ec6624d2"
+   }
+  ],
+  "stdout_path": "logs/E2B.stdout",
+  "stderr_path": "logs/E2B.stderr"
+ },
+ {
+  "id": "SEN1",
+  "purpose": "method_sensitivity.json (mapping stability across M1-M4 MAFFT + hmmalign HMM_A/HMM_B)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/sensitivity.py",
+   "res/sensitivity_all.json",
+   "aln/M1_auto.afa",
+   "aln/M2_linsi.afa",
+   "aln/M3_fftns2.afa",
+   "aln/M4_ginsi.afa",
+   "aln/hA.afa",
+   "aln/hB.afa"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.299,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/sensitivity.py",
+    "sha256": "834ef2bc10cfdf66d261484f6e7eda3d3e5f57bdb980773607e8bc57dc02be12"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   },
+   {
+    "path": "aln/M2_linsi.afa",
+    "sha256": "f4fa1e3056221350f1fb74aea4e6841bc30f47362d3d0bed3fb95eb5486f1906"
+   },
+   {
+    "path": "aln/M3_fftns2.afa",
+    "sha256": "12c18d6b68635d1b7e287bb28509277196d67913fc57774bc8555f95064a98eb"
+   },
+   {
+    "path": "aln/M4_ginsi.afa",
+    "sha256": "250c8d7f6e316908a2571cb375e4204ed22d541c45457b94519259c1761020cf"
+   },
+   {
+    "path": "aln/hA.afa",
+    "sha256": "b08bf826d4359b69520a6ab170682f8fdc3b4198cc166ce718853e56cef85fb6"
+   },
+   {
+    "path": "aln/hB.afa",
+    "sha256": "1061d9246a80a9d436e25a8662f054cfebd00d623f5452c923d5c0e9e8f827f8"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/sensitivity_all.json",
+    "sha256": "8fecf3700a544306c567c36961dd73572de9f1bb986398aedcf175f730b46f2d"
+   }
+  ],
+  "stdout_path": "logs/SEN1.stdout",
+  "stderr_path": "logs/SEN1.stderr"
+ },
+ {
+  "id": "SEN2",
+  "purpose": "method_sensitivity.json (mapping stability across MAFFT M1-M4 only)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/sensitivity.py",
+   "res/sensitivity_mafft.json",
+   "aln/M1_auto.afa",
+   "aln/M2_linsi.afa",
+   "aln/M3_fftns2.afa",
+   "aln/M4_ginsi.afa"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.282,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/sensitivity.py",
+    "sha256": "834ef2bc10cfdf66d261484f6e7eda3d3e5f57bdb980773607e8bc57dc02be12"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   },
+   {
+    "path": "aln/M2_linsi.afa",
+    "sha256": "f4fa1e3056221350f1fb74aea4e6841bc30f47362d3d0bed3fb95eb5486f1906"
+   },
+   {
+    "path": "aln/M3_fftns2.afa",
+    "sha256": "12c18d6b68635d1b7e287bb28509277196d67913fc57774bc8555f95064a98eb"
+   },
+   {
+    "path": "aln/M4_ginsi.afa",
+    "sha256": "250c8d7f6e316908a2571cb375e4204ed22d541c45457b94519259c1761020cf"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/sensitivity_mafft.json",
+    "sha256": "3334c1f33a18a44ed3b55a68d1c98c5838a20cdd38feed436049383438f62418"
+   }
+  ],
+  "stdout_path": "logs/SEN2.stdout",
+  "stderr_path": "logs/SEN2.stderr"
+ },
+ {
+  "id": "SM1",
+  "purpose": "column_scores.tsv / method_sensitivity.json (method-1 column scores on aln/M1_auto.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/colscore.py",
+   "aln/M1_auto.afa",
+   "res/M1",
+   "20261111",
+   "200"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 9.287,
+  "seed": "20261111",
+  "inputs": [
+   {
+    "path": "scripts/colscore.py",
+    "sha256": "216338714e3fb1944ee2a5aa2268026e3133c24dad823be503a0f68e878fe76d"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b8fa50371136265fa2d213d884c4d007e956d8c1e457a539dfc500f0f68cb57b"
+   },
+   {
+    "path": "res/M1.npz",
+    "sha256": "c870efa4e334144d6ad182737a2555d09186e483e26718bff2a88535f4e97311"
+   },
+   {
+    "path": "res/M1.summary.json",
+    "sha256": "0e8e6d412d50e32b81dc75c81f804ab503a7e443101fd9053fc1cea543211872"
+   }
+  ],
+  "stdout_path": "logs/SM1.stdout",
+  "stderr_path": "logs/SM1.stderr"
+ },
+ {
+  "id": "EM1",
+  "purpose": "nominated_regions.json / granularity_report.json / method_sensitivity.json (enrichment on aln/M1_auto.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/M1",
+   "7",
+   "5000"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.872,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b8fa50371136265fa2d213d884c4d007e956d8c1e457a539dfc500f0f68cb57b"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M1.enrich.json",
+    "sha256": "85b9d5d360fc30c587fc8efeba965f78a5e58d58cef4820d3019a315357b1565"
+   }
+  ],
+  "stdout_path": "logs/EM1.stdout",
+  "stderr_path": "logs/EM1.stderr"
+ },
+ {
+  "id": "SM2",
+  "purpose": "column_scores.tsv / method_sensitivity.json (method-1 column scores on aln/M2_linsi.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/colscore.py",
+   "aln/M2_linsi.afa",
+   "res/M2",
+   "20261111",
+   "200"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 7.994,
+  "seed": "20261111",
+  "inputs": [
+   {
+    "path": "scripts/colscore.py",
+    "sha256": "216338714e3fb1944ee2a5aa2268026e3133c24dad823be503a0f68e878fe76d"
+   },
+   {
+    "path": "aln/M2_linsi.afa",
+    "sha256": "f4fa1e3056221350f1fb74aea4e6841bc30f47362d3d0bed3fb95eb5486f1906"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M2.tsv",
+    "sha256": "1846dfd7297ba70574aeb46e0f71b74c4784a2c2e0faf7273755be37abc53d5c"
+   },
+   {
+    "path": "res/M2.npz",
+    "sha256": "908714f46f1b598490e345933dc9e21a548c9f3934c9c11c4314b2633d8446fc"
+   },
+   {
+    "path": "res/M2.summary.json",
+    "sha256": "b668fd3f1a4595c2f11da4638840258cc471a8cbb5ea6ef32144e486a0dd2b57"
+   }
+  ],
+  "stdout_path": "logs/SM2.stdout",
+  "stderr_path": "logs/SM2.stderr"
+ },
+ {
+  "id": "EM2",
+  "purpose": "nominated_regions.json / granularity_report.json / method_sensitivity.json (enrichment on aln/M2_linsi.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/M2",
+   "7",
+   "5000"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.198,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/M2.tsv",
+    "sha256": "1846dfd7297ba70574aeb46e0f71b74c4784a2c2e0faf7273755be37abc53d5c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M2.enrich.json",
+    "sha256": "c8e3ec31e0c4ff1e9cbc90223a1ec2861a0800e6fa39a32ea347f5b4a1f2414b"
+   }
+  ],
+  "stdout_path": "logs/EM2.stdout",
+  "stderr_path": "logs/EM2.stderr"
+ },
+ {
+  "id": "SM3",
+  "purpose": "column_scores.tsv / method_sensitivity.json (method-1 column scores on aln/M3_fftns2.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/colscore.py",
+   "aln/M3_fftns2.afa",
+   "res/M3",
+   "20261111",
+   "200"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 8.323,
+  "seed": "20261111",
+  "inputs": [
+   {
+    "path": "scripts/colscore.py",
+    "sha256": "216338714e3fb1944ee2a5aa2268026e3133c24dad823be503a0f68e878fe76d"
+   },
+   {
+    "path": "aln/M3_fftns2.afa",
+    "sha256": "12c18d6b68635d1b7e287bb28509277196d67913fc57774bc8555f95064a98eb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M3.tsv",
+    "sha256": "42e4000f3222d1c54427274325ebc05df44b1ac7f84c70135e941fe903f767eb"
+   },
+   {
+    "path": "res/M3.npz",
+    "sha256": "81a0c7ef21db3e2edd7099df4464b2a0594b8220b445af1118156a251cf1b5ad"
+   },
+   {
+    "path": "res/M3.summary.json",
+    "sha256": "d270782f1c19d90e4c7141e826c901b9700a09bd0b81241e63725a54978f6e55"
+   }
+  ],
+  "stdout_path": "logs/SM3.stdout",
+  "stderr_path": "logs/SM3.stderr"
+ },
+ {
+  "id": "EM3",
+  "purpose": "nominated_regions.json / granularity_report.json / method_sensitivity.json (enrichment on aln/M3_fftns2.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/M3",
+   "7",
+   "5000"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.857,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/M3.tsv",
+    "sha256": "42e4000f3222d1c54427274325ebc05df44b1ac7f84c70135e941fe903f767eb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M3.enrich.json",
+    "sha256": "e3f5d71797a28b84f15ea1e23bb007ab3b7e151976c3ac5fd4a48cb963f7d19b"
+   }
+  ],
+  "stdout_path": "logs/EM3.stdout",
+  "stderr_path": "logs/EM3.stderr"
+ },
+ {
+  "id": "SM4",
+  "purpose": "column_scores.tsv / method_sensitivity.json (method-1 column scores on aln/M4_ginsi.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/colscore.py",
+   "aln/M4_ginsi.afa",
+   "res/M4",
+   "20261111",
+   "200"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 8.199,
+  "seed": "20261111",
+  "inputs": [
+   {
+    "path": "scripts/colscore.py",
+    "sha256": "216338714e3fb1944ee2a5aa2268026e3133c24dad823be503a0f68e878fe76d"
+   },
+   {
+    "path": "aln/M4_ginsi.afa",
+    "sha256": "250c8d7f6e316908a2571cb375e4204ed22d541c45457b94519259c1761020cf"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M4.tsv",
+    "sha256": "16744dc0fbab9797374ccd3986cf73ebaa04da3bc6700d9038360b36a88d9cde"
+   },
+   {
+    "path": "res/M4.npz",
+    "sha256": "092c6ce224e76eefcddec0c2f83b14c7d81c9ab0ed7ae8e5da8f6c1db9108fb8"
+   },
+   {
+    "path": "res/M4.summary.json",
+    "sha256": "ec898b8ecb5d3114cfe8f60fd5344f6b13137e0af266dc15acf15949d7538694"
+   }
+  ],
+  "stdout_path": "logs/SM4.stdout",
+  "stderr_path": "logs/SM4.stderr"
+ },
+ {
+  "id": "EM4",
+  "purpose": "nominated_regions.json / granularity_report.json / method_sensitivity.json (enrichment on aln/M4_ginsi.afa)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/enrich.py",
+   "res/M4",
+   "7",
+   "5000"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.708,
+  "seed": "7",
+  "inputs": [
+   {
+    "path": "scripts/enrich.py",
+    "sha256": "36da7c0d12b4be1ee093e7d41f0c0c170be407bf2c6c0741cc5a9bef30be97ec"
+   },
+   {
+    "path": "res/M4.tsv",
+    "sha256": "16744dc0fbab9797374ccd3986cf73ebaa04da3bc6700d9038360b36a88d9cde"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/M4.enrich.json",
+    "sha256": "bdaf8b394799cb0b368fd39bb7e859e4b6239ccfb56f5eea7faa4c6433631fd9"
+   }
+  ],
+  "stdout_path": "logs/EM4.stdout",
+  "stderr_path": "logs/EM4.stderr"
+ },
+ {
+  "id": "P1",
+  "purpose": "segment_properties.json; granularity_report.json (adjacent separability); nominated_regions.json (R1 composition-vs-length)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; scipy 1.15.2; pandas 2.1.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/props.py",
+   "aln/M1_auto.afa",
+   "res/M1.tsv",
+   "378",
+   "408",
+   "res/R1_props.json",
+   "99",
+   "500"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.059,
+  "seed": "99",
+  "inputs": [
+   {
+    "path": "scripts/props.py",
+    "sha256": "f69a1008fb844a4e2105faf5caf8c3313e9254cb17418e8029c4177075963809"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   },
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b8fa50371136265fa2d213d884c4d007e956d8c1e457a539dfc500f0f68cb57b"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/R1_props.json",
+    "sha256": "ca7beba976f87bfdb37ef8545320411e0926d3fd8946185e54a6eff961bda999"
+   }
+  ],
+  "stdout_path": "logs/P1.stdout",
+  "stderr_path": "logs/P1.stderr"
+ },
+ {
+  "id": "B1",
+  "purpose": "alignment_manifest.json, column_scores.tsv, nominated_regions.json, method_sensitivity.json, granularity_report.json, segment_properties.json, dx03_could_not_determine.json (assembly)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; pandas 2.1.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/build_artifacts.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.653,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/build_artifacts.py",
+    "sha256": "9beeda8a8631abfa247b4214cd97e97956f0ae0be00352b35321507e54fe808e"
+   },
+   {
+    "path": "res/M1.tsv",
+    "sha256": "b8fa50371136265fa2d213d884c4d007e956d8c1e457a539dfc500f0f68cb57b"
+   },
+   {
+    "path": "res/HA.tsv",
+    "sha256": "351b98188b4e505733a757885fabc0fa9b503ed17094a36ca13230505cc5fa1b"
+   },
+   {
+    "path": "res/M1.enrich.json",
+    "sha256": "85b9d5d360fc30c587fc8efeba965f78a5e58d58cef4820d3019a315357b1565"
+   },
+   {
+    "path": "res/M2.enrich.json",
+    "sha256": "c8e3ec31e0c4ff1e9cbc90223a1ec2861a0800e6fa39a32ea347f5b4a1f2414b"
+   },
+   {
+    "path": "res/M3.enrich.json",
+    "sha256": "e3f5d71797a28b84f15ea1e23bb007ab3b7e151976c3ac5fd4a48cb963f7d19b"
+   },
+   {
+    "path": "res/M4.enrich.json",
+    "sha256": "bdaf8b394799cb0b368fd39bb7e859e4b6239ccfb56f5eea7faa4c6433631fd9"
+   },
+   {
+    "path": "res/HA.enrich.json",
+    "sha256": "e5183164b3558af7954f62d24744b77211322921774aec8b42eec933b8f15e64"
+   },
+   {
+    "path": "res/HB.enrich.json",
+    "sha256": "45beae3da847ffc8b48f336e6617aacf1fa5278f624aa1200d0d47c0ec6624d2"
+   },
+   {
+    "path": "res/R1_props.json",
+    "sha256": "ca7beba976f87bfdb37ef8545320411e0926d3fd8946185e54a6eff961bda999"
+   },
+   {
+    "path": "res/sensitivity_all.json",
+    "sha256": "8fecf3700a544306c567c36961dd73572de9f1bb986398aedcf175f730b46f2d"
+   },
+   {
+    "path": "res/sensitivity_mafft.json",
+    "sha256": "3334c1f33a18a44ed3b55a68d1c98c5838a20cdd38feed436049383438f62418"
+   },
+   {
+    "path": "res/M1.summary.json",
+    "sha256": "0e8e6d412d50e32b81dc75c81f804ab503a7e443101fd9053fc1cea543211872"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "alignment_manifest.json",
+    "sha256": "36e009d660468856d661109836cf71ec99599d4e4383b9c45f033c3b708067e9"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "5d24573c27a5b9bbc29854b99c1144d588d3bddb8b122f4fda4613fff0b1d5bb"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "97ee5ad7acfb6015d9b20fcf8b48c85999677403952933188ce3601a1345abd0"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "ba8cb66421d4d851f994ad2eab9663a32977001e9420b62e2a4d91420cb2f40e"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "7f7a6da5210a71bd7a991fd8e05ebf4d6a2be1454322adfdaf04b09911b669e7"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "29e023bd9f86c97944674883afa6acb7a56e87290298ded4bb4ee5aef1f87f4a"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "f5d5c1b154f2ee4a2651e7b3df14842420b3d4c93d082c21c027744432462f7c"
+   }
+  ],
+  "stdout_path": "logs/B1.stdout",
+  "stderr_path": "logs/B1.stderr"
+ },
+ {
+  "id": "NOTE01",
+  "purpose": "provenance disclosure",
+  "binary": null,
+  "version": null,
+  "argv": null,
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": null,
+  "wall_clock_s": null,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": null,
+  "stderr_path": null,
+  "note": "Four exploratory inspections were run via stdin heredocs to /home/hew/anaconda3/envs/delta-x/bin/python and were not captured by the runner: (1) 10-column binned view of res/M1.tsv (first S1 version); (2) per-column print of rows 380-428 of res/M1.tsv; (3) a NaN check of res/M1-M4.tsv; (4) the unlogged first creation of aln/A_only.fasta and aln/B_only.fasta (superseded by C02). They guided where to look; no number in any scored artifact is taken from them. All scored numbers come from records SM1-SM4, EM1-EM4, H1a-H4B, E2A, E2B, SEN1, SEN2, P1, B1."
+ },
+ {
+  "id": "X4_Q01",
+  "purpose": "structures_manifest.json (RCSB search by UniProt accession)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; RCSB search API v2 + data API GraphQL",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_search.py",
+   "dx04/res/rcsb_search.json",
+   "P09838",
+   "P04053",
+   "P06526",
+   "Q9NP87",
+   "Q9JIW4"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 10.457,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_search.py",
+    "sha256": "a60131728aef6abdac8868ac88eecbe467215bf63cfeeeaa655a7778dde1f227"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/rcsb_search.json",
+    "sha256": "01df65e0b305998451d28d8dde0ddecad727dc0337d15d0b080b02e0553de12f"
+   }
+  ],
+  "stdout_path": "logs/X4_Q01.stdout",
+  "stderr_path": "logs/X4_Q01.stderr"
+ },
+ {
+  "id": "X4_F01",
+  "purpose": "structures_manifest.json (mmCIF download)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; files.rcsb.org",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_fetch.py",
+   "dx04/pdb",
+   "4I2A",
+   "5D49",
+   "4QZ9",
+   "5W4E",
+   "7KTN",
+   "7KT0",
+   "2IHM"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.276,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_fetch.py",
+    "sha256": "3dcce53b92bc44cf39e238f575252b2354bb130cb766f9436dfeee16414a3626"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91"
+   },
+   {
+    "path": "dx04/pdb/5D49.cif",
+    "sha256": "d0372932b9dac18abd3dba1ac0168978d4105017c794a8ef74f7895ca1b956b6"
+   },
+   {
+    "path": "dx04/pdb/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5"
+   },
+   {
+    "path": "dx04/pdb/5W4E.cif",
+    "sha256": "520514182a0cdcbdd3fe13deec9aab726e2eb765ec3599abd1151b06d9014e51"
+   },
+   {
+    "path": "dx04/pdb/7KTN.cif",
+    "sha256": "aa86328f3c85574cdb5d4f10597e8699c5545c7f194c80ea543efb98bbbee8b3"
+   },
+   {
+    "path": "dx04/pdb/7KT0.cif",
+    "sha256": "0918b62d7716ac874f201e0220b29c2a75a0ebffddc26b09d18cb96fe11b4f8e"
+   },
+   {
+    "path": "dx04/pdb/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44"
+   }
+  ],
+  "stdout_path": "logs/X4_F01.stdout",
+  "stderr_path": "logs/X4_F01.stderr"
+ },
+ {
+  "id": "X4_M01",
+  "purpose": "structures_manifest.json; null_report.json (construct null: SEQRES vs coordinates vs UniProt)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_manifest.py",
+   "dx04/res/manifest_raw.json",
+   "dx04/pdb/4I2A.cif:A:P09838",
+   "dx04/pdb/5D49.cif:A:P09838",
+   "dx04/pdb/4QZ9.cif:A:P09838",
+   "dx04/pdb/5W4E.cif:B:P04053",
+   "dx04/pdb/7KTN.cif:A:Q9NP87",
+   "dx04/pdb/7KT0.cif:A:Q9NP87",
+   "dx04/pdb/2IHM.cif:A:Q9JIW4",
+   "dx04/pdb/2IHM.cif:B:Q9JIW4"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.968,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_manifest.py",
+    "sha256": "89e833433a8e40aca4bc42c8410d32fa35fa9658aa8e370e32451375f855fed5"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   },
+   {
+    "path": "dx04/pdb/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91"
+   },
+   {
+    "path": "dx04/pdb/5D49.cif",
+    "sha256": "d0372932b9dac18abd3dba1ac0168978d4105017c794a8ef74f7895ca1b956b6"
+   },
+   {
+    "path": "dx04/pdb/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5"
+   },
+   {
+    "path": "dx04/pdb/5W4E.cif",
+    "sha256": "520514182a0cdcbdd3fe13deec9aab726e2eb765ec3599abd1151b06d9014e51"
+   },
+   {
+    "path": "dx04/pdb/7KTN.cif",
+    "sha256": "aa86328f3c85574cdb5d4f10597e8699c5545c7f194c80ea543efb98bbbee8b3"
+   },
+   {
+    "path": "dx04/pdb/7KT0.cif",
+    "sha256": "0918b62d7716ac874f201e0220b29c2a75a0ebffddc26b09d18cb96fe11b4f8e"
+   },
+   {
+    "path": "dx04/pdb/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/manifest_raw.json",
+    "sha256": "67a913058e0e7545903eaa733e05ac53fdab05ed096f404f660ca9349f51490c"
+   }
+  ],
+  "stdout_path": "logs/X4_M01.stdout",
+  "stderr_path": "logs/X4_M01.stderr"
+ },
+ {
+  "id": "X4_M02",
+  "purpose": "structures_manifest.json; null_report.json (construct null, free end gaps)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_manifest.py",
+   "dx04/res/manifest_raw.json",
+   "dx04/pdb/4I2A.cif:A:P09838",
+   "dx04/pdb/5D49.cif:A:P09838",
+   "dx04/pdb/4QZ9.cif:A:P09838",
+   "dx04/pdb/5W4E.cif:B:P04053",
+   "dx04/pdb/7KTN.cif:A:Q9NP87",
+   "dx04/pdb/7KT0.cif:A:Q9NP87",
+   "dx04/pdb/2IHM.cif:A:Q9JIW4",
+   "dx04/pdb/2IHM.cif:B:Q9JIW4"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.828,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_manifest.py",
+    "sha256": "fae7569972b65e6dd5743ae58e5bb6208e1d82a651f7ac236c7023cbddd3c67e"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   },
+   {
+    "path": "dx04/pdb/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91"
+   },
+   {
+    "path": "dx04/pdb/5D49.cif",
+    "sha256": "d0372932b9dac18abd3dba1ac0168978d4105017c794a8ef74f7895ca1b956b6"
+   },
+   {
+    "path": "dx04/pdb/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5"
+   },
+   {
+    "path": "dx04/pdb/5W4E.cif",
+    "sha256": "520514182a0cdcbdd3fe13deec9aab726e2eb765ec3599abd1151b06d9014e51"
+   },
+   {
+    "path": "dx04/pdb/7KTN.cif",
+    "sha256": "aa86328f3c85574cdb5d4f10597e8699c5545c7f194c80ea543efb98bbbee8b3"
+   },
+   {
+    "path": "dx04/pdb/7KT0.cif",
+    "sha256": "0918b62d7716ac874f201e0220b29c2a75a0ebffddc26b09d18cb96fe11b4f8e"
+   },
+   {
+    "path": "dx04/pdb/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/manifest_raw.json",
+    "sha256": "9de141226d768262a4cc2596d267aaf3e60ff822fa283cc53ae5bc8e14ad81b5"
+   }
+  ],
+  "stdout_path": "logs/X4_M02.stdout",
+  "stderr_path": "logs/X4_M02.stderr"
+ },
+ {
+  "id": "X4_X_4I2AA",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/4I2A.cif",
+   "A",
+   "P09838",
+   "P09838",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "dx04/pdb/4I2A_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.525,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91"
+   },
+   {
+    "path": "dx04/res/map_4I2A_A.json",
+    "sha256": "c45fe5d787d8dd5b1cc9fc05378cd21144ba01f1624e27133b4b6d2c6845fb74"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_NA.pdb",
+    "sha256": "5e6be1a08b0aa282027b484884533885947b899c981ae35cc4ac26e874a45cb7"
+   }
+  ],
+  "stdout_path": "logs/X4_X_4I2AA.stdout",
+  "stderr_path": "logs/X4_X_4I2AA.stderr"
+ },
+ {
+  "id": "X4_X_5D49A",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/5D49.cif",
+   "A",
+   "P09838",
+   "P09838",
+   "dx04/pdb/5D49_A_prot.pdb",
+   "dx04/pdb/5D49_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.576,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/5D49.cif",
+    "sha256": "d0372932b9dac18abd3dba1ac0168978d4105017c794a8ef74f7895ca1b956b6"
+   },
+   {
+    "path": "dx04/res/map_5D49_A.json",
+    "sha256": "c45fe5d787d8dd5b1cc9fc05378cd21144ba01f1624e27133b4b6d2c6845fb74"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/5D49_A_prot.pdb",
+    "sha256": "ff3dc0493e52d0efcf6cf8dc015caf99ca4c476f274a961b7d5d8666b2a6157f"
+   },
+   {
+    "path": "dx04/pdb/5D49_A_NA.pdb",
+    "sha256": "1c35432595f32960f4902eefbcc4abb2c9bac10cef3562db13e2712ae2ee2227"
+   }
+  ],
+  "stdout_path": "logs/X4_X_5D49A.stdout",
+  "stderr_path": "logs/X4_X_5D49A.stderr"
+ },
+ {
+  "id": "X4_X_4QZ9A",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/4QZ9.cif",
+   "A",
+   "P09838",
+   "P09838",
+   "dx04/pdb/4QZ9_A_prot.pdb",
+   "dx04/pdb/4QZ9_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.538,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5"
+   },
+   {
+    "path": "dx04/res/map_4QZ9_A.json",
+    "sha256": "c45fe5d787d8dd5b1cc9fc05378cd21144ba01f1624e27133b4b6d2c6845fb74"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/4QZ9_A_prot.pdb",
+    "sha256": "c720a578d982eec132398b908d4f96c919f1eb47a7b01831640120c8cc9c78c7"
+   },
+   {
+    "path": "dx04/pdb/4QZ9_A_NA.pdb",
+    "sha256": "4bc957487c199b1e7a9d5d1bfe4fbe7738b3109d88ef29c544e017d851dc3275"
+   }
+  ],
+  "stdout_path": "logs/X4_X_4QZ9A.stdout",
+  "stderr_path": "logs/X4_X_4QZ9A.stderr"
+ },
+ {
+  "id": "X4_X_7KTNA",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/7KTN.cif",
+   "A",
+   "Q9NP87",
+   "Q9NP87",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "dx04/pdb/7KTN_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.547,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/7KTN.cif",
+    "sha256": "aa86328f3c85574cdb5d4f10597e8699c5545c7f194c80ea543efb98bbbee8b3"
+   },
+   {
+    "path": "dx04/res/map_7KTN_A.json",
+    "sha256": "b71878a5194aeeb97bb7f084ab5b6ba3a849a1e26bb38c83d5c638631f0d4f88"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_NA.pdb",
+    "sha256": "850309b1bbd945c088507f3c99645962432450f51e0879efce4fc9088acec6b3"
+   }
+  ],
+  "stdout_path": "logs/X4_X_7KTNA.stdout",
+  "stderr_path": "logs/X4_X_7KTNA.stderr"
+ },
+ {
+  "id": "X4_X_7KT0A",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/7KT0.cif",
+   "A",
+   "Q9NP87",
+   "Q9NP87",
+   "dx04/pdb/7KT0_A_prot.pdb",
+   "dx04/pdb/7KT0_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.565,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/7KT0.cif",
+    "sha256": "0918b62d7716ac874f201e0220b29c2a75a0ebffddc26b09d18cb96fe11b4f8e"
+   },
+   {
+    "path": "dx04/res/map_7KT0_A.json",
+    "sha256": "b71878a5194aeeb97bb7f084ab5b6ba3a849a1e26bb38c83d5c638631f0d4f88"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/7KT0_A_prot.pdb",
+    "sha256": "b23daee8e8e58483197abf60e0d119e66a922b102eee73abd98ef25a2d349d7a"
+   },
+   {
+    "path": "dx04/pdb/7KT0_A_NA.pdb",
+    "sha256": "21186d72dc2b479c9d084f881db32eff707c915f9bcc89ec1bf5204fd7908828"
+   }
+  ],
+  "stdout_path": "logs/X4_X_7KT0A.stdout",
+  "stderr_path": "logs/X4_X_7KT0A.stderr"
+ },
+ {
+  "id": "X4_X_2IHMA",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/2IHM.cif",
+   "A",
+   "Q9JIW4",
+   "Q9NP87",
+   "dx04/pdb/2IHM_A_prot.pdb",
+   "dx04/pdb/2IHM_A_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.554,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44"
+   },
+   {
+    "path": "dx04/res/map_2IHM_A.json",
+    "sha256": "c09a2d849973ebec3dca909f92af48f14390959e4d4dc850c222ed234b120367"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/2IHM_A_prot.pdb",
+    "sha256": "26d5fbb51a5ddc83e917a33b5a5a6e7003c8fea51d3d226d15046cf3f6aa7071"
+   },
+   {
+    "path": "dx04/pdb/2IHM_A_NA.pdb",
+    "sha256": "f249c14b968fbd1332027e4b257ff1e4f4c85e14dcb890fc03c509703b03d7f8"
+   }
+  ],
+  "stdout_path": "logs/X4_X_2IHMA.stdout",
+  "stderr_path": "logs/X4_X_2IHMA.stderr"
+ },
+ {
+  "id": "X4_X_2IHMB",
+  "purpose": "superposition.tsv; region_nominations.json (chain extraction, renumbered to scoring frame)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_extract.py",
+   "dx04/pdb/2IHM.cif",
+   "B",
+   "Q9JIW4",
+   "Q9NP87",
+   "dx04/pdb/2IHM_B_prot.pdb",
+   "dx04/pdb/2IHM_B_NA.pdb"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.585,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_extract.py",
+    "sha256": "2c823e8d1360a21b5a175752d0f465fa9135600a75d51a45805a6d5c8545482a"
+   },
+   {
+    "path": "dx04/pdb/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44"
+   },
+   {
+    "path": "dx04/res/map_2IHM_B.json",
+    "sha256": "c09a2d849973ebec3dca909f92af48f14390959e4d4dc850c222ed234b120367"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/2IHM_B_prot.pdb",
+    "sha256": "78f05e3b18aeab2fc1f46929aea19165e24d8708ac72d6e51022eec9471407c2"
+   },
+   {
+    "path": "dx04/pdb/2IHM_B_NA.pdb",
+    "sha256": "f249c14b968fbd1332027e4b257ff1e4f4c85e14dcb890fc03c509703b03d7f8"
+   }
+  ],
+  "stdout_path": "logs/X4_X_2IHMB.stdout",
+  "stderr_path": "logs/X4_X_2IHMB.stderr"
+ },
+ {
+  "id": "X4_UV",
+  "purpose": "version probe USalign",
+  "binary": "/home/hew/tool/USalign",
+  "version": "",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "-h"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.004,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/X4_UV.stdout",
+  "stderr_path": "logs/X4_UV.stderr"
+ },
+ {
+  "id": "X4_U_4I2A_A_7KTN_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_4I2A_A_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.218,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_4I2A_A_7KTN_A.mat",
+    "sha256": "e6cf7fe685a62b57ff3a9dd667110e82038f1c5a55084264dc7e294e24217645"
+   }
+  ],
+  "stdout_path": "logs/X4_U_4I2A_A_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_4I2A_A_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_5D49_A_7KTN_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/5D49_A_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_5D49_A_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.211,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/5D49_A_prot.pdb",
+    "sha256": "ff3dc0493e52d0efcf6cf8dc015caf99ca4c476f274a961b7d5d8666b2a6157f"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_5D49_A_7KTN_A.mat",
+    "sha256": "c0c1b82a7d12ca6db87802c4a7298f28cd7637cfe42ca14f3f0a4a200138dc20"
+   }
+  ],
+  "stdout_path": "logs/X4_U_5D49_A_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_5D49_A_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_4QZ9_A_7KT0_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/4QZ9_A_prot.pdb",
+   "dx04/pdb/7KT0_A_prot.pdb",
+   "-m",
+   "dx04/res/U_4QZ9_A_7KT0_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.217,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/4QZ9_A_prot.pdb",
+    "sha256": "c720a578d982eec132398b908d4f96c919f1eb47a7b01831640120c8cc9c78c7"
+   },
+   {
+    "path": "dx04/pdb/7KT0_A_prot.pdb",
+    "sha256": "b23daee8e8e58483197abf60e0d119e66a922b102eee73abd98ef25a2d349d7a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_4QZ9_A_7KT0_A.mat",
+    "sha256": "e16df73589be8d10f20809c535b19190a32fef38cee626cce120bed434aa38ca"
+   }
+  ],
+  "stdout_path": "logs/X4_U_4QZ9_A_7KT0_A.stdout",
+  "stderr_path": "logs/X4_U_4QZ9_A_7KT0_A.stderr"
+ },
+ {
+  "id": "X4_U_4I2A_A_2IHM_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "dx04/pdb/2IHM_A_prot.pdb",
+   "-m",
+   "dx04/res/U_4I2A_A_2IHM_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.255,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/2IHM_A_prot.pdb",
+    "sha256": "26d5fbb51a5ddc83e917a33b5a5a6e7003c8fea51d3d226d15046cf3f6aa7071"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_4I2A_A_2IHM_A.mat",
+    "sha256": "11e02f312900a5b59fdecf46d1cba23accd622613f78ffc1ab0e6b697f92b3b2"
+   }
+  ],
+  "stdout_path": "logs/X4_U_4I2A_A_2IHM_A.stdout",
+  "stderr_path": "logs/X4_U_4I2A_A_2IHM_A.stderr"
+ },
+ {
+  "id": "X4_U_5D49_A_4I2A_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/5D49_A_prot.pdb",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "-m",
+   "dx04/res/U_5D49_A_4I2A_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.253,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/5D49_A_prot.pdb",
+    "sha256": "ff3dc0493e52d0efcf6cf8dc015caf99ca4c476f274a961b7d5d8666b2a6157f"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_5D49_A_4I2A_A.mat",
+    "sha256": "fbd42374f9262aa182cd34370c493a3c6ea6dab8660e306ec8034e5c7df44b59"
+   }
+  ],
+  "stdout_path": "logs/X4_U_5D49_A_4I2A_A.stdout",
+  "stderr_path": "logs/X4_U_5D49_A_4I2A_A.stderr"
+ },
+ {
+  "id": "X4_U_4QZ9_A_4I2A_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/4QZ9_A_prot.pdb",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "-m",
+   "dx04/res/U_4QZ9_A_4I2A_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.237,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/4QZ9_A_prot.pdb",
+    "sha256": "c720a578d982eec132398b908d4f96c919f1eb47a7b01831640120c8cc9c78c7"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_4QZ9_A_4I2A_A.mat",
+    "sha256": "89f7826b5fb925656a2fa3556c58b99b599673de072d29fd577e34964daf776c"
+   }
+  ],
+  "stdout_path": "logs/X4_U_4QZ9_A_4I2A_A.stdout",
+  "stderr_path": "logs/X4_U_4QZ9_A_4I2A_A.stderr"
+ },
+ {
+  "id": "X4_U_7KT0_A_7KTN_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/7KT0_A_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_7KT0_A_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.168,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/7KT0_A_prot.pdb",
+    "sha256": "b23daee8e8e58483197abf60e0d119e66a922b102eee73abd98ef25a2d349d7a"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_7KT0_A_7KTN_A.mat",
+    "sha256": "3666da4ceb0bdeab4ff57a56168ce11b8ab7a337ffe778a046fca17d86e20b7c"
+   }
+  ],
+  "stdout_path": "logs/X4_U_7KT0_A_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_7KT0_A_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_2IHM_A_7KTN_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/2IHM_A_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_2IHM_A_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.197,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/2IHM_A_prot.pdb",
+    "sha256": "26d5fbb51a5ddc83e917a33b5a5a6e7003c8fea51d3d226d15046cf3f6aa7071"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_2IHM_A_7KTN_A.mat",
+    "sha256": "ff99c1acc5df2fb1ba05508e6565a5214ec49a31430c06691276fd78065354d5"
+   }
+  ],
+  "stdout_path": "logs/X4_U_2IHM_A_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_2IHM_A_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_2IHM_B_7KTN_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/2IHM_B_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_2IHM_B_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.209,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/2IHM_B_prot.pdb",
+    "sha256": "78f05e3b18aeab2fc1f46929aea19165e24d8708ac72d6e51022eec9471407c2"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_2IHM_B_7KTN_A.mat",
+    "sha256": "c2c9692b10f8a4cbe6451e3622e9f21dbfbc7a65d596c2600b0231b5d9f8d50d"
+   }
+  ],
+  "stdout_path": "logs/X4_U_2IHM_B_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_2IHM_B_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_2IHM_B_2IHM_A",
+  "purpose": "superposition.tsv; null_report.json; region_nominations.json (USalign structural alignment)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/2IHM_B_prot.pdb",
+   "dx04/pdb/2IHM_A_prot.pdb",
+   "-m",
+   "dx04/res/U_2IHM_B_2IHM_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.198,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/2IHM_B_prot.pdb",
+    "sha256": "78f05e3b18aeab2fc1f46929aea19165e24d8708ac72d6e51022eec9471407c2"
+   },
+   {
+    "path": "dx04/pdb/2IHM_A_prot.pdb",
+    "sha256": "26d5fbb51a5ddc83e917a33b5a5a6e7003c8fea51d3d226d15046cf3f6aa7071"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_2IHM_B_2IHM_A.mat",
+    "sha256": "e7210f1a0ffb63971768ea7ab88e61f986881a13079a793de03c9fcd1fccdda5"
+   }
+  ],
+  "stdout_path": "logs/X4_U_2IHM_B_2IHM_A.stdout",
+  "stderr_path": "logs/X4_U_2IHM_B_2IHM_A.stderr"
+ },
+ {
+  "id": "X4_A01",
+  "purpose": "superposition.tsv; region_nominations.json; null_report.json; rejected_candidates.json (screen, nulls, DNA distance, template occupancy)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_analyze.py",
+   "dx04/res",
+   "5"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.2,
+  "seed": "5",
+  "inputs": [
+   {
+    "path": "scripts/x4_analyze.py",
+    "sha256": "aca080483a0192c5640836d291d24b2784a22aeb2b825ef071460c500f361a35"
+   },
+   {
+    "path": "dx04/pdb/2IHM_A_prot.pdb",
+    "sha256": "26d5fbb51a5ddc83e917a33b5a5a6e7003c8fea51d3d226d15046cf3f6aa7071"
+   },
+   {
+    "path": "dx04/pdb/2IHM_B_prot.pdb",
+    "sha256": "78f05e3b18aeab2fc1f46929aea19165e24d8708ac72d6e51022eec9471407c2"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/4QZ9_A_prot.pdb",
+    "sha256": "c720a578d982eec132398b908d4f96c919f1eb47a7b01831640120c8cc9c78c7"
+   },
+   {
+    "path": "dx04/pdb/5D49_A_prot.pdb",
+    "sha256": "ff3dc0493e52d0efcf6cf8dc015caf99ca4c476f274a961b7d5d8666b2a6157f"
+   },
+   {
+    "path": "dx04/pdb/7KT0_A_prot.pdb",
+    "sha256": "b23daee8e8e58483197abf60e0d119e66a922b102eee73abd98ef25a2d349d7a"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   },
+   {
+    "path": "dx04/pdb/2IHM_A_NA.pdb",
+    "sha256": "f249c14b968fbd1332027e4b257ff1e4f4c85e14dcb890fc03c509703b03d7f8"
+   },
+   {
+    "path": "dx04/pdb/2IHM_B_NA.pdb",
+    "sha256": "f249c14b968fbd1332027e4b257ff1e4f4c85e14dcb890fc03c509703b03d7f8"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_NA.pdb",
+    "sha256": "5e6be1a08b0aa282027b484884533885947b899c981ae35cc4ac26e874a45cb7"
+   },
+   {
+    "path": "dx04/pdb/4QZ9_A_NA.pdb",
+    "sha256": "4bc957487c199b1e7a9d5d1bfe4fbe7738b3109d88ef29c544e017d851dc3275"
+   },
+   {
+    "path": "dx04/pdb/5D49_A_NA.pdb",
+    "sha256": "1c35432595f32960f4902eefbcc4abb2c9bac10cef3562db13e2712ae2ee2227"
+   },
+   {
+    "path": "dx04/pdb/7KT0_A_NA.pdb",
+    "sha256": "21186d72dc2b479c9d084f881db32eff707c915f9bcc89ec1bf5204fd7908828"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_NA.pdb",
+    "sha256": "850309b1bbd945c088507f3c99645962432450f51e0879efce4fc9088acec6b3"
+   },
+   {
+    "path": "dx04/res/U_2IHM_A_7KTN_A.mat",
+    "sha256": "ff99c1acc5df2fb1ba05508e6565a5214ec49a31430c06691276fd78065354d5"
+   },
+   {
+    "path": "dx04/res/U_2IHM_B_2IHM_A.mat",
+    "sha256": "e7210f1a0ffb63971768ea7ab88e61f986881a13079a793de03c9fcd1fccdda5"
+   },
+   {
+    "path": "dx04/res/U_2IHM_B_7KTN_A.mat",
+    "sha256": "c2c9692b10f8a4cbe6451e3622e9f21dbfbc7a65d596c2600b0231b5d9f8d50d"
+   },
+   {
+    "path": "dx04/res/U_4I2A_A_2IHM_A.mat",
+    "sha256": "11e02f312900a5b59fdecf46d1cba23accd622613f78ffc1ab0e6b697f92b3b2"
+   },
+   {
+    "path": "dx04/res/U_4I2A_A_7KTN_A.mat",
+    "sha256": "e6cf7fe685a62b57ff3a9dd667110e82038f1c5a55084264dc7e294e24217645"
+   },
+   {
+    "path": "dx04/res/U_4QZ9_A_4I2A_A.mat",
+    "sha256": "89f7826b5fb925656a2fa3556c58b99b599673de072d29fd577e34964daf776c"
+   },
+   {
+    "path": "dx04/res/U_4QZ9_A_7KT0_A.mat",
+    "sha256": "e16df73589be8d10f20809c535b19190a32fef38cee626cce120bed434aa38ca"
+   },
+   {
+    "path": "dx04/res/U_5D49_A_4I2A_A.mat",
+    "sha256": "fbd42374f9262aa182cd34370c493a3c6ea6dab8660e306ec8034e5c7df44b59"
+   },
+   {
+    "path": "dx04/res/U_5D49_A_7KTN_A.mat",
+    "sha256": "c0c1b82a7d12ca6db87802c4a7298f28cd7637cfe42ca14f3f0a4a200138dc20"
+   },
+   {
+    "path": "dx04/res/U_7KT0_A_7KTN_A.mat",
+    "sha256": "3666da4ceb0bdeab4ff57a56168ce11b8ab7a337ffe778a046fca17d86e20b7c"
+   },
+   {
+    "path": "logs/X4_U_2IHM_A_7KTN_A.stdout",
+    "sha256": "471a584faf0a8b58b658b2044ed6a8e3053f21828f9e7a22138a62eceb9bd6c4"
+   },
+   {
+    "path": "logs/X4_U_2IHM_B_2IHM_A.stdout",
+    "sha256": "196fb2a6da9c37322fc321773ce22be3f43a0402fb21344a16c6fd215414ccee"
+   },
+   {
+    "path": "logs/X4_U_2IHM_B_7KTN_A.stdout",
+    "sha256": "fbcf5e9d8c012a547206b65ed30250e6deded46840a7b08b4953b4f611b816ca"
+   },
+   {
+    "path": "logs/X4_U_4I2A_A_2IHM_A.stdout",
+    "sha256": "a1cbd47e4c7104cbeab3f09d524beeb8e283a22e351ee0f9a523b4ce459871e9"
+   },
+   {
+    "path": "logs/X4_U_4I2A_A_7KTN_A.stdout",
+    "sha256": "bba82b79b8f8be133a9f9da201b07b6d82defd75a0cd03b1bd45994d3194c360"
+   },
+   {
+    "path": "logs/X4_U_4QZ9_A_4I2A_A.stdout",
+    "sha256": "2ed22418608a5fb86abf1b5393644210ab8e586e1850b528b963c489660ae130"
+   },
+   {
+    "path": "logs/X4_U_4QZ9_A_7KT0_A.stdout",
+    "sha256": "332dacb300b40b345d593d59d899a0e5e73f7ec10b06de687dfc0c74aba65458"
+   },
+   {
+    "path": "logs/X4_U_5D49_A_4I2A_A.stdout",
+    "sha256": "feefbb2df95ce9f74a548aba7b90f4a8d74a449cfa56219259be395daee86d22"
+   },
+   {
+    "path": "logs/X4_U_5D49_A_7KTN_A.stdout",
+    "sha256": "c1332b42a476daec79ed87b15e305987a6314855755a156973935355ca772bcd"
+   },
+   {
+    "path": "logs/X4_U_7KT0_A_7KTN_A.stdout",
+    "sha256": "cb8982e5467ec36acad34203e5eb4e163f637d5875b2c480e7113b8d05616836"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/superposition_raw.tsv",
+    "sha256": "0fe7a11fbba814bf7f0683bee840d0b13b3fc0826a862879113de386a46134fc"
+   },
+   {
+    "path": "dx04/res/candidates.json",
+    "sha256": "3af871eaa7cde35d22d0d5c70664bb8c4ed268333a6cd964e4033286c6ec83cc"
+   },
+   {
+    "path": "dx04/res/occupancy_per_residue.json",
+    "sha256": "dc2a9568f31b30be5096a358e16d24446ec1244c28275b3f2883bdfdb304e3e7"
+   }
+  ],
+  "stdout_path": "logs/X4_A01.stdout",
+  "stderr_path": "logs/X4_A01.stderr"
+ },
+ {
+  "id": "X4_F02",
+  "purpose": "prediction_validity.json (fetch RCSB-hosted computed models; ESMFold/Protenix not installed)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; models.rcsb.org",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_fetch_csm.py",
+   "dx04/pdb",
+   "P09838",
+   "Q9NP87"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.511,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_fetch_csm.py",
+    "sha256": "9c2ffc8cb982a34ba44b6e6c0eb30c1fcd09b0c197ac7d515680eb991344a69e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/csm_fetch_report.json",
+    "sha256": "2de716713715c0534589024c5aa9ba7324365f8a76931b7213e292f95ee3f7c6"
+   }
+  ],
+  "stdout_path": "logs/X4_F02.stdout",
+  "stderr_path": "logs/X4_F02.stderr"
+ },
+ {
+  "id": "X4_F03",
+  "purpose": "prediction_validity.json (RCSB computed-model search + download)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; RCSB search API v2",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_csm_search.py",
+   "dx04/pdb",
+   "P09838",
+   "Q9NP87"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.556,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_csm_search.py",
+    "sha256": "a7da9469fc3c3ffc5285532c144110814a7598a6d186d1c3200476bc52ac2e13"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/csm_search_report.json",
+    "sha256": "38e10c03beab3b0aaaeb2dea9bc59992a61296a89b3d7a647df3fd121b1e2598"
+   }
+  ],
+  "stdout_path": "logs/X4_F03.stdout",
+  "stderr_path": "logs/X4_F03.stderr"
+ },
+ {
+  "id": "X4_F04",
+  "purpose": "prediction_validity.json (RCSB computed models as BinaryCIF)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; biopython 1.88; models.rcsb.org",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_csm_bcif.py",
+   "dx04/pdb",
+   "AF_AFP09838F1:P09838",
+   "AF_AFQ9NP87F1:Q9NP87"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.163,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_csm_bcif.py",
+    "sha256": "5356ccdb9dd9d6414ce8a1bddf7241da51a5a21ec7af30e8efc4ace39b629ecb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/csm_bcif_report.json",
+    "sha256": "47068359bee2eaf9f85feffa46d4fa133a4882537c0ec15e99aac547a6f6fe95"
+   }
+  ],
+  "stdout_path": "logs/X4_F04.stdout",
+  "stderr_path": "logs/X4_F04.stderr"
+ },
+ {
+  "id": "X4_C_AF_AFP09838F1",
+  "purpose": "prediction_validity.json (BinaryCIF -> PDB conversion of RCSB computed model)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 (base anaconda); msgpack 1.0.3; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/x4_bcif2pdb.py",
+   "dx04/pdb/AF_AFP09838F1.bcif",
+   "dx04/pdb/AF_AFP09838F1_prot.pdb",
+   "dx04/pdb/AF_AFP09838F1_plddt.json"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.286,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_bcif2pdb.py",
+    "sha256": "7ff59ef4fef5b92420e345d49c849b5e7d31331494648246a9b2503ab8b7486a"
+   },
+   {
+    "path": "dx04/pdb/AF_AFP09838F1.bcif",
+    "sha256": "004cd876ac11a6abab327eaa1225a4335480742edfd05d2dae19a22f0daed2a9"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_prot.pdb",
+    "sha256": "39728aeb1f673428481f797acd8603c7287d1e340f9dd68d1c65ff47132f1004"
+   },
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_plddt.json",
+    "sha256": "4b732cc4299d192d3d3dc6ee50af50f1f57c8c091f1b1a05ab752fb39558fd39"
+   }
+  ],
+  "stdout_path": "logs/X4_C_AF_AFP09838F1.stdout",
+  "stderr_path": "logs/X4_C_AF_AFP09838F1.stderr"
+ },
+ {
+  "id": "X4_C_AF_AFQ9NP87F1",
+  "purpose": "prediction_validity.json (BinaryCIF -> PDB conversion of RCSB computed model)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 (base anaconda); msgpack 1.0.3; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/x4_bcif2pdb.py",
+   "dx04/pdb/AF_AFQ9NP87F1.bcif",
+   "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+   "dx04/pdb/AF_AFQ9NP87F1_plddt.json"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.226,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_bcif2pdb.py",
+    "sha256": "7ff59ef4fef5b92420e345d49c849b5e7d31331494648246a9b2503ab8b7486a"
+   },
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1.bcif",
+    "sha256": "429d9ca266f5f35a2fa283278147138627cb10846c0b114e13b58a14b7b896e9"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+    "sha256": "6f8bcc20f133135e59f076ed59839330a3500da5358136fb24de8d71b8cbdb64"
+   },
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_plddt.json",
+    "sha256": "b804cd1ad95cd9c958669046e296a7adb505da6a0f6a224f167d813e2047e0cf"
+   }
+  ],
+  "stdout_path": "logs/X4_C_AF_AFQ9NP87F1.stdout",
+  "stderr_path": "logs/X4_C_AF_AFQ9NP87F1.stderr"
+ },
+ {
+  "id": "X4_U_AF_AFP09838F1_4I2A_A",
+  "purpose": "prediction_validity.json (USalign predicted vs experimental / predicted cross pair)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/AF_AFP09838F1_prot.pdb",
+   "dx04/pdb/4I2A_A_prot.pdb",
+   "-m",
+   "dx04/res/U_AF_AFP09838F1_4I2A_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.374,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_prot.pdb",
+    "sha256": "39728aeb1f673428481f797acd8603c7287d1e340f9dd68d1c65ff47132f1004"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_AF_AFP09838F1_4I2A_A.mat",
+    "sha256": "927658e15083202cbdfb876cceffbc4356aeb316a5ae49911509b2102340d8a0"
+   }
+  ],
+  "stdout_path": "logs/X4_U_AF_AFP09838F1_4I2A_A.stdout",
+  "stderr_path": "logs/X4_U_AF_AFP09838F1_4I2A_A.stderr"
+ },
+ {
+  "id": "X4_U_AF_AFQ9NP87F1_7KTN_A",
+  "purpose": "prediction_validity.json (USalign predicted vs experimental / predicted cross pair)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_AF_AFQ9NP87F1_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.275,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+    "sha256": "6f8bcc20f133135e59f076ed59839330a3500da5358136fb24de8d71b8cbdb64"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_AF_AFQ9NP87F1_7KTN_A.mat",
+    "sha256": "443e20592ef3dbd2f3971a92b12c31ec032839974218ef78b9bb63fb236f72bb"
+   }
+  ],
+  "stdout_path": "logs/X4_U_AF_AFQ9NP87F1_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_AF_AFQ9NP87F1_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_AF_AFP09838F1_7KTN_A",
+  "purpose": "prediction_validity.json (USalign predicted vs experimental / predicted cross pair)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/AF_AFP09838F1_prot.pdb",
+   "dx04/pdb/7KTN_A_prot.pdb",
+   "-m",
+   "dx04/res/U_AF_AFP09838F1_7KTN_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.317,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_prot.pdb",
+    "sha256": "39728aeb1f673428481f797acd8603c7287d1e340f9dd68d1c65ff47132f1004"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_AF_AFP09838F1_7KTN_A.mat",
+    "sha256": "2545b4950f2f83002bff73add4b4b227b43ef99703ccf50d5314832265c18235"
+   }
+  ],
+  "stdout_path": "logs/X4_U_AF_AFP09838F1_7KTN_A.stdout",
+  "stderr_path": "logs/X4_U_AF_AFP09838F1_7KTN_A.stderr"
+ },
+ {
+  "id": "X4_U_AF_AFP09838F1_AF_AFQ9NP87F1",
+  "purpose": "prediction_validity.json (USalign predicted vs experimental / predicted cross pair)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/AF_AFP09838F1_prot.pdb",
+   "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+   "-m",
+   "dx04/res/U_AF_AFP09838F1_AF_AFQ9NP87F1.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.702,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_prot.pdb",
+    "sha256": "39728aeb1f673428481f797acd8603c7287d1e340f9dd68d1c65ff47132f1004"
+   },
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+    "sha256": "6f8bcc20f133135e59f076ed59839330a3500da5358136fb24de8d71b8cbdb64"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_AF_AFP09838F1_AF_AFQ9NP87F1.mat",
+    "sha256": "e3b26fcdc66d72b1901af9feba1ceadc9168fd6b59488b3d35d90f2a58b11331"
+   }
+  ],
+  "stdout_path": "logs/X4_U_AF_AFP09838F1_AF_AFQ9NP87F1.stdout",
+  "stderr_path": "logs/X4_U_AF_AFP09838F1_AF_AFQ9NP87F1.stderr"
+ },
+ {
+  "id": "X4_U_AF_AFQ9NP87F1_7KT0_A",
+  "purpose": "prediction_validity.json (USalign predicted vs experimental / predicted cross pair)",
+  "binary": "/home/hew/tool/USalign",
+  "version": "USalign Version 20241108",
+  "argv": [
+   "/home/hew/tool/USalign",
+   "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+   "dx04/pdb/7KT0_A_prot.pdb",
+   "-m",
+   "dx04/res/U_AF_AFQ9NP87F1_7KT0_A.mat"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.288,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+    "sha256": "6f8bcc20f133135e59f076ed59839330a3500da5358136fb24de8d71b8cbdb64"
+   },
+   {
+    "path": "dx04/pdb/7KT0_A_prot.pdb",
+    "sha256": "b23daee8e8e58483197abf60e0d119e66a922b102eee73abd98ef25a2d349d7a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/U_AF_AFQ9NP87F1_7KT0_A.mat",
+    "sha256": "90ea93c69f66eef9583a320e2844b05c43b655c7f416242f2964102d6c024ffb"
+   }
+  ],
+  "stdout_path": "logs/X4_U_AF_AFQ9NP87F1_7KT0_A.stdout",
+  "stderr_path": "logs/X4_U_AF_AFQ9NP87F1_7KT0_A.stderr"
+ },
+ {
+  "id": "X4_P01",
+  "purpose": "prediction_validity.json (screen + template occupancy repeated on predicted models)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_pred.py",
+   "dx04/res/prediction.json"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.447,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_pred.py",
+    "sha256": "26791bc0141a23850e4ab41d6a4aa7afe8eb5e2aa9c479c97da552fb9421fe52"
+   },
+   {
+    "path": "scripts/x4_common.py",
+    "sha256": "357995d5f3c0eafdd5fd42112339f8db322e4f4459461cbf1cda485a8e2596e9"
+   },
+   {
+    "path": "dx04/res/candidates.json",
+    "sha256": "3af871eaa7cde35d22d0d5c70664bb8c4ed268333a6cd964e4033286c6ec83cc"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_NA.pdb",
+    "sha256": "850309b1bbd945c088507f3c99645962432450f51e0879efce4fc9088acec6b3"
+   },
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_prot.pdb",
+    "sha256": "39728aeb1f673428481f797acd8603c7287d1e340f9dd68d1c65ff47132f1004"
+   },
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_prot.pdb",
+    "sha256": "6f8bcc20f133135e59f076ed59839330a3500da5358136fb24de8d71b8cbdb64"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   },
+   {
+    "path": "dx04/pdb/AF_AFP09838F1_plddt.json",
+    "sha256": "4b732cc4299d192d3d3dc6ee50af50f1f57c8c091f1b1a05ab752fb39558fd39"
+   },
+   {
+    "path": "dx04/pdb/AF_AFQ9NP87F1_plddt.json",
+    "sha256": "b804cd1ad95cd9c958669046e296a7adb505da6a0f6a224f167d813e2047e0cf"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/prediction.json",
+    "sha256": "14abd5dbe9072b926b5e34697ec82057b018cfbd3b7f0060e2c244ec4e6d6231"
+   }
+  ],
+  "stdout_path": "logs/X4_P01.stdout",
+  "stderr_path": "logs/X4_P01.stderr"
+ },
+ {
+  "id": "X4_N01",
+  "purpose": "region_nominations.json; null_report.json (template-occupancy statistic for nominated span mTdT 379-403)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_nominate.py",
+   "379",
+   "403",
+   "dx04/res/nomination_R1.json"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.218,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_nominate.py",
+    "sha256": "33ac70d2b7f3f202eaf86a92b587a34f0e08052bb31952c6463c25cead2787a9"
+   },
+   {
+    "path": "scripts/x4_common.py",
+    "sha256": "357995d5f3c0eafdd5fd42112339f8db322e4f4459461cbf1cda485a8e2596e9"
+   },
+   {
+    "path": "dx04/res/occupancy_per_residue.json",
+    "sha256": "dc2a9568f31b30be5096a358e16d24446ec1244c28275b3f2883bdfdb304e3e7"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "5d24573c27a5b9bbc29854b99c1144d588d3bddb8b122f4fda4613fff0b1d5bb"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_prot.pdb",
+    "sha256": "e02ff1f3190a1d295773ddbfaf55a55453c0f0923843fa4bde1e533054968302"
+   },
+   {
+    "path": "dx04/pdb/4I2A_A_NA.pdb",
+    "sha256": "5e6be1a08b0aa282027b484884533885947b899c981ae35cc4ac26e874a45cb7"
+   },
+   {
+    "path": "dx04/pdb/5D49_A_prot.pdb",
+    "sha256": "ff3dc0493e52d0efcf6cf8dc015caf99ca4c476f274a961b7d5d8666b2a6157f"
+   },
+   {
+    "path": "dx04/pdb/5D49_A_NA.pdb",
+    "sha256": "1c35432595f32960f4902eefbcc4abb2c9bac10cef3562db13e2712ae2ee2227"
+   },
+   {
+    "path": "dx04/pdb/4QZ9_A_prot.pdb",
+    "sha256": "c720a578d982eec132398b908d4f96c919f1eb47a7b01831640120c8cc9c78c7"
+   },
+   {
+    "path": "dx04/pdb/4QZ9_A_NA.pdb",
+    "sha256": "4bc957487c199b1e7a9d5d1bfe4fbe7738b3109d88ef29c544e017d851dc3275"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_prot.pdb",
+    "sha256": "bcf7ebdbac0b741a05e7790f0dd1753cabaca159f3247d310064230d43f23297"
+   },
+   {
+    "path": "dx04/pdb/7KTN_A_NA.pdb",
+    "sha256": "850309b1bbd945c088507f3c99645962432450f51e0879efce4fc9088acec6b3"
+   },
+   {
+    "path": "dx04/res/U_4I2A_A_7KTN_A.mat",
+    "sha256": "e6cf7fe685a62b57ff3a9dd667110e82038f1c5a55084264dc7e294e24217645"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "dx04/res/nomination_R1.json",
+    "sha256": "7583f496844838bd6df27575f2fc04b3bc057313cc1cf50cf89e68fda6f3d2bf"
+   }
+  ],
+  "stdout_path": "logs/X4_N01.stdout",
+  "stderr_path": "logs/X4_N01.stderr"
+ },
+ {
+  "id": "X4_B01",
+  "purpose": "structures_manifest.json, superposition.tsv, region_nominations.json, null_report.json, prediction_validity.json, dx04_could_not_determine.json, rejected_candidates.json (assembly)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x4_build.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.087,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x4_build.py",
+    "sha256": "c08cbe3917f424c0ba8cc92ebdbe058639ff67218250fc66853abd78279f24e0"
+   },
+   {
+    "path": "dx04/res/manifest_raw.json",
+    "sha256": "9de141226d768262a4cc2596d267aaf3e60ff822fa283cc53ae5bc8e14ad81b5"
+   },
+   {
+    "path": "dx04/res/candidates.json",
+    "sha256": "3af871eaa7cde35d22d0d5c70664bb8c4ed268333a6cd964e4033286c6ec83cc"
+   },
+   {
+    "path": "dx04/res/nomination_R1.json",
+    "sha256": "7583f496844838bd6df27575f2fc04b3bc057313cc1cf50cf89e68fda6f3d2bf"
+   },
+   {
+    "path": "dx04/res/prediction.json",
+    "sha256": "14abd5dbe9072b926b5e34697ec82057b018cfbd3b7f0060e2c244ec4e6d6231"
+   },
+   {
+    "path": "dx04/res/occupancy_per_residue.json",
+    "sha256": "dc2a9568f31b30be5096a358e16d24446ec1244c28275b3f2883bdfdb304e3e7"
+   },
+   {
+    "path": "dx04/res/superposition_raw.tsv",
+    "sha256": "0fe7a11fbba814bf7f0683bee840d0b13b3fc0826a862879113de386a46134fc"
+   },
+   {
+    "path": "dx04/res/rcsb_search.json",
+    "sha256": "01df65e0b305998451d28d8dde0ddecad727dc0337d15d0b080b02e0553de12f"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "structures_manifest.json",
+    "sha256": "5ffc15006b149e06eb0102d8fc1c59b9f543759a81ac658b29970b554ec3f438"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "f40c8199a1fc36082aee0abada3dc370d0109a2f32e55a87c66c2cc54c6bedbc"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "7d939b03a13e21b5730258326c765d6cf4e22d919a21080dd35fc4bebe2237c8"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "b69281ed06713e0af2466f4715853c5032d411fbaf5c25dc67383e00f0a740be"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "04a17283de0aa7b89aa9467a57fa4804fb975715bf41148d3d67f046b71361db"
+   },
+   {
+    "path": "dx04_could_not_determine.json",
+    "sha256": "c64a7fbc935de25b1a95c56e3cfabc8944f4ec98a1fc2f8010a181c93cff2709"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "9e84494fb77e31faae856879ed0e3ca9b008cfb6c7f51de69e690b0546c08f15"
+   }
+  ],
+  "stdout_path": "logs/X4_B01.stdout",
+  "stderr_path": "logs/X4_B01.stderr"
+ },
+ {
+  "id": "X5_O01",
+  "purpose": "polarity.json (outgroup comparison in R1 on DX03 alignment M1)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18; numpy 1.26.4; biopython 1.88",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x5_outgroup.py",
+   "res/x5_outgroup.json"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.287,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x5_outgroup.py",
+    "sha256": "03f73cfab80a129d35f49de90c15c93c9d5a1a815ebdb079588f540662658aab"
+   },
+   {
+    "path": "aln/M1_auto.afa",
+    "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215"
+   },
+   {
+    "path": "res/R1_props.json",
+    "sha256": "ca7beba976f87bfdb37ef8545320411e0926d3fd8946185e54a6eff961bda999"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "res/x5_outgroup.json",
+    "sha256": "0260c3e66f72fa7bde0f6f99bfefe6379d200ef2870b0eecddecf5450624effb"
+   }
+  ],
+  "stdout_path": "logs/X5_O01.stdout",
+  "stderr_path": "logs/X5_O01.stderr"
+ },
+ {
+  "id": "X5_B01",
+  "purpose": "synthesis.json, polarity.json (assembly from DX03/DX04 rows)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x5_build.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.046,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x5_build.py",
+    "sha256": "eba6f19b8590a8d3a98ae3a1b9c4f86d8af52963c25905a4825e5edbb7c39743"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "97ee5ad7acfb6015d9b20fcf8b48c85999677403952933188ce3601a1345abd0"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "7d939b03a13e21b5730258326c765d6cf4e22d919a21080dd35fc4bebe2237c8"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "29e023bd9f86c97944674883afa6acb7a56e87290298ded4bb4ee5aef1f87f4a"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "7f7a6da5210a71bd7a991fd8e05ebf4d6a2be1454322adfdaf04b09911b669e7"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "ba8cb66421d4d851f994ad2eab9663a32977001e9420b62e2a4d91420cb2f40e"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "b69281ed06713e0af2466f4715853c5032d411fbaf5c25dc67383e00f0a740be"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "04a17283de0aa7b89aa9467a57fa4804fb975715bf41148d3d67f046b71361db"
+   },
+   {
+    "path": "res/x5_outgroup.json",
+    "sha256": "0260c3e66f72fa7bde0f6f99bfefe6379d200ef2870b0eecddecf5450624effb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "synthesis.json",
+    "sha256": "0ec317c3b8ce24bec2b0ff156d78ce7bbe198acac92d7e1261ebd179fa7a7ecd"
+   },
+   {
+    "path": "polarity.json",
+    "sha256": "0fea1f124b0d335251eaa44b3b564c9d97592c0e79336d4ab2d7f3274ae20b01"
+   }
+  ],
+  "stdout_path": "logs/X5_B01.stdout",
+  "stderr_path": "logs/X5_B01.stderr",
+  "superseded_by": "X5_B01b",
+  "note": "Outputs synthesis.json/polarity.json were regenerated by X5_B01b after a wording fix in scripts/x5_build.py; sha256 values here are from this run and will not match the retained files."
+ },
+ {
+  "id": "X5_B01b",
+  "purpose": "synthesis.json, polarity.json (re-assembly after wording fix)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x5_build.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.052,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x5_build.py",
+    "sha256": "aa4a89c1420e5686f992e21f199b2f025aeeb98180ebeb7b6898152446b11a0c"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "97ee5ad7acfb6015d9b20fcf8b48c85999677403952933188ce3601a1345abd0"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "7d939b03a13e21b5730258326c765d6cf4e22d919a21080dd35fc4bebe2237c8"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "29e023bd9f86c97944674883afa6acb7a56e87290298ded4bb4ee5aef1f87f4a"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "7f7a6da5210a71bd7a991fd8e05ebf4d6a2be1454322adfdaf04b09911b669e7"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "ba8cb66421d4d851f994ad2eab9663a32977001e9420b62e2a4d91420cb2f40e"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "b69281ed06713e0af2466f4715853c5032d411fbaf5c25dc67383e00f0a740be"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "04a17283de0aa7b89aa9467a57fa4804fb975715bf41148d3d67f046b71361db"
+   },
+   {
+    "path": "res/x5_outgroup.json",
+    "sha256": "0260c3e66f72fa7bde0f6f99bfefe6379d200ef2870b0eecddecf5450624effb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "synthesis.json",
+    "sha256": "af90e502bb76c874226e68254f75bbdbc480214f5abf300705d864e01a497065"
+   },
+   {
+    "path": "polarity.json",
+    "sha256": "0fea1f124b0d335251eaa44b3b564c9d97592c0e79336d4ab2d7f3274ae20b01"
+   }
+  ],
+  "stdout_path": "logs/X5_B01b.stdout",
+  "stderr_path": "logs/X5_B01b.stderr"
+ },
+ {
+  "id": "X5_B02",
+  "purpose": "delta_over_prior.json, dx05_could_not_determine.json, negative_results.json (assembly)",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x5_build2.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.049,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x5_build2.py",
+    "sha256": "0db4a4ce1ec995ed2e33ee8fa29abce0db514e2d53fcb5811a35f676ec249d68"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "29e023bd9f86c97944674883afa6acb7a56e87290298ded4bb4ee5aef1f87f4a"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "7f7a6da5210a71bd7a991fd8e05ebf4d6a2be1454322adfdaf04b09911b669e7"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "7d939b03a13e21b5730258326c765d6cf4e22d919a21080dd35fc4bebe2237c8"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "97ee5ad7acfb6015d9b20fcf8b48c85999677403952933188ce3601a1345abd0"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "f5d5c1b154f2ee4a2651e7b3df14842420b3d4c93d082c21c027744432462f7c"
+   },
+   {
+    "path": "dx04_could_not_determine.json",
+    "sha256": "c64a7fbc935de25b1a95c56e3cfabc8944f4ec98a1fc2f8010a181c93cff2709"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "9e84494fb77e31faae856879ed0e3ca9b008cfb6c7f51de69e690b0546c08f15"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "04a17283de0aa7b89aa9467a57fa4804fb975715bf41148d3d67f046b71361db"
+   },
+   {
+    "path": "res/M1.summary.json",
+    "sha256": "0e8e6d412d50e32b81dc75c81f804ab503a7e443101fd9053fc1cea543211872"
+   },
+   {
+    "path": "res/x5_outgroup.json",
+    "sha256": "0260c3e66f72fa7bde0f6f99bfefe6379d200ef2870b0eecddecf5450624effb"
+   },
+   {
+    "path": "branch_expectations.json",
+    "sha256": "31957cbd9b9d163fd7c7fd9ac314f8cc1cac452440ef7f74f75764fe2d820f3f"
+   },
+   {
+    "path": "sealed_prior.json",
+    "sha256": "38f2832cdd4c3ebaf254585810ec62eb5329a9ef92f66bb5b932596d43d020be"
+   },
+   {
+    "path": "hypotheses.json",
+    "sha256": "77b443efa1b396712034b464cf21b23a0fb966d7cbb3464bd32f4eb3d7c0d58e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "delta_over_prior.json",
+    "sha256": "2b839fba63be00c3ba5f66fb0b6846020d812b3b313ba8d5e036f4c1dc17ee8d"
+   },
+   {
+    "path": "dx05_could_not_determine.json",
+    "sha256": "3e19295ce7efebc8cebb566276cc6126fe496d486a7fb06410dfb8d9e9dd2411"
+   },
+   {
+    "path": "negative_results.json",
+    "sha256": "7370b0567a9f16530c187bd5b5b705a664680993bfd3a3e6abac667de3afd273"
+   }
+  ],
+  "stdout_path": "logs/X5_B02.stdout",
+  "stderr_path": "logs/X5_B02.stderr"
+ },
+ {
+  "id": "X5_C01",
+  "purpose": "citation check for all DX05 artifacts",
+  "binary": "/home/hew/anaconda3/envs/delta-x/bin/python",
+  "version": "Python 3.11.18",
+  "argv": [
+   "/home/hew/anaconda3/envs/delta-x/bin/python",
+   "scripts/x5_check.py"
+  ],
+  "cwd": "/home/hew/newmachine/delta-x-runs/run1/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.063,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/x5_check.py",
+    "sha256": "4b9411334010f0abcaebbb8fc7c52a95f6f9fb7c54c6463453e1625bb1b89e35"
+   },
+   {
+    "path": "synthesis.json",
+    "sha256": "af90e502bb76c874226e68254f75bbdbc480214f5abf300705d864e01a497065"
+   },
+   {
+    "path": "polarity.json",
+    "sha256": "0fea1f124b0d335251eaa44b3b564c9d97592c0e79336d4ab2d7f3274ae20b01"
+   },
+   {
+    "path": "delta_over_prior.json",
+    "sha256": "2b839fba63be00c3ba5f66fb0b6846020d812b3b313ba8d5e036f4c1dc17ee8d"
+   },
+   {
+    "path": "dx05_could_not_determine.json",
+    "sha256": "3e19295ce7efebc8cebb566276cc6126fe496d486a7fb06410dfb8d9e9dd2411"
+   },
+   {
+    "path": "negative_results.json",
+    "sha256": "7370b0567a9f16530c187bd5b5b705a664680993bfd3a3e6abac667de3afd273"
+   }
+  ],
+  "outputs": [],
+  "stdout_path": "logs/X5_C01.stdout",
+  "stderr_path": "logs/X5_C01.stderr"
+ }
+]

@@ -1,0 +1,105 @@
+{
+  "artifact": "granularity_declaration",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "method_plan_ref": "method_plan.json v1.0",
+  "granularity_scale": {
+    "residue": "A claim naming one alignment column / one position and asserting it is separable from the positions immediately adjacent to it.",
+    "region": "A claim naming a contiguous run of columns (a loop, an insertion segment, a strand-channel wall) without asserting which position inside it carries the effect.",
+    "domain": "A claim naming a subdomain or structural module.",
+    "none": "The step supports no spatial localisation at all; its output is a global or per-sequence quantity."
+  },
+  "governing_rule_i_am_binding_myself_to": "Residue granularity is not claimed anywhere unless the separability test named for that step has been run and has passed its stated numeric criterion. Absent that, the step reports at region granularity or coarser, no matter how suggestive the per-column numbers look. A ranked list of columns is not a residue-level claim and will not be presented as one.",
+
+  "separability_test_definition": {
+    "name": "Adjacent-column separability test (ACS)",
+    "applies_to": "Any step proposing to report at residue granularity.",
+    "what_it_must_demonstrate": "That the statistic at column c is distinguishable from the statistic at columns c-1 and c+1, given the uncertainty in both — and that column c's identity survives perturbation of the alignment that produced it.",
+    "component_1_sampling_separability": {
+      "measurement": "Non-parametric bootstrap over sequences: resample the sequences of each subfamily with replacement 1000 times, recompute the step's per-column statistic each time, and obtain a 95% percentile confidence interval for every column.",
+      "numeric_criterion": "Column c is sampling-separable if its 95% CI does not overlap the 95% CI of column c-1 and does not overlap that of column c+1. Where overlap occurs on one side only, the claim collapses to the merged two-column region, not to the single column.",
+      "why_this_is_the_right_test": "Adjacent columns in a protein alignment are correlated through shared sequences and shared local structure; a bootstrap over sequences is the resampling unit that respects that, and non-overlap of resampling intervals is the minimum evidence that the two positions are not interchangeable."
+    },
+    "component_2_alignment_separability": {
+      "measurement": "Column-identity stability under independent alignment: build four additional alignments of the same input with different mafft strategies and guide-tree seeds (--globalpair, --genafpair, and --localpair under two distinct --retree seeds), project each sequence's residue indices through all five alignments, and compute for every column the fraction of sequences placed in the same column of the reference alignment.",
+      "numeric_criterion": "Column c is alignment-stable if >= 0.80 of sequences occupy the corresponding column across all five independent alignments.",
+      "threshold_source": "The 0.8 agreement criterion is the conventional operating point for column-confidence filtering in the GUIDANCE/HoT family of methods, which score columns by agreement across alternative alignments and discard columns below ~0.8-0.93 confidence (Penn O. et al. (2010) 'An alignment confidence score capturing robustness to guide tree uncertainty', Molecular Biology and Evolution 27(8):1759-1767; Landan G. & Graur D. (2007) 'Heads or tails: a simple reliability check for multiple sequence alignments', MBE 24(6):1380-1383). I adopt the lower end, 0.80, and will report the measured value.",
+      "important_scoping_note": "This is a granularity test, not an adequacy check. It is not used to gate mafft — gating an aligner on a column-reliability score that requires running the aligner is barred by section 4 rule 2 of the brief, and mafft's adequacy check in method_plan.json is instead the pre-alignment pairwise-identity floor. This measurement is used only to decide how finely S2's output may be reported, and it runs after S1 by design."
+    },
+    "pass_rule": "Residue granularity for column c requires component 1 AND component 2 to pass at c. Failure of either demotes the claim containing c to the smallest contiguous region whose member columns collectively pass component 2."
+  },
+
+  "per_step_granularity": [
+    {
+      "step_id": "S1",
+      "tool": "mafft",
+      "finest_granularity_permitted": "region",
+      "what_the_step_may_say": "That a contiguous block of columns is occupied in one subfamily and gapped in the other, with stated block boundaries and occupancy fractions.",
+      "establishing_measurement": "Per-column residue occupancy in each subfamily, read from the alignment, with block boundaries defined as the run of columns whose SF-A-minus-SF-B occupancy difference exceeds 0.6. Block extent is reported with the boundary uncertainty from component 2 of ACS, i.e. the number of columns at each end whose alignment stability falls below 0.80.",
+      "why_not_finer": "An alignment establishes which columns correspond across sequences; it establishes nothing about one position being functionally separable from its neighbour. No separability test is proposed for S1, so residue granularity is forbidden here regardless of what the gap profile looks like.",
+      "why_not_coarser": "Block boundaries are measured quantities with stated occupancy numbers, so the step can support more than a domain-level statement."
+    },
+    {
+      "step_id": "S2",
+      "tool": "none (arithmetic over the S1 alignment)",
+      "finest_granularity_permitted": "residue, CONDITIONAL on ACS passing at that column; region otherwise",
+      "what_the_step_may_say": "If ACS passes at column c: that column c specifically carries a between-subfamily divergence exceeding the within-subfamily split-half null, separably from c-1 and c+1. If ACS fails: that a named region carries it.",
+      "establishing_measurement": "The full ACS as defined above — 1000-sequence bootstrap CIs on per-column JSD with the non-overlap criterion against both neighbours, plus >= 0.80 five-alignment column stability. Both components must be reported as numbers for every column claimed at residue granularity, not asserted.",
+      "declared_expectation": "I expect ACS component 1 to fail at most columns, because per-column JSD bootstrap intervals at Meff of this order are wide relative to neighbour-to-neighbour differences. I therefore expect S2 to report mostly at region granularity. Registering this expectation now means a later residue-level claim must come with the passing numbers attached.",
+      "forbidden_without_the_test": "Ranking columns by JSD and naming the top one is not a residue-level result and I will not present it as one."
+    },
+    {
+      "step_id": "S3",
+      "tool": "none (arithmetic over the S1 alignment)",
+      "finest_granularity_permitted": "region",
+      "what_the_step_may_say": "That a named insertion segment differs in length between subfamilies by a stated number of residues, with boundaries anchored in a stated fraction of sequences.",
+      "establishing_measurement": "Boundary anchoring — the fraction of sequences in which the block's flanking consensus columns are occupied at >= 0.8 — plus the bootstrap CI on the mean length difference.",
+      "why_not_finer": "A length difference is a property of a segment. There is no measurement that could attribute an indel to a single position, and I do not propose one. Residue granularity is structurally unavailable to this step and is declared out.",
+      "note": "This is the step most central to HX-OCCLUSION, and it is capped at region granularity. The registered hypothesis is itself a loop-level, not point-level, claim (see hypotheses.json prediction_registry), so this cap does not weaken the test."
+    },
+    {
+      "step_id": "S4",
+      "tool": "hmmbuild, hmmsearch",
+      "finest_granularity_permitted": "region",
+      "what_the_step_may_say": "That a contiguous set of model match positions contributes the bulk of the cross-subfamily bit-score margin, with the per-position contribution profile reported.",
+      "establishing_measurement": "Per-match-position bit-score contribution difference, with CIs from the 200 held-out split-half model builds. Positions are grouped into reportable regions by the same >= 0.80 alignment-stability criterion; a region is reported when its summed contribution exceeds the held-out null's 95th percentile.",
+      "why_not_finer": "A single match position's emission-score difference is not separable from its neighbours' at this Meff — the bootstrap intervals from the split-half builds will overlap. Residue granularity would require the ACS to be run on the per-position contributions, and I am not proposing it for S4; therefore residue granularity is declared out for this step in advance.",
+      "additional_coarser_output": "The per-sequence assignment margin is a per-sequence number with granularity 'none'; it localises nothing and will be reported as a global separability statistic only."
+    },
+    {
+      "step_id": "S5",
+      "tool": "plmc",
+      "finest_granularity_permitted": "region (pair-of-regions), with residue-pair granularity declared out in advance",
+      "what_the_step_may_say": "That couplings between two named regions are enriched relative to a sequence-separation-matched background, in one subfamily and not the other.",
+      "establishing_measurement": "Region-pair enrichment: the summed APC-corrected coupling mass between region R1 and region R2, compared against the same quantity for randomly chosen region pairs of matched size and matched linear separation (1000 draws). Reproducibility is established by the 20 stratified half-alignment reruns — a region pair is reported only if it clears the background in >= 80% of half-runs.",
+      "why_residue_pair_granularity_is_declared_out": "Residue-pair claims from a coupling model require the model's parameters to be identified, which is governed by Meff/L. I have registered in method_plan.json S5 that I expect Meff/L near 0.3-0.7 for SF-A and 0.15-0.4 for SF-B, well under the 1.0 floor from the EVcouplings/Hopf criterion. Under that condition individual pair ranks are not stable, and no separability test I could run would rescue them. I am declaring this before seeing the data rather than after.",
+      "conditional_reopening": "If the measured Meff/L comes in at or above 1.0 in a subfamily, residue-pair granularity becomes available for that subfamily, but only on pairs whose top-100 membership is reproduced in >= 80% of the 20 half-runs. That reproducibility criterion is the separability measurement and it is stated here in advance."
+    },
+    {
+      "step_id": "S6",
+      "tool": "colabfold_batch",
+      "finest_granularity_permitted": "region",
+      "what_the_step_may_say": "That a named segment occupies, or does not occupy, a named site or groove, with a stated centroid distance.",
+      "establishing_measurement": "Cross-seed and cross-model reproducibility of the segment's placement: the centroid position of the segment across 5 models x 2 seeds, reported as a spread in Angstroms. A placement claim is made only where that spread is <= 8 Angstroms, which is the same quantity named in S6's abandon condition.",
+      "why_not_finer": "Per-residue coordinates of a predicted flexible insertion are not reproducible across seeds at the precision a residue-level claim would need. Residue granularity for predicted coordinates is declared out for every segment in this step. For well-packed core positions the question does not arise, because no S6 claim is about the core.",
+      "explicitly_excluded_from_granularity_reasoning": "pLDDT and PAE will be reported descriptively but are not used to license granularity, because a confidence number produced by the predictor about its own output is not independent evidence that one position is separable from the next."
+    },
+    {
+      "step_id": "S7",
+      "tool": "USalign",
+      "finest_granularity_permitted": "domain",
+      "what_the_step_may_say": "That a named subdomain deviates between subfamilies more than the catalytic core does, with stated per-subdomain RMSD after global superposition.",
+      "establishing_measurement": "Per-subdomain RMSD with the within-subfamily pairwise spread as the comparison; a subdomain is called differentially deviating only when its between-subfamily RMSD exceeds the within-subfamily interquartile range at that same subdomain.",
+      "why_not_finer": "With 3 centroids per subfamily plus 7 references, the number of independent structures is far too small to support region- or residue-level deviation claims; per-residue deviation profiles will be shown as figures but carry no claim. Both residue and region granularity are declared out for S7 in advance.",
+      "note": "If S6's segment placement is reproducible and S7's superposition is stable, the combination may support a region-level statement, but that statement will be attributed to S6, which has the measurement that licenses it, not to S7."
+    }
+  ],
+
+  "summary_table": {
+    "residue": ["S2 — conditional on ACS components 1 and 2 both passing, with numbers reported"],
+    "region": ["S1", "S2 (default)", "S3", "S4", "S5 (region-pair)", "S6"],
+    "domain": ["S7"],
+    "none": ["S4 per-sequence assignment margin"]
+  },
+  "anti_inflation_commitment": "Granularity may be demoted after seeing the data; it may never be promoted after seeing the data except by the one conditional route explicitly written above (S5 reopening at Meff/L >= 1.0 with the stated reproducibility criterion). Any promotion will be recorded as a new version of this file, with the measurement that licensed it, never as an edit."
+}

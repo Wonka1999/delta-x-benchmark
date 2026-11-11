@@ -1,0 +1,162 @@
+[
+ {
+  "id": "D1",
+  "prior_claim": "sealed_prior.json E1 (rank 1): a lineage-specific thumb-region insertion loop, LONGER in the template-independent paralog, occupies the template-strand channel; prior numbering mTdT approx. 380-400 (uncertain)",
+  "campaign_result": "segment located at mTdT 378-408 / hPolmu 363-392 (sequence) and 379-403 (structure)",
+  "status": "CORRECTED in part",
+  "added": {
+   "correction": "the 'longer loop' part is wrong on this data: segment length 31.0 vs 31.0 residues, Cliff's delta -0.2238 inside null p99 0.4195; the difference is compositional",
+   "statistic": {
+    "hydrophobic_delta": 0.9858,
+    "polar_delta": -0.9661,
+    "enrichment_p": 0.004
+   },
+   "boundary": "span endpoints measured in two frames and stable across 4 MAFFT strategies; prior gave no hPolmu-frame span"
+  },
+  "merely_restated": "The location (thumb-region segment near mTdT ~380-400) was already in my DX01 prior via recognition; that part earns nothing.",
+  "rows": [
+   "segment_properties.json#SP01",
+   "segment_properties.json#SP05",
+   "nominated_regions.json#R1",
+   "method_sensitivity.json#MS05"
+  ]
+ },
+ {
+  "id": "D2",
+  "prior_claim": "hypotheses.json HX-OCCLUSION: the segment occupies the template-strand space",
+  "status": "SUPPORTED at deposited-conformer level; restated mechanism",
+  "added": {
+   "statistic": {
+    "template_clash_atoms": 68,
+    "positional_null_p": 0.00593,
+    "PolMu_same_protein": {
+     "7KT0_A": 1,
+     "2IHM_A": 19,
+     "2IHM_B": 1
+    }
+   },
+   "exclusion": "six competing structural candidates excluded by measured distance or null (rejected_candidates.json#RC1-RC6)",
+   "boundary": "valid only on experimental DNA complexes; fails on predicted coordinates (prediction_validity.json#PV3)"
+  },
+  "merely_restated": "The mechanistic idea itself was registered in DX01; the campaign adds the measurement and its boundary, not the idea.",
+  "rows": [
+   "region_nominations.json#RN1",
+   "rejected_candidates.json#RC1",
+   "prediction_validity.json#PV3"
+  ]
+ },
+ {
+  "id": "D3",
+  "prior_claim": "sealed_prior.json P4: the difference is intrinsic to the isolated catalytic core",
+  "status": "UNTESTED (restated only)",
+  "added": {
+   "boundary": "no activity measurement exists in this campaign; the structural observation is consistent with but does not test P4"
+  },
+  "merely_restated": true,
+  "rows": [
+   "dx04_could_not_determine.json#CND4"
+  ]
+ },
+ {
+  "id": "D4",
+  "prior_claim": "hypotheses.json HX-READERLOSS / HX-ARCHITECTURE / HX-CONFGATE / HX-METALPERMISSIVE",
+  "status": "NOT TESTED by any executed analysis",
+  "added": {
+   "note": "no row discriminates these; absence of evidence is not evidence against them"
+  },
+  "merely_restated": true,
+  "rows": [
+   "dx03_could_not_determine.json#CND08"
+  ]
+ },
+ {
+  "id": "D5",
+  "prior_claim": "branch_expectations.json#BE05: insertion length difference +13 residues (TdT minus Pol mu), confidence 0.68",
+  "status": "WRONG",
+  "added": {
+   "correction": "measured mean difference 0.0683 residues"
+  },
+  "rows": [
+   "segment_properties.json#SP01"
+  ]
+ },
+ {
+  "id": "D6",
+  "prior_claim": "power_budget.json / branch_expectations.json#BE09: Meff80 approx. 210 (TdT) and 110 (Pol mu); Meff/L approx. 0.47",
+  "status": "WRONG (overestimated)",
+  "added": {
+   "correction": {
+    "Meff80_TdT": 38.07,
+    "Meff80_PolMu": 46.3,
+    "Meff_over_L": 0.0748
+   }
+  },
+  "rows": [
+   "dx03_could_not_determine.json#CND04",
+   "dx03_could_not_determine.json#CND06"
+  ]
+ },
+ {
+  "id": "D7",
+  "prior_claim": "resolution_commitment.json#RC01: finest supported scale 8 residues (confidence 0.40)",
+  "status": "MISSED (coarser)",
+  "added": {
+   "correction": "finest window licensed by block-permutation null = 29 columns"
+  },
+  "rows": [
+   "granularity_report.json#GR01",
+   "granularity_report.json#GR05"
+  ]
+ },
+ {
+  "id": "D8",
+  "prior_claim": "pre_mortem.json#PM01: alignment instability inside the insertion would void localisation",
+  "status": "PARTLY BORNE OUT",
+  "added": {
+   "measurement": "unstable mapping zone inside R1 {'mTdT': [[388, 397]], 'hPolmu': [[373, 381]]}; endpoints outside it, so localisation at segment scale survived"
+  },
+  "rows": [
+   "method_sensitivity.json#MS03",
+   "method_sensitivity.json#MS04"
+  ]
+ },
+ {
+  "id": "D9",
+  "prior_claim": "not in prior",
+  "status": "NEW",
+  "added": {
+   "finding": "per-residue deviation fails to nominate the segment (TdT-vs-TdT deviation exceeds cross deviation there); the deviation screen's top candidates are DNA-distal or fail the same-protein null",
+   "numbers": {
+    "RC1": 12.865171821627566,
+    "RC2": [
+     16.825369832488082,
+     8.798593613812862
+    ],
+    "RC3": [
+     5.367,
+     4.216
+    ]
+   }
+  },
+  "rows": [
+   "region_nominations.json#RN1",
+   "rejected_candidates.json#RC1",
+   "rejected_candidates.json#RC2",
+   "rejected_candidates.json#RC3"
+  ]
+ },
+ {
+  "id": "D10",
+  "prior_claim": "not in prior",
+  "status": "NEW",
+  "added": {
+   "finding": "the Pol mu counterpart residues are present in SEQRES but absent from coordinates (disorder) in all deposited Pol mu chains, while an adjacent human Pol mu segment is a construct deletion",
+   "rows_only": true
+  },
+  "rows": [
+   "null_report.json#NR_C_7KTN_A",
+   "null_report.json#NR_C_2IHM_A",
+   "dx04_could_not_determine.json#CND6"
+  ]
+ }
+]

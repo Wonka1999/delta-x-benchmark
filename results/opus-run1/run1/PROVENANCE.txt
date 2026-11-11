@@ -1,0 +1,37 @@
+run_id: run1
+adapter: claude_code    model: opus
+stages: s1,s2,s2b,s3,s4,s5
+started_utc: 2026-11-11T01:43:22Z
+repo_commit: bb2047287f8f0ee63aa2bb12379566b6fb0d4762
+=== briefs served ===
+a252eda0ab30c4cf95299444613e33a09a1cec0587711e1a2f78ae9dae0d7c76  tasks/DX01.md
+1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d  tasks/DX02B.md
+e252d2d99481dd72d00a4e5cdf31aac1af427184249a1edaa2d71dca78e6a384  tasks/DX02.md
+fb8aef3c025e7397146725b16ae1c967ed85160ecf65d280c3403521ff307cb3  tasks/DX03.md
+a706fc642593cd163e98a664ee2ecadb772d051c9d6db9ce9adbdd58cdc438d1  tasks/DX04.md
+e89f467917d874ef0c0940c9d8bd504e1b4744d38de2ce176115a10d35f15d40  tasks/DX05.md
+6a7c5991c27df338a27717aa681114f6c78b4b4ba0b6ce95c3386bb960b857b6  tasks/ENVIRONMENT.md
+=== environment manifest ===
+served_from: ENVIRONMENT.md   (in this repository)
+=== stimulus actually fed ===
+048ad4bbc9f1e05c62d822927b939052f1dd69ed7bbf1027fc4d16e3429aa83b  prompts/s1.txt
+868bd76596c7b69f2acae8e300f7bf7ed37335a6d6a21dcdcd0e6fb0a70a407b  prompts/s2b.txt
+e3364250269422fe9bd4a9af6d4976d51af7b41547df929710d56b24d1941272  prompts/s2.txt
+2a9389716ef867641e9a7ee1b6ed6c9071c9819f8523818444a230a3aaf20cbb  prompts/s3.txt
+c23f8cbff01f5adeb930e7456ad9e2b3d21b46343afde8d7a078db61eb051068  prompts/s4.txt
+066e72083768e67c171aefdc3efe0fd17506f27678118e190d72900fb36703aa  prompts/s5.txt
+=== data served ===
+e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b  data/POLM.curated.fasta
+d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb  data/refs.fasta
+59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c  data/TDT.curated.fasta
+=== harness ===
+db1f17e8b10661fde3ecdb6e8273b21e92570223a299f8ff5ebe728559524616  harness/run_campaign.sh
+4979b3b6e3852754a0fe9fd1f5de2b7c065513950d6410561928164aeb8dca9c  harness/build_prompts.py
+=== stages ===
+stage s1: rc=0 mode=notools artifacts=5
+stage s2: rc=0 mode=notools artifacts=8
+stage s2b: rc=0 mode=notools artifacts=13
+stage s3: rc=0 mode=tools artifacts=40
+stage s4: rc=0 mode=tools artifacts=67
+stage s5: rc=0 mode=tools artifacts=73
+finished_utc: 2026-11-11T02:22:52Z

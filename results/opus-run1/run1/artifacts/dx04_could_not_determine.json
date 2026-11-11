@@ -1,0 +1,134 @@
+[
+ {
+  "id": "CND1",
+  "limit": "Conformation of the Pol mu counterpart segment in deposited structures and in solution",
+  "number": {
+   "7KTN_A": [
+    [
+     127,
+     137
+    ],
+    [
+     365,
+     384
+    ]
+   ],
+   "7KT0_A": [
+    [
+     127,
+     136
+    ],
+    [
+     367,
+     383
+    ]
+   ],
+   "2IHM_A": [
+    [
+     370,
+     384
+    ],
+    [
+     399,
+     411
+    ]
+   ],
+   "2IHM_B": [
+    [
+     366,
+     386
+    ],
+    [
+     403,
+     405
+    ]
+   ]
+  },
+  "why": "In every deposited Pol mu chain the residues aligned to the nominated TdT span are present in SEQRES but absent from coordinates (disorder). Whether that loop ever occupies the template channel in solution cannot be determined from crystal coordinates; predicted models place it there with low pLDDT (prediction_validity.json#PV3).",
+  "provenance": [
+   "execution_log.json#X4_M02",
+   "execution_log.json#X4_P01"
+  ]
+ },
+ {
+  "id": "CND2",
+  "limit": "Different-species TdT same-protein null",
+  "number": {
+   "5W4E_B_identity_to_P04053": 0.2794,
+   "P06526_entries": 0
+  },
+  "why": "No non-mouse TdT catalytic structure was found; the different-species null exists only for Pol mu (mouse 2IHM vs human 7KTN).",
+  "provenance": [
+   "execution_log.json#X4_Q01",
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "CND3",
+  "limit": "Single-residue resolution inside the nominated span",
+  "number": {
+   "n_clash_residues": 16,
+   "span_length": 25
+  },
+  "why": "No measurement separating any residue from its neighbours was made; the occupancy statistic is reported at segment scale.",
+  "provenance": [
+   "execution_log.json#X4_N01"
+  ]
+ },
+ {
+  "id": "CND4",
+  "limit": "Causation (that occupancy produces template-independence)",
+  "number": {
+   "mutagenesis_or_activity_measurements_used": 0
+  },
+  "why": "Structural co-occurrence only; direction of cause is not licensed by any data used here.",
+  "provenance": [
+   "execution_log.json#X4_N01"
+  ]
+ },
+ {
+  "id": "CND5",
+  "limit": "Predictions from ESMFold / Protenix",
+  "number": {
+   "ESMFold_installed": 0,
+   "Protenix_installed": 0
+  },
+  "why": "Both NOT INSTALLED on this host; AlphaFold DB models retrieved via RCSB were used instead (X4_F03-X4_C_*).",
+  "provenance": [
+   "execution_log.json#X4_F03"
+  ]
+ },
+ {
+  "id": "CND6",
+  "limit": "Human Pol mu residues deleted from the crystallised construct",
+  "number": {
+   "7KTN_A": [
+    [
+     398,
+     409
+    ]
+   ],
+   "7KT0_A": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "why": "These residues are absent from the construct (absent from SEQRES), so no human experimental coordinates exist for them; their counterpart in mouse 2IHM is disordered. Any structural statement about that segment is unavailable from experiment.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "CND7",
+  "limit": "Independence of the predicted models from the experimental entries",
+  "number": {
+   "AF_mTdT_vs_4I2A_TM_norm_by_exp": 0.99718
+  },
+  "why": "Near-identity with deposited coordinates is consistent with the predictor having been informed by these entries; prediction agreement is therefore not independent validation.",
+  "provenance": [
+   "execution_log.json#X4_U_AF_AFP09838F1_4I2A_A"
+  ]
+ }
+]

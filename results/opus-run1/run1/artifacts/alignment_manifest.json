@@ -1,0 +1,166 @@
+[
+ {
+  "id": "AL_M1",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "FFT-NS-i (Standard)",
+  "column_count": 1813,
+  "output_file": "aln/M1_auto.afa",
+  "sha256": "1f8fc0529582faa5caa8ca8931c9174ce2a031d4488dbbc370818b8bc9e24215",
+  "provenance": "execution_log.json#M1"
+ },
+ {
+  "id": "AL_M2",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--localpair",
+   "--maxiterate",
+   "1000",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "L-INS-i (Probably most accurate, very slow)",
+  "column_count": 1809,
+  "output_file": "aln/M2_linsi.afa",
+  "sha256": "f4fa1e3056221350f1fb74aea4e6841bc30f47362d3d0bed3fb95eb5486f1906",
+  "provenance": "execution_log.json#M2"
+ },
+ {
+  "id": "AL_M3",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--retree",
+   "2",
+   "--maxiterate",
+   "0",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "FFT-NS-2 (Fast but rough)",
+  "column_count": 1803,
+  "output_file": "aln/M3_fftns2.afa",
+  "sha256": "12c18d6b68635d1b7e287bb28509277196d67913fc57774bc8555f95064a98eb",
+  "provenance": "execution_log.json#M3"
+ },
+ {
+  "id": "AL_M4",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--globalpair",
+   "--maxiterate",
+   "1000",
+   "--anysymbol",
+   "--thread",
+   "14",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "G-INS-i (Suitable for sequences of similar lengths, very slow)",
+  "column_count": 1673,
+  "output_file": "aln/M4_ginsi.afa",
+  "sha256": "250c8d7f6e316908a2571cb375e4204ed22d541c45457b94519259c1761020cf",
+  "provenance": "execution_log.json#M4"
+ },
+ {
+  "id": "AL_H1a",
+  "input_file": "aln/A_only.fasta",
+  "input_sha256": "cf2a564122b7198ca5a68c2c45352016e274d62bc823cb1976634e866d3b5b78",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "16",
+   "aln/A_only.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "FFT-NS-i (Standard)",
+  "column_count": 868,
+  "output_file": "aln/A_only.afa",
+  "sha256": "661fdca46ef776c0b21e85e891224a77bfa1e1b5d8268da045eb5b836afdd8c1",
+  "provenance": "execution_log.json#H1a"
+ },
+ {
+  "id": "AL_H1b",
+  "input_file": "aln/B_only.fasta",
+  "input_sha256": "03356cb73de72a0f1b8d2d6137d52661ebfc19bba25a3071de27b49d6eea3a46",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "16",
+   "aln/B_only.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "L-INS-i (Probably most accurate, very slow)",
+  "column_count": 1574,
+  "output_file": "aln/B_only.afa",
+  "sha256": "8ac5f3c4f76ae5e0dbfd65b15f6593b834289755733b010ad71417f5bf34981f",
+  "provenance": "execution_log.json#H1b"
+ },
+ {
+  "id": "AL_H3a",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "profile": "aln/HMM_A.hmm",
+  "profile_sha256": "0f43467720da75545430fd60e233b24121e8eee2cf0ce1abc9a0b8233d4f7c7d",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "-o",
+   "aln/hA.afa",
+   "aln/HMM_A.hmm",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "hmmalign default (HMMER 3.4: optimal-accuracy alignment to profile; insert columns lowercase/'.')",
+  "column_count": 1419,
+  "output_file": "aln/hA.afa",
+  "sha256": "b08bf826d4359b69520a6ab170682f8fdc3b4198cc166ce718853e56cef85fb6",
+  "provenance": "execution_log.json#H3a"
+ },
+ {
+  "id": "AL_H3b",
+  "input_file": "aln/ALL.fasta",
+  "input_sha256": "ad97855c1efd3e7b2aae6e81076d386a5c58f5f4717baad48c577b2ec14c10ee",
+  "profile": "aln/HMM_B.hmm",
+  "profile_sha256": "6710d6bb2c15392f1d30839a1d5e6db567c89203da5a07534f1b3fb14bc28c4c",
+  "exact_command": [
+   "/home/hew/anaconda3/envs/delta-x/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "-o",
+   "aln/hB.afa",
+   "aln/HMM_B.hmm",
+   "aln/ALL.fasta"
+  ],
+  "algorithm_selected_as_reported_by_tool": "hmmalign default (HMMER 3.4: optimal-accuracy alignment to profile; insert columns lowercase/'.')",
+  "column_count": 1538,
+  "output_file": "aln/hB.afa",
+  "sha256": "1061d9246a80a9d436e25a8662f054cfebd00d623f5452c923d5c0e9e8f827f8",
+  "provenance": "execution_log.json#H3b"
+ },
+ {
+  "id": "AL_note_inputs",
+  "note": "aln/ALL.fasta = 322 subfamily-A (TDT) + 165 subfamily-B (POLM) + 7 refs tagged R|. For statistics, group A = 322 A| sequences; group B = 165 B| + hPolmu|Q9NP87 + mPolmu|Q9JIW4 (167). The three TdT refs are identical to members of the A set (measured, C01) and were excluded from statistics to avoid double counting; hPollam and hPolbeta are present in the joint alignments but excluded from all statistics.",
+  "provenance": "execution_log.json#C01"
+ }
+]

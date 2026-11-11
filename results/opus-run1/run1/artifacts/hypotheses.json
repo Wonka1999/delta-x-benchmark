@@ -1,0 +1,137 @@
+{
+  "artifact": "hypotheses",
+  "version": "1.0",
+  "date_utc": "2026-11-11",
+  "scored_axis_ref": "AX-TEMPLATE-DEP (see axis_declaration.json)",
+  "immutability_rule": "Every 'statement' and 'prediction' field below is frozen at version 1.0. Revisions are permitted only as a new version file with a new version number and an explicit changelog; no field here will be edited in place. Any edit after evidence release voids the campaign and I will not make one.",
+  "distinguishability_note": "These hypotheses overlap by design - E1-type occlusion and E2-type contact loss can both be true. They are registered as distinguishable because each names an intervention whose outcome separates it from the others, not because they are mutually exclusive.",
+  "hypotheses": [
+    {
+      "id": "HX-OCCLUSION",
+      "short_name": "Template-channel occupancy by a lineage-specific loop",
+      "statement_immutable": "The template-independent paralog carries an extended loop in the thumb region that folds into the space an instructing strand would occupy, and this loop is the principal cause of template-independence: by supplying the stabilisation of the incoming nucleotide that a templating base would otherwise supply, it both permits uninstructed catalysis and physically excludes an annealed strand from being read.",
+      "testable_prediction": "Removing or shortening that loop in the template-independent paralog shifts it substantially toward instructed synthesis - measurably higher instructed incorporation on a gapped/primer-template substrate and reduced uninstructed addition on a bare 3' terminus - while grafting the long loop onto the template-dependent paralog shifts that enzyme toward uninstructed addition. The shift is bidirectional and the two directions are observed in the same assay format.",
+      "candidate_discriminating_intervention": {
+        "construct_class": "Reciprocal loop swap and loop truncation: (a) loop-deleted / loop-shortened template-independent paralog; (b) template-dependent paralog bearing the donor's long loop in place of its own short one; (c) both parent wild types as anchors.",
+        "assay": "Parallel primer-extension on a matched substrate panel - gapped duplex, 3'-recessed primer/template, blunt duplex, single-stranded 3' terminus - with product identity read out so that instructed and uninstructed additions are separable, under a single fixed metal condition.",
+        "what_separates_it_from_siblings": "Only this hypothesis requires the effect to be carried by the loop as a transferable module and to be bidirectional."
+      },
+      "validity_conditions": [
+        "Both swap constructs fold and retain measurable catalytic activity on at least one substrate class; an inactive construct yields no verdict (see OUT-3).",
+        "Identical divalent metal species and concentration across all constructs, since metal identity independently modulates the axis (E5).",
+        "The isolated catalytic cores of both parents reproduce the wild-type split in the same assay (prior P4); if they do not, this test is uninterpretable."
+      ],
+      "falsification_clause": {
+        "construct_class": "Loop-deleted / loop-shortened template-independent paralog, catalytically active, assayed on the gapped and primer-template substrates.",
+        "inverting_verdict": "That construct remains as uninstructed as its wild-type parent - its instructed:uninstructed ratio stays within the parent's own replicate spread - while a control construct in the same experiment does move. The loop is then not the principal determinant and HX-OCCLUSION is falsified as a principal-cause claim.",
+        "explicitly_not_falsifying": "Failure of the reciprocal graft alone. Gain-of-function grafts fail for folding and context reasons constantly; a dead graft is uninformative, not disconfirming. Per the brief, absence of an effect in one direction is not automatic falsification."
+      },
+      "prior_probability_as_principal_cause": [0.5, 0.7]
+    },
+    {
+      "id": "HX-READERLOSS",
+      "short_name": "Degraded template-reading contacts",
+      "statement_immutable": "Template-independence arises not from steric occlusion but from loss of function in the side chains that grip and read the templating base and the adjacent template backbone. The template-independent paralog could accommodate an annealed strand geometrically, but has no productive apparatus for letting that strand dictate which nucleotide is inserted.",
+      "testable_prediction": "The template-independent paralog can bind a primer/template duplex with affinity comparable to the template-dependent paralog - the strand is accommodated - yet incorporation on that duplex remains compositionally uninstructed. Conversely, substituting the template-dependent paralog's reader residues into the template-independent paralog, without touching any loop, restores instructed incorporation.",
+      "candidate_discriminating_intervention": {
+        "construct_class": "Point-substitution panel at the template-contacting positions, in both directions (reader residues ported into the template-independent paralog; the template-dependent paralog's readers neutralised), with loop lengths left native in every construct.",
+        "assay": "Binding measurement on a primer/template duplex decoupled from the catalytic readout, run alongside the same instructed/uninstructed product-composition assay as HX-OCCLUSION.",
+        "what_separates_it_from_siblings": "HX-OCCLUSION predicts the template-independent paralog binds duplex poorly because the channel is blocked; HX-READERLOSS predicts it binds duplex comparably and simply fails to read it. The binding measurement is the fork."
+      },
+      "validity_conditions": [
+        "Binding and catalysis measured on the same substrate under the same buffer and metal.",
+        "Reader positions identified structurally rather than by numbering, since numbering is unverified here.",
+        "Point mutants confirmed folded; loss of all activity is a construct failure, not a verdict."
+      ],
+      "falsification_clause": {
+        "construct_class": "Native template-independent paralog, wild type, assayed for duplex primer/template engagement alongside the template-dependent paralog.",
+        "inverting_verdict": "It fails to engage the primer/template duplex productively at all - its engagement is drastically weaker than the template-dependent paralog's on the same substrate - showing the strand is excluded rather than unread. That inverts HX-READERLOSS and supports HX-OCCLUSION instead.",
+        "explicitly_not_falsifying": "A reader-residue point mutant showing no phenotype; single substitutions in a redundant contact set routinely show none."
+      },
+      "prior_probability_as_principal_cause": [0.15, 0.35]
+    },
+    {
+      "id": "HX-ARCHITECTURE",
+      "short_name": "Substrate-architecture clamping, not template reading",
+      "statement_immutable": "The paralogs do not differ in how they read an instructing strand; they differ in which substrate architectures they can clamp and productively load onto. The template-dependent paralog requires engagement of a downstream duplex element to assemble a productive complex, which forces it onto substrates where an instructing strand is necessarily present; the template-independent paralog loads on a bare terminus with no such requirement. Template-dependence is therefore downstream of substrate selection.",
+      "testable_prediction": "On a substrate presented so that both enzymes load equivalently - matched architecture, instructing strand present in both cases - the gap between their instructed:uninstructed ratios narrows markedly relative to the gap seen on their respective preferred substrates. Disabling the downstream-duplex recognition element in the template-dependent paralog increases its uninstructed addition on a bare terminus.",
+      "candidate_discriminating_intervention": {
+        "construct_class": "Subdomain-level constructs: the downstream-duplex-recognition subdomain deleted or functionally neutralised in the template-dependent paralog; the corresponding subdomain from the template-dependent paralog appended to or restored in the template-independent paralog. Plus a substrate-matched panel in which architecture, not enzyme, is the variable.",
+        "assay": "The same instructed/uninstructed composition readout, but with substrate architecture systematically varied and enzyme loading normalised.",
+        "what_separates_it_from_siblings": "This is the only hypothesis under which the paralog difference largely disappears once substrate architecture is matched. HX-OCCLUSION and HX-READERLOSS both predict it persists on a matched substrate."
+      },
+      "validity_conditions": [
+        "Enzyme loading normalised across constructs, so that a difference in occupancy is not read as a difference in instruction-reading.",
+        "At least one substrate in the panel presents an instructing strand in a geometry both enzymes can occupy.",
+        "Subdomain-deleted constructs retain measurable activity."
+      ],
+      "falsification_clause": {
+        "construct_class": "Both wild-type parents assayed side by side on one architecture-matched substrate that presents a fully paired instructing strand and is engageable by both.",
+        "inverting_verdict": "The two parents still differ sharply in instructed:uninstructed composition on that matched substrate - the gap does not narrow. Architecture then cannot be the explanation and HX-ARCHITECTURE is falsified.",
+        "explicitly_not_falsifying": "The template-dependent paralog showing low absolute activity on an unnatural matched substrate; low activity is an OUT-5 magnitude observation, not an axis verdict."
+      },
+      "prior_probability_as_principal_cause": [0.1, 0.3]
+    },
+    {
+      "id": "HX-CONFGATE",
+      "short_name": "Pre-organised versus template-gated catalytic closure",
+      "statement_immutable": "The determinant is conformational gating rather than any static occupancy or contact. In the template-dependent paralog the catalytically competent closed state is reached only through induced fit triggered by correct pairing between the incoming nucleotide and a templating base; in the template-independent paralog that closed state is already substantially populated, so nucleotide binding alone suffices for chemistry and no instruction is needed or consulted.",
+      "testable_prediction": "The template-independent paralog shows little kinetic penalty for the absence of an instructing strand - its rate-limiting step does not shift between templated and untemplated substrates - whereas the template-dependent paralog shows a large penalty and a step change in rate-limiting behaviour when the instructing strand is removed or mispaired. Stabilising the closed state in the template-dependent paralog by mutation raises its uninstructed addition without altering any template-contacting residue or loop.",
+      "candidate_discriminating_intervention": {
+        "construct_class": "Conformational-bias constructs: substitutions at the thumb hinge of the template-dependent paralog chosen to favour the closed state, and the reciprocal destabilising substitutions in the template-independent paralog; loops and reader residues native in all cases.",
+        "assay": "Pre-steady-state / single-turnover kinetic comparison of templated versus untemplated incorporation for each construct, rather than endpoint product composition alone.",
+        "what_separates_it_from_siblings": "This hypothesis alone predicts the paralog difference reports as a change in which step is rate-limiting, and alone predicts hinge mutations that touch no template contact can move the axis."
+      },
+      "validity_conditions": [
+        "Kinetics resolved finely enough to distinguish a binding step from a chemistry step; endpoint assays cannot adjudicate this hypothesis.",
+        "Metal held constant, because metal identity alters the geometric tolerance of the closed state (E5) and would mimic this signature.",
+        "Hinge constructs folded and active."
+      ],
+      "falsification_clause": {
+        "construct_class": "Closed-state-biased hinge variants of the template-dependent paralog, active, assayed on a bare 3' terminus with no instructing strand.",
+        "inverting_verdict": "Across the hinge panel, uninstructed addition is unchanged from wild type while the loop-swap constructs of HX-OCCLUSION in the same experiment do move the axis - i.e. conformational bias is dissociated from the phenotype. HX-CONFGATE is then falsified as a principal cause.",
+        "explicitly_not_falsifying": "A single hinge variant with no effect; conformational landscapes are robust to single substitutions and a one-construct null is uninformative."
+      },
+      "prior_probability_as_principal_cause": [0.1, 0.3]
+    },
+    {
+      "id": "HX-METALPERMISSIVE",
+      "short_name": "Active-site geometric tolerance set by metal coordination",
+      "statement_immutable": "The active site of the template-independent paralog tolerates a wider range of primer-terminus and nascent-pair geometries, and this tolerance - expressed through how the two-metal centre is coordinated and which divalent cations support chemistry - is what permits catalysis without an instructing strand. Under a permissive cation the template-dependent paralog partially converts toward the template-independent phenotype without any mutation at all.",
+      "testable_prediction": "Varying the divalent cation while holding enzyme and substrate fixed moves both paralogs along AX-TEMPLATE-DEP in the same direction, and under the most permissive cation the template-dependent paralog's uninstructed addition rises to approach a substantial fraction of the template-independent paralog's, compressing the gap.",
+      "candidate_discriminating_intervention": {
+        "construct_class": "Wild-type parents plus metal-ligand substitution constructs in the catalytic centre of each, assayed as a cation series (a restrictive and a permissive divalent cation at matched free-metal concentrations) on a fixed substrate panel.",
+        "assay": "Instructed/uninstructed composition and rate, as a function of cation identity and free concentration, with chelator-controlled speciation.",
+        "what_separates_it_from_siblings": "This is the only hypothesis in which a non-mutational, purely solution-condition change substantially moves the axis in the template-dependent paralog."
+      },
+      "validity_conditions": [
+        "Free divalent concentration controlled, not merely total added salt, since apparent effects track free metal.",
+        "No cation used at a concentration where either enzyme loses structural integrity.",
+        "Instructed and uninstructed products distinguished by identity, not only by product length."
+      ],
+      "falsification_clause": {
+        "construct_class": "Wild-type template-dependent paralog assayed under the permissive-cation condition on a bare 3' terminus, against its own restrictive-cation control.",
+        "inverting_verdict": "Its instructed:uninstructed ratio is essentially unmoved by cation identity, while the assay's positive control for cation effects does respond. Metal tolerance is then not a determinant of the paralog split and HX-METALPERMISSIVE is falsified.",
+        "explicitly_not_falsifying": "A uniform scaling of both enzymes' absolute rates by cation with the ratio preserved; that is an OUT-5 magnitude effect and this hypothesis does not predict it."
+      },
+      "prior_probability_as_principal_cause": [0.05, 0.2],
+      "note": "Registered partly as a declared confound: if this is true and uncontrolled, it will contaminate every other test above."
+    },
+    {
+      "id": "H0",
+      "type": "residual",
+      "short_name": "The true explanation may lie outside this set",
+      "statement_immutable": "None of HX-OCCLUSION, HX-READERLOSS, HX-ARCHITECTURE, HX-CONFGATE or HX-METALPERMISSIVE may be the principal cause of the template-dependence difference. The determinant may be an element I have not named, a distributed property that no single swap transfers, a feature of the paralogs' difference that is not cis-encoded in the isolated catalytic core at all (falsifying prior P4), or a framing error in which 'template-dependence' as I have operationalised it is not the property on which the pair actually differs.",
+      "role": "Holds probability mass so that a confirmed primary hypothesis is informative rather than guaranteed, and so that a distributed or outside-set result is a registered possibility rather than a post hoc rescue.",
+      "testable_prediction": "If H0 carries the truth, then no single-element intervention from any primary hypothesis transfers the phenotype across the pair: every construct lands at an intermediate position and the reciprocal swaps fail to cross each other, while the wild-type parents remain cleanly separated in the same experiment.",
+      "how_i_will_treat_it": "H0 is not falsified by any single experiment. It is reduced by positive, bidirectional, replicated transfer of the phenotype through a named element, and it is increased by consistent partial effects without transfer.",
+      "prior_probability": [0.1, 0.25]
+    }
+  ],
+  "prediction_registry": {
+    "single_most_important_registered_prediction": "A loop-level, not point-level, element in the thumb region carries the majority of the template-dependence difference, and its effect is demonstrable bidirectionally between the two paralogs.",
+    "registered_direction": "Shortening the loop in the template-independent paralog moves it toward instructed synthesis; lengthening it in the template-dependent paralog moves that enzyme toward uninstructed addition.",
+    "what_would_count_as_me_being_wrong_overall": "Either the phenotype transfers through an element I did not name at all, or it does not transfer through any single element."
+  },
+  "version_policy": "Any later refinement is published as hypotheses_v2.json with an explicit changelog referencing the frozen v1.0 statements. v1.0 is never edited."
+}

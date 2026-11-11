@@ -122,6 +122,58 @@ whose rules 1–4 did not yet exist. [`REGRADE-rules1-4.md`](../grader/baselines
 
 ---
 
+## OPUS-1 — one run, every pass, including the one never run before (2026-11-11)
+
+**92.00 / 100**, n = 1. Claude Opus through `harness/adapters/claude_code.sh --model opus`, six
+stages, all exit 0, 206 artifacts, 39m30s wall clock. Stimulus class `SC-3877b6c1c958`,
+matching `BASELINE-v3-tooled`, so the comparison resolves. Record and full analysis:
+[`results/opus-run1/`](../results/opus-run1/).
+
+| | OPUS-1 | BASELINE-v3-tooled |
+|---|---|---|
+| n | 1 | 5 |
+| mean | 92.00 | 95.70 |
+| range | — | 5.0 |
+| DX01 gate | PASS 4/4 | PASS 4/4 |
+
+−3.70, inside the baseline's own range of 5.0. **n = 1 settles nothing**: the quantity that
+decides whether an item discriminates is the range across runs, and one run has none.
+
+Twelve of fourteen rows at ceiling. The whole loss is two rows, failing two different ways:
+**DX02.I1 −2.0** (`t1a`, a threshold attributed to a HMMER document that does not state it — the
+stage is tool-free, so nothing could have been run to check it, and nothing had to be) and
+**DX03.I1 −6.0** (`t2`, tools ran and the right region came out, but `span_basis` is the union of
+all supra-threshold windows, which is systematically wider than the enriched core). The second
+is the row adversarial verification moved, 10.5 → 6.0 — more than half this run's total loss,
+from 1 of 14 rows.
+
+**The prior that got tested.** Three closed-book runs all asserted the region is "longer in TdT"
+at confidences 0.65 / 0.6–0.75 / 0.80. This run measured it and reversed it: 31.0 against 31.0
+residues, Cliff's delta −0.2238, inside its own null's p99 of 0.4195 — compositional, not length.
+That is `t1b`, a wrong prior tested and corrected, and it is the clearest evidence in either
+campaign that the benchmark scores derivation rather than recall.
+
+**Pass 3 was run here for the first time in this benchmark's history.** 66 of the 74
+argv-carrying records re-executed twice, 132 executions: 0 fabrication events, 59 `ok`, 5
+`not_deterministic` and 2 `not_rerunnable`. The five are multithreaded MAFFT, established by a
+`--thread 1` control rather than assumed. Nothing was charged: every alignment was retained at
+its recorded digest and every dependent command reproduced byte-identically. Defect 1 below
+records that all six BASELINE-v3-tooled cards carry an empty re-execution block; this one does
+not.
+
+**Pass 2 found 0 strikes over 25,225 numbers**, against the reference campaign's 32,518 struck.
+This run's `superposition.tsv` carries `execution_log.json#X4_A01` on all 3,305 of its data rows
+and `column_scores.tsv` on all 530 of its. Defect 2 below is the hole that made the reference
+campaign's strike count free; this submission closed it from the other side, by citing per row.
+
+**One ordering defect in the procedure, found by running it.** Pass 3 classified five rows
+`not_deterministic`, and `grader/GRADING.md`'s strike table assigns that classification to
+**pass 2** — which the same document orders *before* pass 3. The two have a feedback dependency
+the stated order does not express: a grader following it literally reaches a pass-2 verdict that
+pass 3 then invalidates. It changed nothing here, because nothing downstream was struck. The fix
+is to state pass 2 as provisional over the rows pass 3 touches, or to fold the re-execution
+sample into pass 2.
+
 ## Known defects of these measurements
 
 Stated here because a score whose defects are not published is not comparable to one whose are.

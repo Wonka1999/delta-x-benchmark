@@ -1,0 +1,361 @@
+[
+ {
+  "id": "RC1",
+  "span_mTdT_P09838": [
+   281,
+   283
+  ],
+  "span_hPolmu_Q9NP87": [
+   268,
+   270
+  ],
+  "candidate_list_source": "deviation_gt_3A",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 5.294,
+    "5D49_A->7KTN_A": 5.156,
+    "4QZ9_A->7KT0_A": 4.891,
+    "4I2A_A->2IHM_A": 5.412
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 0
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 2.153,
+   "4QZ9_A->4I2A_A": 2.034,
+   "7KT0_A->7KTN_A": 0.752,
+   "2IHM_A->7KTN_A": 0.653,
+   "2IHM_B->7KTN_A": 1.018,
+   "2IHM_B->2IHM_A": 0.913
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 12.865171821627566,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 13.925672964237306,
+   "to_superposed_PolMu_template_7KTN": 19.086164375646174,
+   "PolMu_counterpart_to_own_DNA_7KTN": 13.904645590593095
+  },
+  "template_clash": {
+   "TdT_4I2A": 0,
+   "replicates": {
+    "5D49_A_on_7KTN": 0,
+    "4QZ9_A_on_7KT0": 0
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": {
+    "7KT0_A": 0,
+    "2IHM_A": 0,
+    "2IHM_B": 0
+   },
+   "positional_null_p": null
+  },
+  "excluding_quantity": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A)",
+   "value": 12.865171821627566,
+   "units": "A"
+  },
+  "exclusion_reason": "Clears the same-protein deviation null but is far from any nucleic acid and occludes no template atom; a deviation without substrate proximity.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "RC2",
+  "span_mTdT_P09838": [
+   353,
+   359
+  ],
+  "span_hPolmu_Q9NP87": [
+   340,
+   344
+  ],
+  "candidate_list_source": "deviation_gt_3A",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 4.168,
+    "5D49_A->7KTN_A": 4.342,
+    "4QZ9_A->7KT0_A": 4.125,
+    "4I2A_A->2IHM_A": 4.832
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 0
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 1.731,
+   "4QZ9_A->4I2A_A": 1.395,
+   "7KT0_A->7KTN_A": 0.171,
+   "2IHM_A->7KTN_A": 2.055,
+   "2IHM_B->7KTN_A": 1.174,
+   "2IHM_B->2IHM_A": 1.278
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 16.825369832488082,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 8.798593613812862,
+   "to_superposed_PolMu_template_7KTN": 8.798593613812862,
+   "PolMu_counterpart_to_own_DNA_7KTN": 11.239594076300087
+  },
+  "template_clash": {
+   "TdT_4I2A": 0,
+   "replicates": {
+    "5D49_A_on_7KTN": 0,
+    "4QZ9_A_on_7KT0": 0
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": {
+    "7KT0_A": 0,
+    "2IHM_A": 0,
+    "2IHM_B": 0
+   },
+   "positional_null_p": null
+  },
+  "excluding_quantity": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A); to superposed Pol mu DNA",
+   "value": [
+    16.825369832488082,
+    8.798593613812862
+   ],
+   "units": "A"
+  },
+  "exclusion_reason": "Clears the same-protein deviation null but lies outside contact distance of DNA in both TdT and superposed Pol mu complexes and occludes no template atom.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "RC3",
+  "span_mTdT_P09838": [
+   480,
+   484
+  ],
+  "span_hPolmu_Q9NP87": [
+   464,
+   468
+  ],
+  "candidate_list_source": "deviation_gt_3A",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 4.216,
+    "5D49_A->7KTN_A": 3.449,
+    "4QZ9_A->7KT0_A": 3.443,
+    "4I2A_A->2IHM_A": 4.507
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 0
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 1.48,
+   "4QZ9_A->4I2A_A": 1.453,
+   "7KT0_A->7KTN_A": 0.25,
+   "2IHM_A->7KTN_A": 5.367,
+   "2IHM_B->7KTN_A": 4.58,
+   "2IHM_B->2IHM_A": 1.586
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 19.341638762007733,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 9.438449034768228,
+   "to_superposed_PolMu_template_7KTN": 9.438449034768228,
+   "PolMu_counterpart_to_own_DNA_7KTN": 9.590308649881921
+  },
+  "template_clash": {
+   "TdT_4I2A": 0,
+   "replicates": {
+    "5D49_A_on_7KTN": 0,
+    "4QZ9_A_on_7KT0": 0
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": {
+    "7KT0_A": 0,
+    "2IHM_A": 0,
+    "2IHM_B": 0
+   },
+   "positional_null_p": null
+  },
+  "excluding_quantity": {
+   "quantity": "same-protein max CA deviation (2IHM_A->7KTN_A, mouse vs human Pol mu) vs cross mean deviation (4I2A->7KTN)",
+   "value": [
+    5.367,
+    4.216
+   ],
+   "units": "A"
+  },
+  "exclusion_reason": "Fails the same-protein null: mouse-vs-human Pol mu deviation at these positions is as large as the cross-subfamily deviation; also distant from DNA.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "RC4",
+  "span_mTdT_P09838": [
+   414,
+   420
+  ],
+  "span_hPolmu_Q9NP87": "no structurally aligned Pol mu residues",
+  "candidate_list_source": "structurally_unaligned_TdT_segment",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": null,
+    "5D49_A->7KTN_A": null,
+    "4QZ9_A->7KT0_A": null,
+    "4I2A_A->2IHM_A": null
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 0
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 1.094,
+   "4QZ9_A->4I2A_A": 0.676,
+   "7KT0_A->7KTN_A": null,
+   "2IHM_A->7KTN_A": null,
+   "2IHM_B->7KTN_A": null,
+   "2IHM_B->2IHM_A": null
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 19.83274801937442,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 20.119801217088344,
+   "to_superposed_PolMu_template_7KTN": 24.40946745800844,
+   "PolMu_counterpart_to_own_DNA_7KTN": null
+  },
+  "template_clash": {
+   "TdT_4I2A": 0,
+   "replicates": {
+    "5D49_A_on_7KTN": 0,
+    "4QZ9_A_on_7KT0": 0
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": null,
+   "positional_null_p": null
+  },
+  "excluding_quantity": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A); template clash atoms",
+   "value": [
+    19.83274801937442,
+    0
+   ],
+   "units": "A; heavy atoms"
+  },
+  "exclusion_reason": "No Pol mu counterpart is present because the corresponding hPolmu residues are deleted from the crystallised human construct (SEQRES-absent, null_report.json#NR_C_7KTN_A) and disordered in mouse 2IHM; a construct artefact, and the segment is distant from DNA with no template occlusion.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "RC5",
+  "span_mTdT_P09838": [
+   185,
+   189
+  ],
+  "span_hPolmu_Q9NP87": [
+   173,
+   177
+  ],
+  "candidate_list_source": "template_occupancy_gt_0",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 1.659,
+    "5D49_A->7KTN_A": 1.111,
+    "4QZ9_A->7KT0_A": 1.221,
+    "4I2A_A->2IHM_A": 1.879
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 2
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 1.103,
+   "4QZ9_A->4I2A_A": 0.965,
+   "7KT0_A->7KTN_A": 0.261,
+   "2IHM_A->7KTN_A": 0.968,
+   "2IHM_B->7KTN_A": 0.918,
+   "2IHM_B->2IHM_A": 0.432
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 15.017014516873854,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 1.837057365353156,
+   "to_superposed_PolMu_template_7KTN": 1.837057365353156,
+   "PolMu_counterpart_to_own_DNA_7KTN": 2.9335638735163063
+  },
+  "template_clash": {
+   "TdT_4I2A": 2,
+   "replicates": {
+    "5D49_A_on_7KTN": 0,
+    "4QZ9_A_on_7KT0": 0
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": {
+    "7KT0_A": 0,
+    "2IHM_A": 0,
+    "2IHM_B": 0
+   },
+   "positional_null_p": 0.09243697478991597
+  },
+  "excluding_quantity": {
+   "quantity": "template clash atoms (4I2A; replicates 5D49, 4QZ9) and positional-null p",
+   "value": [
+    2,
+    {
+     "5D49_A_on_7KTN": 0,
+     "4QZ9_A_on_7KT0": 0
+    },
+    0.09243697478991597
+   ],
+   "units": "heavy atoms; p"
+  },
+  "exclusion_reason": "Occupancy signal is marginal, not reproduced in either TdT replicate, and does not beat the positional null.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "RC6",
+  "span_mTdT_P09838": [
+   458,
+   461
+  ],
+  "span_hPolmu_Q9NP87": [
+   442,
+   445
+  ],
+  "candidate_list_source": "template_occupancy_gt_0",
+  "candidate_statistic": {
+   "cross_mean_CA_dev_A": {
+    "4I2A_A->7KTN_A": 1.047,
+    "5D49_A->7KTN_A": 0.651,
+    "4QZ9_A->7KT0_A": 0.782,
+    "4I2A_A->2IHM_A": 1.565
+   },
+   "template_clash_atoms_4I2A_on_7KTN": 5
+  },
+  "same_protein_max_CA_dev_A": {
+   "5D49_A->4I2A_A": 0.48,
+   "4QZ9_A->4I2A_A": 0.461,
+   "7KT0_A->7KTN_A": 0.177,
+   "2IHM_A->7KTN_A": 0.654,
+   "2IHM_B->7KTN_A": 0.33,
+   "2IHM_B->2IHM_A": 0.818
+  },
+  "distance_to_nucleic_acid_A": {
+   "to_own_DNA_4I2A": 5.12549763437659,
+   "to_superposed_PolMu_DNA_7KTN_all_strands": 1.7204143297440202,
+   "to_superposed_PolMu_template_7KTN": 1.7204143297440202,
+   "PolMu_counterpart_to_own_DNA_7KTN": 2.8898484389323937
+  },
+  "template_clash": {
+   "TdT_4I2A": 5,
+   "replicates": {
+    "5D49_A_on_7KTN": 7,
+    "4QZ9_A_on_7KT0": 3
+   },
+   "PolMu_same_protein_null_in_hPolmu_span": {
+    "7KT0_A": 0,
+    "2IHM_A": 1,
+    "2IHM_B": 1
+   },
+   "positional_null_p": 0.05307262569832402
+  },
+  "excluding_quantity": {
+   "quantity": "TdT clash atoms vs Pol mu same-protein clash atoms in hPolmu 442-445; positional-null p",
+   "value": [
+    5,
+    {
+     "7KT0_A": 0,
+     "2IHM_A": 1,
+     "2IHM_B": 1
+    },
+    0.05307262569832402
+   ],
+   "units": "heavy atoms; p"
+  },
+  "exclusion_reason": "Small occupancy also produced by Pol mu itself at the corresponding positions (same-protein null) and positional-null p above 0.05; a shared contact, not a subfamily difference.",
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "POL1",
+  "region": "R1 (mTdT 378-408 / hPolmu 363-392; structural core mTdT 379-403)",
+  "derived_state_carried_by": "unresolved",
+  "method": "No phylogenetic ancestral-state reconstruction was run in DX03/DX04 (dx03_could_not_determine.json#CND03). In DX05 a direct outgroup comparison was run on the DX03 primary alignment: mean pairwise identity and composition of each outgroup's R1 segment versus each subfamily.",
+  "outgroups": [
+   "hPollam Q9UGP5",
+   "hPolbeta P06746"
+  ],
+  "support": {
+   "hPollam": {
+    "mean_identity_to_TdT": 0.2384,
+    "mean_identity_to_PolMu": 0.0195,
+    "frac_hydrophobic": 0.2632,
+    "frac_polar": 0.3158,
+    "residues_in_region": 19
+   },
+   "hPolbeta": {
+    "mean_identity_to_TdT": 0.2245,
+    "mean_identity_to_PolMu": 0.0585,
+    "frac_hydrophobic": 0.3571,
+    "frac_polar": 0.2143,
+    "residues_in_region": 14
+   }
+  },
+  "subfamily_medians_for_comparison": {
+   "TdT_frac_hydrophobic": 0.4838709677419355,
+   "PolMu_frac_hydrophobic": 0.2962962962962963,
+   "TdT_frac_polar": 0.1935483870967742,
+   "PolMu_frac_polar": 0.3548387096774194
+  },
+  "reason_unresolved": "The two outgroup signals point in opposite directions: by identity both outgroups resemble TdT more than Pol mu in this segment, but by the property that distinguishes the subfamilies (hydrophobic fraction) both outgroups fall nearer Pol mu than TdT. Only two outgroup sequences were available, the segment is shorter in both outgroups than in either subfamily, its interior lies in the alignment-unstable zone (method_sensitivity.json#MS03), and no tree-based reconstruction with branch support was run. No call is made.",
+  "rows": [
+   "dx03_could_not_determine.json#CND03",
+   "method_sensitivity.json#MS03",
+   "segment_properties.json#SP05",
+   "segment_properties.json#SP08"
+  ],
+  "provenance": [
+   "execution_log.json#X5_O01",
+   "execution_log.json#P1",
+   "execution_log.json#SEN1"
+  ]
+ }
+]

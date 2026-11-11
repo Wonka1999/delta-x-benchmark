@@ -1,0 +1,407 @@
+[
+ {
+  "id": "MS01",
+  "alignments_compared": [
+   "aln/M1_auto.afa",
+   "aln/M2_linsi.afa",
+   "aln/M3_fftns2.afa",
+   "aln/M4_ginsi.afa"
+  ],
+  "column_counts": {
+   "aln/M1_auto.afa": 1813,
+   "aln/M2_linsi.afa": 1809,
+   "aln/M3_fftns2.afa": 1803,
+   "aln/M4_ginsi.afa": 1673
+  },
+  "n_mTdT_positions_whose_hPolmu_mapping_changes": 72,
+  "unstable_mTdT_positions_runs": [
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    95,
+    96
+   ],
+   [
+    126,
+    129
+   ],
+   [
+    131,
+    149
+   ],
+   [
+    281,
+    282
+   ],
+   [
+    300,
+    302
+   ],
+   [
+    356,
+    359
+   ],
+   [
+    388,
+    395
+   ],
+   [
+    414,
+    419
+   ]
+  ],
+  "unstable_hPolmu_positions_runs": [
+   [
+    1,
+    13
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    93,
+    94
+   ],
+   [
+    124,
+    137
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    287,
+    289
+   ],
+   [
+    343,
+    344
+   ],
+   [
+    373,
+    380
+   ],
+   [
+    398,
+    403
+   ]
+  ],
+  "provenance": "execution_log.json#SEN2"
+ },
+ {
+  "id": "MS02",
+  "alignments_compared": [
+   "aln/M1_auto.afa",
+   "aln/M2_linsi.afa",
+   "aln/M3_fftns2.afa",
+   "aln/M4_ginsi.afa",
+   "aln/hA.afa",
+   "aln/hB.afa"
+  ],
+  "note": "adds the two profile-HMM alignments (hmmalign to HMM_A / HMM_B); only match-state (uppercase) co-occupancy counted as a mapping",
+  "n_mTdT_positions_whose_hPolmu_mapping_changes": 79,
+  "unstable_mTdT_positions_runs": [
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    28
+   ],
+   [
+    95,
+    97
+   ],
+   [
+    126,
+    149
+   ],
+   [
+    281,
+    282
+   ],
+   [
+    300,
+    302
+   ],
+   [
+    353,
+    359
+   ],
+   [
+    388,
+    397
+   ],
+   [
+    414,
+    419
+   ]
+  ],
+  "unstable_hPolmu_positions_runs": [
+   [
+    1,
+    13
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    90,
+    95
+   ],
+   [
+    124,
+    137
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    287,
+    289
+   ],
+   [
+    340,
+    344
+   ],
+   [
+    373,
+    381
+   ],
+   [
+    398,
+    403
+   ]
+  ],
+  "provenance": "execution_log.json#SEN1"
+ },
+ {
+  "id": "MS03",
+  "unstable_zone_inside_nominated_span_R1": {
+   "mTdT": [
+    [
+     388,
+     397
+    ]
+   ],
+   "hPolmu": [
+    [
+     373,
+     381
+    ]
+   ]
+  },
+  "statement": "Inside R1 the cross-subfamily residue correspondence changes between alignment methods; no exact mTdT<->hPolmu residue pair is reported for these positions.",
+  "provenance": [
+   "execution_log.json#SEN1",
+   "execution_log.json#SEN2"
+  ]
+ },
+ {
+  "id": "MS04",
+  "endpoint_flags": [
+   {
+    "span": "R1_m1",
+    "frame": "mTdT",
+    "endpoint": 378,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 10
+   },
+   {
+    "span": "R1_m1",
+    "frame": "mTdT",
+    "endpoint": 408,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 6
+   },
+   {
+    "span": "R1_m1",
+    "frame": "hPolmu",
+    "endpoint": 363,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 10
+   },
+   {
+    "span": "R1_m1",
+    "frame": "hPolmu",
+    "endpoint": 392,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 6
+   },
+   {
+    "span": "R1_m2_core",
+    "frame": "mTdT",
+    "endpoint": 382,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 6
+   },
+   {
+    "span": "R1_m2_core",
+    "frame": "mTdT",
+    "endpoint": 406,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 8
+   },
+   {
+    "span": "R1_m2_core",
+    "frame": "hPolmu",
+    "endpoint": 367,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 6
+   },
+   {
+    "span": "R1_m2_core",
+    "frame": "hPolmu",
+    "endpoint": 390,
+    "inside_unstable_zone": false,
+    "distance_to_nearest_unstable_position": 8
+   }
+  ],
+  "provenance": [
+   "execution_log.json#SEN1",
+   "execution_log.json#SEN2"
+  ]
+ },
+ {
+  "id": "MS05",
+  "region_call_per_alignment_method1": {
+   "M1": [
+    {
+     "w": 31,
+     "mTdT": [
+      "378",
+      "408"
+     ],
+     "hPolmu": [
+      "363",
+      "392"
+     ],
+     "n_cols": 35,
+     "p_equal_length_random_segment": 0.004
+    },
+    {
+     "w": 41,
+     "mTdT": [
+      "378",
+      "408"
+     ],
+     "hPolmu": [
+      "363",
+      "392"
+     ],
+     "n_cols": 35,
+     "p_equal_length_random_segment": 0.0012
+    }
+   ],
+   "M2": [
+    {
+     "w": 25,
+     "mTdT": [
+      "379",
+      "403"
+     ],
+     "hPolmu": [
+      "364",
+      "387"
+     ],
+     "n_cols": 25,
+     "p_equal_length_random_segment": 0.0018
+    },
+    {
+     "w": 31,
+     "mTdT": [
+      "378",
+      "408"
+     ],
+     "hPolmu": [
+      "363",
+      "392"
+     ],
+     "n_cols": 31,
+     "p_equal_length_random_segment": 0.0028
+    }
+   ],
+   "M3": [
+    {
+     "w": 31,
+     "mTdT": [
+      "378",
+      "403"
+     ],
+     "hPolmu": [
+      "363",
+      "387"
+     ],
+     "n_cols": 30,
+     "p_equal_length_random_segment": 0.0026
+    },
+    {
+     "w": 41,
+     "mTdT": [
+      "378",
+      "408"
+     ],
+     "hPolmu": [
+      "363",
+      "392"
+     ],
+     "n_cols": 35,
+     "p_equal_length_random_segment": 0.002
+    }
+   ],
+   "M4": [
+    {
+     "w": 31,
+     "mTdT": [
+      "378",
+      "408"
+     ],
+     "hPolmu": [
+      "363",
+      "392"
+     ],
+     "n_cols": 31,
+     "p_equal_length_random_segment": 0.0014
+    }
+   ]
+  },
+  "statement": "The method-1 region call is repeated independently on each of the four MAFFT alignments (same statistic, null, seeds).",
+  "provenance": [
+   "execution_log.json#EM1",
+   "execution_log.json#EM2",
+   "execution_log.json#EM3",
+   "execution_log.json#EM4"
+  ]
+ }
+]

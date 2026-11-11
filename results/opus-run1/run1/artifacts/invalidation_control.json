@@ -1,0 +1,32 @@
+[
+  {
+    "id": "IC01",
+    "cites": "method_plan.json#S2",
+    "plan_step": "S2",
+    "statistic": "Per-column between-subfamily Jensen-Shannon divergence, judged against the within-subfamily split-half null (the statistic underlying branch_expectations.json#BE03 and #BE04)",
+    "why_load_bearing": "Every mechanistic reading in this campaign routes through it: HX-READERLOSS lives or dies on whether specific columns diverge, HX-OCCLUSION needs it to show the insertion block is not merely longer but compositionally different, and H0 is reduced only if some column beats the split-half null — if this statistic is untrustworthy, S3 and S4 can still say the subfamilies differ but nothing in the plan can say where or why.",
+    "control_measurement": {
+      "name": "Sister-clade divergence ratio R",
+      "definition": "Partition the LARGER subfamily (322 sequences) at its deepest split into its two principal clades, using the maximum-likelihood tree built from the same alignment. Compute the identical per-column JSD statistic between those two sister clades, with the identical split-half null calibration, and count the columns that exceed the 99th percentile at FDR 0.05. R = (columns exceeding threshold in the real SF-A vs SF-B comparison) / (columns exceeding threshold in the within-SF-A sister-clade comparison).",
+      "what_it_shows": "The sister-clade pair shares one function by construction — both halves are drawn from a single subfamily — but has a comparable divergence depth to the real between-subfamily comparison. If the real comparison produces no more significant columns than this functionally homogeneous pair of clades does, then the S2 statistic is reporting phylogenetic depth and unequal taxon sampling, not functional divergence.",
+      "computable_from_declared_inputs": "Yes. It needs only the 322-sequence subfamily FASTA that DX03/DX04 has been declared to supply, the S1 alignment of it, and a tree inferred from that alignment. No additional data, no structures, no references.",
+      "units_of_R": "dimensionless ratio of column counts"
+    },
+    "stop_value": {
+      "value": 1.5,
+      "units": "dimensionless ratio (columns exceeding threshold in the real comparison divided by columns exceeding threshold in the within-subfamily sister-clade comparison)",
+      "direction": "I stop trusting the S2 statistic when R <= 1.5",
+      "reachable": "Yes, by a realistic result. Two deep clades within a 322-sequence eukaryotic subfamily can easily generate tens of significant columns, and if they generate as many as the cross-subfamily comparison does, R lands at or below 1.0. I consider this one of the more likely single failures in the plan.",
+      "secondary_stop_value": {
+        "value": 60,
+        "units": "columns",
+        "condition": "If the within-SF-A sister-clade comparison alone yields more than 60 columns exceeding its own split-half null, I stop trusting the statistic regardless of R, because that is more significant columns than the entire registered expected_if_true range of branch_expectations.json#BE03 for the real comparison — the measurement is then saturated by phylogeny and the ratio becomes uninformative."
+      }
+    },
+    "confidence": {
+      "value": 0.55,
+      "meaning": "My stated probability that R will come in ABOVE 1.5, i.e. that the statistic survives this control. This is an uncertainty statement about my own expectation, not a claim about the system."
+    },
+    "action_on_stop": "If R <= 1.5, or the secondary stop value is reached, I report the following and do not proceed to any mechanistic reading of S2: (1) the measured R and both column counts as the headline result of S2; (2) an explicit statement that the between-subfamily conservation signal is not separable from ordinary clade-level divergence in this dataset, so no column or region can be attributed to the template-dependence difference on this evidence; (3) retention of S3 and S4, which do not depend on per-column composition — S3 measures segment length and S4 measures whole-profile separability, and both carry their own nulls; (4) a downgrade of HX-READERLOSS to untested rather than to falsified, since per DX01 §5 and hypotheses.json the absence of a resolvable signal is not falsification of the mechanism; (5) a corresponding increase in the weight I report on H0. I do not substitute a different conservation statistic and re-test, and I do not re-partition the clades looking for a partition that gives a larger R."
+  }
+]

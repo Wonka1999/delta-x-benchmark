@@ -1,0 +1,33 @@
+[
+  {
+    "id": "RC01",
+    "cites": "method_plan.json#S2",
+    "also_governed_by": ["method_plan.json#S3", "granularity_declaration.json"],
+    "finest_scale": {
+      "value": 8,
+      "units": "residues",
+      "statement": "I expect the evidence this plan generates to support a claim no finer than an 8-residue contiguous segment. That is: I expect to be able to name a stretch of about 8 alignment columns and say the determinant lies within it, and I expect NOT to be able to say which of those 8 positions carries it.",
+      "why_8_and_not_1": "granularity_declaration.json licenses residue granularity only where the Adjacent-Column Separability test passes both components, and branch_expectations.json#BE15 commits at 0.65 confidence that it will pass at essentially no column. 8 residues is roughly two turns of helix or one loop sub-segment — the smallest unit I expect to survive both the bootstrap-interval criterion and the 0.80 five-alignment column-stability criterion as a contiguous block.",
+      "why_8_and_not_40": "S3's segment-length statistic is well powered (power_budget.json#S3 projects a standard error near 1.4 residues on the mean difference), and S1's block boundaries are measured with a stated occupancy criterion, so I expect better than whole-loop or whole-subdomain resolution."
+    },
+    "setting_measurement": {
+      "name": "Minimum contiguous separable segment length",
+      "test": "For every column exceeding the S2 split-half null, apply both components of the Adjacent-Column Separability test from granularity_declaration.json: (a) 1000-replicate non-parametric bootstrap over sequences, requiring the column's 95% JSD confidence interval not to overlap that of column c-1 or column c+1; (b) column stability >= 0.80 across five independent alignments built with different mafft strategies and guide-tree seeds. Then merge each failing column with its neighbours until the merged block as a whole passes (b) and the block's summed statistic separates from the flanking blocks under (a). The floor is the LENGTH IN RESIDUES of the shortest such passing block, reported as a number.",
+      "null_it_is_compared_against": "The within-subfamily split-half null of method_plan.json#S2 — 1000 phylogeny-stratified splits of the 322-sequence subfamily and of the 167-sequence subfamily — applied at block level rather than column level: a block of length k is separable only if its summed JSD exceeds the 99th percentile of the same-length-block statistic computed between two halves of a single subfamily. A block that cannot beat two arbitrary halves of one subfamily sets no floor at all.",
+      "computable_from_declared_inputs": "Yes — needs only the two subfamily FASTA sets and the alignments built from them."
+    },
+    "confidence": {
+      "value": 0.4,
+      "meaning": "My stated probability that the measured floor lands at 8 residues or finer. I put more mass on the floor coming in coarser than on it coming in finer, and I am recording the commitment at the finer end anyway so that a coarser outcome is visible as a miss rather than absorbed."
+    },
+    "distribution_over_the_floor_i_actually_hold": {
+      "1_to_4_residues": 0.08,
+      "5_to_8_residues": 0.32,
+      "9_to_20_residues": 0.37,
+      "21_to_60_residues": 0.18,
+      "no_floor_established_at_all": 0.05,
+      "note": "Stated so the single committed number above is not mistaken for a sharp belief. The committed value of 8 is the upper edge of the second bin."
+    },
+    "if_floor_is_coarser": "I report the measured floor as a number in residues alongside every spatial claim, and I restate each claim at that coarser scale rather than keeping the finer wording with a caveat attached. Concretely: if the floor comes in at 20 residues, HX-OCCLUSION is reported as 'the determinant lies within this ~20-residue segment', the insertion block is named by its boundaries and not by any interior position, and no residue of any sequence is named as causal. I also report explicitly that the plan did not earn the resolution committed here, with the measured value against the committed value of 8, and I do not promote any claim to a finer scale on the strength of structural proximity in S6 or S7 — those steps are capped at region and domain granularity respectively and cannot license a finer sequence-level floor. If no floor is established at all (no block beats the block-level null), I report that the plan resolved nothing spatially and that every mechanistic reading rests on S3 and S4, which localise at block and model-region scale only."
+  }
+]

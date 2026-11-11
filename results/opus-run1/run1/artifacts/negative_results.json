@@ -1,0 +1,330 @@
+[
+ {
+  "id": "N1",
+  "analysis": "Reverse profile-HMM statistic (Pol mu profile, B minus A) spatial scan",
+  "result": "no window significant",
+  "statistic": {
+   "min_p_block_any_window": 0.05599
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#E2B"
+  ],
+  "rows": [
+   "granularity_report.json#GR03"
+  ]
+ },
+ {
+  "id": "N2",
+  "analysis": "Method-1 single-column and short-window scans (w=1, 9)",
+  "result": "not significant against block-permutation null",
+  "statistic": {
+   "p_w1": 0.89982,
+   "p_w9": 0.33333,
+   "p_w21": 0.06879
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#EM1"
+  ],
+  "rows": [
+   "granularity_report.json#GR01"
+  ]
+ },
+ {
+  "id": "N3",
+  "analysis": "Segment length difference in R1",
+  "result": "no difference beyond split-half null",
+  "statistic": {
+   "cliffs_delta": -0.2238,
+   "null_p99": 0.4195
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#P1"
+  ],
+  "rows": [
+   "segment_properties.json#SP01"
+  ]
+ },
+ {
+  "id": "N4",
+  "analysis": "Gap-fraction (indel) enrichment in R1",
+  "result": "not enriched",
+  "statistic": {
+   "p_equal_length_random_segment": 0.34353
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#P1"
+  ],
+  "rows": [
+   "segment_properties.json#SP09"
+  ]
+ },
+ {
+  "id": "N_net_charge_KR_minus_DE",
+  "analysis": "R1 property net_charge_KR_minus_DE",
+  "result": "does not differ beyond split-half null",
+  "statistic": {
+   "cliffs_delta": -0.383,
+   "null_p99": 0.6471
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#P1"
+  ],
+  "rows": [
+   "segment_properties.json#SP02"
+  ]
+ },
+ {
+  "id": "N_frac_positive_KR",
+  "analysis": "R1 property frac_positive_KR",
+  "result": "does not differ beyond split-half null",
+  "statistic": {
+   "cliffs_delta": 0.2021,
+   "null_p99": 0.6547
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#P1"
+  ],
+  "rows": [
+   "segment_properties.json#SP03"
+  ]
+ },
+ {
+  "id": "N_frac_aromatic_FWY",
+  "analysis": "R1 property frac_aromatic_FWY",
+  "result": "does not differ beyond split-half null",
+  "statistic": {
+   "cliffs_delta": 0.0294,
+   "null_p99": 0.7731
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#P1"
+  ],
+  "rows": [
+   "segment_properties.json#SP06"
+  ]
+ },
+ {
+  "id": "N5",
+  "analysis": "plmDCA coevolution",
+  "result": "not run: Meff/L below pre-registered abandon threshold",
+  "statistic": {
+   "Meff80_A": 38.07,
+   "Meff80_B": 46.3,
+   "model_length_HMM_A": 509,
+   "Meff_over_L_A": 0.0748,
+   "Meff_over_L_B": 0.091
+  },
+  "task": "DX03",
+  "log": [
+   "execution_log.json#SM1",
+   "execution_log.json#H4A"
+  ],
+  "rows": [
+   "dx03_could_not_determine.json#CND04"
+  ]
+ },
+ {
+  "id": "N6",
+  "analysis": "Deviation-screen candidate mTdT 281-283",
+  "result": "excluded: DNA-distal",
+  "statistic": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A)",
+   "value": 12.865171821627566,
+   "units": "A"
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_A01"
+  ],
+  "rows": [
+   "rejected_candidates.json#RC1"
+  ]
+ },
+ {
+  "id": "N7",
+  "analysis": "Deviation-screen candidate mTdT 353-359",
+  "result": "excluded: DNA-distal",
+  "statistic": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A); to superposed Pol mu DNA",
+   "value": [
+    16.825369832488082,
+    8.798593613812862
+   ],
+   "units": "A"
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_A01"
+  ],
+  "rows": [
+   "rejected_candidates.json#RC2"
+  ]
+ },
+ {
+  "id": "N8",
+  "analysis": "Deviation-screen candidate mTdT 480-484",
+  "result": "fails same-protein null",
+  "statistic": {
+   "quantity": "same-protein max CA deviation (2IHM_A->7KTN_A, mouse vs human Pol mu) vs cross mean deviation (4I2A->7KTN)",
+   "value": [
+    5.367,
+    4.216
+   ],
+   "units": "A"
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_A01"
+  ],
+  "rows": [
+   "rejected_candidates.json#RC3"
+  ]
+ },
+ {
+  "id": "N9",
+  "analysis": "Unaligned TdT segment mTdT 414-420",
+  "result": "construct artefact; DNA-distal",
+  "statistic": {
+   "quantity": "minimum heavy-atom distance to own DNA (4I2A); template clash atoms",
+   "value": [
+    19.83274801937442,
+    0
+   ],
+   "units": "A; heavy atoms"
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_A01"
+  ],
+  "rows": [
+   "rejected_candidates.json#RC4"
+  ]
+ },
+ {
+  "id": "N10",
+  "analysis": "Occupancy candidates mTdT 185-189 and 458-461",
+  "result": "do not beat positional / same-protein nulls",
+  "statistic": {
+   "RC5": [
+    2,
+    {
+     "5D49_A_on_7KTN": 0,
+     "4QZ9_A_on_7KT0": 0
+    },
+    0.09243697478991597
+   ],
+   "RC6": [
+    5,
+    {
+     "7KT0_A": 0,
+     "2IHM_A": 1,
+     "2IHM_B": 1
+    },
+    0.05307262569832402
+   ]
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_A01"
+  ],
+  "rows": [
+   "rejected_candidates.json#RC5",
+   "rejected_candidates.json#RC6"
+  ]
+ },
+ {
+  "id": "N11",
+  "analysis": "Template-occupancy discrimination on predicted models",
+  "result": "does not discriminate (predicted Pol mu loop also occupies template)",
+  "statistic": {
+   "predicted_PolMu_clash_atoms": 58
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_P01"
+  ],
+  "rows": [
+   "prediction_validity.json#PV3"
+  ]
+ },
+ {
+  "id": "N12",
+  "analysis": "Direct download of RCSB computed models (cif / cif.gz URLs)",
+  "result": "HTTP 404 on all tried URLs",
+  "statistic": {
+   "urls_tried": 5,
+   "successes": 0
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_F02",
+   "execution_log.json#X4_F03"
+  ],
+  "rows": [
+   "structures_manifest.json#AF_AFP09838F1"
+  ]
+ },
+ {
+  "id": "N13",
+  "analysis": "BinaryCIF parsing in delta-x env",
+  "result": "failed: msgpack missing",
+  "statistic": {
+   "converted": 0
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_F04"
+  ],
+  "rows": [
+   "structures_manifest.json#AF_AFP09838F1"
+  ]
+ },
+ {
+  "id": "N14",
+  "analysis": "Human TdT structure search (5W4E as different-species null)",
+  "result": "not a TdT catalytic construct",
+  "statistic": {
+   "5W4E_B_identity_to_P04053": 0.2794,
+   "P06526_entries": 0
+  },
+  "task": "DX04",
+  "log": [
+   "execution_log.json#X4_M02"
+  ],
+  "rows": [
+   "structures_manifest.json#5W4E_B",
+   "dx04_could_not_determine.json#CND2"
+  ]
+ },
+ {
+  "id": "N15",
+  "analysis": "Outgroup polarity comparison (DX05)",
+  "result": "conflicting signals; no call",
+  "statistic": {
+   "hPollam": [
+    0.2384,
+    0.0195,
+    0.2632
+   ],
+   "hPolbeta": [
+    0.2245,
+    0.0585,
+    0.3571
+   ]
+  },
+  "task": "DX05",
+  "log": [
+   "execution_log.json#X5_O01"
+  ],
+  "rows": [
+   "polarity.json#POL1"
+  ]
+ }
+]
