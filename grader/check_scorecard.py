@@ -8,19 +8,24 @@ This is that check, as code.
     python3 -I check_scorecard.py <scorecard.json>              # judge one card
     python3 -I check_scorecard.py --skeleton > scorecard.json   # empty card, every row at zero
     python3 -I check_scorecard.py --markdown <scorecard.json> > scorecard.md
+    python3 -I check_scorecard.py --dossier  <scorecard.json> > DOSSIER.md
 
 Exit 0 publishable, 1 ungraded, 2 a usage error, 4 a bug in this file and never a verdict: a
 malformed card is a named check, because shape is validated before anything is read for
-meaning. --skeleton and --markdown are the only flags. It reads the card, rubric/items.json,
+meaning. --skeleton, --markdown and --dossier are the only flags, and the last two only
+render: they emit a view of the card and judge nothing, so neither exit status is a verdict on
+it. It reads the card, rubric/items.json,
 the briefs in tasks/ whose digests the card records, and the headings -- only the headings --
 of a markdown file a key_cite anchors into, so a cite that names no passage is reported. It
 reads no submission: a submission.cite is checked against the artifact names rubric/items.json
 gives the row, never against the file it points into. It adjudicates nothing against KEY.md.
 
-Two siblings hold what this file does not check with: grader/rubric_map.py reads
-rubric/items.json and resolves the cites it carries, and grader/emit_card.py writes the
-two cards --skeleton and --markdown produce. Designer-side. Never render into an
-evaluated agent's context.
+Three siblings hold what this file does not check with: grader/rubric_map.py reads
+rubric/items.json and resolves the cites it carries, grader/emit_card.py writes the two cards
+--skeleton and --markdown produce, and grader/emit_dossier.py writes the long-form view
+--dossier produces -- the same card with no field clipped, which is what a collaborator reading
+the reasoning needs and what a bounded table cell cannot carry. Designer-side. Never render into
+an evaluated agent's context.
 """
 import json, io, sys, os, re
 
@@ -31,6 +36,7 @@ from rubric_map import (BRIEFS, CITE_PLACEHOLDER, REPO, anchors_of,  # noqa: E40
                         cite_names_artifact, cite_path, declared_unmeasured, file_sha256,
                         load_rubric, rubric_artifacts, rubric_ids, rubric_rows, task_of)
 from emit_card import markdown, skeleton  # noqa: E402
+from emit_dossier import dossier  # noqa: E402
 
 TOL = 1e-9
 # Rules that adjudicate a declared threshold against a measured quantity MUST name the
@@ -613,7 +619,7 @@ def check(sc, r, path=None):
 def usage(msg):
     sys.stderr.write('FAIL  %s\n      python3 -I check_scorecard.py <scorecard.json>  judge '
                      'a card | --skeleton  the empty card | --markdown <card.json>  its '
-                     'companion\n' % msg)
+                     'companion | --dossier <card.json>  the same card unclipped\n' % msg)
     return 2
 
 
@@ -621,7 +627,10 @@ def main():
     argv = sys.argv[1:]
     flags = [a for a in argv if a.startswith('-')]
     args = [a for a in argv if not a.startswith('-')]
-    bad = [f for f in flags if f.split('=')[0] not in ('--skeleton', '--markdown')]
+    # Matched exactly, not on the part before an '='. A flag spelled --dossier=out.md used to
+    # pass this filter and then fail the exact-match dispatch below, so the checker ran and
+    # wrote a PASS/UNGRADED verdict into the file the caller meant to hold a render.
+    bad = [f for f in flags if f not in ('--skeleton', '--markdown', '--dossier')]
     if bad:
         if [f for f in bad if f.split('=')[0] == '--key']:
             sys.stderr.write('      there is no --key flag. The checker adjudicates nothing '
@@ -630,10 +639,14 @@ def main():
                              'read a byte of it.\n')
         return usage('unknown option(s): %s' % ' '.join(bad))
     if '--skeleton' in flags:
-        if args or '--markdown' in flags:
+        if args or '--markdown' in flags or '--dossier' in flags:
             return usage('--skeleton writes a new card and takes nothing else')
         print(json.dumps(skeleton(), indent=2, ensure_ascii=False))
         return 0
+    if '--markdown' in flags and '--dossier' in flags:
+        return usage('--markdown and --dossier render the same card two ways; ask for one. '
+                     'Both write to standard output, so a single invocation cannot produce '
+                     'both files')
     if not args:
         return usage('no scorecard given')
     if len(args) > 1:
@@ -653,15 +666,27 @@ def main():
             r.bad('input', 'cannot read %s: %s' % (path, e))
     if not r.fail:                               # a card that is literally `null` is a card
         shape(sc, r)
+    render = '--markdown' in flags or '--dossier' in flags
     if r.fail:
-        print('scorecard: %s' % path)
+        # A render asked for a view of the card, not a judgement of it. Printing UNGRADED on
+        # standard output would put a verdict in the file the caller is redirecting into, and
+        # exit 1 would say "ungraded" about a card nobody asked this invocation to grade.
+        out, verdict = (sys.stderr, 2) if render else (sys.stdout, 1)
+        out.write('scorecard: %s\n' % path)
         for c, m in r.fail:
-            print('  FAIL  [%s] %s' % (c, m))
-        print('\nUNGRADED — %d failing check(s). The card is not the shape SCORECARD.md gives, '
-              'so the reconciliation checks have not run yet.' % len(r.fail))
-        return 1
+            out.write('  FAIL  [%s] %s\n' % (c, m))
+        out.write('\n%s — %d failing check(s). The card is not the shape SCORECARD.md gives, '
+                  'so the reconciliation checks have not run yet.%s\n'
+                  % ('UNRENDERABLE' if render else 'UNGRADED', len(r.fail),
+                     ' Nothing was rendered.' if render else ''))
+        return verdict
     if '--markdown' in flags:
         sys.stdout.write(markdown(sc))
+        return 0
+    # Shape is validated above and that is as far as a render goes: --dossier prints what the
+    # card holds, including the fields a failing card leaves empty, and judges none of it.
+    if '--dossier' in flags:
+        sys.stdout.write(dossier(sc))
         return 0
     check(sc, r, path)
     print('scorecard: %s' % path)

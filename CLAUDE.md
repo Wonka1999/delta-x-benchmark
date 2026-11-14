@@ -35,8 +35,15 @@ make prompts              # compose the six prompts and print their digests
 harness/run_campaign.sh --run-id run1 --adapter claude_code --work ~/delta-x-runs
 python3 -I harness/audit_containment.py ~/delta-x-runs/run1      # exit 1 => the run is VOID
 python3 -I grader/check_scorecard.py results/<campaign>/run1/scorecard.json
+python3 -I grader/check_scorecard.py --dossier <card> > <card dir>/DOSSIER.md
 python3 -I analysis/aggregate.py results/<campaign> --label "<campaign>"
 ```
+
+`--markdown` and `--dossier` render a card two ways and judge neither: the first bounds every
+table cell, the second clips nothing, and a published campaign ships both. Neither exit status
+is a verdict on the card. `grader/SCORECARD.md` is the specification for both; change it first.
+`results/opus-run1/` is the worked example of a campaign published whole, and everything in it
+except the submission itself is designer-side.
 
 A run id is a destructive key: the driver exits 4 if `--work/<run-id>` already exists and is not
 empty, and `--overwrite` is the only escape. `--dry-run` writes `PROVENANCE.txt` too, so a dry

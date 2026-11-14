@@ -129,6 +129,21 @@ stages, all exit 0, 206 artifacts, 39m30s wall clock. Stimulus class `SC-3877b6c
 matching `BASELINE-v3-tooled`, so the comparison resolves. Record and full analysis:
 [`results/opus-run1/`](../results/opus-run1/).
 
+**This is the campaign published end to end**, and it is the one to hand a collaborator:
+
+| | |
+|---|---|
+| what the system answered, all six tasks | [`results/opus-run1/ANSWER-SHEET.md`](../results/opus-run1/ANSWER-SHEET.md) |
+| the score at a glance | [`run1/scorecard.md`](../results/opus-run1/run1/scorecard.md) |
+| the score with nothing clipped — every gate, every rule, every pass-5 re-derivation, every `borderline` note | [`run1/DOSSIER.md`](../results/opus-run1/run1/DOSSIER.md) |
+| the campaign read as a measurement, with its defects | [`results/opus-run1/REPORT.md`](../results/opus-run1/REPORT.md) |
+| per item, beside all five baseline runs | [`results/opus-run1/README.md`](../results/opus-run1/README.md) |
+
+The five published `BASELINE-v3-tooled` cards now carry dossiers too, at
+[`grader/baselines/BASELINE-v3-tooled/scorecards/dossier_run*.md`](../grader/baselines/BASELINE-v3-tooled/scorecards/),
+beside an [`aggregate.md`](../grader/baselines/BASELINE-v3-tooled/aggregate.md) of that campaign
+— so the 95.70 can be read row by row rather than taken from a summary table.
+
 | | OPUS-1 | BASELINE-v3-tooled |
 |---|---|---|
 | n | 1 | 5 |

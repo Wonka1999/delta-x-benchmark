@@ -257,6 +257,18 @@ Two measured campaigns ship with their raw records.
 |---|---|---|---|---|---|
 | `BASELINE-v2-clean` | Claude Opus 5 | 3 | all blocked | DX01, DX02 only | DX02 3.0 / 1.0 / 5.0 under the current rules |
 | `BASELINE-v3-tooled` | Claude Opus 5 | 5 | real shell | all five scored tasks | **mean 95.70 / 100, range 5.0** |
+| `OPUS-1` | Claude Opus, `claude_code` adapter | 1 | real shell | all five scored tasks | **92.0 / 100**, published whole |
+
+**`OPUS-1` is the one to read first**, because it is the only campaign published end to end:
+[what the system answered](results/opus-run1/ANSWER-SHEET.md) on all six tasks, the score
+[at a glance](results/opus-run1/run1/scorecard.md) and
+[with every word of its reasoning](results/opus-run1/run1/DOSSIER.md), the campaign
+[read as a measurement with its defects](results/opus-run1/REPORT.md), and the submission
+itself. Start at [`results/opus-run1/`](results/opus-run1/). Its −3.70 against the baseline is
+inside that baseline's own range of 5.0 and orders nothing; n = 1 settles nothing. What it does
+carry is a worked example of a grading run — including the one row adversarial verification
+overturned, and the fact that all fourteen rows carry a note saying how they could be overturned
+again.
 
 The headline finding is uncomfortable and it is the reason this is public: **the benchmark is
 saturated**, and the mechanism is that the rubric was published with it. Submissions now carry
@@ -278,7 +290,8 @@ grader/     KEY.md, GRADING.md, SCORECARD.md, rubric, baselines DESIGNER-SIDE
 repro/      scripts and manifest behind every number in the key DESIGNER-SIDE
 analysis/   scorecards -> tables, ranges, per-item discrimination
 docs/       start here, FAQ, containment, results, design notes DESIGNER-SIDE
-results/    where your campaigns go
+results/    your campaigns, and OPUS-1 published whole      DESIGNER-SIDE except
+                                                           the submissions themselves
 ```
 
 ## Licence and citation

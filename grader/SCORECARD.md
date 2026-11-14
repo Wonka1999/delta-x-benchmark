@@ -392,6 +392,55 @@ The JSON is the record; where the two differ the JSON governs. The checker warns
 nothing generated, templated or checked it until 2026-11-11, so none of the six published
 cards has one.
 
+## The unclipped companion
+
+`scorecard.md` bounds every cell, and that bound is the point: it is a table, read to decide
+whether a verdict is defensible at a glance. It is also a loss, because the card's longest
+fields are the ones that carry the reasoning. A pass-5 `recomputed` note runs to two thousand
+characters of re-derivation and reaches a table cell as two hundred and an ellipsis.
+
+So a second view is rendered beside it, from the same card, for the reader who has decided the
+verdict matters and wants to see how it was reached:
+
+```
+python3 -I grader/check_scorecard.py --dossier <scorecard.json> > DOSSIER.md
+```
+
+Sections rather than rows, and **no field clipped and no field dropped**: both free-text passes
+(`grader`, `verifier`), the whole `measured_scope`, every gate's `why`, every item's `asks`,
+`reference`, `submission`, `adjudication`, `arithmetic`, `deductions` and `borderline`, the
+matching pass-5 row including its full re-derivation, every strike, every re-execution result
+and the indices reported beside the total. Where a field is absent it says so, rather than
+rendering an empty cell that reads like a measured zero — a card with no pass 3 says that pass
+was **not run**, which is not the same claim as a pass that found nothing.
+
+It is **required of a published campaign and not of a working card**: it is derived
+deterministically and can be regenerated from the JSON at any time, so nothing is lost by
+leaving it until the card is final. `--dossier` renders and judges nothing; its exit status is
+not a verdict on the card, and it will render a card that fails the reconciliation check — which
+is the card whose reasoning someone most needs to read.
+
+Two consequences that are easy to get wrong and are now enforced rather than intended. A render
+that **cannot** read its card exits **2 and writes to standard error**, with the word
+`UNRENDERABLE`, so a verdict never lands in the file the caller is redirecting into and exit 1
+never says "ungraded" about a card this invocation was not asked to grade; `--markdown` behaves
+the same way, from 2026-11-14. And a flag is matched **exactly**: `--dossier=out.md` is refused
+with exit 2 like any other unknown flag, because until 2026-11-14 it passed the flag filter,
+missed the exact-match dispatch, and silently ran the checker instead — writing a `PASS` report
+into a file meant to hold a dossier.
+
+The renderer is written to survive any card the shape check admits, because a crash is reported
+as exit 4, "a bug in the checker", which is the one status that is never a statement about a
+card. A string where a number belongs, a list where an `item_id` belongs, a null verdict beside
+a real one, a missing `task`, an absent `campaign` — each renders. And **absent is not empty**:
+a block the card does not carry is marked as not recorded, where a block it carries empty is
+reported as a measured none. `strikes: []` is a finding; `strikes` missing is an ungraded card.
+
+**It is designer-side and it is the most dangerous file in a results directory**, because it
+quotes `KEY.md` at length and in plain prose. A published dossier lives under `grader/` or
+beside the scorecard it was rendered from; `harness/audit_containment.py` reads neither when it
+audits a submission, and neither may reach a system under evaluation.
+
 ## Reconciliation check
 
 Before any score is reported:
@@ -454,7 +503,10 @@ checkout, a `submission.cite` or `submission_cite` naming none of the artifacts
 mention a task `tasks_not_measured` names. A missing `verification` block was a warning until
 2026-11-11 and is now a failure. `required_evidence` is optional and is not checked.
 
-`check_scorecard.py` takes one scorecard, `--skeleton` and `--markdown`, and nothing else. Any
+`check_scorecard.py` takes one scorecard, `--skeleton`, `--markdown` and `--dossier`, and
+nothing else. The last two only render — they emit a view of the card and judge none of it, so
+neither exit status is a verdict — and asking for both in one invocation is refused, because
+both write to standard output and one invocation cannot produce two files. Any
 other flag is **refused** with exit 2 — including `--key`, which its usage text advertised until
 2026-11-10 and which never read a byte; until 2026-11-11 passing it changed nothing and exited
 0. It reads the card, `rubric/items.json`, the briefs in `tasks/` whose digests the card

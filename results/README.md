@@ -8,6 +8,7 @@ yours to write, so there is nothing to create by hand and nothing to copy first.
 results/
   <campaign>/
     REPORT.md                 filled from analysis/REPORT_TEMPLATE.md
+    ANSWER-SHEET.md           optional: what the system answered, rendered to be read
     aggregate.md              analysis/aggregate.py --out-md
     aggregate.csv             analysis/aggregate.py --out-csv
     run1/
@@ -19,6 +20,7 @@ results/
       harness/                adapter result records and stage logs
       scorecard.json          the score. Without this there is no score.
       scorecard.md            the human-readable companion
+      DOSSIER.md              the same card with nothing clipped
     run2/ ...
 ```
 
@@ -92,7 +94,33 @@ Then fill `analysis/REPORT_TEMPLATE.md`. The section it will not let you skip is
 measured** — it maps to the scorecard's `measured_scope`, and a score whose scope is not stated
 is not comparable to one whose is.
 
+## Two companions beside the card
+
+`check_scorecard.py` renders the card two ways and neither is written by hand:
+
+```bash
+python3 -I grader/check_scorecard.py --markdown results/$campaign/run1/scorecard.json \
+        > results/$campaign/run1/scorecard.md      # the compact companion, required
+python3 -I grader/check_scorecard.py --dossier  results/$campaign/run1/scorecard.json \
+        > results/$campaign/run1/DOSSIER.md        # the same card, nothing clipped
+```
+
+`scorecard.md` bounds every table cell, which is what makes it readable at a glance and what
+makes it lossy: a pass-5 re-derivation runs to two thousand characters and reaches a cell as two
+hundred and an ellipsis. `DOSSIER.md` is the same card as sections rather than rows, with no
+field clipped and none dropped — both free-text passes, every gate's reasoning, every
+adjudication rule, every `borderline` note, every strike and every re-execution result. It is
+required of a **published** campaign and not of a working card, because it can be regenerated
+from the JSON at any time. `grader/SCORECARD.md` §"The unclipped companion" is the specification.
+
+Both are designer-side, and the dossier is the most dangerous file in a results directory: it
+quotes the key at length and in plain prose.
+
 ## Published campaigns
 
-Both reference campaigns live under `grader/baselines/` rather than here, because they carry
-graded records that quote the key. Their summary is in [`docs/RESULTS.md`](../docs/RESULTS.md).
+The two reference campaigns live under `grader/baselines/` rather than here, because they carry
+graded records that quote the key. **`opus-run1/` is the exception, and it is the worked
+example**: one campaign kept whole in this directory — submission, score, dossier, campaign
+report, and an `ANSWER-SHEET.md` rendering what the system answered on all six tasks. Read it
+before publishing your own. The summary of all three is in
+[`docs/RESULTS.md`](../docs/RESULTS.md).

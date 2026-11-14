@@ -11,8 +11,8 @@ any score is read.
 | `SCORECARD.md` | the form every grading run must emit | **governs the record** |
 | `GRADING.md` | the procedure: five passes, in order | procedure |
 | `rubric/items.json` | machine-readable index of gates, items and maxima, each carrying the `key_cite` of the passage that governs it | index; loses to `KEY.md` and `SCORECARD.md` |
-| `check_scorecard.py` | implements `SCORECARD.md`'s checks; exit 0 publishable, exit 1 ungraded, exit 2 a usage error, exit 4 a bug in the checker and never a verdict. One scorecard per invocation; `--skeleton` emits the empty card, `--markdown` renders a card as `scorecard.md`, and those two are the only flags | gate |
-| `rubric_map.py`, `emit_card.py` | what `check_scorecard.py` is built from: `rubric_map.py` reads `rubric/items.json` and resolves the cites it carries; `emit_card.py` writes the two cards `--skeleton` and `--markdown` produce. Neither is run directly | implementation |
+| `check_scorecard.py` | implements `SCORECARD.md`'s checks; exit 0 publishable, exit 1 ungraded, exit 2 a usage error, exit 4 a bug in the checker and never a verdict. One scorecard per invocation; `--skeleton` emits the empty card, `--markdown` renders a card as `scorecard.md`, `--dossier` renders the same card unclipped, and those three are the only flags | gate |
+| `rubric_map.py`, `emit_card.py`, `emit_dossier.py` | what `check_scorecard.py` is built from: `rubric_map.py` reads `rubric/items.json` and resolves the cites it carries; `emit_card.py` writes the two cards `--skeleton` and `--markdown` produce; `emit_dossier.py` writes the long-form view `--dossier` produces, the same card with nothing clipped. None is run directly | implementation |
 | `FRAME-DISCIPLINE.md` | coordinate-frame gate — **proposed, unmeasured**; records why shifting the served numbering was rejected | proposal |
 | `FIXSPEC.md`, `FIXSPEC-2.md` | two rounds of revision decisions, with the facts behind each | historical record |
 | `prompts/` | templates that let an LLM close passes 4 and 5 of `GRADING.md` | procedure |
@@ -42,12 +42,16 @@ The third command writes an empty card — every rubric row at zero, every gate 
 `reference.key_cite` seeded from `rubric/items.json` — and the fourth reads back what is still
 owed. Grading is the work between them, and it is `GRADING.md`'s five passes, not a command.
 A fifth command, `check_scorecard.py --markdown <card> > <card dir>/scorecard.md`, renders the
-companion `GRADING.md` requires; the checker warns while it is missing.
+companion `GRADING.md` requires; the checker warns while it is missing. A sixth,
+`check_scorecard.py --dossier <card> > <card dir>/DOSSIER.md`, renders the same card with no
+field clipped — the reasoning rather than the verdict, and what a collaborator reading a
+published score actually needs. `SCORECARD.md` §"The unclipped companion" says what it carries
+and why it is required of a published campaign and not of a working card.
 
 The checker reads the card, `rubric/items.json`, the briefs in `tasks/` whose digests the card
 records, and the headings of a markdown file a `key_cite` anchors into. It adjudicates nothing
-against `KEY.md`, it takes no `--key`, and any flag but `--skeleton` and `--markdown` is
-refused with exit 2 rather than ignored.
+against `KEY.md`, it takes no `--key`, and any flag but `--skeleton`, `--markdown` and
+`--dossier` is refused with exit 2 rather than ignored.
 
 ## Where a row's authority lives
 

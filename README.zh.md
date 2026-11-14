@@ -223,6 +223,16 @@ agent 的**上下文**里，它能证明的也只有这一件事：答案键、r
 |---|---|---|---|---|---|
 | `BASELINE-v2-clean` | Claude Opus 5 | 3 | 全部封锁 | 只有 DX01、DX02 | 按现行规则重评 DX02：3.0 / 1.0 / 5.0 |
 | `BASELINE-v3-tooled` | Claude Opus 5 | 5 | 真实 shell | 五道题全覆盖 | **均分 95.70 / 100，极差 5.0** |
+| `OPUS-1` | Claude Opus，`claude_code` 适配器 | 1 | 真实 shell | 五道题全覆盖 | **92.0 / 100**，完整公开 |
+
+**先读 `OPUS-1`**：它是唯一一次从头到尾完整公开的 campaign——
+[受测系统到底答了什么](results/opus-run1/ANSWER-SHEET.md)（六道题全部答卷）、
+[一眼看懂的判分](results/opus-run1/run1/scorecard.md)、
+[一个字都没截断的判分理由](results/opus-run1/run1/DOSSIER.md)、
+[把这次测量连同它自身缺陷一并写清的战役报告](results/opus-run1/REPORT.md)，以及提交物本身。
+入口在 [`results/opus-run1/`](results/opus-run1/)。它对基线的 −3.70 **落在基线自己 5.0 的极差之内**，
+排不出先后；n = 1 什么也定不了。它真正提供的，是一次评分流程的完整样例——包括对抗式复核**推翻的那一行**，
+以及十四行**全部都带着「还能被怎样推翻」的注记**这件事。
 
 最重要的结论不好听，而这正是它公开的理由：**这套题饱和了**，而机理是**判分规则跟题面
 一起公开了**。提交物里现在直接出现以规则命名的字段——DX02 规则 2 在 14 个程序上
@@ -242,7 +252,8 @@ grader/     KEY.md、GRADING.md、SCORECARD.md、rubric、基线  设计者侧
 repro/      键里每个数字背后的脚本与清单                    设计者侧
 analysis/   判分清单 -> 表格、极差、逐项区分度
 docs/       上手、FAQ、封闭、结果、设计说明                   设计者侧
-results/    放你自己的 campaign
+results/    你自己的 campaign，以及完整公开的 OPUS-1        除提交物本身外
+                                                        均为设计者侧
 ```
 
 ## 许可与引用

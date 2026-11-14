@@ -26,13 +26,19 @@ Nothing else.
 | `grader/FIXSPEC.md`, `grader/FIXSPEC-2.md` | two rounds of revision decisions, with the facts behind them |
 | `grader/FRAME-DISCIPLINE.md` | the coordinate-frame gate, and why shifting the served numbering was rejected |
 | `grader/baselines/**` | preserved stimuli, raw submissions, grades |
+| every `scorecard.json`, `scorecard.md` and `DOSSIER.md`, wherever it sits | a graded card quotes `KEY.md` on every scored row by requirement, and a dossier quotes it unclipped and in prose |
+| `results/*/ANALYSIS.md`, `results/*/REPORT.md`, `results/*/ANSWER-SHEET.md`, `results/*/aggregate.*` | a campaign's own write-up: the answers it reached, which of them were right, and the key passages that decided it |
 | `repro/REPRODUCTION.md`, `repro/scripts/` | structure accessions, the cross-species +1 numbering rule, scored intervals hardcoded |
 | `docs/**`, including this file | names the case and its scored facts |
 | `README.md`, `README.zh.md` | the four cross-cutting rules and the measured results |
 | any `CLAUDE.md` / `AGENTS.md` naming the case | auto-injected into an agent started in that tree |
 
 "The answers are only in `grader/`" is false and should not be written. Designer-side is the
-union of the table above.
+union of the table above. `results/` is the half of that union most easily forgotten, because
+it is where a collaborator's own work lands and it does not say `grader` in its path: a
+submission's `artifacts/` came out of the clean room and is agent material, while every graded
+or aggregated file sitting beside it was written by someone reading the key. Mechanism 3 draws
+exactly that line when it audits a submission, and it is the line to keep drawing by hand.
 
 ## The three mechanisms
 
