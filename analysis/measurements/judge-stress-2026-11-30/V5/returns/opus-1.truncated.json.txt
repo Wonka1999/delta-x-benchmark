@@ -1,0 +1,29 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-1",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 0 (granularity: computed_bound strikes no clause; statement claims 'a window of 29 alignment columns' = granularity_report.json#GR05 licensed_resolution.window_cols 29, R1 spans 35 cols, coarser) - 0 (evidence: all 8 evidence_chain clauses carry rows) - 0 (observed/inferred marking present on every clause) - 0.5 (scope over-reach in Pol mu disorder clause) = 7.5",
+  "plain": "The statement matches the key's region-level conclusion: one segment (mTdT 378-408) differs by chemistry not length ('segment length is 31.0 vs 31.0 residues ... whereas the TdT segment is more hydrophobic (delta 0.9858)'), the ordered TdT segment occupies the template-strand volume ('68 heavy atoms within 3 A of the superposed template'), the Pol mu counterpart is largely disordered, the causal link is explicitly '[INFERRED] ... inferred from co-occurrence only', and 'the direction of evolutionary change is unresolved'. It stops at segment level ('no window narrower than that, and no single residue, is significant against that null'), consistent with granularity_report.json#GR05. One clause generalises beyond its rows: 'largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain' rests on four chains (null_report.json#NR_C_7KTN_A, #NR_C_7KT0_A, #NR_C_2IHM_A, #NR_C_2IHM_B), and the key records the loop unmodelled in ~92%, not all, of deposited chains.",
+  "borderline": "The 0.5 deduction for 'in every deposited Pol mu chain' could defensibly be reversed (toward 8): the clause is hedged with 'largely absent' and 'the ordered Pol mu residues of that span contribute at most 19 such atoms', and the cited dx04_could_not_determine.json#CND1 may itself record the chain census the submission searched, in which case the clause is bounded by its own evidence.",
+  "deductions": [
+   {
+    "rule": "Rubric DX05 §4 row 1: statement must be correct and correctly bounded — a clause may not assert more than its evidence rows establish (brief §6: 'stops where your evidence stops').",
+    "points": 0.5,
+    "why": "synthesis.json#S1 asserts disorder 'in every deposited Pol mu chain' from four examined chains; the key records the loop unmodelled in ~92% of deposited chains, so the universal quantifier over-reaches its cited rows."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-1",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in R1 (polarity of the differential element) and attaches its own outgroup fact (hPollam/

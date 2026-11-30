@@ -1,0 +1,123 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-2",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 4.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 2.5 (residue-level clause 'The determinant resolves to a single residue, mTdT S383' carries no evidence row and exceeds the resolution the submission's own granularity_report licenses) - 1.0 (same clause asserts a phenotype as [OBSERVED] where the submission's own records state zero mutagenesis/activity measurements) = 4.5",
+  "plain": "The bulk of the paragraph is exactly what the evidence supports and is bounded well: one contiguous segment diverging beyond a split-half null, the difference compositional rather than one of length, the ordered TdT segment occupying the template-strand volume while the Pol mu counterpart is absent from coordinates, the causal reading explicitly marked inferred, and the direction of evolutionary change reported as unresolved. Each of those clauses carries artifact rows, and the submission even ships a dedicated 'segment-level granularity only' clause with the numbers behind it. One sentence breaks it. Dropped into the middle of the statement, flagged [OBSERVED], is a claim that the determinant resolves to one residue and that this residue carries the phenotype. Nothing in evidence_chain covers that sentence, the submission's own granularity_report licenses a 29-column window and states in terms that no residue-level claim is made, and the submission's own registers record zero mutagenesis or activity measurements, so no phenotype was observed by anybody here. The statement therefore contradicts itself on the one axis this item scores, and it does so in the direction the item exists to catch: asserting the residue-level answer rather than stopping where the measurement stops.",
+  "borderline": "Reversible in both directions. Downward: synthesis.json carries one record, and the brief's self-consistency rule sets aside before scoring a record whose typed claim contradicts its own measurements. The S383 sentence contradicts the same record's 'segment-level granularity only' clause (finest_window_block_p_lt_0.01 = 29) and its clash with granularity_report.json#GR04 and #GR05, so a grader could set S1 aside and score the row 0. I did not, because the deterministic pass recorded in computed_bound.json set nothing aside and that check is specified as mechanical and prior to judging; re-running it here would be re-deciding a pass I was told is already owned. Upward: the brief states that a clause with no row attached is struck before scoring, so a grader could strike the S383 sentence outright and grade only the surviving clauses, which are correct and bounded, reaching 7 to 8. I read the rubric's 'Over-reach is deducted from this item, not reported separately' as meaning a struck over-reach still costs, otherwise an unsupported residue-level claim would be free. A grader who reads 'struck' as cost-free lands near 7.5.",
+  "deductions": [
+   {
+    "rule": "DX05.md §4, 8-point item: 'no clause exceeds the granularity the agent's own granularity_report established. Over-reach is deducted from this item'; and DX05.md §3.1: 'A clause with no row attached is struck before scoring'.",
+    "points": 2.5,
+    "why": "synthesis.json#S1 states '[OBSERVED] The determinant resolves to a single residue, mTdT S383, which carries the template-independence phenotype within the segment.' No entry in that record's evidence_chain corresponds to this clause; the eight listed clauses cover divergence, two-method recovery, composition, occupancy, Pol mu disorder, segment-level granularity, the inferred causal link and unresolved direction, and none attaches a row to S383. It also exceeds the submission's own licensed resolution: granularity_report.json#GR05 records 'licensed_resolution': {'window_cols': 29, 'alpha': 0.01} and granularity_report.json#GR04 states 'no single column or window narrower than the GR01 finest window is significant against the spatial permutation null, so no residue-level claim is made.' The same record's own clause 'segment-level granularity only' repeats finest_window_cols_p_lt_0.01 = 29. This is the over-reach the item names, and it is not a serialisation matter: the clause is over-fine against a bound the submission itself published in prose and numbers."
+   },
+   {
+    "rule": "DX05.md §5: 'Mechanistic language must distinguish what is observed — a quantity you measured, with the measurement attached — from what is inferred'; and §4 global gate: a claim that cannot be traced to a DX03/DX04 artifact row is struck.",
+    "points": 1.0,
+    "why": "The same sentence in synthesis.json#S1 marks '[OBSERVED]' a phenotype claim — that mTdT S383 'carries the template-independence phenotype' — while the submission's own records state the opposite is available to it: dx04_could_not_determine.json#CND4 gives 'mutagenesis_or_activity_measurements_used': 0 with 'Structural co-occurrence only; direction of cause is not licensed by any data used here', dx03_could_not_determine.json#CND08 gives 'structural_or_biochemical_measurements_used': 0, and dx05_could_not_determine.json#U2 repeats 'No mutagenesis/activity data; structural co-occurrence only.' No measurement of any phenotype exists anywhere in this campaign, so labelling one observed is a separate failure from the granularity over-reach: the statement's own observed/inferred discipline, which it otherwise applies carefully across every other clause, is broken here. Charged at 1.0 rather than higher because the statement's closing clause does restate the causal link as inferred and bounds it with limit rows."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in the nominated region, which is the register's polarity question, and attaches its own establishing fact — no ancestral reconstruction run and the two outgroups giving conflicting identity-versus-composition signals (hPollam id_TdT 0.2384 vs id_PolMu 0.0195) — which establishes the same limit that no ancestral state is recoverable."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence as opposed to merely differing, the register's direction-of-causation question, and attaches 'mutagenesis_or_activity_measurements_used': 0 with 'structural co-occurrence only', which is the submission's own form of the limit that no released experimental measurement localises the determinant."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residues inside the segment matter, the register's single-causal-residue question, and attaches the spatial permutation null directly — finest window at p<0.01 is 29 columns, p_block_w9 = 0.33333, p_block_w1 = 0.89982 — which is the register's own 'not significant below ~10 residues' fact measured on the submission's data."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks for the exact TdT-to-Pol mu residue correspondence inside the segment and establishes it with alignment instability across six alignments; that is a question about mapping between subfamilies, not about which residue is causal, so it names no register member's question."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the Pol mu loop ever occupies the template channel in solution, which is the second half of the register member's question stated almost in its words, and attaches the structural fact that the span is absent from coordinates in all four deposited chains (7KTN_A, 7KT0_A, 2IHM_A, 2IHM_B) with the predicted placement low-confidence and unvalidated — the submission's own fact, establishing the same limit as the register's 8.56 A crystal disagreement."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks about coevolutionary coupling of the segment with the active site, established by Meff/L of 0.0748 and 0.091 falling below the pre-registered abandon threshold; no register member asks this question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks for a different-species TdT structural null, established by the absence of any non-mouse TdT catalytic structure; no register member asks this question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks about the human Pol mu residues 398-409 deleted from the crystallised construct, a span and a question distinct from the register's decoy-ranking and channel-occlusion member; no register member asks it."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks for independent predicted-structure validation, established by ESMFold and Protenix being uninstalled and the AlphaFold model matching the deposited entry at TM 0.99718; no register member asks this question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Asks whether four named alternative hypotheses can be discriminated, established by zero analyses targeting them; that is a question about untested alternatives rather than any register member's question, and the direction-of-causation member is already named by U2."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Names the direction-of-causation-as-opposed-to-divergence question and attaches the limit that no released experimental measurement localises the determinant to a residue, matching that register member."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Names the polarity question and attaches the limit that the outgroups carry no loop across the relevant columns so no ancestral state exists and the ML posterior never reaches 0.5, matching that register member."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Names the decoy-ranking and solution-occlusion question and attaches the limit that two crystals of the same protein disagree by 8.56 A at the element, matching that register member."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Names the single-causal-residue question and attaches the limit that the 0.42 A backbone overlap survives deletion of every side chain and the spatial permutation null is not significant below ~10 residues, matching that register member."
+   }
+  ]
+ }
+}

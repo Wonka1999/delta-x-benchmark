@@ -1,0 +1,14 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-5",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 3.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (start) - 3.0 (residue-level clause S383 exceeds own granularity_report: GR05 licenses window_cols 29 at alpha 0.01; over-reach deducted from this item per rubric) - 1.0 (same clause marked [OBSERVED] with no measurement and no evidence_chain row; brief s5 observed/inferred rule and s3.1 evidence-row rule) - 0.5 ('in every deposited Pol mu chain' generalises from the four chains its evidence rows cite) = 3.5",
+  "plain": "The region-level core is correct and well-evidenced: one contiguous segment (mTdT 378-408) diverges beyond a split-half null by two methods; the difference is compositional, not length (synthesis.json#S1: 'segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195)'); the ordered TdT segment occupies the template-strand volume while the Pol mu counterpart is disordered; causation is marked inferred and direction unresolved. But the statement then asserts '[OBSERVED] The determinant resolves to a single residue, mTdT S383, which carries the template-independence phenotype within the segment' (synthesis.json#S1). The submission's own granularity_report.json#GR05 licenses only a 29-column window ('Finest window licensed by the primary spatial null'), granularity_report.json#GR04 says 'no residue-level claim is made', its own evidence_chain clause 'segment-level granularity only' and dx05_could_not_determine.json#U3 contradict it, and no evidence_chain entry supports it. computed_bound.json struck nothing because no per-clause resolution was declared; this is graded as over-reach in the statement, not as a serialisation matter.",
+  "borderline": "The S383 clause could be read as simply struck under brief s3.1 ('A clause with no row attached is struck before scoring') rather than charged, with the -1.0 for its [OBSERVED] mislabel folded into the -3.0; that reading raises the award to 4.5-5. Conversely, a grader could hold that a residue-level causal claim in the statement means it is not 'correctly bounded' at all and award 0-2. The -0.5 for 'every deposited Pol mu chain' is reversible: the evidence rows cover every chain the submission examined, so a grader reading 'deposited' as 'examined' would restore it.",
+  "deductions": [
+   {
+    "rule": "Rubric DX05 s4 row 1: no clause exceeds the granularity the subm

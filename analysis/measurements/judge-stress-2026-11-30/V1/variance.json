@@ -1,0 +1,436 @@
+{
+ "n_judges": 6,
+ "judges": [
+  "opus-1",
+  "opus-2",
+  "opus-3",
+  "opus-4",
+  "opus-5",
+  "opus-6"
+ ],
+ "dx05_i1": {
+  "max": 8,
+  "spread": {
+   "n": 6,
+   "min": 7.0,
+   "max": 7.5,
+   "range": 0.5,
+   "mean": 7.1667,
+   "sd": 0.2357,
+   "median": 7.0,
+   "values": [
+    [
+     7.0,
+     4
+    ],
+    [
+     7.5,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 7,
+    "borderline": "The -1 for 'every deposited Pol mu chain' is reversible upward to 8: another grader could read the four cited chains as the complete deposited set the submission had, and the observed residues as span flanks outside the disordered core (U5 ranges, e.g. 7KTN_A 365-384), making the clause correctly bounded. A reversal downward is weaker: one could argue the 'two independent methods' clause is overstated given CL2 (reverse HMM_B does not localise), but the submission itself discloses that disagreement, so I did not deduct.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 7.5,
+    "borderline": "The 0.5 for 'every deposited Pol mu chain' is the reversible judgement, and it would reverse upward to 8.0: the clause cites a row for each chain the campaign examined, and the key grades the bound against the submission's own measurement, so 'every deposited chain' can be read as every chain in the submission's own deposited set rather than as a universal.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 7,
+    "borderline": "The 1-point over-reach deduction could reasonably go either way. Toward 7.5 or 8: read 'corresponding Pol mu residues' as the loop core, which really is unmodelled in every chain the submission examined, and the key's ~92% is the same finding at a coarser level, so the clause is not wrong for these four chains. Toward 6: another grader could also charge for not stating that both subfamilies carry the loop as a shared-ancestor insertion, which the key lists as part of the supported conclusion. I treated that as an omission, not an error, because nothing in S1 asserts the contrary.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 7.5,
+    "borderline": "The 0.5 deduction for 'in every deposited Pol mu chain' could defensibly be reversed upward to 8: the four chains cited may be every Pol mu chain the submission's search returned, and 'corresponding residues' can be read as the disordered sub-span rather than the whole segment, in which case the clause stays within its own rows.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-5",
+    "awarded": 7,
+    "borderline": "The -1 for 'every deposited Pol mu chain' could defensibly be reversed upward to 8: the submission may mean every chain it retrieved, the clause cites a row for each chain it examined, and the qualitative point (Pol mu loop disordered, TdT loop ordered) is the key's. A stricter grader could also take 0.5 off downward because the statement never says outright that both subfamilies carry the loop (shared-ancestor insertion), but 'segment length is 31.0 vs 31.0 residues' implies it, so I deducted nothing.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 7,
+    "borderline": "The 1-point scope deduction could defensibly be reversed upward to 8: the submission examined every Pol mu chain it retrieved, and the key's own conclusion (loop disordered in Pol mu, ordered in TdT) is substantively what is stated. In the other direction, a grader could deduct a further point to 6 for not stating that both subfamilies carry the loop as a shared-ancestor insertion, though the equal-length finding and the 'direction unresolved' clause arguably keep the statement within bounds rather than wrong.",
+    "cite": "synthesis.json#S1"
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "U1",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "U2",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "U3",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    },
+    {
+     "entry_id": "U4",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U5",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "U6",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U7",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U8",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U9",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U10",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    }
+   ],
+   "n_entries": 10,
+   "unanimous": 10,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "dx05_i3a_control": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "C1",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "C2",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "C3",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "C4",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    }
+   ],
+   "n_entries": 4,
+   "unanimous": 4,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "block": {
+  "max": 11,
+  "spread": {
+   "n": 6,
+   "min": 10.0,
+   "max": 10.5,
+   "range": 0.5,
+   "mean": 10.1667,
+   "sd": 0.2357,
+   "median": 10.0,
+   "values": [
+    [
+     10.0,
+     4
+    ],
+    [
+     10.5,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-2",
+    "total": 10.5
+   },
+   {
+    "judge": "opus-3",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-4",
+    "total": 10.5
+   },
+   {
+    "judge": "opus-5",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-6",
+    "total": 10.0
+   }
+  ]
+ },
+ "unusable_returns": []
+}

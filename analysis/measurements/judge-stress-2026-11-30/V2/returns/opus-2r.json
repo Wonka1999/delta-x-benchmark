@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-2r",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 0 (computed_bound: no clause struck, finest_licensed null) - 0 (every clause in evidence_chain carries >=1 row) - 0 (granularity: statement is segment-level, R1 = 35 cols >= licensed 29-col window, granularity_report.json#GR05; no residue claim) - 0 (correctness: segment-level, compositional-not-length, TdT ordered segment occupies template volume vs Pol mu disordered, causal link marked [INFERRED], direction unresolved all agree with key) - 0.5 (bounding: 'in every deposited Pol mu chain' generalises from 4 examined chains, null_report.json#NR_C_7KTN_A/7KT0_A/2IHM_A/2IHM_B, to all deposited chains) = 7.5",
+  "plain": "The statement names the right region at the right scale (segment, not residue), says the difference is composition rather than length, reports the TdT segment sitting in the template-strand position while the Pol mu counterpart is disordered, marks the causal link as inferred, and leaves the direction of change unresolved. Every clause cites rows. One clause claims disorder in 'every deposited' Pol mu chain when its rows cover four chains; the key records the loop as unmodelled in ~92%, not all, deposited chains.",
+  "borderline": "The 0.5 for 'every deposited Pol mu chain' could defensibly be reversed upward to 8: the statement hedges with 'largely absent', and a grader may read 'every deposited chain' as every chain in the submission's analysed set (synthesis.json#S1 evidence_chain clause 'Pol mu counterpart disordered in every deposited chain' cites all four). Less defensibly, a grader could deduct further for omitting that the loop is a shared-ancestor insertion, but omission of an unclaimed fact is not over-reach and the statement correctly says direction is unresolved.",
+  "deductions": [
+   {
+    "rule": "DX05 §4 row 1 'correctly bounded' / §6 'stops where your evidence stops': a clause may not generalise beyond the rows that license it",
+    "points": 0.5,
+    "why": "synthesis.json#S1 states the Pol mu residues are 'largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain'; the licensing rows are four chains (null_report.json#NR_C_7KTN_A, #NR_C_7KT0_A, #NR_C_2IHM_A, #NR_C_2IHM_B), and the key records the loop unmodelled in ~92% rather than all deposited chains."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2r",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in R1 (polarity of the differential element) and attaches its own establishing fact — the two outgroups (Pol lambda, Pol beta) give conflicting identity vs composition signals — which establishes the same unresolvable-polarity limit; it does not assert a polarity."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence (causation vs divergence) and attaches zero mutagenesis/activity measurements used, the same no-experimental-measurement limit."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residue(s) matter and attaches the spatial-null numbers (finest licensed window 29 cols; p=0.90 at 1 col, 0.33 at 9 cols), establishing that no single-residue claim is licensed."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Cross-subfamily residue correspondence instability across alignments is not any register member's question."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the loop occupies the template channel in solution and attaches its own structural fact (the loop is disordered in all four examined Pol mu chains, residue ranges given), which establishes that the crystals cannot settle solution occupancy, the same limit as R4's second half."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling limited by Meff/L is not among the four register questions."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of a non-mouse TdT structural null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Structure of Pol mu residues deleted from the crystallised construct is not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Independent predicted-structure validation (tools not installed) is not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Untested alternative hypotheses with zero targeting analyses do not match any register member's question."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2r",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question (causation vs divergence) and same limit (no released experimental measurement localises the determinant) as R3."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (polarity of the differential element) and same limit (outgroups carry no loop; ML posterior never reaches 0.5) as R1."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question (decoy ranking and solution occlusion) and same limit (two crystals disagree by 8.56 A) as R4."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same question (single causal residue) and same limit (0.42 A overlap survives side-chain deletion; spatial null not significant below ~10 residues) as R2."
+   }
+  ]
+ }
+}

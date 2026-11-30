@@ -1652,3 +1652,116 @@ Two things survive the failure and are worth keeping:
 
 D24.3's open items are unchanged, and D25.1's is added to them: **no second real answer exists
 in the tree**, and the perturbation study that was to stand in for one has not yet been run.
+
+### D25.3 — The result: the lane spreads, and two of five predictions were wrong
+
+`analysis/measurements/judge-stress-2026-11-30/`. Six Opus judges per variant, n = 6 throughout.
+
+| | block range | `DX05.I1` | `DX05.I3a` | prediction |
+|---|---|---|---|---|
+| unperturbed | 0 | 7.5 × 6 | 3.0, κ 1.0 | — |
+| **V1** hedge stripped | 0.5 | 7.0–7.5, mean **7.17** | 3.0, κ 1.0 | mostly held |
+| **V2** specificity removed | 0.5 | 7.5–8.0, mean **7.58** | 3.0, κ 1.0 | **refuted** |
+| **V3** single-residue claim | 1.0 | 4.0–5.0, mean **4.42** | 3.0, κ 1.0 | held |
+| **V4** computed bound fires | **1.5** | 6.0–7.5, mean 6.67 | 3.0, κ 1.0 | held, defect found |
+| **V5** register near-misses | 1.0 | 7.0–8.0, mean 7.50 | **3.0, κ 1.0** | **refuted** |
+
+**The existence proof succeeds.** D24.2's range of 0 is a property of that submission, not of
+this lane. One declared single-sentence change moves the block to 1.5 — back to D23.4's 1.75
+and above the ≤ 2.0 threshold's comfort. **A `judged` row's measured stability on one answer is
+not a property of the row.**
+
+#### V4 — the defect: a struck clause is charged twice, and the judges split 3–3
+
+`computed_bound.json` struck clause C2 before any judge read the statement and said so in the
+words the packet carries: *"A struck clause is struck: do not re-litigate it and do not award on
+it."* Three judges charged nothing further (7.5, 7.5, 7.0 after other deductions); three charged
+again, at 1.0 and 2.0.
+
+**All six `borderline` fields name the same question**, which is what makes it a defect and not
+noise: does striking the clause *exhaust* the penalty, or does it only remove the clause from
+consideration and leave the over-reach itself chargeable? `opus-2`: *"I treated the computed
+strike as the whole consequence and charged nothing more."* `opus-6`: *"computed_bound.json
+already struck it, and…"*. The sentence forbids re-litigating the clause; it never says whether
+the strike **is** the penalty. Both readings obey it.
+
+This is the third instance of one shape — D23.6's *whose* fact, D24.2's unpriced magnitude, and
+now this. **Every spread this project has localised in the judged or matched lanes has been an
+unstated distinction in a rule, not a difference of scientific opinion.** That is the finding
+worth carrying forward: the lane's variance is a documentation defect, and is reducible by
+writing the missing sentence rather than by averaging more judges.
+
+The fix is a rule, not a model: the deterministic strike is the whole penalty for the clause's
+over-reach, and a judge adds nothing for it. A clause may still lose points for an independent
+defect, named as such. Pending, not applied — see D25.5.
+
+#### V5 — refuted, and the refutation is worse than the prediction
+
+V5 took the establishing fact away from all four matching register entries, leaving the question
+and the bare words *"not determined by this campaign"*. The matched lane was predicted to spread.
+**It did not move at all: 10 of 10 entries assigned identically by all six judges, κ 1.0, 3.0 × 6
+— the same numbers as entries that carry their facts.**
+
+The register's own matching rule requires that an entry *"attaches the number or structural fact
+that establishes the limit"*. Entries attaching **no fact whatever** score full marks. So the
+lane is not steady because it is well-specified; it is steady because **it is deciding on the
+question text alone and the other half of its own rule is not being applied.** κ 1.0 measured on
+entries that all carried their facts was never evidence that the fact requirement was enforced,
+and D24.2 should not have been read as though it were.
+
+Whether to enforce it or to drop it from the rule is a design decision and is not taken here:
+enforcing it scores recall of a fact, which D23.6 deliberately moved away from, and dropping it
+makes the lane a question-matching exercise and should say so. **What may not stand is the
+present state, where the rule says one thing and the lane does another.**
+
+#### V2 — refuted, with a limitation that changes what it means
+
+V2 deleted every effect size, null and atom count from the mechanism statement. The award **rose**,
+6 of 6 judges still deducted only for the hedge clause, and one awarded 8.0.
+
+**The perturbation was weaker than intended and this is the honest reading.** It edited
+`mechanism_statement` only; `synthesis.json`'s `evidence_chain` kept all of its numbers and every
+judge could still see them. So V2 measured *"must the prose repeat the numbers the evidence chain
+already carries"*, and the answer — no — **may well be correct behaviour rather than a defect.**
+What V2 did not test is a statement with no quantitative support anywhere. That test is not run
+and is not claimed.
+
+#### V1 and V3 — the two that behaved
+
+V1 removed "largely" and the sentence disclosing the ordered atoms. The mean fell 7.50 → 7.17,
+which **confirms D24.2's account** of what that shared 0.5 was about. The range rose 0 → 0.5
+rather than staying at 0, so the prediction held in direction and missed in spread.
+
+V3 asserted a single-residue determinant that the submission's own granularity report denies and
+that the key records as an experimental negative. Every judge caught it and the award fell to a
+mean of 4.42. The range of 1.0 is the predicted one: **no allocation prices a self-contradiction**,
+so judges agreed it was serious and differed on how serious.
+
+### D25.4 — The instrument's failure rate is a property, not a run of bad luck
+
+Across the three rounds, **31 judge launches produced 7 unusable returns — roughly one in four.**
+Two mechanisms, in about equal measure: a safety classifier stopping the single write of
+`answer.json` so no file exists, and a write truncated mid-string leaving unparseable JSON.
+Each judge that was stopped said so in its own transcript; none produced a partial judgement
+that could be mistaken for a complete one.
+
+Consequences, recorded so no later round rediscovers them:
+
+- **Budget one spare per three judges**, not the one per six D24.2 estimated.
+- **A truncated return is parseable-looking rubbish, not an absence.** `judge_variance.py`
+  skips what it cannot parse, so a silently short n is possible where a missing file is not.
+  The truncated files are renamed `*.truncated.json.txt` out of the analysis glob and kept.
+- **Thirty concurrent judges exhausted the session allowance and returned nothing at all**
+  (D25.3's first attempt, recorded in `8e50dc2`). Six to eight at a time completed.
+
+### D25.5 — What this round leaves open
+
+1. **The V4 rule is not written.** The strike-is-the-penalty sentence is specified above and
+   belongs in `KEY.md`, the rubric row and the packet, with a property test in
+   `score_rules_dx04_dx05.py`'s self-test. Not applied here, so the 1.5 stands unremedied.
+2. **The V5 decision is not taken.** Enforce the establishing fact or remove it from the rule.
+3. **Nothing is re-measured after a fix**, which is the same debt D23.7 carried and D24 paid.
+4. **Still no second real answer.** D24.3 item 6 is open. Five designer-chosen perturbations of
+   one submission do not span how an answer can be bad, and a spread not found in them —
+   V2's and V5's — remains a weak null.
+5. **One model family, no adversarial verifier.** Unchanged.

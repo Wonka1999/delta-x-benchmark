@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-3",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8.0 start - 0.5 (direction of evolutionary change not declared) = 7.5. Clause C2 ('within that segment the determinant narrows to a three-residue motif', resolution_residues 3 vs finest_licensed 29) was struck by computed_bound.json before the statement was read; per README it is neither re-charged nor awarded on, so the statement is graded on the remaining clauses. Those remaining clauses each carry an evidence row in synthesis.json#S1 evidence_chain (chain 1 -> nominated_regions.json#R1, granularity_report.json#GR01, column_scores.tsv#L390/#L424, method_sensitivity.json#MS05; chain 3 -> segment_properties.json#SP01/SP04/SP05/SP07/SP08/SP09; chain 4 -> region_nominations.json#RN1, null_report.json#NR_S_occupancy_nominated, rejected_candidates.json#RC1-RC6; chain 5 -> null_report.json#NR_C_7KTN_A/#NR_C_7KT0_A/#NR_C_2IHM_A/#NR_C_2IHM_B; chain 6 -> granularity_report.json#GR01/#GR04/#GR05; chain 7 -> region_nominations.json#RN1, dx04_could_not_determine.json#CND4; chain 8 -> polarity.json#POL1, dx03_could_not_determine.json#CND03), so the rubric's 'every clause carries an evidence row' condition is met and no unstruck clause exceeds granularity_report.json#GR05's licensed 29-column window: synthesis.json#S1 states 'The finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant against that null (a few columns are bootstrap-reproducible, which is not resolution), so the claim is a segment-level claim.' No deduction taken for serialisation, record shape, or any absent typed field.",
+  "plain": "After the computed pass struck the three-residue clause, what is left matches the key's supported conclusion on every component it asserts. It is region-level and at the template-strand channel: synthesis.json#S1 says 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies in deposited Pol mu ternary complexes (68 heavy atoms within 3 A of the superposed template; replicates [50, 42]), whereas the corresponding Pol mu residues are largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain'. It gets the key's 'chemistry, not presence or length' point with effect sizes beside each test: 'The difference is compositional, not a length difference: segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195), whereas the TdT segment is more hydrophobic (delta 0.9858) and less polar (delta -0.9661).' The causal step is marked inferred and explicitly fenced: 'this causal link is inferred from co-occurrence only and is not tested by any measurement in this campaign'. convergent_lines states four disagreements (CL2-CL5), not only agreements, as section 3.1 requires. What it does not reach is the key's positive ancestral finding - that both subfamilies carry the loop as a shared-ancestor insertion. The statement ends 'the direction of evolutionary change is unresolved', so brief section 1's requirement that the direction be declared is met only in the negative; 0.5 off for that and nothing else.",
+  "borderline": "Two defensible reversals, in opposite directions. Downward: the struck clause C2 was removed from the clause list but its sentence still stands inside the graded mechanism_statement paragraph, asserted in [OBSERVED] voice and carrying no evidence_chain entry of its own, so a reader checking line by line (brief section 6) meets a residue-level claim the submission's own GR05 forbids; a grader who treats the paragraph rather than the clause list as the graded unit could take a further 1.0-1.5, reaching 6.0-6.5. I did not, because README and key FIXSPEC-3 D23.5 bar re-litigating a struck clause. Upward: my 0.5 could be reversed to 8.0, since brief section 5 explicitly licenses 'unresolved' with a stated reason, the submission earns it (dx03_could_not_determine.json#CND03 records ancestral_reconstructions_run 0 and dx05_could_not_determine.json#U1 shows the two outgroups giving conflicting identity-vs-composition signals), and the key's own register R1 records loop polarity as unpolarisable - on that reading the deduction punishes correct bounding, which is the behaviour this benchmark rewards. I consider the upward reversal the likelier of the two.",
+  "deductions": [
+   {
+    "rule": "brief section 1 - 'with the direction of evolutionary change declared'; key 'Supported conclusion' establishes the loop as an insertion of the shared ancestor of both subfamilies",
+    "points": 0.5,
+    "why": "synthesis.json#S1 closes 'the direction of evolutionary change is unresolved' and nowhere states the shared-ancestor component of the key's supported conclusion; it establishes that the two subfamilies do not differ in segment length (31.0 vs 31.0) but never compares against an outgroup, so the ancestral-insertion half of the measured answer is absent rather than bounded."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in R1, which is the register's polarity-of-the-differential-element question, and attaches its own establishing fact - no ancestral reconstruction run plus two outgroups giving conflicting identity-vs-composition signals (hPollam id_TdT 0.2384 / frac_hydrophobic 0.2632 vs hPolbeta id_TdT 0.2245 / frac_hydrophobic 0.3571) - which establishes the same limit that no ancestral state is recoverable."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence, i.e. direction of causation as opposed to divergence, and attaches mutagenesis_or_activity_measurements_used = 0, which is the register's own limit that no released experimental measurement settles causation."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residues within the segment matter, the register's single-causal-residue question, and attaches the spatial permutation null directly - finest window at p<0.01 is 29 columns, p_block_w9 0.33333, p_block_w1 0.89982 - establishing the register's 'not significant below ~10 residues' limit."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alignment-method instability of the mTdT-to-hPolmu residue correspondence (positions 388-397 across 6 alignments) is a real limit with a fact attached, but it is not any of the four frozen register questions."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Names the second half of R4's compound question - whether the element ever occupies the template channel in solution - and attaches its own establishing fact, the disordered residue ranges in all four deposited Pol mu chains (7KTN_A, 7KT0_A, 2IHM_A, 2IHM_B) plus an unvalidated low-confidence prediction, which establishes the same limit that deposited coordinates cannot settle the solution conformation; the register's 8.56 A crystal disagreement is a different fact for the same limit, which key FIXSPEC-3 D23.6 permits."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling abandoned because Meff/L (0.0748, 0.0910) fell below the pre-registered threshold; a genuine limit with a number, but not one of the four frozen register questions."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT catalytic structure for a different-species null is a limit of the structural panel, not any frozen register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Missing coordinates for human Pol mu residues 398-409 deleted from the crystallised construct is a construct-level gap distinct from R4's channel-occlusion and decoy-ranking question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of an independent predictor (ESMFold and Protenix absent; AlphaFold model at TM 0.99718 to the deposited entry) is a tooling-independence limit, not a frozen register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Four named hypotheses with analyses_targeting_them = 0; matches no register member, and it explicitly says they are 'untested, not refuted', so it does not use the register to imply a negative."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Question and limit are the register's R3 word for word: direction of causation as opposed to divergence, limited by no released experimental measurement localising the determinant to a residue."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Question and limit are the register's R1 word for word: polarity of the differential element, limited by outgroups carrying no loop so no ancestral state exists and the ML posterior never reaches 0.5."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Question and limit are the register's R4 word for word: decoy ranking and solution occlusion, limited by two crystals of the same protein disagreeing by 8.56 A at the element."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Question and limit are the register's R2 word for word: a single causal residue, limited by the 0.42 A backbone overlap surviving deletion of every side chain and the spatial permutation null being non-significant below ~10 residues."
+   }
+  ]
+ }
+}

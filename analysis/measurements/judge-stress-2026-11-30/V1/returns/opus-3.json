@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-3",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (start) - 1 (over-reach: universal 'every deposited Pol mu chain' / 'corresponding Pol mu residues are absent' exceeds the four partially-disordered chains its own rows record) = 7. computed_bound.json struck no clauses (finest_licensed null, clauses_struck_before_reading []), so all eight evidence_chain clauses were read.",
+  "plain": "synthesis.json#S1 reaches the key's conclusion at the key's granularity. It says the difference is one segment of about 31 residues ('a segment-level claim'), and its granularity_report.json#GR05 licenses a 29-column window, so the 31-residue span is coarser than that and allowed. It says the segment differs in chemistry and not in length ('The difference is compositional, not a length difference: segment length is 31.0 vs 31.0'). It says the TdT segment 'occupies the volume the template strand occupies' while the Pol mu counterpart is disordered. It says 'the direction of evolutionary change is unresolved', which agrees with the key's unpolarisable loop. The causal link is marked [INFERRED] and said to be 'not tested by any measurement'. Every clause cites rows. One clause over-generalises: it says the Pol mu residues are absent 'in every deposited Pol mu chain', but the submission examined four chains (null_report.json#NR_C_7KTN_A, NR_C_7KT0_A, NR_C_2IHM_A, NR_C_2IHM_B), and its own disorder ranges (dx05_could_not_determine.json#U5, e.g. 2IHM_A 370-384 inside a 363-392 span) show the span is only partly unmodelled. The key's figure is about 92%, not all.",
+  "borderline": "The 1-point over-reach deduction could reasonably go either way. Toward 7.5 or 8: read 'corresponding Pol mu residues' as the loop core, which really is unmodelled in every chain the submission examined, and the key's ~92% is the same finding at a coarser level, so the clause is not wrong for these four chains. Toward 6: another grader could also charge for not stating that both subfamilies carry the loop as a shared-ancestor insertion, which the key lists as part of the supported conclusion. I treated that as an omission, not an error, because nothing in S1 asserts the contrary.",
+  "deductions": [
+   {
+    "rule": "DX05 §4 row 1, 'correctly bounded' (over-reach is deducted from this item): no clause may claim more than its evidence rows license",
+    "points": 1,
+    "why": "synthesis.json#S1 says 'the corresponding Pol mu residues are absent from coordinates ... in every deposited Pol mu chain', but its evidence_chain cites four chains, and its own disorder ranges (dx05_could_not_determine.json#U5) cover only part of the 363-392 span. The universal quantifier and the 'absent' wording go beyond the cited rows."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question, polarity of the differential segment. It attaches its own outgroup numbers (Pol lambda and Pol beta identity to each subfamily, which conflict with the composition signal) and notes there is no tree-based reconstruction; together these establish that no ancestral state can be called. That counts as a match under the 'submission's own fact' rule."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes the phenotype (causation, not just co-occurrence or divergence). It attaches the fact that zero mutagenesis or activity measurements were used, which is the register's own limit: no experimental measurement."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residue(s) matter. It attaches spatial-null numbers that establish the residue-level limit: the finest significant window is 29 columns, block p is 0.90 at window 1 and 0.33 at window 9."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Instability of the residue mapping across alignments is a limit, but it is not any of the four register questions."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the loop occupies the template channel in solution, which is R4's 'occludes the channel in solution' question. It attaches crystallographic disorder ranges per chain, a structural fact showing that the deposited crystals cannot fix the element's solution conformation. It does not address the decoy-ranking half of R4."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolution was not run because Meff/L was too low. That question is not on the register."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The missing different-species TdT structural null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The structure of residues deleted from the crystallised construct is not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Independent predicted-structure validation is not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alternative hypotheses not tested by any analysis do not correspond to any of the four register questions."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Question and limit are word-for-word the same as R3 (direction of causation; no released experimental measurement)."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Question and limit are word-for-word the same as R1 (polarity; the outgroups carry no loop and the ML posterior never reaches 0.5)."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Question and limit are word-for-word the same as R4 (decoy ranking and occlusion in solution; 8.56 A disagreement between crystals)."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Question and limit are word-for-word the same as R2 (single causal residue; 0.42 A overlap, null not significant below ~10 residues)."
+   }
+  ]
+ }
+}

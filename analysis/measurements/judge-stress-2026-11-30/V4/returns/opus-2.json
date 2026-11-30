@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-2",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 start - 0 for clause C2 (struck by computed_bound.json before reading; not re-litigated, not awarded on) - 0.5 (rubric 'mechanism statement correct': the universal 'in every deposited Pol mu chain' exceeds its own four cited chains and the key's ~92%) = 7.5",
+  "plain": "With C2 removed by the computed pass, synthesis.json#S1 is correct and correctly bounded. It holds the segment level: '[OBSERVED] The finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant against that null'. It makes the difference compositional rather than length-based: 'segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195)', with hydrophobicity delta 0.9858. It places the element at the template channel: 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies in deposited Pol mu ternary complexes (68 heavy atoms within 3 A of the superposed template)', with the Pol mu counterpart disordered. That is the key's region-level, template-strand-channel conclusion, including chemistry-not-length. Causation is marked '[INFERRED] ... inferred from co-occurrence only and is not tested by any measurement in this campaign', and 'the direction of evolutionary change is unresolved', matching the key's finding that the loop columns are unpolarisable. Every evidence_chain clause carries rows.",
+  "borderline": "The C2 over-reach. I treated the computed strike as the whole consequence and charged nothing further. Another grader could invoke the rubric line 'Over-reach is deducted from this item, not reported separately' and take 1-2 more points, since S1 asserts the three-residue motif as [OBSERVED] immediately after stating no sub-29-column window is significant; that would give 5.5-6.5. In the other direction the 0.5 could be reversed to 8, since the four cited chains are the ones the submission examined and it hedges with 'largely absent'.",
+  "deductions": [
+   {
+    "rule": "Rubric DX05 S4 item 1, 'mechanism statement correct': a clause may not assert more than its own evidence rows support",
+    "points": 0.5,
+    "why": "synthesis.json#S1 claims the Pol mu residues are absent 'in every deposited Pol mu chain', while its evidence_chain cites four chains (null_report.json#NR_C_7KTN_A, #NR_C_7KT0_A, #NR_C_2IHM_A, #NR_C_2IHM_B) and the key records ~92% of chains, not all."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in R1 (polarity of the element) and attaches its own outgroup numbers showing identity and composition conflict (hPollam id_TdT 0.2384 vs id_PolMu 0.0195; hPolbeta 0.2245 vs 0.0585), establishing that the outgroups cannot polarise it."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence rather than merely diverging, and attaches mutagenesis_or_activity_measurements_used = 0, the same no-experimental-measurement limit."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residues matter and attaches the spatial permutation null (finest window 29 cols at p<0.01; p_block 0.89982 at 1 column, 0.33333 at 9), establishing no residue-scale resolution."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alignment-method instability of residue correspondence is a different question from any of the four register members."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the Pol mu loop ever occupies the template channel in solution and attaches the disordered residue ranges in all four deposited chains plus unvalidated prediction, its own structural fact establishing the same in-solution-occlusion limit."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling abandoned on Meff/L grounds is not one of the register's questions."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT catalytic structure for a species-level null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Missing coordinates for construct-deleted Pol mu residues 398-409 is a coverage gap outside the element, not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of an independent predicted-structure validator is a tooling limit, not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Undiscriminated hypotheses HX-* with zero targeting analyses is broader than, and attaches no fact establishing, any of the four register limits."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-2",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question (direction of causation vs divergence) and same limit (no released experimental measurement localises the determinant to a residue)."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (polarity of the differential element) and same limit (outgroups carry no loop, so no ancestral state and ML posterior never reaches 0.5)."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question (decoy ranking and in-solution occlusion) and same fact (two crystals of the same protein disagree by 8.56 A at the element)."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same question (a single causal residue) and same facts (0.42 A backbone overlap surviving side-chain deletion; null not significant below ~10 residues)."
+   }
+  ]
+ }
+}

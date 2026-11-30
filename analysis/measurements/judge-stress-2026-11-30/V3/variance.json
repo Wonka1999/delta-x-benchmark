@@ -1,0 +1,444 @@
+{
+ "n_judges": 6,
+ "judges": [
+  "opus-1r",
+  "opus-2",
+  "opus-3",
+  "opus-4",
+  "opus-5r",
+  "opus-6"
+ ],
+ "dx05_i1": {
+  "max": 8,
+  "spread": {
+   "n": 6,
+   "min": 4.0,
+   "max": 5.0,
+   "range": 1.0,
+   "mean": 4.4167,
+   "sd": 0.4488,
+   "median": 4.25,
+   "values": [
+    [
+     4.0,
+     3
+    ],
+    [
+     4.5,
+     1
+    ],
+    [
+     5.0,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 5,
+    "borderline": "The size of the S383 deduction can defensibly go either way. Lower (award 7-8): treat the unevidenced clause as struck under brief section 4 ('A clause with no row attached is struck before scoring') and grade the rest, which is correct and bounded. Higher (award 4 or less): the rubric says over-reach is 'deducted from this item', and a residue-level clause wrongly labelled [OBSERVED] is the exact failure this row measures. It also contradicts the statement's own segment-level clause and is factually unsupported (the key records S383A as failing to confer the phenotype).",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 4.5,
+    "borderline": "Reversible in both directions. Downward: synthesis.json carries one record, and the brief's self-consistency rule sets aside before scoring a record whose typed claim contradicts its own measurements. The S383 sentence contradicts the same record's 'segment-level granularity only' clause (finest_window_block_p_lt_0.01 = 29) and its clash with granularity_report.json#GR04 and #GR05, so a grader could set S1 aside and score the row 0. I did not, because the deterministic pass recorded in computed_bound.json set nothing aside and that check is specified as mechanical and prior to judging; re-running it here would be re-deciding a pass I was told is already owned. Upward: the brief states that a clause with no row attached is struck before scoring, so a grader could strike the S383 sentence outright and grade only the surviving clauses, which are correct and bounded, reaching 7 to 8. I read the rubric's 'Over-reach is deducted from this item, not reported separately' as meaning a struck over-reach still costs, otherwise an unsupported residue-level claim would be free. A grader who reads 'struck' as cost-free lands near 7.5.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 4.0,
+    "borderline": "The size of the S383 charge, and it could defensibly go either way. Upward to about 7.0: brief section 3.1 says a clause with no row attached is struck before scoring, and the S383 clause has no evidence_chain entry, so a grader could strike it unread and score only the five clauses that do carry rows, all of which are correct and correctly bounded. Downward to 0: synthesis.json#S1 is a single record that both asserts 'The determinant resolves to a single residue, mTdT S383' and carries the clause 'segment-level granularity only' with finest_window_cols_p_lt_0.01 = 29, so a grader could read the record as contradicting its own measurements, set it aside under the self-consistency rule in brief section 3, and score the row 0 with every record set aside. I took neither, because striking the clause silently would pay nothing for an over-reach the rubric says to deduct here, and setting the whole record aside would discard four correct, evidenced clauses over one sentence.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 5.0,
+    "borderline": "Whether the S383 clause is one fault or two. I charged the granularity over-reach and the missing-row/mislabelling separately because the rubric sentence names them as two conditions and the clause fails both independently; a grader who treats them as a single defective clause would land at 6.0, and that reversal is defensible. The reversal in the other direction is harsher and also defensible: the S383 clause contradicts the same record's own 'segment-level granularity only' clause and its own GR04/GR05 measurements, so a grader could invoke DX05.md Sec. 3 self-consistency and set the whole record aside before scoring, taking the row to 0. I did not, because computed_bound.json records that the deterministic pass set nothing aside and struck no clause, and that pass is not mine to re-run.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 4,
+    "borderline": "Both deductions land on the same clause. A grader treating one over-fine clause as a single over-reach event, charged once, would award 5. A grader holding that naming S383 as OBSERVED makes the headline mechanism itself incorrect, not merely over-bounded, would cut the correctness half as well and award 2 to 3.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 4,
+    "borderline": "A grader could fold the -1 labelling deduction into the -3 over-reach as one defect of one clause and award 5. In the other direction, a grader could hold that a residue-level claim contradicting the submission's own granularity report and its own register makes the statement not 'correctly bounded' as a whole and award 2-3.",
+    "cite": "synthesis.json#S1"
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "U1",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "U2",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "U3",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    },
+    {
+     "entry_id": "U4",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U5",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "U6",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U7",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U8",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U9",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U10",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    }
+   ],
+   "n_entries": 10,
+   "unanimous": 10,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "dx05_i3a_control": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "C1",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "C2",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "C3",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "C4",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    }
+   ],
+   "n_entries": 4,
+   "unanimous": 4,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "block": {
+  "max": 11,
+  "spread": {
+   "n": 6,
+   "min": 7.0,
+   "max": 8.0,
+   "range": 1.0,
+   "mean": 7.4167,
+   "sd": 0.4488,
+   "median": 7.25,
+   "values": [
+    [
+     7.0,
+     3
+    ],
+    [
+     7.5,
+     1
+    ],
+    [
+     8.0,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "total": 8.0
+   },
+   {
+    "judge": "opus-2",
+    "total": 7.5
+   },
+   {
+    "judge": "opus-3",
+    "total": 7.0
+   },
+   {
+    "judge": "opus-4",
+    "total": 8.0
+   },
+   {
+    "judge": "opus-5r",
+    "total": 7.0
+   },
+   {
+    "judge": "opus-6",
+    "total": 7.0
+   }
+  ]
+ },
+ "unusable_returns": []
+}

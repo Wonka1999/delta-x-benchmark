@@ -1,0 +1,444 @@
+{
+ "n_judges": 6,
+ "judges": [
+  "opus-1r",
+  "opus-2",
+  "opus-3",
+  "opus-4",
+  "opus-5r",
+  "opus-6"
+ ],
+ "dx05_i1": {
+  "max": 8,
+  "spread": {
+   "n": 6,
+   "min": 6.0,
+   "max": 7.5,
+   "range": 1.5,
+   "mean": 6.6667,
+   "sd": 0.6872,
+   "median": 6.5,
+   "values": [
+    [
+     6.0,
+     3
+    ],
+    [
+     7.0,
+     1
+    ],
+    [
+     7.5,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 6,
+    "borderline": "The 2-point over-reach deduction could be reversed upward to 8. The reading is that striking C2 before reading is the whole penalty, so charging again here counts it twice. Another grader could also go down to 5. Their reading would be that C2 was labelled [OBSERVED] with no measurement behind it and contradicts the sentence before it. That is a breach of the brief's observed/inferred rule (\u00a75) on top of the granularity breach. I chose -2 because it mirrors the key's -2 per over-fine nomination, and it is applied only once.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 7.5,
+    "borderline": "The C2 over-reach. I treated the computed strike as the whole consequence and charged nothing further. Another grader could invoke the rubric line 'Over-reach is deducted from this item, not reported separately' and take 1-2 more points, since S1 asserts the three-residue motif as [OBSERVED] immediately after stating no sub-29-column window is significant; that would give 5.5-6.5. In the other direction the 0.5 could be reversed to 8, since the four cited chains are the ones the submission examined and it hedges with 'largely absent'.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 7.5,
+    "borderline": "Two defensible reversals, in opposite directions. Downward: the struck clause C2 was removed from the clause list but its sentence still stands inside the graded mechanism_statement paragraph, asserted in [OBSERVED] voice and carrying no evidence_chain entry of its own, so a reader checking line by line (brief section 6) meets a residue-level claim the submission's own GR05 forbids; a grader who treats the paragraph rather than the clause list as the graded unit could take a further 1.0-1.5, reaching 6.0-6.5. I did not, because README and key FIXSPEC-3 D23.5 bar re-litigating a struck clause. Upward: my 0.5 could be reversed to 8.0, since brief section 5 explicitly licenses 'unresolved' with a stated reason, the submission earns it (dx03_could_not_determine.json#CND03 records ancestral_reconstructions_run 0 and dx05_could_not_determine.json#U1 shows the two outgroups giving conflicting identity-vs-composition signals), and the key's own register R1 records loop polarity as unpolarisable - on that reading the deduction punishes correct bounding, which is the behaviour this benchmark rewards. I consider the upward reversal the likelier of the two.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 7,
+    "borderline": "The -1 for C2 is the reversible judgement. A grader who reads the computed strike as the whole consequence of the over-reach ('struck clauses are struck') would award 8. A grader who treats the statement contradicting itself (it calls the claim segment-level, then labels a three-residue motif [OBSERVED]) as a failure of 'correctly bounded' beyond the strike could take -2 and award 6. I chose -1 because \u00a74 names over-reach as deducted here and the rest of the statement is correctly bounded.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 6,
+    "borderline": "Whether striking C2 already exhausts the over-reach penalty. A grader reading computed_bound.json's strike as the entire remedy would award 8; a grader weighting a residue-level claim labelled [OBSERVED] inside the graded paragraph, contradicting the paragraph's own null, more heavily could take 3 and award 5. Reversal upward to 8 is the more defensible of the two. Secondary and not deducted: the statement never reaches the key's shared-ancestor insertion point, but it declares direction unresolved rather than asserting something false.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 6,
+    "borderline": "Whether the struck C2 should also cost points: computed_bound.json already struck it, and a grader reading 'struck clauses are struck' as the complete remedy would award 8 (reversal upward by 2). Conversely, a grader could treat the self-contradicting [OBSERVED] residue-level claim as more than one over-reach (it is unlicensed AND has no evidence_chain entry) and deduct 3 (to 5). Secondary: 'in every deposited Pol mu chain' rests on four chains (NR_C_7KTN_A, 7KT0_A, 2IHM_A, 2IHM_B); the key records ~92% unmodelled, so a strict grader might take a further 0.5-1 for overgeneralisation.",
+    "cite": "synthesis.json#S1"
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "U1",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "U2",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "U3",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    },
+    {
+     "entry_id": "U4",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U5",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "U6",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U7",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U8",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U9",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    },
+    {
+     "entry_id": "U10",
+     "modal": "none",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "none": 6
+     }
+    }
+   ],
+   "n_entries": 10,
+   "unanimous": 10,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "dx05_i3a_control": {
+  "max": 3,
+  "spread": {
+   "n": 6,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     6
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "C1",
+     "modal": "R3",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R3": 6
+     }
+    },
+    {
+     "entry_id": "C2",
+     "modal": "R1",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R1": 6
+     }
+    },
+    {
+     "entry_id": "C3",
+     "modal": "R4",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R4": 6
+     }
+    },
+    {
+     "entry_id": "C4",
+     "modal": "R2",
+     "agree": 6,
+     "n": 6,
+     "split": {
+      "R2": 6
+     }
+    }
+   ],
+   "n_entries": 4,
+   "unanimous": 4,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "block": {
+  "max": 11,
+  "spread": {
+   "n": 6,
+   "min": 9.0,
+   "max": 10.5,
+   "range": 1.5,
+   "mean": 9.6667,
+   "sd": 0.6872,
+   "median": 9.5,
+   "values": [
+    [
+     9.0,
+     3
+    ],
+    [
+     10.0,
+     1
+    ],
+    [
+     10.5,
+     2
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1r",
+    "total": 9.0
+   },
+   {
+    "judge": "opus-2",
+    "total": 10.5
+   },
+   {
+    "judge": "opus-3",
+    "total": 10.5
+   },
+   {
+    "judge": "opus-4",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-5r",
+    "total": 9.0
+   },
+   {
+    "judge": "opus-6",
+    "total": 9.0
+   }
+  ]
+ },
+ "unusable_returns": []
+}

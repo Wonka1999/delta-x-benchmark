@@ -1,0 +1,26 @@
+{
+ "schema": "delta-x-v2.2/judge-packet/1",
+ "label": "V1",
+ "submission": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/var/V1",
+ "control": "/home/hew/python/delta-x/grader/fixtures/reference",
+ "packet_digest": "JP-fde05d1bc694",
+ "entries": [
+  "U1",
+  "U2",
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7",
+  "U8",
+  "U9",
+  "U10"
+ ],
+ "control_entries": [
+  "C1",
+  "C2",
+  "C3",
+  "C4"
+ ],
+ "note": "packet_digest covers every file except itself and the manifest. Two judges given packets with the same digest were given the same bytes."
+}

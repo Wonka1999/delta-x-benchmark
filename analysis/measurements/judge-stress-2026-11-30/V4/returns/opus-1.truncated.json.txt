@@ -1,0 +1,16 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-1",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 6,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 2 (over-reach: clause C2 'Within that segment the determinant narrows to a three-residue motif', resolution 3 vs finest licensed 29, struck by computed_bound and carrying no evidence row) - 0 (all surviving clauses carry evidence rows, are at or coarser than the 29-column licensed window, are marked observed/inferred, and agree with the key's region-level conclusion) = 6",
+  "plain": "The surviving statement matches the key: one contiguous segment (mTdT 378-408) diverges beyond a null at segment scale only; the difference is composition, not length ('segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195), whereas the TdT segment is more hydrophobic (delta 0.9858)'); the ordered TdT segment 'occupies the volume the template strand occupies' while the Pol mu counterpart is 'largely absent from coordinates while present in SEQRES (crystallographic disorder)'; causation is marked '[INFERRED] ... inferred from co-occurrence only' and 'the direction of evolutionary change is unresolved'. Every one of these carries an evidence_chain row in synthesis.json#S1. The statement nonetheless asserts, as [OBSERVED], 'Within that segment the determinant narrows to a three-residue motif' (synthesis.json#S1 clause C2), directly after its own sentence that 'no window narrower than that, and no single residue, is significant against that null'. That clause is struck (computed_bound.json) and earns nothing; the rubric's 'Over-reach is deducted from this item' charges it here.",
+  "borderline": "Whether the struck C2 clause should also cost points: one grader could read computed_bound's strike as the whole consequence and award 8 (reversal upward by 2); another could treat an [OBSERVED]-labelled residue-scale claim with no evidence row, contradicting the statement's own granularity sentence, as a more serious bounding failure and deduct 3-4 (reversal downward to 4-5). A minor additional reversal: 'in every deposited Pol mu chain' is bounded only to the four chains the submission examined (null_report.json rows), whereas the key records ~92% unmodelled; I did not deduct since the claim is evidenced on the submission's own rows.",
+  "deductions": [
+   {
+    "rule": "brief.md §4 row 1: 'no clause exceeds the granularity the agent's own granularity_report established ... Over-reach is deducted from this item' (magnitude by analogy to key.md's -2 per nomination finer than the submission's own granularity_report)",
+    "points": 2,
+    "why": "synthesis.json#S1 as

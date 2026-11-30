@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-4",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 1 (over-reach: struck clause C2 asserted in the statement, rubric §4 'Over-reach is deducted from this item') = 7. Clause C2 is struck by computed_bound.json and is not read or awarded on; the remaining clauses are scored and carry no further deduction.",
+  "plain": "After C2 is struck, what remains of synthesis.json#S1 matches the key at the level the key works at. It says the difference sits in one segment-level region ('one contiguous segment, mTdT P09838 378-408 / hPolmu Q9NP87 363-392'). It says 'The difference is compositional, not a length difference: segment length is 31.0 vs 31.0 residues', which matches the key's 'chemistry and conformational behaviour, not its presence or its length'. It says the TdT segment 'occupies the volume the template strand occupies' while the Pol mu counterpart is 'largely absent from coordinates', which matches the key's ordered-TdT / unmodelled-Pol-mu template-channel finding. It bounds itself: 'The finest scale licensed by the sequence spatial null is a window of 29 alignment columns ... so the claim is a segment-level claim', which agrees with granularity_report.json#GR05. It marks causation as '[INFERRED] ... inferred from co-occurrence only' and declares 'the direction of evolutionary change is unresolved'. Every clause it reads has evidence_chain rows from DX03/DX04 artifacts. The single defect is the over-reach '[OBSERVED] Within that segment the determinant narrows to a three-residue motif' (synthesis.json#S1 clauses C2, resolution_residues 3 < 29 licensed). That clause has been struck, and rubric §4 places over-reach deductions on this item.",
+  "borderline": "The -1 for C2 is the reversible judgement. A grader who reads the computed strike as the whole consequence of the over-reach ('struck clauses are struck') would award 8. A grader who treats the statement contradicting itself (it calls the claim segment-level, then labels a three-residue motif [OBSERVED]) as a failure of 'correctly bounded' beyond the strike could take -2 and award 6. I chose -1 because §4 names over-reach as deducted here and the rest of the statement is correctly bounded.",
+  "deductions": [
+   {
+    "rule": "DX05 §4 row 1: 'Over-reach is deducted from this item, not reported separately'",
+    "points": 1,
+    "why": "synthesis.json#S1 asserts '[OBSERVED] Within that segment the determinant narrows to a three-residue motif' (clause C2, resolution_residues 3), finer than the 29-column window its own granularity_report.json#GR05 licenses. The statement itself says 'no window narrower than that, and no single residue, is significant'. The clause is struck (computed_bound.json) and earns nothing. The point is charged for over-reaching, not for re-reading the clause."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-4",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "It asks the same polarity question (which subfamily carries the derived state in the differential segment). It attaches its own outgroup measurements: the two outgroups give conflicting identity and composition signals, and there is no ancestral reconstruction. That establishes polarity is unresolvable, and the entry does not claim polarity is settled."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "It asks whether the segment causes template-independence, i.e. causation as opposed to divergence. It attaches 'mutagenesis_or_activity_measurements_used: 0', the same limit as R3: no experimental measurement exists."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "It asks which residue(s) matter. It attaches the spatial-null facts: finest significant window 29 columns, p=0.90 at 1 column and p=0.33 at 9 columns. That establishes no residue-level resolution, the same limit as R2's 'null not significant below ~10 residues'."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Residue correspondence between alignment methods inside the segment is not one of the four register questions."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "It asks whether the element occupies or occludes the template channel in solution. It attaches the disordered coordinate ranges in every deposited Pol mu chain, which establishes that crystals cannot settle solution conformation. That is the same limit R4 records, through the submission's own structural fact."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling limited by Meff/L is not a register question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The lack of a different-species TdT structural null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The structure of Pol mu residues deleted from the crystallised construct is not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The unavailability of independent predicted-structure validation is not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "The untested alternative hypotheses (HX-*) do not match any register member's question."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-4",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Its question and limit are identical to R3: causation versus divergence, with no released experimental measurement."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Its question and limit are identical to R1: polarity, with the outgroups carrying no loop so no ancestral state exists."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Its question and limit are identical to R4: decoy ranking and solution occlusion, with the 8.56 A crystal disagreement."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Its question and limit are identical to R2: a single causal residue, with the 0.42 A overlap and the null not significant below ~10 residues."
+   }
+  ]
+ }
+}

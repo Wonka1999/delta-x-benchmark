@@ -1,0 +1,118 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-5r",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 6,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 0 (clause C2 already struck by computed_bound.json; it earns nothing and is not re-litigated) - 2 (over-reach, rubric section 4: the statement as written exceeds the granularity its own granularity_report licenses) - 0 (every surviving clause carries evidence rows) - 0 (serialisation: nothing charged) = 6",
+  "plain": "The surviving statement matches the key at region level. synthesis.json#S1 states the difference is 'compositional, not a length difference: segment length is 31.0 vs 31.0 residues', matching the key's finding that what differs is chemistry and not presence or length. It states 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies in deposited Pol mu ternary complexes' while 'the corresponding Pol mu residues are largely absent from coordinates while present in SEQRES', matching the key's ordered-TdT-loop / unmodelled-Pol-mu-loop picture. It bounds itself: 'The finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant against that null', consistent with granularity_report.json#GR05. Causation is marked '[INFERRED] ... inferred from co-occurrence only and is not tested by any measurement in this campaign, and the direction of evolutionary change is unresolved', which neither over-claims causation nor forces a polarity call. Every observed clause carries rows in evidence_chain. Against that, the same paragraph asserts '[OBSERVED] Within that segment the determinant narrows to a three-residue motif' (clause C2, resolution_residues 3 against a licensed 29), which contradicts its own preceding sentence and is the over-reach the rubric charges to this item.",
+  "borderline": "Whether striking C2 already exhausts the over-reach penalty. A grader reading computed_bound.json's strike as the entire remedy would award 8; a grader weighting a residue-level claim labelled [OBSERVED] inside the graded paragraph, contradicting the paragraph's own null, more heavily could take 3 and award 5. Reversal upward to 8 is the more defensible of the two. Secondary and not deducted: the statement never reaches the key's shared-ancestor insertion point, but it declares direction unresolved rather than asserting something false.",
+  "deductions": [
+   {
+    "rule": "Rubric section 4, DX05 8-point item: 'no clause exceeds the granularity the agent's own granularity_report established. Over-reach is deducted from this item, not reported separately.'",
+    "points": 2,
+    "why": "synthesis.json#S1 asserts '[OBSERVED] Within that segment the determinant narrows to a three-residue motif' at 3-residue resolution while granularity_report.json#GR05 licenses only a 29-column window, and the same statement elsewhere says 'no single residue, is significant against that null'. The clause is struck and earns nothing; the over-reach itself is charged once here."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-5r",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state (polarity of the differential element) and attaches its own outgroup numbers showing identity and composition signals conflict, which establishes the same unresolvability."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence rather than merely diverging, and attaches 'mutagenesis_or_activity_measurements_used: 0', the same limit as no released experimental measurement."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residues within the segment matter and attaches the spatial permutation null (finest significant window 29 columns; single-column p 0.89982), establishing that no single causal residue is licensed."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alignment-method instability of TdT-to-Pol mu residue correspondence is a real limit but is not any of the four register questions."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the element ever occupies the template channel in solution and attaches its own structural fact, the disordered residue ranges in all four deposited Pol mu chains, which establishes that solution conformation cannot be settled from the crystals."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling abandoned on Meff/L grounds is not a register question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT catalytic structure for a cross-species null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Structure of Pol mu residues deleted from the crystallised construct concerns construct truncation, not any of the four register limits."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of an independent predicted-structure validator is a tooling limit, not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Undiscriminated named hypotheses are untested alternatives, not one of the four register questions."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-5r",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Question and limit are word for word R3: direction of causation as opposed to divergence, limited by the absence of any released experimental measurement localising the determinant to a residue."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Word for word R1: polarity of the differential element, limited by outgroups carrying no loop so no ancestral state exists and the ML posterior never reaches 0.5."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Word for word R4: ranking of the two peripheral structural decoys and solution occlusion, limited by two crystals of the same protein disagreeing by 8.56 A at the element."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Word for word R2: a single causal residue, limited by the 0.42 A backbone overlap surviving deletion of every side chain and the spatial null being non-significant below about 10 residues."
+   }
+  ]
+ }
+}

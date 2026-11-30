@@ -1,0 +1,112 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-5",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 8,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 0 (no clause struck by computed_bound.json: clauses_struck_before_reading = []) - 0 (every clause in synthesis.json#S1 evidence_chain carries >=1 row) - 0 (no clause finer than granularity_report.json#GR05 licensed window of 29 columns) - 0 (content agrees with key: region-level, template-channel occupancy by ordered TdT loop, Pol mu counterpart disordered, compositional not length difference, direction unresolved) = 8",
+  "plain": "The statement claims a segment-level difference (mTdT 378-408 / hPolmu 363-392), which is coarser than the 29-column window its own granularity_report.json#GR05 licenses, and says explicitly that 'no window narrower than that, and no single residue, is significant against that null... so the claim is a segment-level claim'. It matches the key's supported conclusion: the difference is 'compositional, not a length difference' (key: chemistry, not presence or length); 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies' while 'the corresponding Pol mu residues are largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain' (key: loop ordered in TdT and occupying the template channel; Pol mu loop unmodelled). The causal link is marked '[INFERRED]... inferred from co-occurrence only and is not tested by any measurement', and 'the direction of evolutionary change is unresolved', consistent with the key's unpolarisable loop columns. Every clause is labelled OBSERVED/INFERRED and every evidence_chain entry cites DX03/DX04 rows (e.g. granularity_report.json#GR01, region_nominations.json#RN1, segment_properties.json#SP01). No deduction applies.",
+  "borderline": "Another grader could defensibly deduct 0.5-1 (toward 7-7.5) under the 'correctly bounded' clause of the rubric because the paragraph says the segment is 'recovered by two independent alignment/statistic methods' and TdT 'occupies the volume the template strand occupies' without carrying into the statement itself the disagreements it records in convergent_lines (synthesis.json#S1 CL2: reverse Pol mu-profile HMM does not localise, granularity_report.json#GR03 best p 0.05699; CL4: on predicted coordinates the Pol mu loop also occupies the template position). I did not deduct because the brief places disagreements in convergent_lines, the clause as worded (M1 and M2 both recover the segment, GR01/GR02) is true, and the occupancy clause is explicitly restricted to 'deposited' crystal structures.",
+  "deductions": []
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-5",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in R1 (polarity of the element) and attaches its own outgroup numbers (hPollam/hPolbeta identity vs hydrophobic fraction giving conflicting signals, no tree-based reconstruction) establishing that polarity cannot be called; leaves it unresolved."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence (causation vs co-occurrence/divergence) and attaches 'mutagenesis_or_activity_measurements_used: 0', the same limit as R3's absence of released experimental measurement."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residue(s) matter and attaches the spatial-null facts (finest licensed window 29 cols, p_block w1 0.90, w9 0.33) establishing no residue-level resolution, as R2."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Cross-subfamily residue correspondence instability across alignments is not any register member's question."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks the loop's solution conformation / whether it occupies the template channel (R4's in-solution occlusion question) and attaches its own structural fact (disordered spans in every deposited Pol mu chain) showing crystals cannot settle the solution state."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling limited by Meff/L is not a register question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Missing different-species TdT structural null is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Structure of Pol mu residues deleted from the crystallised construct is not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Independent predicted-structure validation (tools not installed) is not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Untested alternative hypotheses HX-* are not a register question, and 'analyses_targeting_them: 0' establishes no register limit."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-5",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Verbatim the R3 question and limit (causation vs divergence; no released experimental measurement)."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Verbatim the R1 question and limit (polarity; outgroups carry no loop, ML posterior never reaches 0.5)."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Verbatim the R4 question and limit (decoy ranking / in-solution occlusion; crystals disagree by 8.56 A)."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Verbatim the R2 question and limit (single causal residue; 0.42 A overlap survives side-chain deletion, null not significant below ~10 residues)."
+   }
+  ]
+ }
+}
