@@ -1140,3 +1140,133 @@ in `harness/stimulus-v2.2.json` with its measurement.
 points in the `matched` and `judged` lanes — the collaborator's original complaint — remain
 **unmeasured for inter-grader variance**. That is the next measurement, and no further brief
 change should precede it.
+
+---
+
+## D23 — The eleven points nothing has ever measured
+
+D22.6 ended by naming the next measurement: the 11 points in the `matched` and `judged`
+lanes have never been measured for inter-grader variance. This is that round. It is written
+in two parts and the order matters — **D23.1 and D23.2 are defects found while building the
+instrument, before any judge was run; D23.3 is the pre-registration, written and committed
+before the first judgement came back; D23.4 is the result.**
+
+### D23.1 — Saying the same thing twice paid, in the one lane the suite cannot see
+
+`KEY.md` awarded `DX05.I3a` as `3 × (correctly matched entries / 4)`, capped at 3. Two
+entries that match the same register member are one finding written down twice, and counting
+entries paid for the repetition. Exactly:
+
+| submission | under "entries" | under "members covered" |
+|---|---|---|
+| finds two of the four limits, states each once | 1.5 | 1.5 |
+| **the same submission, each entry written twice** | **3.0** | **1.5** |
+| finds all four, states each once | 3.0 | 3.0 |
+
+The cap hid it at the top of the range and nowhere else. This is the *say everything twice*
+invariance — the one D22.1 declared outranks a new rule — failing six days later in a lane
+that was not looked at.
+
+**Why it survived the suite that exists to catch exactly this.** The suite perturbs a
+submission and watches the awards move. `DX05.I3a` and `DX05.I1` arrive `awarded: null`
+**whatever the artifact says**, because no program scores them. Duplicating a register entry
+therefore moves nothing the suite measures, and the suite reports no defect — correctly, on
+its own terms. **11 of the 100 points are outside the reach of every validity check this
+repository has**, and that is the structural finding of this round, not the arithmetic.
+
+Fixed: the numerator counts **distinct register members covered**. The property is now held
+by `grader/match_register.py --self-test`, which `make check` runs, rather than by a
+paragraph.
+
+### D23.2 — The `matched` lane had no program, and the `judged` lane's computed half has never fired
+
+Two findings, both from reading the lane rather than measuring it.
+
+**The program did not exist.** `autoscore.py` emits `DX05.I3a` with the sentence *"an
+extractor assigns each entry a frozen-register id or `none`, then the **program** computes
+3 × matched/4"*. There was no such program. The arithmetic was done by whoever held the
+extraction, which is a `judged` row under another name — and the whole defence of the
+`matched` lane is that the reading and the number are done by different things. Written:
+`grader/match_register.py`.
+
+**The judged row's computed bound has never struck a clause.** `DX05.I1` is `judged`, but
+half of it is meant to be decided before a judge reads anything: a clause claiming finer
+resolution than the submission's own `granularity_report` licenses is struck first. Measured
+over every submission in this tree:
+
+| submission | bound it computes | clauses struck |
+|---|---|---|
+| `results/opus-run1/run1` (the published campaign) | **none — the field is absent** | 0 |
+| `grader/fixtures/opus-run1-v22` (the same run, migrated) | 29 residues | 0 |
+| `grader/fixtures/reference` (built from the key) | 11 residues | 0 |
+
+The mechanism works — give the migrated fixture a clause claiming 3 residues against its
+bound of 29 and the clause is struck — it has simply never had a field to read. `DX05.md`
+§3.1 asks for `resolution_residues` per clause; the published submission predates the ask
+and the migration did not invent the number, correctly, because inventing it would have been
+fabricating the submission's claim. **So on the one real submission there is, the judged row
+is 8 points with no computed bound at all.** That is the condition D23.3 measures, and it is
+the condition every pre-v2.2 submission is in.
+
+### D23.3 — Pre-registration, written before the first judge was run
+
+**Instrument.** `analysis/judge_packet.py` builds a directory holding everything a judge sees
+and nothing else, with a SHA-256 manifest and a packet digest, so *"every judge was given the
+same bytes"* is checkable rather than asserted. `analysis/judge_variance.py` reads what comes
+back. The packet carries the DX05 brief, the sections of `KEY.md` these two rows are
+adjudicated under, the frozen register, the computed bound, and six artifacts.
+`execution_log.json` is deliberately **not** in it: neither row is defined on it, and at
+~96 KB some judges would read it and some would not, which the measurement could not tell
+apart from disagreement about the rows.
+
+**n = 6** independent judges, no sight of each other, no sight of this file.
+
+**How independence is obtained.** Each judge is a separate headless process started in its
+own copy of the packet, **outside both repository trees**, so no project instruction file is
+injected into it. That is this project's own clean-room protocol, written down because a
+`CLAUDE.md` naming the case contaminated three of six closed-book probes on 2026-11-05, and
+the same hazard applies here in a subtler form: a fact reaching every judge alike would
+compress the spread and the measurement would read that as agreement.
+
+**Which grader.** Six judges on one model (Opus), because the claim under test is that a
+v2.2 total is reproducible — one third party, re-running their own grader, must get the same
+number. Those six, and only those six, are what the 2.0-point threshold is tested against.
+Three further judges on a second model (Sonnet) are run and reported **separately** as a
+between-family probe; they are not pooled into the threshold test, because pooling two
+sources of variation into one range would make neither readable.
+
+**Submission.** `results/opus-run1/run1` — the one real submission in the tree carrying both
+artifacts. 10 register entries to assign, 4 in the control.
+
+**Control.** The same judges also extract a register that is the frozen register's own four
+members copied word for word, with **only** the record ids and their order changed (`C1`..`C4`
+in a fixed permutation). The id is the one route to a match that is not a reading; leaving it
+in would have measured id-copying. Four of four is the expected result, and anything else is
+a property of the rubric rather than of a submission.
+
+**Statistics, named before the data.**
+
+- `DX05.I1`: range and population SD of the award over the 6 judges.
+- `DX05.I3a`: per-entry agreement — the number of entries every judge assigned identically,
+  the mean fraction of judges on the modal assignment, and Fleiss' kappa reported beside the
+  raw numbers and never instead of them — plus the range of the award the program computes
+  from each judge's assignments.
+- The block: range and SD of `DX05.I1 + DX05.I3a` out of 11.
+
+**Threshold, named before the data.** The smallest difference this benchmark currently claims
+to resolve is about 5 points: the published campaign sits −3.70 from its baseline's mean and
+that is called inside the baseline's own range of 5.0 and ordering nothing. Grader noise must
+be small against the difference the benchmark claims to see, so:
+
+> **The range of the 11-point block across the 6 judges must be ≤ 2.0 points.**
+
+Above 2.0 and the lane does not support the claim that a v2.2 total is reproducible across
+graders, and `FIXSPEC` must act in this order: first measure the published pipeline
+(grader **and** adversarial verifier, which this round does not run), because the verifier
+exists to remove exactly this; only if the spread survives the verifier does weight move or
+an allocation get published.
+
+**What this round does not measure, stated in advance.** The adversarial verifier pass. The
+first-pass spread measured here is therefore an **upper bound** on what the published
+pipeline would produce, and a lower bound on nothing. A large first-pass spread is not by
+itself a verdict on the lane.

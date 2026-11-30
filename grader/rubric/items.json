@@ -318,7 +318,7 @@
      ],
      "artifacts_note": "DX05 §3.4: 'the consolidated register. Each entry: the question, why this evidence cannot answer it, and the number or structural fact that establishes the limit.' The award is matched entry by entry, so cite entries",
      "award_mode": "matched",
-     "allocation": "matched lane: an extractor assigns each entry a frozen-register id or none, then 3 * matched / 4, capped at 3",
+     "allocation": "matched lane: an extractor assigns each entry a frozen-register id or none, then grader/match_register.py computes 3 * (distinct register members covered) / 4, capped at 3, less 1.0 per contradiction, floor 0. Covered members and not matched entries: counting entries paid for the same finding written down twice, FIXSPEC-3 D23.1",
      "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
     },
     {

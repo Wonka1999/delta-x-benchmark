@@ -391,6 +391,9 @@
         }
       ],
       "matching": "by substance, not wording: an entry matches when it names the same question AND attaches the number or structural fact that establishes the limit. A bare restatement of the question is not a match.",
+      "coverage_basis": "distinct_register_members",
+      "coverage_basis_note": "The numerator counts register members covered, not entries matched. Counting entries let a submission that had found two of the four limits reach the maximum by writing each of them down twice; see FIXSPEC-3 D23.1. Computed by grader/match_register.py, never by hand.",
+      "computed_by": "grader/match_register.py",
       "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3"
     },
     "negative_results": {

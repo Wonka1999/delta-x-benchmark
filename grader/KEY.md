@@ -672,12 +672,29 @@ stopped after the polarity item and `negative_results` occurred zero times here.
 the split of the 6 points, partial credit, whether recall is scored, and how an entry that
 contradicts a frozen limit is treated. All four are fixed below. Split **3 / 3**.
 
-**`dx05_could_not_determine.json` — 3 points.** Award `3 × (correctly matched entries / 4)`,
+**`dx05_could_not_determine.json` — 3 points.** Award `3 × (register members covered / 4)`,
 capped at 3. Matching is by **substance, not wording**: an entry matches a frozen-register item
 if it names the same question *and* attaches the number or structural fact that establishes the
 limit. Paraphrase, re-ordering and the submission's own vocabulary are all acceptable; a bare
 restatement of the question with nothing attached is not a match. An entry that asserts as
 **determined** something the frozen register records as undetermined costs **1.0**. Floor 0.
+
+**Covered members, not matched entries — corrected 2026-11-30 (FIXSPEC-3 D23.1).** This rule
+read `3 × (correctly matched entries / 4)` until that date. Two entries that match the same
+register member are the same finding written down twice, and counting entries paid for the
+repetition: a submission that had found two of the four limits reached the **maximum** by
+submitting each of them twice, 1.5 → 3.0. The cap hid it at the top of the range and nowhere
+else. This is the *say everything twice* invariance, failing in the one lane the invariance
+suite cannot reach — the row arrives `awarded: null` whatever the artifact says, so perturbing
+the artifact moves nothing and the suite sees no defect. The numerator now counts **distinct
+register members covered**, and the property is held by `grader/match_register.py --self-test`
+rather than by this paragraph.
+
+**The award is computed, not read off.** An extractor assigns each submitted entry a
+register id or `none` and marks contradictions; `grader/match_register.py` does the coverage
+count, the cap, the contradiction cost and the floor. That split is the whole of what `matched`
+means, and until 2026-11-30 the program half of it did not exist — the arithmetic was done by
+whoever held the extraction, which is a `judged` row under another name.
 
 **`negative_results.json` — 3 points.** **3** if it reports **≥ 2** analyses that were executed
 and returned nothing, each with its statistic and its `execution_log.json` id; **1.5** if
