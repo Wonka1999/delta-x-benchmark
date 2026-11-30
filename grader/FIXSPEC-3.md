@@ -1462,3 +1462,94 @@ for the absent `clauses[].resolution_residues`**, so the judged row's mean rises
 **What this round still does not measure,** unchanged from D23.7: the adversarial verifier does
 not run, the submission is still one submission, and a prediction confirmed on the same
 submission that produced it is weaker evidence than one confirmed on a second.
+
+### D24.2 — The result: every prediction confirmed, one of them over-confirmed
+
+`analysis/measurements/judge-variance-corrected-2026-11-30/`. Six Opus judges, the corrected
+packet, the same submission and the same rows as D23.4. Only the packet differs.
+
+| | `JP-edb043dde416` (D23.4) | `JP-7c4c58670097` (here) |
+|---|---|---|
+| the 11-point block | range **1.75**, SD 0.76 | range **0**, SD 0 |
+| `DX05.I1` judged 8 | 5.5–7.0, range 1.5, mean 6.50 | **7.5 × 6**, range 0 |
+| `DX05.I3a` matched 3 | 2.25–3.0, range 0.75, κ 0.91, 9 of 10 unanimous | **3.0 × 6**, range 0, κ 1.0, **10 of 10** |
+| control | range 0, κ 1.0 | range 0, κ 1.0 |
+
+Against D24.1's four predictions: (1) the 4–2 split closes — **confirmed**, and the whole
+register is unanimous, not only the entry that split; (2) the matched lane's range is 0 —
+**confirmed**; (3) the block falls to about 1.5 — **over-confirmed**, it fell to 0; (4) no judge
+deducts for the absent typed field — **confirmed**, 0 of 6 against 4 of 9, and the judged row's
+mean rose 6.50 → 7.50.
+
+**Prediction 3 was wrong in the direction that should worry a designer, not reassure one.** It
+predicted that removing the matched lane's ambiguity would leave the judged row's 1.5 intact,
+because nothing in D23.5 or D23.6 addresses what the judged row disagreed about. The judged row
+instead went to 0 as well, and the published rule changes do not explain it.
+
+#### What a range of 0 does not mean
+
+All six judges awarded 7.5. All six took exactly one deduction, of exactly 0.5, against exactly
+the same clause — `synthesis.json#S1`'s "in every deposited Pol µ chain" against the key's
+~92%-unmodelled. And **all six recorded in `borderline` that this very deduction is reversible,
+four of them naming 8.0 explicitly.**
+
+So the residual uncertainty on this row is about **±0.5**, and the range cannot see it, because
+it is now *shared* rather than *distributed*. Had all six reversed it, the row would read 8.0 ×
+6 and the range would still be 0. A statistic over the awards measures whether graders agree,
+not whether the number they agree on is determined; this round is the case that separates the
+two. The `borderline` field was pre-registered in D23.3 for exactly this and is the only
+instrument in the suite that reads it.
+
+**This is the number to publish:** the block's grader-induced range is 0 of 11 at n = 6, with a
+**declared** reversibility of 0.5 that every judge flagged and no judge acted on differently.
+Reporting the 0 alone would overstate the result.
+
+#### The magnitude converged too, and nothing published says it should have
+
+In D23.4 the same clause drew 1.0 from some judges and 0.5 from others. Here it drew 0.5 from
+all six. No published allocation sets a price for this row — `DX05.I1` deliberately publishes
+none, that being what a `judged` row is — and neither D23.5 nor D23.6 names a magnitude. The
+key states "~92%", which licenses a deduction without sizing it.
+
+So the magnitude convergence is **unexplained**, and three readings are open: the removal of a
+competing 1.0 deduction changed how the remaining one was sized; the corrected packet's two new
+paragraphs tightened the row's reading in a way not intended; or six draws landed together by
+chance. **This measurement cannot distinguish them**, and the convergence should not be assumed
+stable until a second submission tests it.
+
+#### One contributor is absent and was not fixed
+
+D23.4's single largest contributor was one judge of six finding a substantive omission and
+charging 1.5 for it. No judge raised it here. **Nothing in D23.5 or D23.6 touches that rule**,
+and a 1-in-6 event absent from a second 6 is unremarkable — the two rounds are consistent with
+one underlying rate. It is recorded so that the fall from 1.75 to 0 is not read as six
+corrections where there were two.
+
+#### The instrument failed again, the same way
+
+Six judges launched, five returned. `opus-3`'s single write of `answer.json` was stopped by a
+safety classifier mid-write, no file was created, and the judge said so in its own closing
+message. It was excluded as an instrument failure and replaced by `opus-3r` under identical
+conditions, exactly as `opus-5` was in D23.4.
+
+**That is 2 of 12 launches across two rounds, both the same mechanism.** It is now a property of
+the instrument rather than an incident: `run_judges.sh` reports a missing `answer.json` and does
+not retry, so a silent n shortfall is not possible, but an operator should expect to launch
+roughly one spare per six. Both exclusions are kept with their returns so each is checkable.
+The replacement's award sits at the same 7.5 as the other five, so it does not carry the result
+— though with a range of 0 that statement is weaker than it was in D23.4, where it meant the
+substitution sat inside an existing spread.
+
+### D24.3 — What is still unmeasured
+
+Items 1, 2, 4 and 5 of D23.7 are unchanged and are not restated. Item 3 is closed. Added:
+
+6. **A confirmed prediction on the submission that produced it is weak.** Both rounds graded
+   `results/opus-run1/run1`. The rules were corrected *because of* what judges did to this
+   submission, so the corrected rules were always likelier to converge on it than on a
+   submission they have not seen. A second submission is now the measurement that would say
+   most, and it outranks the adversarial verifier pass for that reason.
+7. **The 0.5 all six judges agree on is not adjudicated.** Every judge says it could go the
+   other way. Whether `synthesis.json#S1`'s "every deposited Pol µ chain" is an overstatement
+   against the key's ~92% is a question the key can answer and currently does not; until it
+   does, this row's award is determined to ±0.5 by a reading no document settles.

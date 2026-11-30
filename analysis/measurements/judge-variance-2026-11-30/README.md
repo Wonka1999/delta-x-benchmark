@@ -41,3 +41,7 @@ python3 -I analysis/judge_variance.py <this dir>/returns --packet <this dir>/pac
 and the packet now states both to the judge: a judge deducts nothing for serialisation, and a
 register entry may attach a fact of its own. A number measured on one packet is not measured on
 the other, and every report here carries the digest so the two cannot be confused.
+
+**The corrected packet was measured the same day**, same submission, same rows, same n, same
+model — `../judge-variance-corrected-2026-11-30/` and `FIXSPEC-3` D24. This directory remains
+the reading of the rubric **as it was graded**, and is not superseded by it.

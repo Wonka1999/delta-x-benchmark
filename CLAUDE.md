@@ -148,6 +148,25 @@ the award and widened the spread by nothing. And **a matching rule must say whos
 six extractors split 4–2 on one entry for want of that word, and that one entry was the whole
 of the matched lane's spread. Settled in the submission's favour.
 
+**D24, 2026-11-30 — the corrected rules re-measured, and what a range of 0 does not mean.** The
+two rules above were stated to the judge and the same six-judge test re-run on the same
+submission; only the packet differed (`JP-edb043dde416` → `JP-7c4c58670097`). The block's range
+fell **1.75 → 0**, the register went unanimous 10 of 10, and no judge deducted for the typed
+field. All four predictions, committed before the data, held — and one held too well: the judged
+row was predicted to keep its 1.5 and went to 0, which neither correction explains.
+
+The binding lesson is about the statistic, not the score. **All six judges took the same single
+0.5 deduction and all six recorded that it was reversible.** Had they all reversed it the row
+would read 8.0 six times and the range would still be 0. A range measures whether graders agree,
+not whether what they agree on is determined; the `borderline` field is the only instrument here
+that reads the difference, and a report of a `judged` row that quotes the range without it
+overstates the result. Two further cautions carried forward: the deduction's **magnitude** also
+converged, 1.0-or-0.5 to 0.5 across the board, and no published allocation sets that price, so
+it is unexplained and not to be assumed stable; and a prediction confirmed on the submission
+that *produced* the corrections is weak — a second submission now outranks the verifier pass as
+the next measurement. `FIXSPEC-3` D24,
+`analysis/measurements/judge-variance-corrected-2026-11-30/`.
+
 ## Style
 
 Files 200–400 lines typical, 800 maximum. Prose is plain and declarative; the reader is a

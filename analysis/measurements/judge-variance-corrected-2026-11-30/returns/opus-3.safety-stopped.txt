@@ -1,0 +1,9 @@
+NOT a judgement. opus-3 was stopped by a safety classifier partway through its single write
+of answer.json and no file was created. Its own closing message, verbatim:
+
+I didn't write `answer.json`. My one attempt to write it was stopped by a safety classifier partway through, so the file was never created and this judge slot (opus-3) is empty. I won't regenerate that content.
+
+To get a judgement for this slot, re-run the task in a fresh session or give it to another judge.
+
+Excluded as an instrument failure and replaced by opus-3r under identical conditions.
+transcript stop fields: safety_stops=1 stop_reason=end_turn is_error=False num_turns=15

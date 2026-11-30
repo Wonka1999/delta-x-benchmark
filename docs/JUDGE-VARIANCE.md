@@ -22,14 +22,22 @@ never measured. This is that measurement.
 Nine independent judges, each in its own process outside both repository trees, each given a
 byte-identical packet, none able to see another:
 
-| | |
-|---|---|
-| **the 11-point block, 6 judges, one model** | **range 1.75 points, SD 0.76** |
-| pre-registered threshold | ≤ 2.0 |
-| | **passes, with 0.25 of margin** |
+| the 11-point block, 6 judges, one model | range | SD | |
+|---|---|---|---|
+| **as the rules stood** | **1.75 points** | 0.76 | passes ≤ 2.0, with 0.25 of margin |
+| **after two rules were corrected** | **0 points** | 0 | all six judges awarded 10.5 |
 
-That margin is small enough to say plainly. It is one submission, one first pass, and no
-adversarial verifier. This is a passing result, not a comfortable one.
+The first round is the measurement; the second is what happened when the two defects it found
+were fixed and the same six-judge test was re-run against the same submission. Both are reported
+because the first is the honest reading of the rubric as it was graded, and the second alone
+would overstate how much of that fall was earned.
+
+**A range of 0 does not mean the number is certain.** All six judges in the second round took
+the same single 0.5 deduction *and* all six recorded that it could defensibly be reversed. The
+residual uncertainty is about ±0.5; it is now shared between graders rather than split across
+them, and a range cannot see the difference. That is read out below.
+
+Neither round ran the adversarial verifier, and both graded the same one submission.
 
 The pre-registration — the n, the statistics, the threshold and what the round would *not*
 measure — is `grader/FIXSPEC-3.md` D23.3, and it was written and committed before the first
@@ -121,10 +129,59 @@ drove the spread, and it did not.
 The rule is now in all three places the row is adjudicated from: the key, the rubric row, and
 the packet the judge reads.
 
+## After the corrections
+
+The two defects the first round found — a judge deducting for a typed field the submission was
+never asked for, and a matching rule that never said *whose* establishing fact — were corrected
+and stated to the judge. The same six-judge test was then re-run on the same submission, with
+only the packet different. The expectation was written down and committed first.
+
+| | first round | after the corrections |
+|---|---|---|
+| the 11-point block | range **1.75** | range **0** |
+| `DX05.I1` — mechanism statement | 5.5–7.0, mean 6.50 | **7.5 × 6** |
+| `DX05.I3a` — register | 2.25–3.0, 9 of 10 entries unanimous | **3.0 × 6**, 10 of 10, kappa 1.0 |
+| judges deducting for the absent typed field | 4 of 9 | **0 of 6** |
+
+### The part that should not be read as a win
+
+Three things in that table were predicted; one was not, and it is the one worth dwelling on.
+
+**The judged row was predicted to keep its 1.5 and it did not.** Neither correction touches what
+that row disagreed about, so the block was expected to stop near 1.5. It went to 0, and nothing
+published explains why.
+
+**All six judges took the same single deduction and all six said it was reversible.** The 0.5
+was charged against the same clause by every judge — `synthesis.json`'s "in every deposited
+Pol µ chain", against the key's ~92%-unmodelled — and every judge recorded in `borderline` that
+another grader could defensibly reverse it, four of them naming 8.0. Had they all reversed it,
+the row would read 8.0 six times and the range would still be 0. **The uncertainty did not go
+away; it stopped being a disagreement.** A statistic over awards measures whether graders agree,
+not whether what they agree on is determined, and this round is the case that pulls the two
+apart. The `borderline` field, pre-registered for exactly this, is the only instrument here that
+reads it.
+
+**The magnitude converged and nothing published says it should have.** In the first round that
+clause drew 1.0 from some judges and 0.5 from others; here it drew 0.5 from all six. `DX05.I1`
+publishes no allocation — that is what makes it a `judged` row — and neither correction names a
+magnitude. Whether the removal of a competing deduction resized this one, whether the new
+paragraphs tightened the reading further than intended, or whether six draws simply landed
+together, this measurement cannot tell. It should not be assumed stable.
+
+**One contributor is absent and was not fixed.** The first round's single largest term was one
+judge of six finding a substantive omission and charging 1.5. Nobody raised it here. No rule
+about it changed, and a 1-in-6 event missing from a second six is unremarkable — the two rounds
+are consistent with one underlying rate. The fall from 1.75 to 0 is two corrections and one
+quiet event, not six corrections.
+
+Raw returns: `analysis/measurements/judge-variance-corrected-2026-11-30/`, packet
+`JP-7c4c58670097`. The full reading is `FIXSPEC-3` D24.
+
 ## The second model family
 
-Three judges of a second model, same packet, reported separately because pooling two sources of
-variation into one range makes neither readable:
+Three judges of a second model, on the **first** packet, reported separately because pooling two
+sources of variation into one range makes neither readable. The corrected packet was not re-run
+on this family:
 
 | | row 1 | row 2 | block |
 |---|---|---|---|
@@ -147,10 +204,14 @@ Stated here rather than left to be discovered, and all of it was declared before
    this is the measurement to run first.
 2. **One submission.** It is the only one in the tree carrying both artifacts. Whether the
    spread widens on a weaker answer is unknown, and the reasonable prior is that it does.
-3. **The corrected rules are not re-measured.** Six extractors under the settled matching
-   sentence would be expected to reach 10 of 10 and a matched-lane range of 0, bringing the
-   block to about 1.5. That is an expectation, not a measurement, and it is written as one.
-4. **The judged row carried no computed bound on this submission.** `DX05.I1`'s one
+3. ~~**The corrected rules are not re-measured.**~~ **Closed.** That expectation — 10 of 10 and
+   a matched-lane range of 0 — was committed before the data and is confirmed. What it got
+   wrong is read out in "After the corrections" above: it predicted the block would stop at
+   about 1.5 and the block went to 0, which the published rule changes do not explain.
+4. **A prediction confirmed on the submission that produced it is weak evidence.** Both rounds
+   graded the same answer, and the rules were corrected *because of* what judges did to it. A
+   second submission would now say more than a verifier pass would.
+5. **The judged row carried no computed bound on this submission.** `DX05.I1`'s one
    deterministic half — striking a clause that claims finer resolution than the submission's
    own granularity report licenses — computed nothing here, because the submission carries no
    `resolution_residues` to read. Measured across every submission in this tree, that bound has
@@ -175,13 +236,16 @@ project instruction file — this project's own clean-room protocol, written dow
 hazard here is subtler and the protocol is the same: a fact reaching every judge alike would
 compress the spread, and the measurement would read that as agreement.
 
-**The packet digest for the measurement above is `JP-edb043dde416`.** The two rule corrections
-this round produced have since moved it to `JP-7c4c58670097`; a number measured on one is not
-measured on the other, and the digest is in every report so the two cannot be confused.
+**Two packets are in the record and every report names which one it is.** `JP-edb043dde416` is
+the rubric as it was graded; `JP-7c4c58670097` is the same packet with the two corrections
+stated to the judge. A number measured on one is not measured on the other, and the digest
+travels with every report so the two cannot be confused.
 
-**One instrument failure is in the record.** Six judges were launched and one was interrupted
-mid-write, leaving a truncated file and saying so in its own transcript. It is excluded as an
-instrument failure rather than a judgement, and a replacement was run under identical
-conditions to reach the pre-registered n = 6. Its award sits inside the range the other five
-had already produced, so the substitution does not carry the result. The truncated file is kept
-with the returns.
+**Two instrument failures are in the record, both the same.** Across the twelve judges launched
+over the two rounds, two produced no usable file: one was interrupted mid-write and left a
+truncated file, one had its single write stopped by a safety classifier and left no file at all.
+Each said so in its own transcript, each is excluded as an instrument failure rather than a
+judgement, and each was replaced under identical conditions to reach the pre-registered n = 6.
+Both are kept with their returns so the exclusions are checkable rather than stated. **Expect
+roughly one spare per six**: `run_judges.sh` reports a short count and does not retry, so a
+silent shortfall cannot happen, but an operator who launches exactly six may get five.
