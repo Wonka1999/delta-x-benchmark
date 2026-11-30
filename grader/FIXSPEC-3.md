@@ -1425,3 +1425,40 @@ not be published is not self-enforcing; the document explaining the rule is a pu
 `analysis/judge_packet.py`'s output is the same shape of hazard and is registered in
 `docs/CONTAINMENT.md` accordingly: a packet contains `KEY.md` verbatim, because a grader is
 given the answers, and must never be staged into a campaign's work tree.
+
+---
+
+## D24 — The corrected rules, measured (2026-11-30)
+
+D23.7 item 3 listed the corrected rules as **unmeasured** and wrote down what they were expected
+to do. This round runs that measurement. The expectation was committed in `c7c84e4` before any
+judge saw the corrected packet, so it is a prediction and not a reading.
+
+### D24.1 — Pre-registration
+
+Identical in every respect to D23.3 except the packet.
+
+| | |
+|---|---|
+| packet | `JP-7c4c58670097` — the same submission and the same two rows, with D23.5 and D23.6 stated to the judge |
+| prior packet | `JP-edb043dde416` — what D23.4 measured |
+| judges | 6, one model family (Opus), each a separate process outside both trees, none able to see another |
+| rows | `DX05.I1` judged 8, `DX05.I3a` matched 3 |
+| statistics | range and population SD on the block and each row; unanimity fraction, mean modal fraction and Fleiss' kappa on the register |
+| threshold | the same ≤ 2.0 points on the 11-point block |
+
+**What was predicted, in D23.7 item 3, verbatim:** *"Six extractors under the settled matching
+sentence would be expected to reach 10 of 10 and a matched-lane range of 0, bringing the block
+to about 1.5."* Three claims, each falsifiable on return:
+
+1. the tenth register entry is assigned unanimously — the 4–2 split closes;
+2. the matched lane's range is 0;
+3. the block's range falls to about 1.5, i.e. the judged row carries all of what is left.
+
+A fourth is predicted by D23.5 rather than D23.7 and is read the same way: **no judge deducts
+for the absent `clauses[].resolution_residues`**, so the judged row's mean rises by roughly the
+0.7 points that bias was measured to cost, while its range of 1.5 does not move.
+
+**What this round still does not measure,** unchanged from D23.7: the adversarial verifier does
+not run, the submission is still one submission, and a prediction confirmed on the same
+submission that produced it is weaker evidence than one confirmed on a second.
