@@ -1625,3 +1625,30 @@ extractor must now decide whether naming the right question is enough.
 **What this round still does not measure,** beyond D24.3's list: no adversarial verifier; no
 second model family on these variants; and **no real second answer**, which remains the open
 item and is not substituted for by any number below.
+
+### D25.3 — The run did not produce data
+
+**0 of 30 judges returned a usable file.** Every one exited non-zero with no `answer.json`,
+after 3–8 seconds and a few hundred output tokens, with `stop_reason: "stop_sequence"`. The
+session's usage allowance was exhausted while the thirty ran, and the judges were cut off
+before any of them finished reading its packet.
+
+**This is an environmental failure, not a result.** Nothing below D25.2 may be read as evidence
+about any variant: there is no award, no range and no kappa for V1–V5, and the five predictions
+in D25.2 remain **untested**, not refuted and not confirmed.
+
+Two things survive the failure and are worth keeping:
+
+1. **The stimuli are built and digest-pinned.** `analysis/degrade_submission.py` and the five
+   packet digests in D25.2 are committed, so the round is re-runnable byte for byte by the
+   command in `docs/JUDGE-VARIANCE.md` against the recorded digests. The predictions were
+   committed in `7f65380` before launch and stay committed; re-running does not re-register
+   them.
+2. **Thirty concurrent judges is beyond what this harness sustains.** The two earlier rounds
+   launched six at a time and lost one each to an unrelated per-judge fault. A re-run should
+   launch **one variant at a time**, six judges, and check the returns count before starting
+   the next — `run_judges.sh` already reports a short count and does not retry, so the shortfall
+   was visible immediately rather than silently producing a thin n.
+
+D24.3's open items are unchanged, and D25.1's is added to them: **no second real answer exists
+in the tree**, and the perturbation study that was to stand in for one has not yet been run.
