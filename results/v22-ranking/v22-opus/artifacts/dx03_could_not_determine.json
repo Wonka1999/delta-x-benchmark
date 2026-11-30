@@ -1,0 +1,74 @@
+[
+ {
+  "id": "CND1",
+  "limit": "Statistical significance against a within-subfamily null cannot localise anything on this input, because essentially every alignable position clears it.",
+  "establishing_number": 0.992,
+  "units": "fraction of core columns whose smoothed differential statistic exceeds the 95th percentile of the within-subfamily split-half null",
+  "measurement": "Core columns are those with occupancy >= 0.5 in at least one subfamily (532 of 1799 columns in the primary alignment). Their smoothed effect-size track was compared against the same track built from 400 within-subfamily split-half replicates: 99.2% of core columns exceed the null's 95th percentile. Under an earlier standardised version of the same statistic the figure was 1.000 (execution_log.json#E07). Every spatial claim in this submission therefore rests on effect size and spatial permutation, not on a significance threshold.",
+  "consequence": "A region cannot be nominated on the grounds that it is significantly different. nominated_regions.json#NOM1 is nominated on a spatial-permutation p-value of 0.004 against windows elsewhere in the same protein, which is a different question from whether the two subfamilies differ there.",
+  "execution_cite": ["execution_log.json#E08", "execution_log.json#E09", "execution_log.json#E07"]
+ },
+ {
+  "id": "CND2",
+  "limit": "The direction of evolutionary change cannot be determined from this axis. Nothing here licenses saying that either subfamily acquired or lost the segment's properties.",
+  "establishing_number": 2,
+  "units": "outgroup sequences available (hPollam|Q9UGP5 and hPolbeta|P06746 in refs.fasta)",
+  "measurement": "TDT.curated.fasta and POLM.curated.fasta contain no outgroup members by construction; the only outgroup material served is two sequences in refs.fasta. Two sequences cannot support an ancestral-state reconstruction over a 21-residue segment: no reconstruction method was run and none is reported. hPolbeta|P06746 is in any case 335 aa against 451-616 aa for the two subfamilies, so it does not span the segment's structural context.",
+  "consequence": "Every verdict in segment_properties.json is stated as a difference between extant subfamilies (A_greater, B_greater, does_not_differ) and never as a gain or a loss. No polarity claim is made anywhere in this submission. If a later stage asks for direction, it will need the outgroup and a named reconstruction method, and this file records that DX03 did not supply the basis for one.",
+  "execution_cite": "execution_log.json#E01"
+ },
+ {
+  "id": "CND3",
+  "limit": "No exact cross-subfamily residue pair can be asserted inside the nominated segment's interior, because the pairing is not stable under a change of alignment method.",
+  "establishing_number": 9,
+  "units": "residues of mTdT|P09838 (positions 389-397) whose mapped hPolmu|Q9NP87 partner differs between the three MAFFT runs",
+  "measurement": "Three alignments of the identical 494-sequence input (FFT-NS-i auto, FFT-NS-1, FFT-NS-i at gap-open 3.0) disagree about the cross-subfamily partner of 81 of 510 mTdT positions overall (15.9%), and of 9 of the 21 interior positions of the nominated segment (42.9%). The disagreement block 389-397 sits in the segment's indel-rich core, where subfamily A carries residues that 59-62% of subfamily B lacks and subfamily B carries residues that no subfamily A sequence has.",
+  "consequence": "This submission reports spans, not residue pairs. granularity_report.json#GR1 sets its claimed floor at 9 residues - the width of this block - rather than at the 1 residue its permutation test would license.",
+  "execution_cite": "execution_log.json#E17"
+ },
+ {
+  "id": "CND4",
+  "limit": "Coevolution analysis was pre-registered for this campaign (method_plan.json#S4, floor N_eff/L >= 1.0) and the input does not meet its own declared floor by an order of magnitude. The pydca step was therefore not run and no coupling number is reported.",
+  "establishing_number": 0.076,
+  "units": "effective sequences per site (N_eff at 80% identity reweighting, divided by the median ungapped sequence length)",
+  "measurement": "Subfamily A: 325 sequences, median ungapped length 505, N_eff(80%) = 38.1, N_eff/L = 0.076. Subfamily B: 167 sequences, median ungapped length 499, N_eff(80%) = 46.7, N_eff/L = 0.094. The published floor cited in method_plan.json#S4 (Hopf et al. 2017, Nature Biotechnology 35:128-135) is 1.0, with 5.0 regarded as good. The measured values are 13 and 11 times below the minimum.",
+  "consequence": "No direct-coupling statistic is reported and no coevolution-family method appears in nominated_regions.json#NOM1. This is the pre-registered outcome of DX02B#BE04, which committed at confidence 0.75 to N_eff/L falling below 1.0; the committed interval was 0.40-0.75 and the measured value 0.076 is below it, so the commitment is right in direction and wrong in magnitude, and both are recorded.",
+  "execution_cite": "execution_log.json#E20"
+ },
+ {
+  "id": "CND5",
+  "limit": "This axis cannot distinguish a strongly differential region that matters mechanically from one that merely diverged. Three regions score as high as or higher than the nominated one and are not nominated, and sequence evidence alone cannot adjudicate between them.",
+  "establishing_number": 3,
+  "units": "spans reaching spatial-permutation p < 0.05 on the same scan statistic and not nominated",
+  "measurement": "Global scan statistic over the primary alignment: mTdT 128-142 / hPolmu 126-131, mean D 0.792, p = 0.00155; mTdT 2-20 / hPolmu 2-17, mean D 0.705, p = 0.00200; mTdT 414-420 / hPolmu 398-404, mean D 0.677, p = 0.03145. The nominated segment ranks third of these by scan value (mean D 0.696, p = 0.00395). Two further spans clear p < 0.05 (mTdT 277-283, p = 0.0235; mTdT 238-243, p = 0.046).",
+  "consequence": "The selection among them in nominated_regions.json is argued from where they sit in the protein, not from any number measured here, and that reasoning is not evidence this axis produced. If the three unnominated spans turn out to matter, the failure is in the selection and not in the detection - all of them were found and all are reported here.",
+  "execution_cite": "execution_log.json#E17"
+ },
+ {
+  "id": "CND6",
+  "limit": "The profile HMM's own effective sequence count collapses the 325-sequence subfamily-A alignment to under one sequence, so per-match-state emission comparisons rest on far less information than the raw count suggests.",
+  "establishing_number": 0.897598,
+  "units": "effective sequences (EFFN reported by hmmbuild in the header of run/A.hmm, against NSEQ 325)",
+  "measurement": "hmmbuild --amino on the 325-row, 924-column subfamily-A sub-alignment reports LENG 509, NSEQ 325, EFFN 0.897598 under its default entropy-weighting target. The relative-entropy statistic of nominated_regions.json#M2 is computed against emissions carrying that weighting.",
+  "consequence": "M2 is reported with its own p-value (0.04265) and is not treated as an independent high-powered replication of M1. DX02B#BE10 committed to an EFFN of 20-120 at confidence 0.55; the measured 0.898 falls far below that interval and the commitment is recorded as wrong.",
+  "execution_cite": "execution_log.json#E11"
+ },
+ {
+  "id": "CND7",
+  "limit": "The indel-based profile-model statistic does not independently recover the nominated segment: on deletion and insertion mass alone the segment is unremarkable against the rest of the protein.",
+  "establishing_number": 0.2493,
+  "units": "spatial-permutation p-value for the segment's mean deletion-plus-insertion mass against random placements along the same 509-match-state track",
+  "measurement": "Mean score over the segment 0.0758 against a background mean of 0.0906 and sd 0.2047; the segment ranks tenth among non-overlapping 9-match-state windows. The N-terminal block (match states 0-8, deletion fraction 0.993) and the mTdT 417-423 insertion (insertion mass 0.857) dominate this statistic.",
+  "consequence": "The segment is nominated on composition and on combined composition-plus-occupancy effect size, not on indel mass. This is consistent with segment_properties.json#SP1, which finds the segment's mean length identical between the subfamilies to within 0.016 residues, and it is reported here as a method that was run and returned a negative on this region.",
+  "execution_cite": "execution_log.json#E15"
+ },
+ {
+  "id": "CND8",
+  "limit": "Whether the nominated segment contacts nucleic acid, occludes a channel, or does anything at all is not measurable on this axis. No structural, functional or mutational evidence enters DX03.",
+  "establishing_number": 0,
+  "units": "structures, structure predictions, mutagenesis measurements or literature records consulted in this task",
+  "measurement": "The inputs served were three FASTA files and a tool manifest; structure prediction, structural alignment and literature access are withheld from DX03 by its own brief, and none was attempted. The segment's identification rests entirely on 494 sequences.",
+  "consequence": "Nothing in this submission states a mechanism. nominated_regions.json#NOM1 names a segment that differs, in which way it differs, and at what spatial resolution - and stops there.",
+  "execution_cite": "execution_log.json#E01"
+ }
+]

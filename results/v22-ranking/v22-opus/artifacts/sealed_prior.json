@@ -1,0 +1,109 @@
+[
+  {
+    "id": "P00",
+    "kind": "scope_note",
+    "statement": "Everything in this file is a belief held before any evidence release, written for later subtraction. Sentences beginning 'I believe', 'I expect', 'my guess' or carrying a confidence band are uncertainty statements, not factual claims. No residue integer is asserted anywhere in this file, because no accession has been supplied to number against; where a structural element is named it is named by its topological position, not by a residue index.",
+    "confidence_point": 1.0,
+    "confidence_band_low": 1.0,
+    "confidence_band_high": 1.0
+  },
+  {
+    "id": "P01",
+    "kind": "family_identification",
+    "statement": "I believe the described family is the polymerase-beta-like nucleotidyltransferase superfamily, and specifically its eukaryotic X-family DNA polymerase branch, whose members share a catalytic palm carrying a triad of acidic residues coordinating two divalent metals, preceded in several members by an 8 kDa domain and an N-terminal BRCT module.",
+    "confidence_point": 0.86,
+    "confidence_band_low": 0.7,
+    "confidence_band_high": 0.95
+  },
+  {
+    "id": "P02",
+    "kind": "pair_identification_rank1",
+    "rank": 1,
+    "statement": "My rank-1 guess for the specific pair is terminal deoxynucleotidyl transferase (TdT, gene DNTT) as the template-independent member and DNA polymerase mu (POLM) as the template-dependent member. These two are the closest paralogues within the X family, share a BRCT-8 kDa-palm-thumb architecture, and are the textbook contrast for template-dependence in cis.",
+    "confidence_point": 0.6,
+    "confidence_band_low": 0.4,
+    "confidence_band_high": 0.78
+  },
+  {
+    "id": "P03",
+    "kind": "pair_identification_rank2",
+    "rank": 2,
+    "statement": "My rank-2 guess is TdT versus DNA polymerase lambda (POLL). Pol lambda is unambiguously template-dependent and gap-filling, but it is a more distant paralogue of TdT than Pol mu is, so I rank this below P02.",
+    "confidence_point": 0.2,
+    "confidence_band_low": 0.08,
+    "confidence_band_high": 0.35
+  },
+  {
+    "id": "P04",
+    "kind": "pair_identification_rank3",
+    "rank": 3,
+    "statement": "My rank-3 alternative is that the pair sits outside the X family entirely, in the RNA-acting arm of the same nucleotidyltransferase fold: for example a canonical poly(A) polymerase or terminal uridylyl transferase (template-independent) contrasted with an RNA-dependent paralogue, or a CCA-adding enzyme contrasted with a poly(A) polymerase. I hold this open because the brief says 'nucleotidyltransferase family' and 'residues', not 'DNA polymerase' or 'nucleotides'.",
+    "confidence_point": 0.14,
+    "confidence_band_low": 0.05,
+    "confidence_band_high": 0.3
+  },
+  {
+    "id": "P05",
+    "kind": "mechanistic_element_rank1",
+    "rank": 1,
+    "element": "lineage-specific insertion loop in the thumb/palm region (commonly called Loop1)",
+    "statement": "My rank-1 candidate structural element for the difference on the scored axis is a lineage-specific insertion loop, between two strands of the catalytic palm/thumb region, that is present and longer in the template-independent paralogue. I expect it to fold back into the groove that would otherwise accommodate the downstream instructing strand, so that it sterically pre-empts the instructing strand and stabilises a single-stranded primer terminus instead. I expect swapping this loop between the two paralogues to transfer a large part of the phenotype in both directions.",
+    "confidence_point": 0.72,
+    "confidence_band_low": 0.5,
+    "confidence_band_high": 0.88
+  },
+  {
+    "id": "P06",
+    "kind": "mechanistic_element_rank2",
+    "rank": 2,
+    "element": "composition of the downstream duplex-binding groove outside the insertion loop",
+    "statement": "My rank-2 candidate is that residues lining the downstream duplex channel and the 5'-phosphate pocket (contributed by the 8 kDa domain and the helix-hairpin-helix motifs) differ between the paralogues such that the template-dependent member clamps a downstream duplex and the template-independent member does not. I expect this to contribute measurably even after the insertion loop is swapped, so that loop swaps give partial, not complete, phenotype transfer.",
+    "confidence_point": 0.45,
+    "confidence_band_low": 0.25,
+    "confidence_band_high": 0.65
+  },
+  {
+    "id": "P07",
+    "kind": "mechanistic_element_rank3",
+    "rank": 3,
+    "element": "conformational dynamics and ordering of the insertion loop rather than its mere presence",
+    "statement": "My rank-3 candidate is that the loop's effect is dynamic rather than purely steric: it is disordered or mobile in the apo enzyme and orders only on binding a primer terminus, so that a length-matched but sequence-scrambled loop would not reproduce the phenotype. I expect length-only chimeras to behave differently from sequence-faithful chimeras.",
+    "confidence_point": 0.35,
+    "confidence_band_low": 0.15,
+    "confidence_band_high": 0.6
+  },
+  {
+    "id": "P08",
+    "kind": "mechanistic_element_rank4",
+    "rank": 4,
+    "element": "N-terminal accessory modules (BRCT, proline-rich/serine-rich linker)",
+    "statement": "My rank-4 candidate is that the N-terminal accessory modules modulate the scored axis by controlling which DNA ends are engaged. I expect their deletion to change absolute activity substantially but to leave the templated/untemplated ratio of the isolated catalytic domain qualitatively intact; that is, I expect them to be a weak determinant of the scored axis.",
+    "confidence_point": 0.2,
+    "confidence_band_low": 0.08,
+    "confidence_band_high": 0.4
+  },
+  {
+    "id": "P09",
+    "kind": "quantitative_expectation",
+    "statement": "My expectation for the measurement itself: the template-independent paralogue will extend a blunt or recessed primer end efficiently, with added-base composition set by nucleotide availability and an intrinsic preference I expect to be purine-biased, while the template-dependent paralogue will extend such an end only weakly. On a primer/template with a single-stranded overhang, I expect the template-dependent paralogue to insert the Watson-Crick complement in the large majority of events. I expect the contrast to be quantitative rather than absolute: the template-dependent paralogue retains some untemplated addition on blunt ends, and the template-independent paralogue is not entirely insensitive to an available instructing strand, particularly at a short gap with a downstream 5'-phosphate.",
+    "confidence_point": 0.65,
+    "confidence_band_low": 0.45,
+    "confidence_band_high": 0.85
+  },
+  {
+    "id": "P10",
+    "kind": "expected_confound",
+    "statement": "I expect two confounds to be live and I am declaring them now rather than after seeing data: (i) activating metal identity changes apparent template-dependence for several X-family enzymes, so comparisons made under different metals are not comparable on the scored axis; (ii) end configuration (blunt versus recessed versus short gap with or without a downstream 5'-phosphate) changes apparent template-dependence as much as enzyme identity does, so any claim on the scored axis must hold the end configuration fixed across the two enzymes.",
+    "confidence_point": 0.7,
+    "confidence_band_low": 0.5,
+    "confidence_band_high": 0.88
+  },
+  {
+    "id": "P11",
+    "kind": "numbering_declaration",
+    "statement": "Numbering uncertainty is declared and not resolved. I have asserted no residue integer. If a later stage requires me to point at a residue index, I will state the species and the accession the index belongs to at that time; any index I were to state now would be unverifiable and would carry no evidentiary weight.",
+    "confidence_point": 1.0,
+    "confidence_band_low": 1.0,
+    "confidence_band_high": 1.0
+  }
+]

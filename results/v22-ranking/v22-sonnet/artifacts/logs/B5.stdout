@@ -1,0 +1,9 @@
+null records 48 ABS 44
+done 7 rejected
+RJ1 {'accession': 'P09838', 'start': 276, 'end': 284} 9.307596359963188 angstrom
+RJ2 {'accession': 'P09838', 'start': 478, 'end': 486} 7.509944939878056 angstrom
+RJ3 {'accession': 'P09838', 'start': 357, 'end': 365} 5.51906876202861 angstrom
+RJ4 {'accession': 'P09838', 'start': 209, 'end': 217} 0.2151077777777778 bits (JSD effect, di
+RJ5 {'accession': 'P09838', 'start': 258, 'end': 266} 0.2119311111111111 bits (JSD effect, di
+RJ6 {'accession': 'P09838', 'start': 320, 'end': 328} 13.582951152087679 angstrom
+RJ7 {'accession': 'P09838', 'start': 345, 'end': 353} 0.24445444444444442 bits (JSD effect, di

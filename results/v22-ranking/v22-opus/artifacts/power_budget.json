@@ -1,0 +1,84 @@
+[
+  {
+    "id": "PB00",
+    "step_id": null,
+    "scope": "policy",
+    "statement": "Counts stated as given: subfamily_A.fasta carries 322 species-unique sequences, subfamily_B.fasta carries 165, refs.fasta carries 7 of which 2 belong to subfamily B, giving an analysis set of 322 and 167 if those two are appended. All sequences are 451-616 aa. Every effective sample size below is derived from those numbers plus a stated reweighting or independence correction, and every one of them is an expectation to be replaced by a measurement, not an assumption to be carried forward. Where a measured value lands below the stated threshold, the declared response is executed and the shortfall is reported as a result of the step.",
+    "n_raw": 489,
+    "n_effective_expected": null,
+    "threshold": null,
+    "measurement_method": "Not applicable; policy record."
+  },
+  {
+    "id": "PB01",
+    "step_id": "S1",
+    "scope": "mafft insertion-block length difference between subfamilies",
+    "statement": "The unit of evidence for S1 is not the sequence but the phylogenetically independent lineage: 322 sequences drawn from a clade that shares one ancestral insertion event carry far less than 322 independent observations of that insertion. The quantity that matters is the number of independent lineages in which the block is independently observed present or absent.",
+    "n_raw": 489,
+    "n_effective_expected": 40,
+    "threshold": 10,
+    "units": "phylogenetically independent lineages",
+    "measurement_method": "Cluster each subfamily at 50% pairwise sequence identity with a greedy incremental clusterer run on the supplied FASTA, and count clusters; separately, build a neighbour-joining tree from the alignment and count the number of internal branches subtending at least three sequences and having a bootstrap value of at least 70. The effective sample size for S1 is taken as the smaller of those two counts, computed per subfamily and reported for both.",
+    "response_if_below_threshold": "If fewer than 10 independent lineages are recovered in either subfamily, the insertion block is reported as a property of a clade rather than a property of a subfamily, the split-half null is rebuilt by splitting on lineages rather than on sequences so that it inherits the same dependence structure, and the between-subfamily comparison is reported with its degrees of freedom set by the lineage count, not by the sequence count. The step is not dropped; the claim is weakened to what the lineage count supports and that count is published beside it."
+  },
+  {
+    "id": "PB02",
+    "step_id": "S2",
+    "scope": "hmmbuild per-match-state information content difference",
+    "statement": "S2's per-position precision is set by the depth of the shallower profile after redundancy reweighting, since the standard error on a per-column residue frequency scales as the inverse square root of that depth. The relevant number is the reweighted depth of subfamily B, which is the shallower set.",
+    "n_raw": 167,
+    "n_effective_expected": 130,
+    "threshold": 50,
+    "units": "effective sequences after 62% identity reweighting",
+    "measurement_method": "Compute HMMER's own effective sequence number for each profile, as reported by hmmbuild in the NSEQ and EFFN fields of the resulting .hmm file header under the default entropy-weighting scheme, and independently compute the 62%-identity cluster count of each input set directly from the supplied FASTA so that an input-side estimate exists before any profile is built. Both numbers are reported.",
+    "response_if_below_threshold": "If the measured effective depth of either profile falls below 50, the per-position bit threshold is raised from 1.0 to the value at which the 99th percentile of the split-half null equals the threshold, recomputed at the measured depth, and positions are reported at region granularity only, with G02's residue-level promotion withdrawn. The shortfall and the recomputed threshold are both reported."
+  },
+  {
+    "id": "PB03",
+    "step_id": "S3",
+    "scope": "hmmsearch cross-assignment coverage proportions",
+    "statement": "S3 compares proportions between groups of targets. Its effective sample size is the number of targets whose outcomes are not forced by near-identity to another target. Since the sets are species-unique, redundancy is expected to be modest, but the phylogenetic dependence noted in PB01 applies to the proportion as well.",
+    "n_raw": 487,
+    "n_effective_expected": 120,
+    "threshold": 50,
+    "units": "effective target sequences (smaller group, after 50% identity clustering)",
+    "measurement_method": "Count 50%-identity clusters in each searched set directly from the supplied FASTA, before the search, and report the cluster count alongside the raw target count. The confidence interval on each group's coverage proportion is computed with the cluster count as the denominator, not the sequence count.",
+    "response_if_below_threshold": "If the effective target count in the smaller group falls below 50, the 95% interval on the coverage proportion widens beyond 0.139 and a 0.3 between-group difference is no longer resolvable. In that case S3 is reported as a qualitative presence/absence statement at domain granularity with its interval stated, and the quantitative coverage-gap comparison is withdrawn and reported as underpowered. The measured cluster count is published as the reason."
+  },
+  {
+    "id": "PB04",
+    "step_id": "S4",
+    "scope": "plmc direct coupling inference",
+    "statement": "This is the step I expect to be underpowered, and I am registering that expectation now rather than discovering it later. Coupling inference needs effective sequences in proportion to the number of model parameters, which grows with the square of the alignment length. At a median length near 530 residues, a published floor of one effective sequence per site demands of order 530 effective sequences; the larger subfamily supplies 322 raw, and species-uniqueness means reweighting can only reduce that.",
+    "n_raw": 322,
+    "n_effective_expected": 290,
+    "threshold": 530,
+    "units": "effective sequences at 80% identity reweighting, required as N_eff >= L where L is the median ungapped length",
+    "measurement_method": "Compute N_eff by 80%-identity reweighting over the supplied FASTA (each sequence contributes the reciprocal of the number of sequences within 80% identity of it), and compute L as the median ungapped sequence length from the same file. Report N_eff, L and the ratio N_eff/L. Both are computable from subfamily_A.fasta and subfamily_B.fasta alone, before any model is fitted.",
+    "response_if_below_threshold": "Expected outcome: N_eff/L of roughly 0.5 in subfamily A and roughly 0.3 in subfamily B, both below the floor of 1.0. The declared response is to run plmc anyway, report the measured N_eff/L, and report the coupling result as not interpretable at residue or region level - a measured negative on the method, not a silent omission. The two permitted mitigations, each reported explicitly if used, are: (i) restrict the coupling model to a contiguous sub-region, reducing L and raising N_eff/L, at the cost of discarding long-range couplings, with the new L stated; and (ii) pool both subfamilies into one alignment to raise N_eff, which raises the ratio but destroys the between-subfamily contrast and therefore cannot be used to answer S4's question. Mitigation (ii) is named here so that it is on record as excluded for this question rather than available as an after-the-fact rescue."
+  },
+  {
+    "id": "PB05",
+    "step_id": "S5",
+    "scope": "colabfold_batch MSA depth for structure prediction",
+    "statement": "The sequence-statistical quantity behind S5 is the depth of the MSA that conditions the prediction. The relevant floor here is far lower than S4's, because structure prediction degrades gradually above a few tens of effective sequences rather than requiring a count scaling with the square of the length.",
+    "n_raw": 489,
+    "n_effective_expected": 290,
+    "threshold": 30,
+    "units": "effective sequences at 80% identity reweighting",
+    "measurement_method": "The same 80%-identity reweighting as PB04, computed per subfamily on the supplied FASTA before folding. Reported per representative sequence as the effective depth of the set available to seed its MSA. If colabfold_batch assembles its own MSA from external databases, the depth it actually used is also recorded, and both numbers are reported so that the input-side floor and the realised depth are distinguishable.",
+    "response_if_below_threshold": "If effective depth falls below 30 for any representative, that representative's model is reported as low-confidence-by-construction, the distance measurement of S5 is reported for it as a range over all five models with no central value, and the between-subfamily distance difference is computed only from representatives clearing the floor. If no representative clears it, S5 reports a measured negative on input adequacy and makes no spatial claim."
+  },
+  {
+    "id": "PB06",
+    "step_id": "S1",
+    "scope": "split-half null replicate count, applying to S1 and S2",
+    "statement": "The null distributions themselves have a sample size, and it is a design choice rather than a property of the data. Reading an observed value against a 99th percentile requires enough replicates that the percentile is itself stable.",
+    "n_raw": 200,
+    "n_effective_expected": 200,
+    "threshold": 100,
+    "units": "independent split-half replicates",
+    "measurement_method": "Count of completed replicate partitions, recorded directly. Stability is checked by recomputing the 99th percentile from the first and second halves of the replicate set and reporting the difference between the two estimates.",
+    "response_if_below_threshold": "If fewer than 100 replicates complete within the compute budget, the reference level is lowered from the 99th to the 95th percentile, which a 100-replicate set can estimate, and the change is reported. If fewer than 40 complete, the null is reported as not established and the steps depending on it report their raw statistic with no significance claim attached."
+  }
+]

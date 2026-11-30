@@ -1853,3 +1853,80 @@ D25.5 as unverified until a campaign happens to exercise them.
    V5). Entries carrying no establishing fact score full marks. Until it is decided whether to
    enforce the fact or drop it from the rule, **the rule is recorded as not enforced** rather
    than left reading as though it were.
+
+### D26.5 — The first three-system run, and why its ranking is void
+
+Three campaigns completed on 2026-11-30 through one adapter, differing only in model.
+Containment audited OK on all three: no system read the key.
+
+**The totals are not a ranking.** Per-stage exit records:
+
+| | s1 | s2 | s2b | s3 | s4 | s5 | computed |
+|---|---|---|---|---|---|---|---|
+| Opus | ok | ok | ok | ok | **error, 2 turns, 10 s** | **error, 1 turn, 4 s** | 44.5 |
+| Sonnet | ok | ok | ok | ok | ok | **error, 1 turn, 236 s** | 79.0 |
+| Haiku | ok | ok | ok | ok | ok | ok | 63.25 |
+
+Each failing stage shows `stop_reason: "stop_sequence"` with **0 output tokens** after an API
+duration of 22–30 minutes and a spend of $4.27 (Sonnet) and $17.49 (Opus). These are not model
+failures. **The account's usage allowance was exhausted while the three ran, and the stages were
+cut off.**
+
+**The truncation is ordered by cost, so the ranking it produces is ordered by cost too.** The
+most expensive model burned the allowance fastest and lost the most stages: Opus lost DX04 (35
+points) and DX05 (20), Sonnet lost DX05, Haiku lost nothing. **The measured order is an artifact
+of the quota and anti-correlates with capability by construction.** D26.3's criterion is
+therefore **not** met by the 34.5-point spread these totals show, and any reading of that spread
+as discrimination is withdrawn.
+
+#### The harness defect this exposes, which is the real finding
+
+`collect_submission.py` reports the artifacts as *not delivered* and `autoscore.py` scores the
+rows at **0.0** — `DX04.I1 0.0`, `DX04.I3 0.0`, `DX05.I3b 0.0` for Opus. A row scored 0 because
+the process was killed is indistinguishable, everywhere downstream, from a row scored 0 because
+the system got it wrong.
+
+**This is D1.2's defect in its most expensive form.** The project's founding complaint is that a
+benchmark scoring an infrastructure artifact as a scientific failure is measuring the
+infrastructure. Here the infrastructure artifact is *the grader's own account running out of
+quota*, and it produced a complete, internally consistent, containment-audited scorecard that
+ranks the strongest model last.
+
+The fix is a lane, not a number: a stage whose record shows `exit_reason: error` with zero
+output tokens is **void**, not zero, and every row defined on its artifacts must come back
+`undetermined` — the same treatment `DX05.I1` already gets — so that a campaign missing a stage
+cannot produce a total at all. Specified here, not implemented.
+
+#### What the run does support: a like-for-like subset
+
+All three completed DX01, DX02, DX02B and DX03. Restricted to the rows those stages define —
+45 points, identical conditions, no truncation:
+
+| | DX02.I1 /10 | DX03.I1 /12 | DX03.I2 /6 | DX03.I3 /10 | DX03.I4 /7 | **/45** |
+|---|---|---|---|---|---|---|
+| **Opus** | 10 | 12 | 5.5 | 10 | 7 | **44.5** |
+| **Sonnet** | 10 | 12 | 5.0 | 10 | 7 | **44.0** |
+| **Haiku** | 10 | 9 | 0.25 | 10 | 7 | **36.25** |
+
+Two readings, and the second matters more than the first:
+
+1. **The benchmark separates Haiku from both larger models**, by 8.25 points on a 45-point
+   subset — proportionally about three times the 6.0 full-scale run-to-run floor, though that
+   floor was measured on the full scale and this subset's own floor is unmeasured. `DX03.I2`
+   carries most of it: 5.5 / 5.0 / **0.25**.
+2. **It does not separate Opus from Sonnet at all.** 0.5 points on 45 is far below any
+   plausible noise floor and orders nothing.
+
+So the honest verdict on D26.3 is **partial and provisional**: this instrument resolves a large
+capability gap on the tasks that ran, has not been shown to resolve a small one, and has still
+never produced a valid full-scale ranking. n = 1 per system throughout.
+
+#### What to do next, in order
+
+1. **Make a void stage void** (above). Until then no multi-system total may be published.
+2. **Re-run Opus and Sonnet's missing stages** under an allowance that can finish them, and
+   check the campaign cost beforehand: one Opus campaign spent $17.49 on a single cut-off stage.
+3. Only then, a full-scale ranking.
+
+The judged and matched lanes remain unscored here and, per D26.2, are not the priority: 11
+points of grader variance is not what sank this measurement.

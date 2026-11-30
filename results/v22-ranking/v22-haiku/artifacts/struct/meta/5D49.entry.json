@@ -1,0 +1,877 @@
+{
+ "audit_author": [
+  {
+   "name": "Loc'h, J.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "name": "Rosario, S.",
+   "pdbx_ordinal": 2
+  },
+  {
+   "name": "Delarue, M.",
+   "pdbx_ordinal": 3
+  }
+ ],
+ "cell": {
+  "Z_PDB": 8,
+  "angle_alpha": 90.0,
+  "angle_beta": 101.84,
+  "angle_gamma": 90.0,
+  "length_a": 56.55,
+  "length_b": 74.25,
+  "length_c": 126.15
+ },
+ "citation": [
+  {
+   "country": "UK",
+   "id": "primary",
+   "journal_abbrev": "Structure",
+   "journal_id_ASTM": "STRUE6",
+   "journal_id_CSD": "2005",
+   "journal_id_ISSN": "0969-2126",
+   "journal_volume": "24",
+   "page_first": "1452",
+   "page_last": "1463",
+   "pdbx_database_id_DOI": "10.1016/j.str.2016.06.014",
+   "pdbx_database_id_PubMed": 27499438,
+   "rcsb_authors": [
+    "Loc'h, J.",
+    "Rosario, S.",
+    "Delarue, M."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "Structure",
+   "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination.",
+   "year": 2016
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "5D49",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb5d49/pdb",
+   "pdbx_database_accession": "pdb_00005d49"
+  },
+  {
+   "database_code": "D_1000212648",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 100.0,
+   "crystal_id": "1",
+   "id": "1"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "PIXEL",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2014-07-09T00:00:00.000+00:00",
+   "type": "DECTRIS PILATUS 6M"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_synchrotron_beamline": "PROXIMA 1",
+   "pdbx_synchrotron_site": "SOLEIL",
+   "pdbx_wavelength_list": "0.978570",
+   "source": "SYNCHROTRON",
+   "type": "SOLEIL BEAMLINE PROXIMA 1"
+  }
+ ],
+ "entry": {
+  "id": "5D49"
+ },
+ "exptl": [
+  {
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 2.41,
+   "density_percent_sol": 48.86,
+   "id": "1"
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION, HANGING DROP",
+   "pH": 8.5,
+   "pdbx_details": "22-28% PEG 4000, 100-300 mM Lithium Sulfate and 100 mM Tris",
+   "temp": 291.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "database_2",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_struct_conn_angle",
+   "data_content_type": "Structure model",
+   "ordinal": 5,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "struct_conn",
+   "data_content_type": "Structure model",
+   "ordinal": 6,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Derived calculations",
+   "ordinal": 5,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 6,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2016-07-27T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2016-08-17T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 2,
+   "ordinal": 3,
+   "revision_date": "2016-09-14T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 3,
+   "ordinal": 4,
+   "revision_date": "2024-01-10T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_DOI",
+   "ordinal": 1,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_database_accession",
+   "ordinal": 2,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_auth_asym_id",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_auth_comp_id",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_auth_seq_id",
+   "ordinal": 5,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_label_asym_id",
+   "ordinal": 6,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_label_atom_id",
+   "ordinal": 7,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_label_comp_id",
+   "ordinal": 8,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_label_seq_id",
+   "ordinal": 9,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_auth_asym_id",
+   "ordinal": 10,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_auth_comp_id",
+   "ordinal": 11,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_auth_seq_id",
+   "ordinal": 12,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_label_asym_id",
+   "ordinal": 13,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_label_atom_id",
+   "ordinal": 14,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_label_comp_id",
+   "ordinal": 15,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_label_seq_id",
+   "ordinal": 16,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.value",
+   "ordinal": 17,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.pdbx_dist_value",
+   "ordinal": 18,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_auth_asym_id",
+   "ordinal": 19,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_auth_comp_id",
+   "ordinal": 20,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_auth_seq_id",
+   "ordinal": 21,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_label_asym_id",
+   "ordinal": 22,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_label_atom_id",
+   "ordinal": 23,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_label_comp_id",
+   "ordinal": 24,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr1_label_seq_id",
+   "ordinal": 25,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_auth_asym_id",
+   "ordinal": 26,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_auth_comp_id",
+   "ordinal": 27,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_auth_seq_id",
+   "ordinal": 28,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_label_asym_id",
+   "ordinal": 29,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_label_atom_id",
+   "ordinal": 30,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_label_comp_id",
+   "ordinal": 31,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_label_seq_id",
+   "ordinal": 32,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_support": [
+  {
+   "country": "France",
+   "funding_organization": "Fondation ARC pour la recherche sur le cancer",
+   "ordinal": 1
+  }
+ ],
+ "pdbx_database_related": [
+  {
+   "content_type": "unspecified",
+   "db_id": "5D46",
+   "db_name": "PDB"
+  }
+ ],
+ "pdbx_database_status": {
+  "SG_entry": "N",
+  "deposit_site": "RCSB",
+  "pdb_format_compatible": "Y",
+  "process_site": "PDBE",
+  "recvd_initial_deposition_date": "2015-08-07T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "1JMS",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "N",
+  "report_creation_date": "2026-03-05T00:26:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.1993,
+   "DCC_Rfree": 0.2422,
+   "EDS_R": 0.2017,
+   "EDS_res_high": 1.99,
+   "EDS_res_low": 37.02,
+   "Fo_Fc_correlation": 0.96,
+   "I_over_sigma": "1.04(1.98A)",
+   "Padilla_Yeates_L2_mean": 0.329,
+   "Padilla_Yeates_L_mean": 0.496,
+   "Wilson_B_aniso": "[28.549,46.680,43.184,0.000,-4.717,0.000]",
+   "Wilson_B_estimate": 36.141,
+   "acentric_outliers": 3,
+   "bulk_solvent_b": 56.062,
+   "bulk_solvent_k": 0.348,
+   "centric_outliers": 1,
+   "data_anisotropy": 0.459,
+   "data_completeness": 98.35,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 34686,
+   "number_reflns_R_free": 1735,
+   "percent_RSRZ_outliers": 1.57,
+   "percent_free_reflections": 5.0,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 5.84% of the height of the origin peak. No significant pseudotranslation is detected.",
+   "twin_fraction": "h,-k,-h-l:0.023"
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 1.16,
+   "bonds_RMSZ": 0.78,
+   "clashscore": 2.61,
+   "num_H_reduce": 3094,
+   "num_angles_RMSZ": 4826,
+   "num_bonds_RMSZ": 3500,
+   "percent_ramachandran_outliers": 0.0,
+   "percent_rotamer_outliers": 1.36
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2015-08-07T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2016-07-27T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 3,
+  "revision_date": "2024-01-10T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "entry_id": "5D49",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "polymer_entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "pubmed_id": 27499438,
+  "rcsb_id": "5D49"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 2,
+  "deposited_atom_count": 3985,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 383,
+  "deposited_nonpolymer_entity_instance_count": 8,
+  "deposited_polymer_entity_instance_count": 5,
+  "deposited_polymer_monomer_count": 427,
+  "deposited_solvent_atom_count": 573,
+  "deposited_unmodeled_polymer_monomer_count": 44,
+  "diffrn_radiation_wavelength_maximum": 0.9786,
+  "diffrn_radiation_wavelength_minimum": 0.9786,
+  "disulfide_bond_count": 0,
+  "entity_count": 10,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 0,
+  "inter_mol_metalic_bond_count": 12,
+  "molecular_weight": 54.49,
+  "na_polymer_entity_types": "Other",
+  "ndb_struct_conf_na_feature_combined": [
+   "b-form double helix",
+   "double helix"
+  ],
+  "nonpolymer_bound_components": [
+   "MG",
+   "NA",
+   "SO4"
+  ],
+  "nonpolymer_entity_count": 5,
+  "nonpolymer_molecular_weight_maximum": 0.19,
+  "nonpolymer_molecular_weight_minimum": 0.02,
+  "polymer_composition": "protein/NA",
+  "polymer_entity_count": 4,
+  "polymer_entity_count_DNA": 3,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 3,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 1,
+  "polymer_entity_taxonomy_count": 4,
+  "polymer_molecular_weight_maximum": 45.7,
+  "polymer_molecular_weight_minimum": 1.52,
+  "polymer_monomer_count_maximum": 400,
+  "polymer_monomer_count_minimum": 5,
+  "resolution_combined": [
+   1.99
+  ],
+  "selected_polymer_entity_types": "Protein/NA",
+  "software_programs_combined": [
+   "BUSTER",
+   "PHASER",
+   "SCALA",
+   "XDS"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 1.99
+  }
+ },
+ "rcsb_external_references": [
+  {
+   "id": "5D49",
+   "link": "https://nakb.org/atlas=5D49",
+   "type": "NAKB"
+  }
+ ],
+ "rcsb_primary_citation": {
+  "country": "UK",
+  "id": "primary",
+  "journal_abbrev": "Structure",
+  "journal_id_ASTM": "STRUE6",
+  "journal_id_CSD": "2005",
+  "journal_id_ISSN": "0969-2126",
+  "journal_volume": "24",
+  "page_first": "1452",
+  "page_last": "1463",
+  "pdbx_database_id_DOI": "10.1016/j.str.2016.06.014",
+  "pdbx_database_id_PubMed": 27499438,
+  "rcsb_ORCID_identifiers": [
+   "?",
+   "?",
+   "?"
+  ],
+  "rcsb_authors": [
+   "Loc'h, J.",
+   "Rosario, S.",
+   "Delarue, M."
+  ],
+  "rcsb_journal_abbrev": "Structure",
+  "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination.",
+  "year": 2016
+ },
+ "refine": [
+  {
+   "B_iso_mean": 43.45,
+   "aniso_B_1_1": 8.1385,
+   "aniso_B_1_2": 0.0,
+   "aniso_B_1_3": 1.6497,
+   "aniso_B_2_2": -6.6045,
+   "aniso_B_2_3": 0.0,
+   "aniso_B_3_3": -1.534,
+   "correlation_coeff_Fo_to_Fc": 0.948,
+   "correlation_coeff_Fo_to_Fc_free": 0.9354,
+   "ls_R_factor_R_free": 0.2447,
+   "ls_R_factor_R_work": 0.1972,
+   "ls_R_factor_obs": 0.1996,
+   "ls_d_res_high": 1.99,
+   "ls_d_res_low": 37.02,
+   "ls_number_reflns_R_free": 1729,
+   "ls_number_reflns_obs": 34590,
+   "ls_percent_reflns_R_free": 5.0,
+   "ls_percent_reflns_obs": 98.38,
+   "overall_SU_R_Cruickshank_DPI": 0.181,
+   "pdbx_R_Free_selection_details": "RANDOM",
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ls_cross_valid_method": "THROUGHOUT",
+   "pdbx_ls_sigma_F": 0.0,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_overall_SU_R_Blow_DPI": 0.203,
+   "pdbx_overall_SU_R_free_Blow_DPI": 0.174,
+   "pdbx_overall_SU_R_free_Cruickshank_DPI": 0.165,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_starting_model": "1JMS"
+  }
+ ],
+ "refine_analyze": [
+  {
+   "Luzzati_coordinate_error_obs": 0.298,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "LAST",
+   "d_res_high": 1.99,
+   "d_res_low": 37.02,
+   "number_atoms_solvent": 573,
+   "number_atoms_total": 3985,
+   "pdbx_number_atoms_ligand": 37,
+   "pdbx_number_atoms_nucleic_acid": 540,
+   "pdbx_number_atoms_protein": 2835,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_ls_restr": [
+  {
+   "dev_ideal": 0.01,
+   "number": 3525,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "HARMONIC",
+   "type": "t_bond_d",
+   "weight": 2.0
+  },
+  {
+   "dev_ideal": 1.0,
+   "number": 4858,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "HARMONIC",
+   "type": "t_angle_deg",
+   "weight": 2.0
+  },
+  {
+   "number": 1168,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "SINUSOIDAL",
+   "type": "t_dihedral_angle_d",
+   "weight": 2.0
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_incorr_chiral_ct"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_pseud_angle"
+  },
+  {
+   "number": 73,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "HARMONIC",
+   "type": "t_trig_c_planes",
+   "weight": 2.0
+  },
+  {
+   "number": 453,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "HARMONIC",
+   "type": "t_gen_planes",
+   "weight": 5.0
+  },
+  {
+   "number": 3525,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "HARMONIC",
+   "type": "t_it",
+   "weight": 20.0
+  },
+  {
+   "number": 1,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "SEMIHARMONIC",
+   "type": "t_nbd",
+   "weight": 5.0
+  },
+  {
+   "dev_ideal": 3.09,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_omega_torsion"
+  },
+  {
+   "dev_ideal": 18.29,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_other_torsion"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_improper_torsion"
+  },
+  {
+   "number": 451,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "SEMIHARMONIC",
+   "type": "t_chiral_improper_torsion",
+   "weight": 5.0
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_sum_occupancies"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_utility_distance"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_utility_angle"
+  },
+  {
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "t_utility_torsion"
+  },
+  {
+   "number": 4370,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_restraint_function": "SEMIHARMONIC",
+   "type": "t_ideal_dist_contact",
+   "weight": 4.0
+  }
+ ],
+ "reflns": [
+  {
+   "B_iso_Wilson_estimate": 41.07,
+   "d_resolution_high": 1.99,
+   "d_resolution_low": 44.37,
+   "number_all": 35423,
+   "number_obs": 34690,
+   "pdbx_Rmerge_I_obs": 0.081,
+   "pdbx_Rsym_value": 0.1,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 8.99,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 2.8,
+   "percent_possible_obs": 97.9
+  }
+ ],
+ "reflns_shell": [
+  {
+   "Rmerge_I_obs": 0.692,
+   "d_res_high": 1.99,
+   "d_res_low": 2.11,
+   "meanI_over_sigI_obs": 1.26,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1,
+   "percent_possible_all": 96.5
+  }
+ ],
+ "software": [
+  {
+   "classification": "refinement",
+   "name": "BUSTER",
+   "pdbx_ordinal": 1,
+   "version": "2.11.4"
+  },
+  {
+   "classification": "data reduction",
+   "name": "XDS",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "data scaling",
+   "name": "SCALA",
+   "pdbx_ordinal": 3
+  },
+  {
+   "classification": "phasing",
+   "name": "PHASER",
+   "pdbx_ordinal": 4
+  }
+ ],
+ "struct": {
+  "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "TRANSFERASE",
+  "text": "Tdt, Synapsis, Double strand breaks, transferase"
+ },
+ "symmetry": {
+  "Int_Tables_number": 5,
+  "space_group_name_H_M": "C 1 2 1"
+ },
+ "rcsb_id": "5D49"
+}

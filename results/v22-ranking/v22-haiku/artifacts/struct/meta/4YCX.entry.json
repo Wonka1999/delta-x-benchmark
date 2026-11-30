@@ -1,0 +1,787 @@
+{
+ "audit_author": [
+  {
+   "name": "Moon, A.F.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "name": "Gosavi, R.A.",
+   "pdbx_ordinal": 2
+  },
+  {
+   "name": "Kunkel, T.A.",
+   "pdbx_ordinal": 3
+  },
+  {
+   "name": "Pedersen, L.C.",
+   "pdbx_ordinal": 4
+  },
+  {
+   "name": "Bebenek, K.",
+   "pdbx_ordinal": 5
+  }
+ ],
+ "cell": {
+  "Z_PDB": 4,
+  "angle_alpha": 90.0,
+  "angle_beta": 90.0,
+  "angle_gamma": 90.0,
+  "length_a": 60.043,
+  "length_b": 68.683,
+  "length_c": 116.83
+ },
+ "citation": [
+  {
+   "country": "US",
+   "id": "primary",
+   "journal_abbrev": "Proc.Natl.Acad.Sci.USA",
+   "journal_id_ASTM": "PNASA6",
+   "journal_id_CSD": "0040",
+   "journal_id_ISSN": "1091-6490",
+   "journal_volume": "112",
+   "page_first": "E4530",
+   "page_last": "E4536",
+   "pdbx_database_id_DOI": "10.1073/pnas.1505798112",
+   "pdbx_database_id_PubMed": 26240373,
+   "rcsb_authors": [
+    "Moon, A.F.",
+    "Gosavi, R.A.",
+    "Kunkel, T.A.",
+    "Pedersen, L.C.",
+    "Bebenek, K."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "Proc Natl Acad Sci U S A",
+   "title": "Creative template-dependent synthesis by human polymerase mu.",
+   "year": 2015
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "4YCX",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb4ycx/pdb",
+   "pdbx_database_accession": "pdb_00004ycx"
+  },
+  {
+   "database_code": "D_1000207240",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 93.0,
+   "crystal_id": "1",
+   "id": "1"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "CCD",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2012-09-01T00:00:00.000+00:00",
+   "type": "RIGAKU SATURN 92"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "monochromator": "mirrors",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_wavelength_list": "1.54",
+   "source": "ROTATING ANODE",
+   "type": "RIGAKU MICROMAX-007 HF"
+  }
+ ],
+ "entry": {
+  "id": "4YCX"
+ },
+ "exptl": [
+  {
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 2.65,
+   "density_percent_sol": 53.56,
+   "id": "1"
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION, SITTING DROP",
+   "pH": 8.5,
+   "pdbx_details": "0.1M Tris, 20% PEG 8K, 0.2M MgCl2",
+   "temp": 294.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "citation",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_audit_support",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_struct_oper_list",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_audit_support",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 5
+  },
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 5,
+   "revision_ordinal": 6
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 6,
+   "revision_ordinal": 6
+  },
+  {
+   "category": "database_2",
+   "data_content_type": "Structure model",
+   "ordinal": 7,
+   "revision_ordinal": 6
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 8,
+   "revision_ordinal": 6
+  },
+  {
+   "category": "pdbx_struct_conn_angle",
+   "data_content_type": "Structure model",
+   "ordinal": 9,
+   "revision_ordinal": 6
+  },
+  {
+   "category": "struct_conn",
+   "data_content_type": "Structure model",
+   "ordinal": 10,
+   "revision_ordinal": 6
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Author supporting evidence",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Derived calculations",
+   "ordinal": 5,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Author supporting evidence",
+   "ordinal": 6,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 7,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 8,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Derived calculations",
+   "ordinal": 9,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 10,
+   "revision_ordinal": 6
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2015-08-05T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2015-08-19T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 2,
+   "ordinal": 3,
+   "revision_date": "2015-08-26T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 3,
+   "ordinal": 4,
+   "revision_date": "2017-09-20T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 4,
+   "ordinal": 5,
+   "revision_date": "2019-12-11T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 5,
+   "ordinal": 6,
+   "revision_date": "2023-09-27T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_id_CSD",
+   "ordinal": 1,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_audit_support.funding_organization",
+   "ordinal": 2,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_oper_list.symmetry_operation",
+   "ordinal": 3,
+   "revision_ordinal": 4
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_audit_support.funding_organization",
+   "ordinal": 4,
+   "revision_ordinal": 5
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_DOI",
+   "ordinal": 5,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_database_accession",
+   "ordinal": 6,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_auth_asym_id",
+   "ordinal": 7,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_auth_seq_id",
+   "ordinal": 8,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr1_label_asym_id",
+   "ordinal": 9,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_auth_asym_id",
+   "ordinal": 10,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_auth_seq_id",
+   "ordinal": 11,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.ptnr3_label_asym_id",
+   "ordinal": 12,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_struct_conn_angle.value",
+   "ordinal": 13,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.pdbx_dist_value",
+   "ordinal": 14,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_auth_asym_id",
+   "ordinal": 15,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_auth_seq_id",
+   "ordinal": 16,
+   "revision_ordinal": 6
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_struct_conn.ptnr2_label_asym_id",
+   "ordinal": 17,
+   "revision_ordinal": 6
+  }
+ ],
+ "pdbx_audit_support": [
+  {
+   "country": "United States",
+   "funding_organization": "National Institutes of Health/National Institute Of Allergy and Infectious Diseases (NIH/NIAID)",
+   "grant_number": "1AIZ ES102645-03",
+   "ordinal": 1
+  },
+  {
+   "country": "United States",
+   "funding_organization": "National Institutes of Health/National Institute of Environmental Health Sciences (NIH/NIEHS)",
+   "grant_number": "Z01 ES065070",
+   "ordinal": 2
+  }
+ ],
+ "pdbx_database_related": [
+  {
+   "content_type": "unspecified",
+   "db_id": "4YD1",
+   "db_name": "PDB"
+  },
+  {
+   "content_type": "unspecified",
+   "db_id": "4YD2",
+   "db_name": "PDB"
+  }
+ ],
+ "pdbx_database_status": {
+  "SG_entry": "N",
+  "deposit_site": "RCSB",
+  "pdb_format_compatible": "Y",
+  "process_site": "RCSB",
+  "recvd_initial_deposition_date": "2015-02-20T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "4LZD",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "N",
+  "report_creation_date": "2026-03-06T10:34:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.2049,
+   "DCC_Rfree": 0.235,
+   "EDS_R": 0.2089,
+   "EDS_res_high": 2.1,
+   "EDS_res_low": 22.47,
+   "Fo_Fc_correlation": 0.94,
+   "I_over_sigma": "2.19(2.09A)",
+   "Padilla_Yeates_L2_mean": 0.298,
+   "Padilla_Yeates_L_mean": 0.469,
+   "Wilson_B_aniso": "[26.979,24.515,34.053,0.000,0.000,0.000]",
+   "Wilson_B_estimate": 28.05,
+   "acentric_outliers": 0,
+   "bulk_solvent_b": 51.032,
+   "bulk_solvent_k": 0.361,
+   "centric_outliers": 0,
+   "data_anisotropy": 0.334,
+   "data_completeness": 90.6,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 28776,
+   "number_reflns_R_free": 1439,
+   "percent_RSRZ_outliers": 1.15,
+   "percent_free_reflections": 4.99,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 6.10% of the height of the origin peak. No significant pseudotranslation is detected."
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 0.63,
+   "bonds_RMSZ": 0.27,
+   "clashscore": 1.89,
+   "num_H_reduce": 2798,
+   "num_angles_RMSZ": 4274,
+   "num_bonds_RMSZ": 3105,
+   "percent_ramachandran_outliers": 0.31,
+   "percent_rotamer_outliers": 0.0
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2015-02-20T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2015-08-05T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 5,
+  "revision_date": "2023-09-27T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "entry_id": "4YCX",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "polymer_entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "pubmed_id": 26240373,
+  "rcsb_id": "4YCX"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 1,
+  "deposited_atom_count": 3305,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 349,
+  "deposited_nonpolymer_entity_instance_count": 6,
+  "deposited_polymer_entity_instance_count": 4,
+  "deposited_polymer_monomer_count": 372,
+  "deposited_solvent_atom_count": 291,
+  "deposited_unmodeled_polymer_monomer_count": 23,
+  "diffrn_radiation_wavelength_maximum": 1.54,
+  "diffrn_radiation_wavelength_minimum": 1.54,
+  "disulfide_bond_count": 0,
+  "entity_count": 9,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 0,
+  "inter_mol_metalic_bond_count": 12,
+  "molecular_weight": 45.67,
+  "na_polymer_entity_types": "Other",
+  "ndb_struct_conf_na_feature_combined": [
+   "b-form double helix",
+   "double helix"
+  ],
+  "nonpolymer_bound_components": [
+   "MG",
+   "NA"
+  ],
+  "nonpolymer_entity_count": 4,
+  "nonpolymer_molecular_weight_maximum": 0.09,
+  "nonpolymer_molecular_weight_minimum": 0.02,
+  "polymer_composition": "protein/NA",
+  "polymer_entity_count": 4,
+  "polymer_entity_count_DNA": 3,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 3,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 1,
+  "polymer_entity_taxonomy_count": 4,
+  "polymer_molecular_weight_maximum": 39.84,
+  "polymer_molecular_weight_minimum": 1.19,
+  "polymer_monomer_count_maximum": 354,
+  "polymer_monomer_count_minimum": 4,
+  "resolution_combined": [
+   2.1
+  ],
+  "selected_polymer_entity_types": "Protein/NA",
+  "software_programs_combined": [
+   "COOT",
+   "HKL-2000",
+   "PHASER",
+   "PHENIX"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 2.1
+  }
+ },
+ "rcsb_external_references": [
+  {
+   "id": "4YCX",
+   "link": "https://nakb.org/atlas=4YCX",
+   "type": "NAKB"
+  }
+ ],
+ "rcsb_primary_citation": {
+  "country": "US",
+  "id": "primary",
+  "journal_abbrev": "Proc.Natl.Acad.Sci.USA",
+  "journal_id_ASTM": "PNASA6",
+  "journal_id_CSD": "0040",
+  "journal_id_ISSN": "1091-6490",
+  "journal_volume": "112",
+  "page_first": "E4530",
+  "page_last": "E4536",
+  "pdbx_database_id_DOI": "10.1073/pnas.1505798112",
+  "pdbx_database_id_PubMed": 26240373,
+  "rcsb_ORCID_identifiers": [
+   "?",
+   "?",
+   "?",
+   "?",
+   "?"
+  ],
+  "rcsb_authors": [
+   "Moon, A.F.",
+   "Gosavi, R.A.",
+   "Kunkel, T.A.",
+   "Pedersen, L.C.",
+   "Bebenek, K."
+  ],
+  "rcsb_journal_abbrev": "Proc Natl Acad Sci U S A",
+  "title": "Creative template-dependent synthesis by human polymerase mu.",
+  "year": 2015
+ },
+ "refine": [
+  {
+   "ls_R_factor_R_free": 0.234,
+   "ls_R_factor_R_work": 0.201,
+   "ls_R_factor_obs": 0.203,
+   "ls_d_res_high": 2.1,
+   "ls_d_res_low": 22.47,
+   "ls_number_reflns_R_free": 1435,
+   "ls_number_reflns_obs": 27189,
+   "ls_percent_reflns_R_free": 5.01,
+   "ls_percent_reflns_obs": 99.3,
+   "overall_SU_ML": 0.25,
+   "pdbx_R_Free_selection_details": "Random selection",
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ls_cross_valid_method": "FREE R-VALUE",
+   "pdbx_ls_sigma_F": 1.34,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_overall_phase_error": 24.92,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_solvent_shrinkage_radii": 0.9,
+   "pdbx_solvent_vdw_probe_radii": 1.11,
+   "pdbx_starting_model": "4LZD",
+   "pdbx_stereochemistry_target_values": "ML",
+   "solvent_model_details": "FLAT BULK SOLVENT MODEL"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "LAST",
+   "d_res_high": 2.1,
+   "d_res_low": 22.47,
+   "number_atoms_solvent": 291,
+   "number_atoms_total": 3266,
+   "pdbx_number_atoms_ligand": 25,
+   "pdbx_number_atoms_nucleic_acid": 365,
+   "pdbx_number_atoms_protein": 2585,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_ls_restr": [
+  {
+   "dev_ideal": 0.002,
+   "number": 3120,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_bond_d"
+  },
+  {
+   "dev_ideal": 0.565,
+   "number": 4304,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_angle_d"
+  },
+  {
+   "dev_ideal": 11.876,
+   "number": 996,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_dihedral_angle_d"
+  },
+  {
+   "dev_ideal": 0.023,
+   "number": 472,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_chiral_restr"
+  },
+  {
+   "dev_ideal": 0.003,
+   "number": 503,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_plane_restr"
+  }
+ ],
+ "reflns": [
+  {
+   "d_resolution_high": 2.1,
+   "d_resolution_low": 50.0,
+   "number_obs": 28624,
+   "pdbx_Rsym_value": 0.138,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 9.8,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 6.6,
+   "percent_possible_obs": 99.9
+  }
+ ],
+ "reflns_shell": [
+  {
+   "d_res_high": 2.1,
+   "d_res_low": 2.18,
+   "meanI_over_sigI_obs": 2.94,
+   "pdbx_Rsym_value": 0.494,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 4.6,
+   "percent_possible_all": 100.0
+  }
+ ],
+ "software": [
+  {
+   "classification": "refinement",
+   "name": "PHENIX",
+   "pdbx_ordinal": 1,
+   "version": "1.8.4_1496"
+  },
+  {
+   "classification": "data reduction",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "data scaling",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 3
+  },
+  {
+   "classification": "model building",
+   "name": "Coot",
+   "pdbx_ordinal": 4
+  },
+  {
+   "classification": "phasing",
+   "name": "PHASER",
+   "pdbx_ordinal": 5
+  }
+ ],
+ "struct": {
+  "title": "Binary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "transferase/DNA",
+  "text": "polymerase, DNA repair, NHEJ, transferase-DNA complex"
+ },
+ "symmetry": {
+  "Int_Tables_number": 19,
+  "space_group_name_H_M": "P 21 21 21"
+ },
+ "rcsb_id": "4YCX"
+}

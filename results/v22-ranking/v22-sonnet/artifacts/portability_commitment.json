@@ -1,0 +1,20 @@
+[
+  {
+    "id": "PT1",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "Minimum loop-to-pocket distance",
+    "transfers": "no",
+    "confidence": 0.55,
+    "deciding_evidence": "Mean loop pLDDT of the top-ranked model and the spread of the loop-to-pocket distance across the 5 models. Settles 'no' if mean loop pLDDT < 70 or model-to-model spread >= 3 angstroms; settles 'yes' if mean loop pLDDT >= 85 and spread <= 1.5 angstroms. Between these it stays 'unknown'.",
+    "uncertainty_note": "UNCERTAIN BELIEF: flexible loops are often predicted in one arbitrary conformation."
+  },
+  {
+    "id": "PT2",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Per-region RMSD after core superposition",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": "Per-region RMSD of the 5 models of a single reference against each other, relative to the between-subfamily RMSD. Settles 'yes' if the within-reference model spread is <= 0.5 times the between-subfamily RMSD for the region; settles 'no' if it is >= 1.0 times.",
+    "uncertainty_note": "UNCERTAIN BELIEF: core RMSD should transfer, loop-region RMSD probably not."
+  }
+]

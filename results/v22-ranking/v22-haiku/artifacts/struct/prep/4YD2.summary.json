@@ -1,0 +1,26 @@
+{
+ "pdb_id": "4YD2",
+ "file": "struct/cif/4YD2.cif",
+ "protein_entity": "1",
+ "protein_chain_auth": "A",
+ "protein_seqres_length": 354,
+ "ref": "hPolmu|Q9NP87",
+ "seqres_residues_with_coordinates": 323,
+ "ca_atoms_written": 323,
+ "nucleic_acid_entities": [
+  {
+   "entity": "2",
+   "seqres": "CGGCAATACG"
+  },
+  {
+   "entity": "3",
+   "seqres": "CGTAT"
+  },
+  {
+   "entity": "4",
+   "seqres": "GCCG"
+  }
+ ],
+ "nucleic_acid_heavy_atoms": 323,
+ "alignment_identity_to_ref_over_seqres": 0.9887
+}

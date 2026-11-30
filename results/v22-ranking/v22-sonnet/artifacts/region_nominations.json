@@ -1,0 +1,119 @@
+[
+ {
+  "id": "RN1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 377,
+    "end": 403
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 362,
+    "end": 387
+   }
+  },
+  "frames": "refA = mTdT P09838 residue numbering; refB = hPolmu Q9NP87 residue numbering (the DX03 span, nominations/RN1 of nominated_regions.json#N1)",
+  "statistic": {
+   "name": "fraction of entries in which a residue present in SEQRES is absent from the coordinates, mean over the human Pol mu span (123 chains at max)",
+   "family": "order_disorder",
+   "value": 0.7001250781738586,
+   "null_name": "95th percentile of the same statistic over all same-length windows in the Pol mu catalytic-domain numbering range (296 windows)",
+   "null_value": 0.5541744840525329,
+   "p_value": 0.016891891891891893
+  },
+  "additional_statistics": [
+   {
+    "name": "same order_disorder statistic over the mTdT span (30 chains at max; chimeras excluded)",
+    "family": "order_disorder",
+    "value": 0.22345679012345676,
+    "null_name": "95th percentile over same-length windows in the TdT catalytic-domain range (336 windows)",
+    "null_value": 0.19938271604938268,
+    "p_value": 0.020833333333333332
+   },
+   {
+    "name": "DX03 per-column JSD effect mapped onto the span (mean over 26 scorable positions)",
+    "family": "conservation_mapped",
+    "value": 0.43938884615384616,
+    "null_name": "95th percentile of the maximum same-length window mean after position shuffling (2000 perms)",
+    "null_value": 0.35629673076922896,
+    "p_value": 0.0004997501249375312
+   },
+   {
+    "name": "median over 4 cross-subfamily pairs of mean CA deviation over the span, divided by the largest same-protein pair mean deviation over the span",
+    "family": "per_residue_deviation",
+    "value": 1.1592806456101292,
+    "null_name": "ratio of 1.0 = deviation as large as the largest same-protein deviation",
+    "null_value": 1.0,
+    "p_value": null,
+    "note": "deviation alone only marginally exceeds the same-protein maximum (mean 2.38 A vs 2.05 A) and the deviation-screen window 376-384 inside the span does not (ratio 0.82); the nomination does not rest on this number"
+   }
+  ],
+  "substrate_distance_angstrom": 3.272038355520913,
+  "substrate_distance_details": {
+   "definition": "minimum heavy-atom distance from any resolved span atom to any nucleic-acid atom in the same coordinate file",
+   "refA_frame_min_over_4_TdT_complexes_angstrom": 3.272038355520913,
+   "refA_frame_structure": "4QZ9_A",
+   "refA_frame_per_structure": {
+    "4I27_A": 3.4537576637627585,
+    "4QZ9_A": 3.272038355520913,
+    "4I2E_A": 5.808070419683288,
+    "4I2F_A": 4.031489426998414
+   },
+   "refB_frame_min_over_4_Pol_mu_complexes_angstrom": 2.649717343416086,
+   "refB_frame_structure": "4M04_A",
+   "refB_frame_per_structure": {
+    "4M04_A": 2.649717343416086,
+    "5TWP_A": 2.669230226113889,
+    "4YD1_A": 2.8676284626848023,
+    "6P1N_A": 2.718065488541436
+   },
+   "refB_to_template_strand_4M04_angstrom": 2.649717343416086,
+   "refB_to_primer_strand_4M04_angstrom": 3.9050850182806522,
+   "refA_to_primer_strand_4I27_angstrom": 3.4537576637627585,
+   "note": "distance reaches only resolved residues; the disordered part of the span (up to 70% of Pol mu entries) contributes no atoms"
+  },
+  "dna_contacts_4.5A_resolved_residues": {
+   "4I27_A": [
+    3,
+    23
+   ],
+   "4QZ9_A": [
+    2,
+    20
+   ],
+   "4I2E_A": [
+    0,
+    26
+   ],
+   "4I2F_A": [
+    2,
+    27
+   ],
+   "4M04_A": [
+    4,
+    7
+   ],
+   "5TWP_A": [
+    4,
+    6
+   ],
+   "4YD1_A": [
+    8,
+    15
+   ],
+   "6P1N_A": [
+    5,
+    8
+   ]
+  },
+  "scale_resolved": "region (span of 26-27 residues); statistic is a span mean over residues and does not separate one residue from its neighbour",
+  "deposited_conformer_vs_solution": "Both order_disorder and distance describe deposited crystal conformers; absence from coordinates in a crystal is not a measurement of disorder in solution.",
+  "direction_statement": "No causal direction is claimed from structure alone; co-occurrence of this span with subfamily-specific sequence and with disorder in the Pol mu coordinates is not evidence that it causes the functional difference.",
+  "execution_log_refs": [
+   "execution_log.json#AN3",
+   "execution_log.json#MP2",
+   "execution_log.json#SP2"
+  ]
+ }
+]

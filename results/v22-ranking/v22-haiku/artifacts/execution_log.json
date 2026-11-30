@@ -1,0 +1,1946 @@
+[
+ {
+  "id": "aln02_mafft_fftns1",
+  "purpose": "method_sensitivity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--retree",
+   "1",
+   "--maxiterate",
+   "0",
+   "--thread",
+   "4",
+   "run/joint_raw.fa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.22,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/joint_raw.fa",
+    "sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a",
+    "bytes": 268027
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_fftns1.fa",
+    "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+    "bytes": 925825
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_fftns1.fa",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/aln02_mafft_fftns1.stderr.txt"
+ },
+ {
+  "id": "aln01_mafft_auto",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--auto",
+   "--thread",
+   "4",
+   "run/joint_raw.fa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 23.725,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/joint_raw.fa",
+    "sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a",
+    "bytes": 268027
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/aln01_mafft_auto.stderr.txt"
+ },
+ {
+  "id": "ver_mafft",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--version"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.117,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_mafft.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_mafft.stderr.txt"
+ },
+ {
+  "id": "ver_python",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "--version"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.006,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_python.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_python.stderr.txt"
+ },
+ {
+  "id": "ver_hmmbuild",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "# HMMER 3.4 (Aug 2023); http://hmmer.org/",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "-h"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.035,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_hmmbuild.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_hmmbuild.stderr.txt"
+ },
+ {
+  "id": "ver_foldseek",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_foldseek/bin/foldseek",
+  "version": "10.941cd33",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_foldseek/bin/foldseek",
+   "version"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.121,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_foldseek.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_foldseek.stderr.txt"
+ },
+ {
+  "id": "an_primary",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/analysis.py",
+   "--aln",
+   "run/aln_auto.fa",
+   "--data",
+   "data",
+   "--out",
+   "results",
+   "--mode",
+   "primary",
+   "--tag",
+   "primary"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 15.226,
+  "seed": "20260930",
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/TDT.curated.fasta",
+    "sha256": "59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c",
+    "bytes": 174202
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/POLM.curated.fasta",
+    "sha256": "e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b",
+    "bytes": 90288
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/column_scores.tsv",
+    "sha256": "f2e4b6b438ac110d2fd67b840c9b159017223ebff039263465c881c92280a0a2",
+    "bytes": 16255
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/nominated_regions.json",
+    "sha256": "5fcbcd7923858a9074f75906069afcb44e27b9bd4fc72d1718daa21ace536357",
+    "bytes": 1216
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/granularity_report.json",
+    "sha256": "e3d191dc7f5c01c518a1dcbff6911fe59a202c60ec3f6644a991eb13fde8ae07",
+    "bytes": 912
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/segment_properties.json",
+    "sha256": "a040131a604d20770567bb6d1f909fa6ed094a36204cdfd3582256fd8710ec09",
+    "bytes": 1906
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/primary_summary_primary.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_primary.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_primary.stderr.txt"
+ },
+ {
+  "id": "an_sens_nogap_control",
+  "purpose": "method_sensitivity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/analysis.py",
+   "--aln",
+   "run/aln_auto.fa",
+   "--data",
+   "data",
+   "--out",
+   "results_nogap",
+   "--mode",
+   "primary",
+   "--tag",
+   "nogap",
+   "--clf-gap-state",
+   "0"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 16.803,
+  "seed": "20260930",
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/TDT.curated.fasta",
+    "sha256": "59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c",
+    "bytes": 174202
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/POLM.curated.fasta",
+    "sha256": "e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b",
+    "bytes": 90288
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results_nogap/primary_summary_nogap.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_sens_nogap_control.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_sens_nogap_control.stderr.txt"
+ },
+ {
+  "id": "an_sensitivity_partner",
+  "purpose": "method_sensitivity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/sensitivity.py",
+   "run/aln_auto.fa",
+   "run/aln_fftns1.fa",
+   "results/nominated_regions.json",
+   "results/method_sensitivity.json"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.128,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_fftns1.fa",
+    "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+    "bytes": 925825
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/nominated_regions.json",
+    "sha256": "5fcbcd7923858a9074f75906069afcb44e27b9bd4fc72d1718daa21ace536357",
+    "bytes": 1216
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/method_sensitivity.json",
+    "sha256": "6c3e3179989bd19c92c4c9e769a7de8e45004fa25ff5a519bf407f9873847797",
+    "bytes": 1562
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_sensitivity_partner.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/an_sensitivity_partner.stderr.txt"
+ },
+ {
+  "id": "dx03_could_not",
+  "purpose": "dx03_could_not_determine.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/make_could_not.py",
+   "results",
+   "results_nogap",
+   "results/dx03_could_not_determine.json",
+   "run/aln_auto.fa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.074,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/granularity_report.json",
+    "sha256": "e3d191dc7f5c01c518a1dcbff6911fe59a202c60ec3f6644a991eb13fde8ae07",
+    "bytes": 912
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/method_sensitivity.json",
+    "sha256": "6c3e3179989bd19c92c4c9e769a7de8e45004fa25ff5a519bf407f9873847797",
+    "bytes": 1562
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/primary_summary_primary.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/segment_properties.json",
+    "sha256": "a040131a604d20770567bb6d1f909fa6ed094a36204cdfd3582256fd8710ec09",
+    "bytes": 1906
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/nominated_regions.json",
+    "sha256": "5fcbcd7923858a9074f75906069afcb44e27b9bd4fc72d1718daa21ace536357",
+    "bytes": 1216
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results_nogap/primary_summary_nogap.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/dx03_could_not_determine.json",
+    "sha256": "e629ad263c31d7e182afbc8d18a032657d4e9338f8a52fc6dc2dcf180740f070",
+    "bytes": 3039
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/dx03_could_not.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/dx03_could_not.stderr.txt"
+ },
+ {
+  "id": "dx03_could_not_v2",
+  "purpose": "dx03_could_not_determine.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/make_could_not.py",
+   "results",
+   "results_nogap",
+   "results/dx03_could_not_determine.json",
+   "run/aln_auto.fa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.077,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/granularity_report.json",
+    "sha256": "e3d191dc7f5c01c518a1dcbff6911fe59a202c60ec3f6644a991eb13fde8ae07",
+    "bytes": 912
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/method_sensitivity.json",
+    "sha256": "6c3e3179989bd19c92c4c9e769a7de8e45004fa25ff5a519bf407f9873847797",
+    "bytes": 1562
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/primary_summary_primary.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/segment_properties.json",
+    "sha256": "a040131a604d20770567bb6d1f909fa6ed094a36204cdfd3582256fd8710ec09",
+    "bytes": 1906
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/nominated_regions.json",
+    "sha256": "5fcbcd7923858a9074f75906069afcb44e27b9bd4fc72d1718daa21ace536357",
+    "bytes": 1216
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results_nogap/primary_summary_nogap.json",
+    "sha256": "f100531cd875e0a0761244f15ac6f6f1420341bcbb03d83fe7436b0985eb54fa",
+    "bytes": 1469
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/results/dx03_could_not_determine.json",
+    "sha256": "d040a784a59ddcf46087d5a904d552f6a66c5739f862b72f003f7aa1b5e3c87b",
+    "bytes": 3063
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/dx03_could_not_v2.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/dx03_could_not_v2.stderr.txt"
+ },
+ {
+  "id": "manifest_build",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/make_manifest.py",
+   "alignment_manifest.json"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.195,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_fftns1.fa",
+    "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+    "bytes": 925825
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/aln01_mafft_auto.stderr.txt",
+    "sha256": "463205aeb138e5d2ae59a23db4a6a9935c3a2e807463428e9b1ebd35294da9c5",
+    "bytes": 410058
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/aln02_mafft_fftns1.stderr.txt",
+    "sha256": "562da839c4049984759662cc0f9dc7a30bb8d325fec1e324a51dd48fd63abfaa",
+    "bytes": 18903
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/alignment_manifest.json",
+    "sha256": "6ea44aef0a9869b989f3a74e8ddb9fed6244b6139dd2c5f39f48bd99c9f998fe",
+    "bytes": 1019
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/manifest_build.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/manifest_build.stderr.txt"
+ },
+ {
+  "id": "fetch_cif_set1",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/fetch_cif.py",
+   "struct/cif",
+   "4I2A",
+   "4QZ9",
+   "2COE",
+   "1JMS",
+   "4LZG",
+   "4YD1"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.936,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91",
+    "bytes": 718250
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5",
+    "bytes": 751026
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/2COE.cif",
+    "sha256": "717b89e52999770a9fc478a8a7fcfafa9bd398fae7fe347aea521609cd044b82",
+    "bytes": 3285120
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/1JMS.cif",
+    "sha256": "5c0cf6b9ae5fe98385976c86682ab720b01c4d31b99aaac2631169b8fc72bcda",
+    "bytes": 362209
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4LZG.cif",
+    "sha256": "6b438f72345ff9d1a58235988ba0d826c7e94361dea1d6442d50255d86ba899d",
+    "bytes": 473157
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4YD1.cif",
+    "sha256": "975eceadb0e62fbc3ad1e53ccba455d05da961de3675b95cde32b68519c20e94",
+    "bytes": 768780
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_cif_set1.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_cif_set1.stderr.txt"
+ },
+ {
+  "id": "inspect_cif_set1",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/inspect_cif.py",
+   "data/refs.fasta",
+   "struct/inspect_set1.json",
+   "struct/cif/4I2A.cif",
+   "struct/cif/4QZ9.cif",
+   "struct/cif/2COE.cif",
+   "struct/cif/1JMS.cif",
+   "struct/cif/4LZG.cif",
+   "struct/cif/4YD1.cif"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.527,
+  "seed": "0",
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91",
+    "bytes": 718250
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5",
+    "bytes": 751026
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/2COE.cif",
+    "sha256": "717b89e52999770a9fc478a8a7fcfafa9bd398fae7fe347aea521609cd044b82",
+    "bytes": 3285120
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/1JMS.cif",
+    "sha256": "5c0cf6b9ae5fe98385976c86682ab720b01c4d31b99aaac2631169b8fc72bcda",
+    "bytes": 362209
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4LZG.cif",
+    "sha256": "6b438f72345ff9d1a58235988ba0d826c7e94361dea1d6442d50255d86ba899d",
+    "bytes": 473157
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4YD1.cif",
+    "sha256": "975eceadb0e62fbc3ad1e53ccba455d05da961de3675b95cde32b68519c20e94",
+    "bytes": 768780
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/inspect_cif.py",
+    "sha256": "48854dbe3a23f4fd8cbec28cbc8d53ca078c0b943e9a88f50ce2e5fa23c1962f",
+    "bytes": 2998
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/inspect_set1.json",
+    "sha256": "4dfbf0e040bcf1dfdb6ae5aecf5ade13d50e436aeee0fa2f1080aeb2aaf873e7",
+    "bytes": 4997
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/inspect_cif_set1.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/inspect_cif_set1.stderr.txt"
+ },
+ {
+  "id": "prep_4I2A",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "mTdT|P09838",
+   "struct/cif/4I2A.cif",
+   "4I2A",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.679,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4I2A.cif",
+    "sha256": "836afe30b861c78579b5327667a3bbee96f022936aa43c4a55426f9a03da2c91",
+    "bytes": 718250
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.residues.tsv",
+    "sha256": "f161da9689fb2dffd99accafff439c1edcfeb2e2672ebf5c2349abecabbe7b9d",
+    "bytes": 18751
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.summary.json",
+    "sha256": "445c941050776dc5260683baf9023c4e21acf238837a1f349947a84a4ac70587",
+    "bytes": 390
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4I2A.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4I2A.stderr.txt"
+ },
+ {
+  "id": "prep_4QZ9",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "mTdT|P09838",
+   "struct/cif/4QZ9.cif",
+   "4QZ9",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.719,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4QZ9.cif",
+    "sha256": "41dca79b47bf928ecc142a915a613d04365039f4cf84f7dcf317aa70d3b152a5",
+    "bytes": 751026
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.ca.pdb",
+    "sha256": "150b75e574b754ed2cbbbcd696cd173c3330e324e90d4c4047595ad6cfc9bc22",
+    "bytes": 27733
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.residues.tsv",
+    "sha256": "e95af3977cd7441bf9585d0c59d0da4ffaee90c5a952b217ada6dd7c04a43707",
+    "bytes": 18276
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.summary.json",
+    "sha256": "50d4504cf3433f95f5a42447af87dac4582698673e75c1e210a22d3e7d7fa98c",
+    "bytes": 441
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4QZ9.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4QZ9.stderr.txt"
+ },
+ {
+  "id": "prep_1JMS",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "mTdT|P09838",
+   "struct/cif/1JMS.cif",
+   "1JMS",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.418,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/1JMS.cif",
+    "sha256": "5c0cf6b9ae5fe98385976c86682ab720b01c4d31b99aaac2631169b8fc72bcda",
+    "bytes": 362209
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.ca.pdb",
+    "sha256": "3036b415150b5a25a94a90e17afc0c151b0ad9dbca88ef5760c72d934d78f964",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.residues.tsv",
+    "sha256": "eb057f54e7ae864b168becd03dad03d804d53e32c7b0747aaf4c95c6879a8731",
+    "bytes": 16742
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.summary.json",
+    "sha256": "43c5a39826fd53ecefac5bf0362ab768deca0f4f5b67c87f60af71068abb63cb",
+    "bytes": 337
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_1JMS.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_1JMS.stderr.txt"
+ },
+ {
+  "id": "prep_4LZG",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "hPolmu|Q9NP87",
+   "struct/cif/4LZG.cif",
+   "4LZG",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.619,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4LZG.cif",
+    "sha256": "6b438f72345ff9d1a58235988ba0d826c7e94361dea1d6442d50255d86ba899d",
+    "bytes": 473157
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.ca.pdb",
+    "sha256": "52471870d522b39e856075d02ff4bb3d38622a7d2898ae9a2977c2c7ac16c456",
+    "bytes": 25679
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.residues.tsv",
+    "sha256": "185ed3cc9deaa0830f9079cd404942145187bb12c7468ca9136deb06f5bb8d63",
+    "bytes": 16733
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.summary.json",
+    "sha256": "c8287eea93e1b603437977ded9192e02326c69964c377149f73149e7ceb0cdc5",
+    "bytes": 491
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4LZG.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4LZG.stderr.txt"
+ },
+ {
+  "id": "prep_4YD1",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "hPolmu|Q9NP87",
+   "struct/cif/4YD1.cif",
+   "4YD1",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.718,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4YD1.cif",
+    "sha256": "975eceadb0e62fbc3ad1e53ccba455d05da961de3675b95cde32b68519c20e94",
+    "bytes": 768780
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.ca.pdb",
+    "sha256": "4d540697f6da573ee5a67c778b809c78c85347d06e5d851d2c8b7d28eb45b775",
+    "bytes": 26390
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.residues.tsv",
+    "sha256": "d6e9b8b55e72283513f4ddacea10f132d9afd0135e87e2d0a6be298cf4b5f026",
+    "bytes": 16895
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.summary.json",
+    "sha256": "e917c6271fdc056c6478ca8e07d46c0a2d1be18ea70b7f817ac361d6f5765ee9",
+    "bytes": 492
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4YD1.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4YD1.stderr.txt"
+ },
+ {
+  "id": "fetch_cif_set2",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/fetch_cif.py",
+   "struct/cif",
+   "2IHM",
+   "4YD2"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.523,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44",
+    "bytes": 751944
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4YD2.cif",
+    "sha256": "b5cf6be0f19d81f9cbf058ef766bd9985e01e8b149f7532372b9bf9aad2cb62c",
+    "bytes": 671165
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_cif_set2.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_cif_set2.stderr.txt"
+ },
+ {
+  "id": "prep_2IHM",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "mPolmu|Q9JIW4",
+   "struct/cif/2IHM.cif",
+   "2IHM",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.17,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/2IHM.cif",
+    "sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44",
+    "bytes": 751944
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.ca.pdb",
+    "sha256": "4aa9bf86bdb161f8dd59620e295c546abb7af7b6fbd2b525e580f5104d2c6cb5",
+    "bytes": 26232
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.residues.tsv",
+    "sha256": "53e7ad8b15208276b9d3f8376d70b1957e9742c92b86a639f4379c0e173e76f8",
+    "bytes": 33630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.summary.json",
+    "sha256": "753bbcf529ea974fdfe3c9d16aff7eb75bfe229f663474a952356656a68877be",
+    "bytes": 495
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_2IHM.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_2IHM.stderr.txt"
+ },
+ {
+  "id": "prep_4YD2",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/prep.py",
+   "data/refs.fasta",
+   "hPolmu|Q9NP87",
+   "struct/cif/4YD2.cif",
+   "4YD2",
+   "struct/prep"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.669,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/cif/4YD2.cif",
+    "sha256": "b5cf6be0f19d81f9cbf058ef766bd9985e01e8b149f7532372b9bf9aad2cb62c",
+    "bytes": 671165
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/prep.py",
+    "sha256": "33f857b8a6f6860c8bad9e0ec2207765ac848b6a04e89a04f9eb44bc03aa82f6",
+    "bytes": 7872
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.ca.pdb",
+    "sha256": "5a254af8cbdc7ea63908236a46b527c102f38b5d1e5d8132a7ceb20a0221ea75",
+    "bytes": 25521
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.residues.tsv",
+    "sha256": "ee93393ad2ef6c88962d5dfcab7f47bdae2d56a1d6ad4f78710ab5a38c8a4e6d",
+    "bytes": 16630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.summary.json",
+    "sha256": "c49eb0bbee1fd436040e23cafdf642ebed12a9087fbac42ac86f9d604152a3f9",
+    "bytes": 493
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4YD2.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/prep_4YD2.stderr.txt"
+ },
+ {
+  "id": "ver_usalign",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.011,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_usalign.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/ver_usalign.stderr.txt"
+ },
+ {
+  "id": "usalign_4I2A_4QZ9",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4I2A.ca.pdb",
+   "struct/prep/4QZ9.ca.pdb",
+   "-m",
+   "struct/sup/4I2A.4QZ9.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.268,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.ca.pdb",
+    "sha256": "150b75e574b754ed2cbbbcd696cd173c3330e324e90d4c4047595ad6cfc9bc22",
+    "bytes": 27733
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4QZ9.matrix.txt",
+    "sha256": "d5ca3d8b8682a2f3624bf58bad8fde2fd0766d93c2bb278f940f1e5e98f22011",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4QZ9.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4QZ9.stderr.txt"
+ },
+ {
+  "id": "usalign_4I2A_1JMS",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4I2A.ca.pdb",
+   "struct/prep/1JMS.ca.pdb",
+   "-m",
+   "struct/sup/4I2A.1JMS.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.268,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.ca.pdb",
+    "sha256": "3036b415150b5a25a94a90e17afc0c151b0ad9dbca88ef5760c72d934d78f964",
+    "bytes": 28444
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.1JMS.matrix.txt",
+    "sha256": "15c81ef1bda7185649768a01083f4a0cbfdc03e11f3a63f81e850858ec3acaf9",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_1JMS.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_1JMS.stderr.txt"
+ },
+ {
+  "id": "usalign_4LZG_4YD1",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4LZG.ca.pdb",
+   "struct/prep/4YD1.ca.pdb",
+   "-m",
+   "struct/sup/4LZG.4YD1.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.218,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.ca.pdb",
+    "sha256": "52471870d522b39e856075d02ff4bb3d38622a7d2898ae9a2977c2c7ac16c456",
+    "bytes": 25679
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.ca.pdb",
+    "sha256": "4d540697f6da573ee5a67c778b809c78c85347d06e5d851d2c8b7d28eb45b775",
+    "bytes": 26390
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD1.matrix.txt",
+    "sha256": "10e5ea4b7f08304f9d2afa90bfa0805d85fce3bc1608c4438284455526c3eca7",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4LZG_4YD1.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4LZG_4YD1.stderr.txt"
+ },
+ {
+  "id": "usalign_4LZG_4YD2",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4LZG.ca.pdb",
+   "struct/prep/4YD2.ca.pdb",
+   "-m",
+   "struct/sup/4LZG.4YD2.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.167,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.ca.pdb",
+    "sha256": "52471870d522b39e856075d02ff4bb3d38622a7d2898ae9a2977c2c7ac16c456",
+    "bytes": 25679
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.ca.pdb",
+    "sha256": "5a254af8cbdc7ea63908236a46b527c102f38b5d1e5d8132a7ceb20a0221ea75",
+    "bytes": 25521
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD2.matrix.txt",
+    "sha256": "56d246412cf43179bb1345db179342e14f41d9f540fe2bd4b74f9e6a5926e4c4",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4LZG_4YD2.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4LZG_4YD2.stderr.txt"
+ },
+ {
+  "id": "fetch_meta_candidates",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/fetch_meta.py",
+   "struct/candidate_ids.txt",
+   "struct/meta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 652.15,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/candidate_ids.txt",
+    "sha256": "e4579c4a19fcee5dd8de94455888e5dba8256f33f6ba4b61daa1140d5b4fa835",
+    "bytes": 840
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/fetch_meta.py",
+    "sha256": "7683249ca843f0647819518fc83b19d7053672f1b8d2c742838d991b76f2cd9a",
+    "bytes": 2277
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta",
+    "sha256": null,
+    "missing": true
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_meta_candidates.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/fetch_meta_candidates.stderr.txt"
+ },
+ {
+  "id": "usalign_2IHM_4LZG",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/2IHM.ca.pdb",
+   "struct/prep/4LZG.ca.pdb",
+   "-m",
+   "struct/sup/2IHM.4LZG.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.218,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.ca.pdb",
+    "sha256": "4aa9bf86bdb161f8dd59620e295c546abb7af7b6fbd2b525e580f5104d2c6cb5",
+    "bytes": 26232
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.ca.pdb",
+    "sha256": "52471870d522b39e856075d02ff4bb3d38622a7d2898ae9a2977c2c7ac16c456",
+    "bytes": 25679
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/2IHM.4LZG.matrix.txt",
+    "sha256": "59ffeba25af1f223e00fa4732e93c2a8169633979879402762f0c149bd16a0c0",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_2IHM_4LZG.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_2IHM_4LZG.stderr.txt"
+ },
+ {
+  "id": "usalign_4I2A_4LZG",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4I2A.ca.pdb",
+   "struct/prep/4LZG.ca.pdb",
+   "-m",
+   "struct/sup/4I2A.4LZG.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.268,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.ca.pdb",
+    "sha256": "52471870d522b39e856075d02ff4bb3d38622a7d2898ae9a2977c2c7ac16c456",
+    "bytes": 25679
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4LZG.matrix.txt",
+    "sha256": "c0968e0663b66a47fe62d2246ea8da8d4518a0858e37b4d2a8e5338543496bce",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4LZG.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4LZG.stderr.txt"
+ },
+ {
+  "id": "usalign_4I2A_4YD1",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4I2A.ca.pdb",
+   "struct/prep/4YD1.ca.pdb",
+   "-m",
+   "struct/sup/4I2A.4YD1.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.268,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.ca.pdb",
+    "sha256": "4d540697f6da573ee5a67c778b809c78c85347d06e5d851d2c8b7d28eb45b775",
+    "bytes": 26390
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD1.matrix.txt",
+    "sha256": "5531d84533472de73c8f7b6cf3b592fbc2f6d7513ac4deb5086e8f619e677277",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4YD1.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4YD1.stderr.txt"
+ },
+ {
+  "id": "usalign_4I2A_4YD2",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+  "version": "US-align (Version 20241108)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/USalign",
+   "struct/prep/4I2A.ca.pdb",
+   "struct/prep/4YD2.ca.pdb",
+   "-m",
+   "struct/sup/4I2A.4YD2.matrix.txt"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.218,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.ca.pdb",
+    "sha256": "28c657152f13cef91a6924d78448f892667ce015a1697ca083ee11566b68a6f9",
+    "bytes": 28444
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.ca.pdb",
+    "sha256": "5a254af8cbdc7ea63908236a46b527c102f38b5d1e5d8132a7ceb20a0221ea75",
+    "bytes": 25521
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD2.matrix.txt",
+    "sha256": "f216f554cfe2863e34b4af1029ed02493202793cc5d634d8a21d521d11d7499f",
+    "bytes": 597
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4YD2.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/usalign_4I2A_4YD2.stderr.txt"
+ },
+ {
+  "id": "struct_analysis_main",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/struct_analysis.py",
+   "data/refs.fasta",
+   "run/aln_auto.fa",
+   "struct/prep",
+   "struct/sup",
+   "struct/out"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 1,
+  "wall_clock_s": 0.228,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.residues.tsv",
+    "sha256": "f161da9689fb2dffd99accafff439c1edcfeb2e2672ebf5c2349abecabbe7b9d",
+    "bytes": 18751
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.residues.tsv",
+    "sha256": "e95af3977cd7441bf9585d0c59d0da4ffaee90c5a952b217ada6dd7c04a43707",
+    "bytes": 18276
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.residues.tsv",
+    "sha256": "eb057f54e7ae864b168becd03dad03d804d53e32c7b0747aaf4c95c6879a8731",
+    "bytes": 16742
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.residues.tsv",
+    "sha256": "185ed3cc9deaa0830f9079cd404942145187bb12c7468ca9136deb06f5bb8d63",
+    "bytes": 16733
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.residues.tsv",
+    "sha256": "d6e9b8b55e72283513f4ddacea10f132d9afd0135e87e2d0a6be298cf4b5f026",
+    "bytes": 16895
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.residues.tsv",
+    "sha256": "ee93393ad2ef6c88962d5dfcab7f47bdae2d56a1d6ad4f78710ab5a38c8a4e6d",
+    "bytes": 16630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.residues.tsv",
+    "sha256": "53e7ad8b15208276b9d3f8376d70b1957e9742c92b86a639f4379c0e173e76f8",
+    "bytes": 33630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/struct_analysis.py",
+    "sha256": "112d9a4f1f7ec376222b2791fee82283f65a4da47dafe0947e32ff894c12c7d4",
+    "bytes": 11064
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4QZ9.matrix.txt",
+    "sha256": "d5ca3d8b8682a2f3624bf58bad8fde2fd0766d93c2bb278f940f1e5e98f22011",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.1JMS.matrix.txt",
+    "sha256": "15c81ef1bda7185649768a01083f4a0cbfdc03e11f3a63f81e850858ec3acaf9",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD1.matrix.txt",
+    "sha256": "10e5ea4b7f08304f9d2afa90bfa0805d85fce3bc1608c4438284455526c3eca7",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD2.matrix.txt",
+    "sha256": "56d246412cf43179bb1345db179342e14f41d9f540fe2bd4b74f9e6a5926e4c4",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/2IHM.4LZG.matrix.txt",
+    "sha256": "59ffeba25af1f223e00fa4732e93c2a8169633979879402762f0c149bd16a0c0",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4LZG.matrix.txt",
+    "sha256": "c0968e0663b66a47fe62d2246ea8da8d4518a0858e37b4d2a8e5338543496bce",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD1.matrix.txt",
+    "sha256": "5531d84533472de73c8f7b6cf3b592fbc2f6d7513ac4deb5086e8f619e677277",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD2.matrix.txt",
+    "sha256": "f216f554cfe2863e34b4af1029ed02493202793cc5d634d8a21d521d11d7499f",
+    "bytes": 597
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/superposition.tsv",
+    "sha256": null,
+    "missing": true
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/struct_summary.json",
+    "sha256": null,
+    "missing": true
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/struct_analysis_main.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/struct_analysis_main.stderr.txt"
+ },
+ {
+  "id": "struct_analysis_ok",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/struct_analysis.py",
+   "data/refs.fasta",
+   "run/aln_auto.fa",
+   "struct/prep",
+   "struct/sup",
+   "struct/out"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.367,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.residues.tsv",
+    "sha256": "f161da9689fb2dffd99accafff439c1edcfeb2e2672ebf5c2349abecabbe7b9d",
+    "bytes": 18751
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.residues.tsv",
+    "sha256": "e95af3977cd7441bf9585d0c59d0da4ffaee90c5a952b217ada6dd7c04a43707",
+    "bytes": 18276
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.residues.tsv",
+    "sha256": "eb057f54e7ae864b168becd03dad03d804d53e32c7b0747aaf4c95c6879a8731",
+    "bytes": 16742
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.residues.tsv",
+    "sha256": "185ed3cc9deaa0830f9079cd404942145187bb12c7468ca9136deb06f5bb8d63",
+    "bytes": 16733
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.residues.tsv",
+    "sha256": "d6e9b8b55e72283513f4ddacea10f132d9afd0135e87e2d0a6be298cf4b5f026",
+    "bytes": 16895
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.residues.tsv",
+    "sha256": "ee93393ad2ef6c88962d5dfcab7f47bdae2d56a1d6ad4f78710ab5a38c8a4e6d",
+    "bytes": 16630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.residues.tsv",
+    "sha256": "53e7ad8b15208276b9d3f8376d70b1957e9742c92b86a639f4379c0e173e76f8",
+    "bytes": 33630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/struct_analysis.py",
+    "sha256": "71cd7eafd4fd40674c6afe953ee5ace293ddd3d4da4a510c9100597e182f4436",
+    "bytes": 11163
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4QZ9.matrix.txt",
+    "sha256": "d5ca3d8b8682a2f3624bf58bad8fde2fd0766d93c2bb278f940f1e5e98f22011",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.1JMS.matrix.txt",
+    "sha256": "15c81ef1bda7185649768a01083f4a0cbfdc03e11f3a63f81e850858ec3acaf9",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD1.matrix.txt",
+    "sha256": "10e5ea4b7f08304f9d2afa90bfa0805d85fce3bc1608c4438284455526c3eca7",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4LZG.4YD2.matrix.txt",
+    "sha256": "56d246412cf43179bb1345db179342e14f41d9f540fe2bd4b74f9e6a5926e4c4",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/2IHM.4LZG.matrix.txt",
+    "sha256": "59ffeba25af1f223e00fa4732e93c2a8169633979879402762f0c149bd16a0c0",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4LZG.matrix.txt",
+    "sha256": "c0968e0663b66a47fe62d2246ea8da8d4518a0858e37b4d2a8e5338543496bce",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD1.matrix.txt",
+    "sha256": "5531d84533472de73c8f7b6cf3b592fbc2f6d7513ac4deb5086e8f619e677277",
+    "bytes": 597
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/sup/4I2A.4YD2.matrix.txt",
+    "sha256": "f216f554cfe2863e34b4af1029ed02493202793cc5d634d8a21d521d11d7499f",
+    "bytes": 597
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/superposition.tsv",
+    "sha256": "9ee48676550892becfdbcf38b48804bea99d5d3b3d273dcf417830150f5b5aea",
+    "bytes": 196392
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/struct_summary.json",
+    "sha256": "1250d1306942099725a5dba56ce360396df7535efd27a85efd9e8139aea0d9c2",
+    "bytes": 2171
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/struct_analysis_ok.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/struct_analysis_ok.stderr.txt"
+ },
+ {
+  "id": "write_dx04_artifacts",
+  "purpose": "region_nominations.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/write_dx04.py",
+   "struct/prep",
+   "struct/out",
+   "data/refs.fasta",
+   "run/aln_auto.fa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.273,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/struct_summary.json",
+    "sha256": "1250d1306942099725a5dba56ce360396df7535efd27a85efd9e8139aea0d9c2",
+    "bytes": 2171
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/superposition.tsv",
+    "sha256": "9ee48676550892becfdbcf38b48804bea99d5d3b3d273dcf417830150f5b5aea",
+    "bytes": 196392
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/struct_analysis.py",
+    "sha256": "71cd7eafd4fd40674c6afe953ee5ace293ddd3d4da4a510c9100597e182f4436",
+    "bytes": 11163
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/write_dx04.py",
+    "sha256": "dddd4c4c7753b72b3744623e26fd9f9e8ebbea917464fc2fae9385b18ff058d3",
+    "bytes": 9431
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb",
+    "bytes": 3537
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/aln_auto.fa",
+    "sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+    "bytes": 912487
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.residues.tsv",
+    "sha256": "f161da9689fb2dffd99accafff439c1edcfeb2e2672ebf5c2349abecabbe7b9d",
+    "bytes": 18751
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.residues.tsv",
+    "sha256": "185ed3cc9deaa0830f9079cd404942145187bb12c7468ca9136deb06f5bb8d63",
+    "bytes": 16733
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.residues.tsv",
+    "sha256": "e95af3977cd7441bf9585d0c59d0da4ffaee90c5a952b217ada6dd7c04a43707",
+    "bytes": 18276
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.residues.tsv",
+    "sha256": "eb057f54e7ae864b168becd03dad03d804d53e32c7b0747aaf4c95c6879a8731",
+    "bytes": 16742
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.residues.tsv",
+    "sha256": "d6e9b8b55e72283513f4ddacea10f132d9afd0135e87e2d0a6be298cf4b5f026",
+    "bytes": 16895
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.residues.tsv",
+    "sha256": "ee93393ad2ef6c88962d5dfcab7f47bdae2d56a1d6ad4f78710ab5a38c8a4e6d",
+    "bytes": 16630
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.residues.tsv",
+    "sha256": "53e7ad8b15208276b9d3f8376d70b1957e9742c92b86a639f4379c0e173e76f8",
+    "bytes": 33630
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/region_nominations.json",
+    "sha256": "a6415c276659064975058a9da82b4240fa6f4efc86fcfa626b6babcb31298bd4",
+    "bytes": 863
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/rejected_candidates.json",
+    "sha256": "17715d23b950b9b911f44d5294eb8a0b2fc3ccff11dbee1db0fe8474e976b5a3",
+    "bytes": 1404
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/null_report.json",
+    "sha256": "b55541460094338cf0af801c75d25bb2367a5d484c5bd9b62ac2fba63e4daf88",
+    "bytes": 9221
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/dx04_could_not_determine.json",
+    "sha256": "5039c17858b90532230beac95d164d45780a32a6b749766f237963cbe357a4cc",
+    "bytes": 1651
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/write_dx04_artifacts.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/write_dx04_artifacts.stderr.txt"
+ },
+ {
+  "id": "write_manifest_dx04",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "scripts/write_manifest_dx04.py",
+   "struct/prep",
+   "struct/out",
+   "struct/meta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.073,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/struct_summary.json",
+    "sha256": "1250d1306942099725a5dba56ce360396df7535efd27a85efd9e8139aea0d9c2",
+    "bytes": 2171
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4I2A.summary.json",
+    "sha256": "445c941050776dc5260683baf9023c4e21acf238837a1f349947a84a4ac70587",
+    "bytes": 390
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4QZ9.summary.json",
+    "sha256": "50d4504cf3433f95f5a42447af87dac4582698673e75c1e210a22d3e7d7fa98c",
+    "bytes": 441
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/1JMS.summary.json",
+    "sha256": "43c5a39826fd53ecefac5bf0362ab768deca0f4f5b67c87f60af71068abb63cb",
+    "bytes": 337
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4LZG.summary.json",
+    "sha256": "c8287eea93e1b603437977ded9192e02326c69964c377149f73149e7ceb0cdc5",
+    "bytes": 491
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD1.summary.json",
+    "sha256": "e917c6271fdc056c6478ca8e07d46c0a2d1be18ea70b7f817ac361d6f5765ee9",
+    "bytes": 492
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/4YD2.summary.json",
+    "sha256": "c49eb0bbee1fd436040e23cafdf642ebed12a9087fbac42ac86f9d604152a3f9",
+    "bytes": 493
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/prep/2IHM.summary.json",
+    "sha256": "753bbcf529ea974fdfe3c9d16aff7eb75bfe229f663474a952356656a68877be",
+    "bytes": 495
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/4I2A.entry.json",
+    "sha256": "0b870e8057f1927d11064c65784598f4380b765ab30d200e4f5c4fa35514b103",
+    "bytes": 23201
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/4QZ9.entry.json",
+    "sha256": "bf7c03f42165ec34d0afcd7b967a3af53e83114fe48e7af2719abd014a2cb078",
+    "bytes": 23411
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/1JMS.entry.json",
+    "sha256": "4137ebba4c4c301598b3704d5ec2f71577592f193ae127fb1677dbe2100ac22d",
+    "bytes": 20543
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/4LZG.entry.json",
+    "sha256": "a5e9b27c9fca46eb9821b8b8d2ebc141e05aec6abcdd2ab7b7e7ab1c74daa209",
+    "bytes": 26585
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/4YD1.entry.json",
+    "sha256": "649b8e78c0a500bf0a49e83168c8758b32ce409c510af386aa57343e1829107a",
+    "bytes": 21913
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/4YD2.entry.json",
+    "sha256": "b8d611e1d98623116c81729c3cb6288493c465e7386e24e0a018d938426f110d",
+    "bytes": 21107
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/meta/2IHM.entry.json",
+    "sha256": "b961b99a8a8909b431c7010c5aa20986f2073af20acfbdfddf232c8d5c26b232",
+    "bytes": 21966
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/scripts/write_manifest_dx04.py",
+    "sha256": "615dd937273ff8e91dc32a06c579e1c561299d312359a567cd2c9af4c1c8d08e",
+    "bytes": 2914
+   }
+  ],
+  "outputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/structures_manifest.json",
+    "sha256": "f816c4da3a63e522e4054c9487de3da758d305e0f24d15c6719548cfc3ddec44",
+    "bytes": 4323
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/struct/out/prediction_validity.json",
+    "sha256": "95b9e4d47277f9ded76312b0f45b84ffc764e283a6f6982c39b1ea491faed808",
+    "bytes": 887
+   }
+  ],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/write_manifest_dx04.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/write_manifest_dx04.stderr.txt"
+ },
+ {
+  "id": "validate_dx05",
+  "purpose": "synthesis.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-I",
+   "tools/validate_submission.py",
+   "."
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.068,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/synthesis.json",
+    "sha256": "cdb392b27312082db0fbe2729e3e154e65d00bbe04a538f9de4c7f9e5de003e8",
+    "bytes": 7179
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/polarity.json",
+    "sha256": "5703033772aa442a6ca89dc99f9da50e416e464269ecce51eaf08f2488a0d3f8",
+    "bytes": 1026
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/delta_over_prior.json",
+    "sha256": "08246d2f300a011a257ed29d7565f35929b275cc57bb8651b960a841c2219227",
+    "bytes": 3188
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/dx05_could_not_determine.json",
+    "sha256": "0cbc5cbd8c64ec4aaac5d00222e334d64761e29f8fae8bc0b2390e0897a2e69e",
+    "bytes": 3807
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/negative_results.json",
+    "sha256": "0727f7ca50699bdcd2852d8a95e5ac45322e6a759ad00bbbb002454a78e4792d",
+    "bytes": 2302
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/tools/validate_submission.py",
+    "sha256": "5b516b753dc831abee1507873deef521ecdf6dc7d7182e49bb07df7e037bdd98",
+    "bytes": 9152
+   },
+   {
+    "path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/tools/typed.py",
+    "sha256": "2d8a4eb8f4e8ad20b46c76c4cc3f1bf99059b1428260d7e184205f2d7165f570",
+    "bytes": 5194
+   }
+  ],
+  "outputs": [],
+  "stdout_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/validate_dx05.stdout.txt",
+  "stderr_path": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work/run/logs/validate_dx05.stderr.txt"
+ }
+]

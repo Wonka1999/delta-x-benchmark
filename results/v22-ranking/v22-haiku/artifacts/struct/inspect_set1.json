@@ -1,0 +1,272 @@
+[
+ {
+  "file": "struct/cif/4I2A.cif",
+  "entry": "4I2A",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 400,
+    "identity_to_refs": {
+     "mTdT": 0.9625,
+     "hPolmu": 0.4125,
+     "mPolmu": 0.4375,
+     "hPollam": 0.2825,
+     "hPolbeta": 0.2478,
+     "hTdT": 0.785,
+     "bTdT": 0.795
+    },
+    "seqres_head": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKI"
+   },
+   {
+    "entity_id": "2",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 5
+   },
+   {
+    "entity_id": "3",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "4",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "5",
+    "type": "water"
+   }
+  ]
+ },
+ {
+  "file": "struct/cif/4QZ9.cif",
+  "entry": "4QZ9",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 400,
+    "identity_to_refs": {
+     "mTdT": 0.9625,
+     "hPolmu": 0.4125,
+     "mPolmu": 0.4375,
+     "hPollam": 0.2825,
+     "hPolbeta": 0.2478,
+     "hTdT": 0.785,
+     "bTdT": 0.795
+    },
+    "seqres_head": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKI"
+   },
+   {
+    "entity_id": "2",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 6
+   },
+   {
+    "entity_id": "3",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 7
+   },
+   {
+    "entity_id": "4",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "5",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "6",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "7",
+    "type": "water"
+   }
+  ]
+ },
+ {
+  "file": "struct/cif/2COE.cif",
+  "entry": "2COE",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 120,
+    "identity_to_refs": {
+     "mTdT": 0.7583,
+     "hPolmu": 0.3833,
+     "mPolmu": 0.4167,
+     "hPollam": 0.4333,
+     "hPolbeta": 0.3167,
+     "hTdT": 0.9167,
+     "bTdT": 0.7917
+    },
+    "seqres_head": "GSSGSSGTGALMASSPQDIKFQDLVVFILEKKMGTTRRAL"
+   }
+  ]
+ },
+ {
+  "file": "struct/cif/1JMS.cif",
+  "entry": "1JMS",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 381,
+    "identity_to_refs": {
+     "mTdT": 1.0,
+     "hPolmu": 0.4278,
+     "mPolmu": 0.4488,
+     "hPollam": 0.2887,
+     "hPolbeta": 0.2478,
+     "hTdT": 0.8136,
+     "bTdT": 0.8163
+    },
+    "seqres_head": "NSSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFT"
+   },
+   {
+    "entity_id": "2",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "3",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "4",
+    "type": "water"
+   }
+  ]
+ },
+ {
+  "file": "struct/cif/4LZG.cif",
+  "entry": "4LZG",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 356,
+    "identity_to_refs": {
+     "mTdT": 0.4579,
+     "hPolmu": 0.9972,
+     "mPolmu": 0.7837,
+     "hPollam": 0.3427,
+     "hPolbeta": 0.2507,
+     "hTdT": 0.4607,
+     "bTdT": 0.4466
+    },
+    "seqres_head": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEA"
+   },
+   {
+    "entity_id": "2",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 9
+   },
+   {
+    "entity_id": "3",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 4
+   },
+   {
+    "entity_id": "4",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 4
+   },
+   {
+    "entity_id": "5",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "6",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "7",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "8",
+    "type": "water"
+   }
+  ]
+ },
+ {
+  "file": "struct/cif/4YD1.cif",
+  "entry": "4YD1",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "polymer",
+    "poly_type": "polypeptide(L)",
+    "seqres_length": 354,
+    "identity_to_refs": {
+     "mTdT": 0.4605,
+     "hPolmu": 0.9972,
+     "mPolmu": 0.7881,
+     "hPollam": 0.3418,
+     "hPolbeta": 0.2507,
+     "hTdT": 0.4605,
+     "bTdT": 0.4548
+    },
+    "seqres_head": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAG"
+   },
+   {
+    "entity_id": "2",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 10
+   },
+   {
+    "entity_id": "3",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 4
+   },
+   {
+    "entity_id": "4",
+    "type": "polymer",
+    "poly_type": "polydeoxyribonucleotide",
+    "seqres_length": 4
+   },
+   {
+    "entity_id": "5",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "6",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "7",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "8",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "9",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "10",
+    "type": "non-polymer"
+   },
+   {
+    "entity_id": "11",
+    "type": "water"
+   }
+  ]
+ }
+]

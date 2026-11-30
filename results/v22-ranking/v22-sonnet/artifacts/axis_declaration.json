@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AX1",
+    "role": "scored_axis",
+    "name": "Template-directed fraction of primer extension in cis",
+    "operational_definition": "For a primer annealed to a complementary template strand, the fraction of nucleotide incorporation events whose identity is dictated by the templating base (complementary to the template), versus incorporation independent of the template, measured on matched substrates with and without the template strand under identical conditions."
+  },
+  {
+    "id": "AX2",
+    "role": "scoped_out",
+    "name": "Divalent metal ion preference",
+    "operational_definition": "Relative activity with Mg2+ versus Mn2+ (or Co2+/Zn2+) at fixed nucleotide and substrate concentration; not analysed."
+  },
+  {
+    "id": "AX3",
+    "role": "scoped_out",
+    "name": "Sugar discrimination",
+    "operational_definition": "Ratio of ribonucleotide to deoxyribonucleotide incorporation (kcat/Km) on a fixed substrate; not analysed."
+  },
+  {
+    "id": "AX4",
+    "role": "scoped_out",
+    "name": "Processivity and product length distribution",
+    "operational_definition": "Mean number of residues added per primer-binding event, measured by challenge with trap DNA; not analysed."
+  },
+  {
+    "id": "AX5",
+    "role": "scoped_out",
+    "name": "Substrate geometry preference",
+    "operational_definition": "Preference among gapped, nicked, 3'-overhang, blunt and single-stranded primer-terminus substrates, including 5'-phosphate dependence; not analysed."
+  },
+  {
+    "id": "AX6",
+    "role": "scoped_out",
+    "name": "Thermal and conformational stability",
+    "operational_definition": "Melting temperature or half-life at elevated temperature of the purified catalytic domain; not analysed."
+  },
+  {
+    "id": "AX7",
+    "role": "scoped_out",
+    "name": "Partner-protein interaction",
+    "operational_definition": "Binding to repair-pathway partner proteins through non-catalytic domains; not analysed."
+  }
+]

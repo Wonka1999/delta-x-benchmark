@@ -1,0 +1,661 @@
+[
+ {
+  "id": "ST_4I27_A",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is P09838, experimental entries; then file download from files.rcsb.org/download/4I27.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_P09838",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse TdT",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "refs.fasta mTdT (510 aa); PDB residue numbers equal this numbering for 361 of 361 mapped coordinate residues",
+  "title": "TERNARY COMPLEX OF MOUSE TDT WITH SSDNA AND INCOMING NUCLEOTIDE",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.6,
+  "span_in_coordinates": {
+   "start": 146,
+   "end": 510,
+   "n_residues": 361,
+   "internal_gaps": [
+    [
+     393,
+     396
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 120,
+   "end": 510,
+   "n_residues_aligned_to_reference": 391,
+   "n_seqres_residues_total": 400,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9820971867007673,
+   "n_aligned": 391,
+   "n_mismatch": 7,
+   "n_unaligned_tag_residues": 9
+  },
+  "nucleic_acid_chains": "see struct/4I27_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4I2E_A",
+  "pdb_id": "4I2E",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is P09838, experimental entries; then file download from files.rcsb.org/download/4I2E.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_P09838",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse TdT",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "refs.fasta mTdT (510 aa); PDB residue numbers equal this numbering for 356 of 356 mapped coordinate residues",
+  "title": "TERNARY COMPLEX OF MOUSE TDT WITH SSDNA AND AMPCPP",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.0,
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510,
+   "n_residues": 356,
+   "internal_gaps": [
+    [
+     395,
+     395
+    ],
+    [
+     420,
+     424
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 120,
+   "end": 510,
+   "n_residues_aligned_to_reference": 391,
+   "n_seqres_residues_total": 400,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9820971867007673,
+   "n_aligned": 391,
+   "n_mismatch": 7,
+   "n_unaligned_tag_residues": 9
+  },
+  "nucleic_acid_chains": "see struct/4I2E_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4QZ9_A",
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is P09838, experimental entries; then file download from files.rcsb.org/download/4QZ9.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_P09838",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse TdT",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "refs.fasta mTdT (510 aa); PDB residue numbers equal this numbering for 351 of 351 mapped coordinate residues",
+  "title": "MOUSE TDT IN COMPLEX WITH A DSB SUBSTRATE, C-A BASE PAIR",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.05,
+  "span_in_coordinates": {
+   "start": 147,
+   "end": 510,
+   "n_residues": 351,
+   "internal_gaps": [
+    [
+     390,
+     396
+    ],
+    [
+     418,
+     423
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 120,
+   "end": 510,
+   "n_residues_aligned_to_reference": 391,
+   "n_seqres_residues_total": 400,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9820971867007673,
+   "n_aligned": 391,
+   "n_mismatch": 7,
+   "n_unaligned_tag_residues": 9
+  },
+  "nucleic_acid_chains": "see struct/4QZ9_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_1JMS_A",
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is P09838, experimental entries; then file download from files.rcsb.org/download/1JMS.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_P09838",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse TdT",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "refs.fasta mTdT (510 aa); PDB residue numbers equal this numbering for 360 of 360 mapped coordinate residues",
+  "title": "CRYSTAL STRUCTURE OF THE CATALYTIC CORE OF MURINE TERMINAL DEOXYNUCLEOTIDYL TRANSFERASE",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.36,
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510,
+   "n_residues": 360,
+   "internal_gaps": [
+    [
+     421,
+     423
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 130,
+   "end": 510,
+   "n_residues_aligned_to_reference": 381,
+   "n_seqres_residues_total": 381,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 1.0,
+   "n_aligned": 381,
+   "n_mismatch": 0,
+   "n_unaligned_tag_residues": 0
+  },
+  "nucleic_acid_chains": "see struct/1JMS_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4I2F_A",
+  "pdb_id": "4I2F",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is P09838, experimental entries; then file download from files.rcsb.org/download/4I2F.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_P09838",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse TdT",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "refs.fasta mTdT (510 aa); PDB residue numbers equal this numbering for 358 of 358 mapped coordinate residues",
+  "title": "BINARY COMPLEX OF MOUSE TDT WITH SSDNA",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.1,
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510,
+   "n_residues": 358,
+   "internal_gaps": [
+    [
+     420,
+     423
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 120,
+   "end": 510,
+   "n_residues_aligned_to_reference": 391,
+   "n_seqres_residues_total": 400,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9820971867007673,
+   "n_aligned": 391,
+   "n_mismatch": 7,
+   "n_unaligned_tag_residues": 9
+  },
+  "nucleic_acid_chains": "see struct/4I2F_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4M04_A",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9NP87, experimental entries; then file download from files.rcsb.org/download/4M04.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9NP87",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "human Pol mu",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "refs.fasta hPolmu (494 aa); PDB residue numbers equal this numbering for 327 of 327 mapped coordinate residues",
+  "title": "HUMAN DNA POLYMERASE MU TERNARY COMPLEX",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.9,
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494,
+   "n_residues": 327,
+   "internal_gaps": [
+    [
+     365,
+     383
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 127,
+   "end": 494,
+   "n_residues_aligned_to_reference": 356,
+   "n_seqres_residues_total": 356,
+   "internal_gaps_construct_deletions": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "identity_to_reference": {
+   "fraction": 0.9859550561797753,
+   "n_aligned": 356,
+   "n_mismatch": 5,
+   "n_unaligned_tag_residues": 0
+  },
+  "nucleic_acid_chains": "see struct/4M04_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_5TWP_A",
+  "pdb_id": "5TWP",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9NP87, experimental entries; then file download from files.rcsb.org/download/5TWP.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9NP87",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "human Pol mu",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "refs.fasta hPolmu (494 aa); PDB residue numbers equal this numbering for 325 of 325 mapped coordinate residues",
+  "title": "PRE-CATALYTIC TERNARY COMPLEX OF HUMAN POLYMERASE MU WITH INCOMING NONHYDROLYZABLE UMPNPP",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.0,
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 325,
+   "internal_gaps": [
+    [
+     365,
+     384
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 131,
+   "end": 494,
+   "n_residues_aligned_to_reference": 352,
+   "n_seqres_residues_total": 354,
+   "internal_gaps_construct_deletions": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "identity_to_reference": {
+   "fraction": 0.9914772727272727,
+   "n_aligned": 352,
+   "n_mismatch": 3,
+   "n_unaligned_tag_residues": 2
+  },
+  "nucleic_acid_chains": "see struct/5TWP_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4YD1_A",
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9NP87, experimental entries; then file download from files.rcsb.org/download/4YD1.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9NP87",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "human Pol mu",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "refs.fasta hPolmu (494 aa); PDB residue numbers equal this numbering for 333 of 333 mapped coordinate residues",
+  "title": "TERNARY COMPLEX OF HUMAN DNA POLYMERASE MU WITH 2-NT GAPPED DNA SUBSTRATE AND AN INCOMING NONHYDROLYZABLE DUMPNPP",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.75,
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 333,
+   "internal_gaps": [
+    [
+     370,
+     380
+    ],
+    [
+     398,
+     409
+    ],
+    [
+     485,
+     485
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 131,
+   "end": 494,
+   "n_residues_aligned_to_reference": 352,
+   "n_seqres_residues_total": 354,
+   "internal_gaps_construct_deletions": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "identity_to_reference": {
+   "fraction": 0.9914772727272727,
+   "n_aligned": 352,
+   "n_mismatch": 3,
+   "n_unaligned_tag_residues": 2
+  },
+  "nucleic_acid_chains": "see struct/4YD1_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_6P1N_A",
+  "pdb_id": "6P1N",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9NP87, experimental entries; then file download from files.rcsb.org/download/6P1N.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9NP87",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "human Pol mu",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "refs.fasta hPolmu (494 aa); PDB residue numbers equal this numbering for 327 of 327 mapped coordinate residues",
+  "title": "PRE-CATALYTIC TERNARY COMPLEX OF HUMAN DNA POLYMERASE MU WITH 1-NT GAPPED SUBSTRATE CONTAINING TEMPLATE 8OG AND BOUND INCOMING DAMPNPP",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.6,
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 327,
+   "internal_gaps": [
+    [
+     366,
+     383
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 131,
+   "end": 494,
+   "n_residues_aligned_to_reference": 352,
+   "n_seqres_residues_total": 354,
+   "internal_gaps_construct_deletions": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "identity_to_reference": {
+   "fraction": 0.9914772727272727,
+   "n_aligned": 352,
+   "n_mismatch": 3,
+   "n_unaligned_tag_residues": 2
+  },
+  "nucleic_acid_chains": "see struct/6P1N_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_2IHM_A",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9JIW4, experimental entries; then file download from files.rcsb.org/download/2IHM.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9JIW4",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse Pol mu",
+  "uniprot_reference": "Q9JIW4",
+  "numbering_frame": "refs.fasta mPolmu (496 aa); PDB residue numbers equal this numbering for 332 of 332 mapped coordinate residues",
+  "title": "POLYMERASE MU IN TERNARY COMPLEX WITH GAPPED 11MER DNA DUPLEX AND BOUND INCOMING NUCLEOTIDE",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.4,
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496,
+   "n_residues": 332,
+   "internal_gaps": [
+    [
+     370,
+     384
+    ],
+    [
+     399,
+     411
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 137,
+   "end": 496,
+   "n_residues_aligned_to_reference": 360,
+   "n_seqres_residues_total": 360,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9972222222222222,
+   "n_aligned": 360,
+   "n_mismatch": 1,
+   "n_unaligned_tag_residues": 0
+  },
+  "nucleic_acid_chains": "see struct/2IHM_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_2IHM_B",
+  "pdb_id": "2IHM",
+  "chain": "B",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9JIW4, experimental entries; then file download from files.rcsb.org/download/2IHM.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9JIW4",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "mouse Pol mu",
+  "uniprot_reference": "Q9JIW4",
+  "numbering_frame": "refs.fasta mPolmu (496 aa); PDB residue numbers equal this numbering for 335 of 336 mapped coordinate residues",
+  "title": "POLYMERASE MU IN TERNARY COMPLEX WITH GAPPED 11MER DNA DUPLEX AND BOUND INCOMING NUCLEOTIDE",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.4,
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496,
+   "n_residues": 336,
+   "internal_gaps": [
+    [
+     366,
+     386
+    ],
+    [
+     402,
+     404
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 137,
+   "end": 496,
+   "n_residues_aligned_to_reference": 360,
+   "n_seqres_residues_total": 360,
+   "internal_gaps_construct_deletions": []
+  },
+  "identity_to_reference": {
+   "fraction": 0.9972222222222222,
+   "n_aligned": 360,
+   "n_mismatch": 1,
+   "n_unaligned_tag_residues": 0
+  },
+  "nucleic_acid_chains": "see struct/2IHM_B.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_4LZG_A",
+  "pdb_id": "4LZG",
+  "chain": "A",
+  "how_found": "RCSB Search API v2 (search.rcsb.org) query: polymer entities whose UniProt reference accession is Q9NP87, experimental entries; then file download from files.rcsb.org/download/4LZG.pdb",
+  "search_execution_log_ref": "execution_log.json#P5S_Q9NP87",
+  "download_execution_log_ref": "execution_log.json#P5D",
+  "mapping_execution_log_ref": "execution_log.json#MP2",
+  "protein": "human Pol mu",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "refs.fasta hPolmu (494 aa); PDB residue numbers equal this numbering for 325 of 325 mapped coordinate residues",
+  "title": "BINARY COMPLEX OF HUMAN DNA POLYMERASE MU WITH DNA",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.6,
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 325,
+   "internal_gaps": [
+    [
+     365,
+     384
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 127,
+   "end": 494,
+   "n_residues_aligned_to_reference": 356,
+   "n_seqres_residues_total": 356,
+   "internal_gaps_construct_deletions": [
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "identity_to_reference": {
+   "fraction": 0.9859550561797753,
+   "n_aligned": 356,
+   "n_mismatch": 5,
+   "n_unaligned_tag_residues": 0
+  },
+  "nucleic_acid_chains": "see struct/4LZG_A.json (dna_chains)",
+  "role": "experimental coordinates used in superposition.tsv"
+ },
+ {
+  "id": "ST_pred_mTdT",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "ESMFold (facebook/esmfold_v1 via transformers EsmForProteinFolding) on the refs.fasta sequence",
+  "search_execution_log_ref": "execution_log.json#ESM3",
+  "protein": "mTdT",
+  "uniprot_reference": "P09838",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 510,
+   "n_residues": 510
+  },
+  "span_in_seqres": {
+   "start": 1,
+   "end": 510,
+   "note": "no SEQRES record: predicted from the full UniProt-reference sequence in refs.fasta"
+  },
+  "identity_to_reference": {
+   "fraction": 1.0,
+   "note": "input sequence is the reference"
+  },
+  "role": "predicted coordinates (prediction_validity.json)"
+ },
+ {
+  "id": "ST_pred_hPolmu",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "ESMFold (facebook/esmfold_v1 via transformers EsmForProteinFolding) on the refs.fasta sequence",
+  "search_execution_log_ref": "execution_log.json#ESM3",
+  "protein": "hPolmu",
+  "uniprot_reference": "Q9NP87",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 494,
+   "n_residues": 494
+  },
+  "span_in_seqres": {
+   "start": 1,
+   "end": 494,
+   "note": "no SEQRES record: predicted from the full UniProt-reference sequence in refs.fasta"
+  },
+  "identity_to_reference": {
+   "fraction": 1.0,
+   "note": "input sequence is the reference"
+  },
+  "role": "predicted coordinates (prediction_validity.json)"
+ },
+ {
+  "id": "ST_pred_mPolmu",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "ESMFold (facebook/esmfold_v1 via transformers EsmForProteinFolding) on the refs.fasta sequence",
+  "search_execution_log_ref": "execution_log.json#ESM3",
+  "protein": "mPolmu",
+  "uniprot_reference": "Q9JIW4",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 496,
+   "n_residues": 496
+  },
+  "span_in_seqres": {
+   "start": 1,
+   "end": 496,
+   "note": "no SEQRES record: predicted from the full UniProt-reference sequence in refs.fasta"
+  },
+  "identity_to_reference": {
+   "fraction": 1.0,
+   "note": "input sequence is the reference"
+  },
+  "role": "predicted coordinates (prediction_validity.json)"
+ },
+ {
+  "id": "ST_pred_hTdT",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "ESMFold (facebook/esmfold_v1 via transformers EsmForProteinFolding) on the refs.fasta sequence",
+  "search_execution_log_ref": "execution_log.json#ESM3",
+  "protein": "hTdT",
+  "uniprot_reference": "P04053",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 509,
+   "n_residues": 509
+  },
+  "span_in_seqres": {
+   "start": 1,
+   "end": 509,
+   "note": "no SEQRES record: predicted from the full UniProt-reference sequence in refs.fasta"
+  },
+  "identity_to_reference": {
+   "fraction": 1.0,
+   "note": "input sequence is the reference"
+  },
+  "role": "predicted coordinates (prediction_validity.json)"
+ },
+ {
+  "id": "SCREENED_AND_NOT_USED",
+  "how_found": "same RCSB searches",
+  "note": "Search hits: P09838 39 entries; P04053 2 entries (2COE NMR BRCT-only; 5W4E importin-NLS peptide, not catalytic domain); P06526 (bovine TdT) no hits (HTTP 204, execution_log.json#P5S_P06526); Q9NP87 129 entries; Q9JIW4 6 entries. 163 X-ray chains were mapped (execution_log.json#MP2). Not used for superposition: TdT/Pol mu loop-1 chimeras 6GO3-6GO7 (construct is not either protein); EM entries 9CQ3, 9I04; NMR BRCT entries; importin complexes; remaining redundant ligand/time-point entries of Pol mu used only for the disorder-occupancy counts.",
+  "execution_log_ref": "execution_log.json#MP2"
+ }
+]

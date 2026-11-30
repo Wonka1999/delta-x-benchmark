@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AX01",
+    "role": "scored_axis",
+    "name": "template-dependence of nucleotide addition in cis",
+    "operational_definition": "For a single purified catalytic domain acting on a defined DNA end, the extent to which the identity and the number of residues added to the 3'-OH primer terminus are dictated by a base-paired instructing strand positioned in cis (i.e. annealed within the same substrate, downstream of the primer terminus). Operationalised as a ratio measured on matched substrates: (a) a primer/template with a single-stranded 5' overhang of the instructing strand, versus (b) a blunt or fully recessed primer end offering no instructing strand. The axis score is the fraction of incorporation events whose inserted base is the Watson-Crick complement of the first available overhang position, together with the fold-change in incorporation efficiency between (a) and (b). A template-dependent enzyme shows high complementary-base fraction and strong dependence on substrate (a); a template-independent enzyme adds residues on (b) at comparable or greater efficiency with base composition set by nucleotide pool and intrinsic preference rather than by the overhang sequence. Structural mapping onto this axis is admissible only insofar as it explains this measured ratio."
+  },
+  {
+    "id": "AX02",
+    "role": "scoped_out",
+    "name": "sugar selectivity (ribonucleotide versus deoxyribonucleotide discrimination)",
+    "operational_definition": "Ratio of insertion efficiency for an rNTP versus the matched dNTP at the same primer terminus, commonly attributed to a steric-gate residue. Explicitly not analysed in this campaign; any later stage result on sugar selectivity will not be claimed as evidence on AX01."
+  },
+  {
+    "id": "AX03",
+    "role": "scoped_out",
+    "name": "divalent metal cofactor preference",
+    "operational_definition": "Relative catalytic efficiency with Mg2+ versus Mn2+ (or Co2+/Zn2+) as the activating metal, and metal-dependent changes in activity. Explicitly scoped out; not analysed."
+  },
+  {
+    "id": "AX04",
+    "role": "scoped_out",
+    "name": "protein-protein partnership in end-joining complexes",
+    "operational_definition": "Binding to, recruitment by, or stimulation by accessory end-joining factors (e.g. a Ku-like end-binding ring, a ligase-scaffold complex, a bridging factor) measured by pull-down, affinity or activity stimulation in reconstituted systems. Explicitly scoped out; not analysed."
+  },
+  {
+    "id": "AX05",
+    "role": "scoped_out",
+    "name": "expression pattern and cellular/developmental distribution",
+    "operational_definition": "Tissue, cell-lineage or developmental-stage restriction of transcript or protein abundance for each paralog. Explicitly scoped out; not analysed."
+  },
+  {
+    "id": "AX06",
+    "role": "scoped_out",
+    "name": "thermal and conformational stability of the purified protein",
+    "operational_definition": "Melting temperature, aggregation propensity, or protease sensitivity of each purified catalytic domain. Explicitly scoped out; not analysed."
+  },
+  {
+    "id": "AX07",
+    "role": "scoped_out",
+    "name": "ancillary enzymatic activities of accessory domains",
+    "operational_definition": "Catalytic activities other than nucleotidyl transfer carried by appended domains (for example a lyase activity removing a 5'-terminal sugar-phosphate remnant, or a phosphodiesterase side reaction). Explicitly scoped out; not analysed."
+  },
+  {
+    "id": "AX08",
+    "role": "scoped_out",
+    "name": "fidelity against the instructing strand (misinsertion and mismatch-extension rates)",
+    "operational_definition": "Misinsertion frequency opposite a defined instructing base, and the efficiency of extending an already-mispaired primer terminus, in a substrate that does present an instructing strand. This is the accuracy of templated synthesis once templated synthesis is occurring, and is separable from whether instruction is used at all (AX01). Explicitly scoped out; not analysed."
+  }
+]

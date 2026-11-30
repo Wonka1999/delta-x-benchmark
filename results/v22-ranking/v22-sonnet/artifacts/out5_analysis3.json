@@ -1,0 +1,918 @@
+{
+ "params": {
+  "window": 9,
+  "distance_cut_angstrom": 10.0
+ },
+ "candidates": [
+  {
+   "source": "deviation_screen",
+   "refA": [
+    276,
+    284
+   ],
+   "refB": [
+    264,
+    271
+   ],
+   "cross_dev_mean": 3.1095555555555556,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    1.5837777777777777,
+    0.3887777777777777,
+    1.3062222222222224,
+    1.4833333333333334
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.20675000000000002,
+    0.90825,
+    0.076625,
+    0.238,
+    0.719375,
+    0.8585
+   ],
+   "same_protein_null_max": 1.5837777777777777,
+   "dev_over_same_protein_max": 1.9633787007155887,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 9.307596359963188,
+     "residue": 284,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 10.212330341308002,
+     "residue": 284,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 10.246067587128241,
+     "residue": 284,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 10.225794101193312,
+     "residue": 284,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 9.307596359963188,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 10.073459485201694,
+     "residue": 271,
+     "n_resolved": 8
+    },
+    "5TWP_A": {
+     "angstrom": 9.996783932845602,
+     "residue": 271,
+     "n_resolved": 8
+    },
+    "4YD1_A": {
+     "angstrom": 10.263700599686256,
+     "residue": 271,
+     "n_resolved": 8
+    },
+    "6P1N_A": {
+     "angstrom": 10.09669143828809,
+     "residue": 271,
+     "n_resolved": 8
+    }
+   },
+   "substrate_distance_Polmu_min": 9.996783932845602,
+   "substrate_distance_min_both": 9.307596359963188,
+   "dist_primer_chain_C_TdT_4I27": 9.307596359963188,
+   "dist_template_chain_T_Polmu_4M04": 13.836793884422793,
+   "dist_primer_chain_P_Polmu_4M04": 10.073459485201694,
+   "dist_downstream_chain_D_Polmu_4M04": 28.720294027046453,
+   "dx03_effect_mean": 0.43775250000000004,
+   "dx03_effect_n_scorable": 8,
+   "dx03_effect_scan_null_q95": 0.5148474999999985,
+   "dx03_effect_scan_p": 0.49525237381309345,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    8
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    478,
+    486
+   ],
+   "refB": [
+    462,
+    470
+   ],
+   "cross_dev_mean": 2.951611111111111,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    1.1646666666666665,
+    0.2202222222222222,
+    0.7567777777777778,
+    1.1103333333333332
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.09388888888888888,
+    0.4596666666666667,
+    0.09244444444444445,
+    0.13777777777777778,
+    2.3523333333333336,
+    2.1931111111111115
+   ],
+   "same_protein_null_max": 2.3523333333333336,
+   "dev_over_same_protein_max": 1.25475886826319,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 22.058126303020394,
+     "residue": 485,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 9.000731303621945,
+     "residue": 480,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 25.378999211946873,
+     "residue": 485,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 16.026099743855333,
+     "residue": 478,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 9.000731303621945,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 7.509944939878056,
+     "residue": 462,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 7.818267966755809,
+     "residue": 462,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 7.702683233782886,
+     "residue": 462,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 7.598198865520696,
+     "residue": 462,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 7.509944939878056,
+   "substrate_distance_min_both": 7.509944939878056,
+   "dist_primer_chain_C_TdT_4I27": 22.058126303020394,
+   "dist_template_chain_T_Polmu_4M04": 7.509944939878056,
+   "dist_primer_chain_P_Polmu_4M04": 16.460504336137454,
+   "dist_downstream_chain_D_Polmu_4M04": 17.373710052835577,
+   "dx03_effect_mean": 0.24378111111111112,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    357,
+    365
+   ],
+   "refB": [
+    342,
+    350
+   ],
+   "cross_dev_mean": 2.376333333333333,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.7737777777777777,
+    0.2892222222222222,
+    0.8250000000000001,
+    0.7343333333333333
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.18266666666666667,
+    0.9817777777777779,
+    0.10733333333333334,
+    0.13844444444444445,
+    1.5454444444444444,
+    0.6709999999999999
+   ],
+   "same_protein_null_max": 1.5454444444444444,
+   "dev_over_same_protein_max": 1.5376375008986987,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 12.545990315634711,
+     "residue": 362,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 12.494050224006626,
+     "residue": 362,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 12.463782932962207,
+     "residue": 362,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 12.246321366026615,
+     "residue": 362,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 12.246321366026615,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 5.904757827379545,
+     "residue": 347,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 5.51906876202861,
+     "residue": 347,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 9.348135963923504,
+     "residue": 348,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 5.7746401619494865,
+     "residue": 347,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 5.51906876202861,
+   "substrate_distance_min_both": 5.51906876202861,
+   "dist_primer_chain_C_TdT_4I27": 12.545990315634711,
+   "dist_template_chain_T_Polmu_4M04": 5.904757827379545,
+   "dist_primer_chain_P_Polmu_4M04": 10.885375005023942,
+   "dist_downstream_chain_D_Polmu_4M04": 33.837302758937504,
+   "dx03_effect_mean": 0.22357285714285716,
+   "dx03_effect_n_scorable": 7,
+   "dx03_effect_scan_null_q95": 0.5348550000000013,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    376,
+    384
+   ],
+   "refB": [
+    361,
+    385
+   ],
+   "cross_dev_mean": 1.8362777777777777,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.3991111111111112,
+    0.2748888888888889,
+    0.9578888888888889,
+    0.3862222222222222
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.1708,
+    1.850833333333333,
+    0.18133333333333335,
+    0.177,
+    2.1026666666666665,
+    2.2381666666666664
+   ],
+   "same_protein_null_max": 2.2381666666666664,
+   "dev_over_same_protein_max": 0.8204383548042793,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 3.9594797638073604,
+     "residue": 381,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 4.5444587136423635,
+     "residue": 381,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 5.808070419683288,
+     "residue": 379,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 4.333862365142667,
+     "residue": 381,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 3.9594797638073604,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 3.2934533547630522,
+     "residue": 385,
+     "n_resolved": 6
+    },
+    "5TWP_A": {
+     "angstrom": 3.427398722063134,
+     "residue": 385,
+     "n_resolved": 5
+    },
+    "4YD1_A": {
+     "angstrom": 2.8676284626848023,
+     "residue": 367,
+     "n_resolved": 14
+    },
+    "6P1N_A": {
+     "angstrom": 3.351711950630602,
+     "residue": 385,
+     "n_resolved": 7
+    }
+   },
+   "substrate_distance_Polmu_min": 2.8676284626848023,
+   "substrate_distance_min_both": 2.8676284626848023,
+   "dist_primer_chain_C_TdT_4I27": 3.9594797638073604,
+   "dist_template_chain_T_Polmu_4M04": 3.2934533547630522,
+   "dist_primer_chain_P_Polmu_4M04": 5.684567353809787,
+   "dist_downstream_chain_D_Polmu_4M04": 30.41100743152058,
+   "dx03_effect_mean": 0.42721000000000003,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 0.44227886056971516,
+   "disorder_TdT": [
+    0.05925925925925926,
+    9
+   ],
+   "disorder_Polmu": [
+    0.728130081300813,
+    25
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    209,
+    217
+   ],
+   "refB": [
+    197,
+    205
+   ],
+   "cross_dev_mean": 1.7233888888888889,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.36,
+    0.2298888888888889,
+    0.7017777777777777,
+    0.29200000000000004
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.0881111111111111,
+    0.10622222222222222,
+    0.08588888888888889,
+    0.23666666666666666,
+    0.7026666666666667,
+    0.6773333333333333
+   ],
+   "same_protein_null_max": 0.7026666666666667,
+   "dev_over_same_protein_max": 2.45264073371284,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 26.989920896512462,
+     "residue": 216,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 3.0069102081705075,
+     "residue": 216,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 27.334686151481602,
+     "residue": 216,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 19.38304519418969,
+     "residue": 216,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 3.0069102081705075,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 2.8387620541355694,
+     "residue": 204,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 3.008459738803232,
+     "residue": 204,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 2.891078172585443,
+     "residue": 204,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 2.890558769511528,
+     "residue": 204,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 2.8387620541355694,
+   "substrate_distance_min_both": 2.8387620541355694,
+   "dist_primer_chain_C_TdT_4I27": 26.989920896512462,
+   "dist_template_chain_T_Polmu_4M04": 7.349354393414433,
+   "dist_primer_chain_P_Polmu_4M04": 19.9608365055175,
+   "dist_downstream_chain_D_Polmu_4M04": 2.8387620541355694,
+   "dx03_effect_mean": 0.2151077777777778,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    258,
+    266
+   ],
+   "refB": [
+    246,
+    254
+   ],
+   "cross_dev_mean": 1.6478333333333333,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.8747777777777778,
+    0.6297777777777777,
+    0.7723333333333334,
+    0.801888888888889
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.07755555555555556,
+    0.3478888888888889,
+    0.08077777777777778,
+    0.11944444444444444,
+    1.5344444444444445,
+    0.5458888888888889
+   ],
+   "same_protein_null_max": 1.5344444444444445,
+   "dev_over_same_protein_max": 1.0738957277335264,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 2.6868459204055575,
+     "residue": 262,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 2.8076741263900264,
+     "residue": 262,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 2.6407440239447664,
+     "residue": 262,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 2.894567497917434,
+     "residue": 262,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 2.6407440239447664,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 2.596119796927716,
+     "residue": 250,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 2.5419498421487385,
+     "residue": 250,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 2.675332315806768,
+     "residue": 250,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 2.7167040692721756,
+     "residue": 250,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 2.5419498421487385,
+   "substrate_distance_min_both": 2.5419498421487385,
+   "dist_primer_chain_C_TdT_4I27": 2.6868459204055575,
+   "dist_template_chain_T_Polmu_4M04": 10.00506581687497,
+   "dist_primer_chain_P_Polmu_4M04": 2.596119796927716,
+   "dist_downstream_chain_D_Polmu_4M04": 16.015306116337584,
+   "dx03_effect_mean": 0.2119311111111111,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    320,
+    328
+   ],
+   "refB": [
+    307,
+    315
+   ],
+   "cross_dev_mean": 1.6044444444444446,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.6227777777777779,
+    0.2666666666666667,
+    0.7222222222222223,
+    0.5333333333333333
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.1631111111111111,
+    0.5656666666666665,
+    0.06211111111111112,
+    0.10755555555555556,
+    1.8248888888888888,
+    0.9982222222222222
+   ],
+   "same_protein_null_max": 1.8248888888888888,
+   "dev_over_same_protein_max": 0.879201169020945,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 18.341954339709826,
+     "residue": 328,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 15.860210402135277,
+     "residue": 328,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 17.405700502996137,
+     "residue": 328,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 14.576180569682853,
+     "residue": 328,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 14.576180569682853,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 13.598055633067546,
+     "residue": 315,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 13.899327321852667,
+     "residue": 315,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 13.582951152087679,
+     "residue": 315,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 13.678169577834602,
+     "residue": 315,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 13.582951152087679,
+   "substrate_distance_min_both": 13.582951152087679,
+   "dist_primer_chain_C_TdT_4I27": 18.341954339709826,
+   "dist_template_chain_T_Polmu_4M04": 15.643535725659978,
+   "dist_primer_chain_P_Polmu_4M04": 13.598055633067546,
+   "dist_downstream_chain_D_Polmu_4M04": 36.12595928138103,
+   "dx03_effect_mean": 0.2780888888888889,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "deviation_screen",
+   "refA": [
+    345,
+    353
+   ],
+   "refB": [
+    332,
+    340
+   ],
+   "cross_dev_mean": 1.5653333333333332,
+   "n_cross_pos": 9,
+   "same_protein_TdT_pair_means": [
+    0.20966666666666664,
+    0.19999999999999998,
+    0.4101111111111111,
+    0.2704444444444445
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.07377777777777778,
+    0.29144444444444445,
+    0.08855555555555555,
+    0.218,
+    0.9513333333333335,
+    0.40388888888888885
+   ],
+   "same_protein_null_max": 0.9513333333333335,
+   "dev_over_same_protein_max": 1.6454099509460403,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 7.791356364587619,
+     "residue": 345,
+     "n_resolved": 9
+    },
+    "4QZ9_A": {
+     "angstrom": 4.905484379752931,
+     "residue": 345,
+     "n_resolved": 9
+    },
+    "4I2E_A": {
+     "angstrom": 7.544079864370473,
+     "residue": 345,
+     "n_resolved": 9
+    },
+    "4I2F_A": {
+     "angstrom": 3.034164959259797,
+     "residue": 345,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_TdT_min": 3.034164959259797,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 2.9190313461831807,
+     "residue": 332,
+     "n_resolved": 9
+    },
+    "5TWP_A": {
+     "angstrom": 3.0553111134547337,
+     "residue": 332,
+     "n_resolved": 9
+    },
+    "4YD1_A": {
+     "angstrom": 2.85287363898228,
+     "residue": 332,
+     "n_resolved": 9
+    },
+    "6P1N_A": {
+     "angstrom": 2.9082745743825487,
+     "residue": 332,
+     "n_resolved": 9
+    }
+   },
+   "substrate_distance_Polmu_min": 2.85287363898228,
+   "substrate_distance_min_both": 2.85287363898228,
+   "dist_primer_chain_C_TdT_4I27": 7.791356364587619,
+   "dist_template_chain_T_Polmu_4M04": 11.260363271227089,
+   "dist_primer_chain_P_Polmu_4M04": 2.9190313461831807,
+   "dist_downstream_chain_D_Polmu_4M04": 26.276877021442253,
+   "dx03_effect_mean": 0.24445444444444442,
+   "dx03_effect_n_scorable": 9,
+   "dx03_effect_scan_null_q95": 0.49119844444444477,
+   "dx03_effect_scan_p": 1.0,
+   "disorder_TdT": [
+    0.0,
+    9
+   ],
+   "disorder_Polmu": [
+    0.0,
+    9
+   ]
+  },
+  {
+   "source": "dx03_sequence_region",
+   "refA": [
+    377,
+    403
+   ],
+   "refB": [
+    362,
+    387
+   ],
+   "cross_dev_mean": 2.3804999999999996,
+   "n_cross_pos": 15,
+   "same_protein_TdT_pair_means": [
+    0.9879130434782609,
+    0.5217499999999999,
+    1.3953478260869567,
+    0.9456086956521739
+   ],
+   "same_protein_Polmu_pair_means": [
+    0.20133333333333336,
+    1.7885714285714285,
+    0.18185714285714288,
+    0.1635,
+    2.0495714285714284,
+    2.0534285714285714
+   ],
+   "same_protein_null_max": 2.0534285714285714,
+   "dev_over_same_protein_max": 1.1592806456101292,
+   "min_dist_TdT": {
+    "4I27_A": {
+     "angstrom": 3.4537576637627585,
+     "residue": 398,
+     "n_resolved": 23
+    },
+    "4QZ9_A": {
+     "angstrom": 3.272038355520913,
+     "residue": 398,
+     "n_resolved": 20
+    },
+    "4I2E_A": {
+     "angstrom": 5.808070419683288,
+     "residue": 379,
+     "n_resolved": 26
+    },
+    "4I2F_A": {
+     "angstrom": 4.031489426998414,
+     "residue": 399,
+     "n_resolved": 27
+    }
+   },
+   "substrate_distance_TdT_min": 3.272038355520913,
+   "min_dist_Polmu": {
+    "4M04_A": {
+     "angstrom": 2.649717343416086,
+     "residue": 386,
+     "n_resolved": 7
+    },
+    "5TWP_A": {
+     "angstrom": 2.669230226113889,
+     "residue": 386,
+     "n_resolved": 6
+    },
+    "4YD1_A": {
+     "angstrom": 2.8676284626848023,
+     "residue": 367,
+     "n_resolved": 15
+    },
+    "6P1N_A": {
+     "angstrom": 2.718065488541436,
+     "residue": 386,
+     "n_resolved": 8
+    }
+   },
+   "substrate_distance_Polmu_min": 2.649717343416086,
+   "substrate_distance_min_both": 2.649717343416086,
+   "dist_primer_chain_C_TdT_4I27": 3.4537576637627585,
+   "dist_template_chain_T_Polmu_4M04": 2.649717343416086,
+   "dist_primer_chain_P_Polmu_4M04": 3.9050850182806522,
+   "dist_downstream_chain_D_Polmu_4M04": 23.76625315442045,
+   "dx03_effect_mean": 0.43938884615384616,
+   "dx03_effect_n_scorable": 26,
+   "dx03_effect_scan_null_q95": 0.35629673076922896,
+   "dx03_effect_scan_p": 0.0004997501249375312,
+   "disorder_TdT": [
+    0.22345679012345676,
+    27
+   ],
+   "disorder_Polmu": [
+    0.7001250781738586,
+    26
+   ]
+  }
+ ],
+ "dx03_order_disorder": {
+  "TdT": {
+   "span": [
+    377,
+    403
+   ],
+   "mean_fraction_absent_from_coordinates_given_in_SEQRES": 0.22345679012345676,
+   "n_positions_in_SEQRES": 27,
+   "n_entries_max": 30,
+   "null_n_windows": 336,
+   "null_median": 0.0,
+   "null_q95": 0.19938271604938268,
+   "p_scan": 0.020833333333333332
+  },
+  "Polmu": {
+   "span": [
+    362,
+    387
+   ],
+   "mean_fraction_absent_from_coordinates_given_in_SEQRES": 0.7001250781738586,
+   "n_positions_in_SEQRES": 26,
+   "n_entries_max": 123,
+   "null_n_windows": 296,
+   "null_median": 0.0,
+   "null_q95": 0.5541744840525329,
+   "p_scan": 0.016891891891891893
+  }
+ },
+ "dx03_contacts": {
+  "4I27_A": [
+   3,
+   23
+  ],
+  "4QZ9_A": [
+   2,
+   20
+  ],
+  "4I2E_A": [
+   0,
+   26
+  ],
+  "4I2F_A": [
+   2,
+   27
+  ],
+  "4M04_A": [
+   4,
+   7
+  ],
+  "5TWP_A": [
+   4,
+   6
+  ],
+  "4YD1_A": [
+   8,
+   15
+  ],
+  "6P1N_A": [
+   5,
+   8
+  ]
+ },
+ "effect_vs_distance": {
+  "4QZ9_A_refA": {
+   "n": 347,
+   "spearman_rho": 0.1551138345126455,
+   "perm_p_two_sided": 0.0034982508745627187,
+   "mean_effect_within_cut": 0.20345698529411768,
+   "n_within_cut": 136,
+   "mean_effect_beyond_cut": 0.2262355924170616,
+   "n_beyond_cut": 211
+  },
+  "4M04_A_refB": {
+   "n": 327,
+   "spearman_rho": 0.10419822102690944,
+   "perm_p_two_sided": 0.04897551224387806,
+   "mean_effect_within_cut": 0.21802132352941175,
+   "n_within_cut": 136,
+   "mean_effect_beyond_cut": 0.20555094240837696,
+   "n_beyond_cut": 191
+  }
+ }
+}

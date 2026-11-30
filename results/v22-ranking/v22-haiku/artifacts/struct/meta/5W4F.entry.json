@@ -1,0 +1,594 @@
+{
+ "audit_author": [
+  {
+   "name": "Pedersen, L.C.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "name": "London, R.E.",
+   "pdbx_ordinal": 2
+  }
+ ],
+ "cell": {
+  "Z_PDB": 8,
+  "angle_alpha": 90.0,
+  "angle_beta": 90.0,
+  "angle_gamma": 90.0,
+  "length_a": 79.005,
+  "length_b": 89.819,
+  "length_c": 99.541
+ },
+ "citation": [
+  {
+   "country": "DK",
+   "id": "primary",
+   "journal_abbrev": "Traffic",
+   "journal_id_ISSN": "1600-0854",
+   "pdbx_database_id_DOI": "10.1111/tra.12600",
+   "pdbx_database_id_PubMed": 29931796,
+   "rcsb_authors": [
+    "Kirby, T.W.",
+    "Pedersen, L.C.",
+    "Gabel, S.A.",
+    "Gassman, N.R.",
+    "London, R.E."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "Traffic",
+   "title": "Variations in nuclear localization strategies among pol X family enzymes.",
+   "year": 2018
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "5W4F",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb5w4f/pdb",
+   "pdbx_database_accession": "pdb_00005w4f"
+  },
+  {
+   "database_code": "D_1000228414",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 100.0,
+   "crystal_id": "1",
+   "id": "1"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "CCD",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2013-07-26T00:00:00.000+00:00",
+   "type": "MARMOSAIC 300 mm CCD"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_synchrotron_beamline": "22-ID",
+   "pdbx_synchrotron_site": "APS",
+   "pdbx_wavelength_list": "1.0",
+   "source": "SYNCHROTRON",
+   "type": "APS BEAMLINE 22-ID"
+  }
+ ],
+ "entry": {
+  "id": "5W4F"
+ },
+ "exptl": [
+  {
+   "crystals_number": 1,
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 2.88,
+   "density_percent_sol": 57.26,
+   "id": "1"
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION, HANGING DROP",
+   "pH": 7.0,
+   "pdbx_details": "0.1 M HEPES \n0.8 M Sodium Citrate",
+   "temp": 293.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "citation",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "citation_author",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "database_2",
+   "data_content_type": "Structure model",
+   "ordinal": 5,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 6,
+   "revision_ordinal": 3
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 3,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 4,
+   "revision_ordinal": 3
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2018-06-13T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2020-01-01T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 2,
+   "ordinal": 3,
+   "revision_date": "2023-10-04T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.country",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_abbrev",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_id_CSD",
+   "ordinal": 3,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_id_ISSN",
+   "ordinal": 4,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.pdbx_database_id_DOI",
+   "ordinal": 5,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.pdbx_database_id_PubMed",
+   "ordinal": 6,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.title",
+   "ordinal": 7,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.year",
+   "ordinal": 8,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_DOI",
+   "ordinal": 9,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_database_accession",
+   "ordinal": 10,
+   "revision_ordinal": 3
+  }
+ ],
+ "pdbx_database_related": [
+  {
+   "content_type": "unspecified",
+   "db_id": "5W4E",
+   "db_name": "PDB"
+  },
+  {
+   "content_type": "unspecified",
+   "db_id": "5W4G",
+   "db_name": "PDB"
+  }
+ ],
+ "pdbx_database_status": {
+  "SG_entry": "N",
+  "deposit_site": "RCSB",
+  "pdb_format_compatible": "Y",
+  "process_site": "RCSB",
+  "recvd_initial_deposition_date": "2017-06-10T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "5E6Q",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "N",
+  "report_creation_date": "2026-03-06T18:45:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.1705,
+   "DCC_Rfree": 0.1991,
+   "EDS_R": 0.174,
+   "EDS_res_high": 1.98,
+   "EDS_res_low": 40.94,
+   "Fo_Fc_correlation": 0.965,
+   "I_over_sigma": "2.28(1.98A)",
+   "Padilla_Yeates_L2_mean": 0.325,
+   "Padilla_Yeates_L_mean": 0.491,
+   "Wilson_B_aniso": "[32.903,25.838,36.685,0.000,0.000,0.000]",
+   "Wilson_B_estimate": 31.018,
+   "acentric_outliers": 0,
+   "bulk_solvent_b": 49.56,
+   "bulk_solvent_k": 0.359,
+   "centric_outliers": 0,
+   "data_anisotropy": 0.341,
+   "data_completeness": 94.33,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 48363,
+   "number_reflns_R_free": 2422,
+   "percent_RSRZ_outliers": 8.7,
+   "percent_free_reflections": 4.87,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 4.47% of the height of the origin peak. No significant pseudotranslation is detected."
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 0.73,
+   "bonds_RMSZ": 0.5,
+   "clashscore": 3.12,
+   "num_H_reduce": 3359,
+   "num_angles_RMSZ": 4633,
+   "num_bonds_RMSZ": 3397,
+   "percent_ramachandran_outliers": 0.0,
+   "percent_rotamer_outliers": 0.29
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2017-06-10T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2018-06-13T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 2,
+  "revision_date": "2023-10-04T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "entry_id": "5W4F",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "3"
+  ],
+  "polymer_entity_ids": [
+   "1",
+   "2"
+  ],
+  "pubmed_id": 29931796,
+  "rcsb_id": "5W4F"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 1,
+  "deposited_atom_count": 3666,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 437,
+  "deposited_nonpolymer_entity_instance_count": 2,
+  "deposited_polymer_entity_instance_count": 3,
+  "deposited_polymer_monomer_count": 568,
+  "deposited_solvent_atom_count": 318,
+  "deposited_unmodeled_polymer_monomer_count": 131,
+  "diffrn_radiation_wavelength_maximum": 1.0,
+  "diffrn_radiation_wavelength_minimum": 1.0,
+  "disulfide_bond_count": 0,
+  "entity_count": 4,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 0,
+  "inter_mol_metalic_bond_count": 0,
+  "molecular_weight": 61.54,
+  "na_polymer_entity_types": "Other",
+  "nonpolymer_entity_count": 1,
+  "nonpolymer_molecular_weight_maximum": 0.09,
+  "nonpolymer_molecular_weight_minimum": 0.09,
+  "polymer_composition": "heteromeric protein",
+  "polymer_entity_count": 2,
+  "polymer_entity_count_DNA": 0,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 0,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 2,
+  "polymer_entity_taxonomy_count": 2,
+  "polymer_molecular_weight_maximum": 55.33,
+  "polymer_molecular_weight_minimum": 3.01,
+  "polymer_monomer_count_maximum": 510,
+  "polymer_monomer_count_minimum": 29,
+  "resolution_combined": [
+   1.984
+  ],
+  "selected_polymer_entity_types": "Protein (only)",
+  "software_programs_combined": [
+   "HKL-2000",
+   "PHASER",
+   "PHENIX"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 1.98
+  }
+ },
+ "rcsb_primary_citation": {
+  "country": "DK",
+  "id": "primary",
+  "journal_abbrev": "Traffic",
+  "journal_id_ISSN": "1600-0854",
+  "pdbx_database_id_DOI": "10.1111/tra.12600",
+  "pdbx_database_id_PubMed": 29931796,
+  "rcsb_ORCID_identifiers": [
+   "0000-0002-8791-2488",
+   "0000-0002-4488-4077",
+   "?",
+   "0000-0002-8488-2332",
+   "0000-0001-9108-8463"
+  ],
+  "rcsb_authors": [
+   "Kirby, T.W.",
+   "Pedersen, L.C.",
+   "Gabel, S.A.",
+   "Gassman, N.R.",
+   "London, R.E."
+  ],
+  "rcsb_journal_abbrev": "Traffic",
+  "title": "Variations in nuclear localization strategies among pol X family enzymes.",
+  "year": 2018
+ },
+ "refine": [
+  {
+   "ls_R_factor_R_free": 0.1988,
+   "ls_R_factor_R_work": 0.1695,
+   "ls_R_factor_obs": 0.1709,
+   "ls_d_res_high": 1.984,
+   "ls_d_res_low": 40.936,
+   "ls_number_reflns_R_free": 2422,
+   "ls_number_reflns_obs": 48351,
+   "ls_percent_reflns_R_free": 5.01,
+   "ls_percent_reflns_obs": 97.26,
+   "overall_SU_ML": 0.21,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ls_cross_valid_method": "THROUGHOUT",
+   "pdbx_ls_sigma_F": 1.33,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_overall_phase_error": 20.14,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_solvent_shrinkage_radii": 0.9,
+   "pdbx_solvent_vdw_probe_radii": 1.11,
+   "pdbx_starting_model": "5E6Q"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "LAST",
+   "d_res_high": 1.984,
+   "d_res_low": 40.936,
+   "number_atoms_solvent": 317,
+   "number_atoms_total": 3584,
+   "pdbx_number_atoms_ligand": 12,
+   "pdbx_number_atoms_nucleic_acid": 0,
+   "pdbx_number_atoms_protein": 3255,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "refine_ls_restr": [
+  {
+   "dev_ideal": 0.008,
+   "number": 3414,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_bond_d"
+  },
+  {
+   "dev_ideal": 1.081,
+   "number": 4669,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_angle_d"
+  },
+  {
+   "dev_ideal": 11.138,
+   "number": 2074,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_dihedral_angle_d"
+  },
+  {
+   "dev_ideal": 0.07,
+   "number": 565,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_chiral_restr"
+  },
+  {
+   "dev_ideal": 0.005,
+   "number": 602,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "type": "f_plane_restr"
+  }
+ ],
+ "reflns": [
+  {
+   "d_resolution_high": 1.98,
+   "d_resolution_low": 50.0,
+   "number_obs": 48426,
+   "pdbx_Rmerge_I_obs": 0.069,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 11.9,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 6.6,
+   "percent_possible_obs": 97.4
+  }
+ ],
+ "reflns_shell": [
+  {
+   "Rmerge_I_obs": 0.38,
+   "d_res_high": 1.98,
+   "d_res_low": 2.01,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1
+  }
+ ],
+ "software": [
+  {
+   "classification": "refinement",
+   "name": "PHENIX",
+   "pdbx_ordinal": 1,
+   "version": "(1.10.1_2155: ???)"
+  },
+  {
+   "classification": "data reduction",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "data scaling",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 3
+  },
+  {
+   "classification": "phasing",
+   "name": "PHASER",
+   "pdbx_ordinal": 4
+  }
+ ],
+ "struct": {
+  "pdbx_CASP_flag": "N",
+  "title": "Importin binding to pol Mu NLS peptide"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "PROTEIN BINDING",
+  "text": "importin, NLS, Tdt, Nuclear Transport, Protein Binding"
+ },
+ "symmetry": {
+  "Int_Tables_number": 19,
+  "space_group_name_H_M": "P 21 21 21"
+ },
+ "rcsb_id": "5W4F"
+}

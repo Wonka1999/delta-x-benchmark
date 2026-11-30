@@ -1,0 +1,22 @@
+alignment aln_auto.fasta  L=1799  nA=325  nB=167
+split-half |d_occ| global 95th=0.0361 99th=0.0723 max=0.2651
+split-half JSD global 95th=0.5540 99th=1.0000
+refA ungapped length=510  refB ungapped length=494
+scorable columns (non-gap in at least one reference): 529
+
+top occupancy-difference blocks (|d_occ| > 0.072, >=3 cols):
+  cols 136-141  w=6  meanD=+0.802  refA 7-12  refB 0-0
+  cols 172-182  w=11  meanD=+0.231  refA 0-30  refB 17-25
+  cols 566-569  w=4  meanD=+0.883  refA 137-140  refB 0-0
+  cols 902-908  w=7  meanD=-0.423  refA 365-371  refB 350-356
+  cols 1086-1094  w=9  meanD=+0.085  refA 0-0  refB 398-0
+  cols 1067-1075  w=9  meanD=+0.195  refA 0-417  refB 0-0
+  cols 976-979  w=4  meanD=-0.647  refA 0-0  refB 377-380
+  cols 581-584  w=4  meanD=+0.541  refA 0-143  refB 0-132
+  cols 1131-1135  w=5  meanD=-0.411  refA 0-0  refB 0-403
+  cols 114-116  w=3  meanD=+0.679  refA 0-3  refB 0-0
+  cols 399-402  w=4  meanD=-0.498  refA 0-0  refB 92-0
+  cols 393-395  w=3  meanD=-0.652  refA 0-0  refB 90-0
+  cols 159-162  w=4  meanD=-0.469  refA 0-0  refB 0-14
+  cols 965-967  w=3  meanD=+0.597  refA 388-390  refB 0-0
+  cols 1176-1184  w=9  meanD=-0.057  refA 0-426  refB 0-410

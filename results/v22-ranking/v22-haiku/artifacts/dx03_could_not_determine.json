@@ -1,0 +1,87 @@
+[
+ {
+  "id": "CND-01",
+  "limit": "Single-position residue resolution is not established by this axis.",
+  "number": {
+   "single_position_p_value": 0.7821089455272364,
+   "finest_significant_window_columns": 10
+  },
+  "cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "CND-02",
+  "limit": "Alignment method changes the cross-subfamily mapping of many refA positions; the unstable zone is not zero, so localisation at those positions cannot be trusted without re-alignment.",
+  "number": {
+   "unstable_refA_positions": 62,
+   "compared_refA_positions": 510,
+   "fraction": 0.12156862745098039
+  },
+  "cite": "execution_log.json#an_sensitivity_partner"
+ },
+ {
+  "id": "CND-03",
+  "limit": "Significance alone does not localise: most scorable columns pass the within-subfamily_A split-half null, so the per-column test cannot pick out a region.",
+  "number": {
+   "fraction_scorable_columns_q_below_0.05": 0.9665271966527197,
+   "scorable_columns": 478
+  },
+  "cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "CND-04",
+  "limit": "The two methods do not agree on location: the naive-Bayes classifier's best window does not overlap the JSD window, so the nomination has only one concordant method.",
+  "number": {
+   "classifier_window_refA": [
+    165,
+    179
+   ],
+   "jsd_window_refA": [
+    378,
+    396
+   ],
+   "overlap_fraction_of_shorter_span": 0.0,
+   "classifier_auc": 0.9999078765545831,
+   "classifier_p": 0.004975124378109453
+  },
+  "cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "CND-05",
+  "limit": "The classifier AUC is near 1 for its best window, so a high AUC does not single out a region; its p-value is limited by the shuffle floor (1 over the shuffle count plus one).",
+  "number": {
+   "classifier_auc": 0.9999078765545831,
+   "label_shuffles": 200,
+   "p_floor": 0.004975124378109453
+  },
+  "cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "CND-06",
+  "limit": "The classifier's best AUC is unchanged when the gap state is removed; the best window is nearly gap-free (gap fraction given in the number), so gap pattern does not drive the top window.",
+  "number": {
+   "gap_fraction_in_classifier_window": 0.004588394062078272,
+   "classifier_auc_gap_state_removed": 0.9999078765545831,
+   "classifier_auc_primary": 0.9999078765545831
+  },
+  "cite": "execution_log.json#an_sens_nogap_control"
+ },
+ {
+  "id": "CND-07",
+  "limit": "Direction of change (acquired or lost) is not determined: no outgroup-based ancestral reconstruction was run, although two outgroup sequences are in the alignment.",
+  "number": {
+   "outgroup_sequences_in_alignment": 2,
+   "reconstruction_runs": 0
+  },
+  "cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "CND-08",
+  "limit": "Function of the nominated segment cannot be read from its length or composition: lengths have the same median in both subfamilies, and the basic-residue effect is small.",
+  "number": {
+   "length_median_A": 19.0,
+   "length_median_B": 19.0,
+   "basic_fraction_effect_A_minus_B": 0.015037593984962405
+  },
+  "cite": "execution_log.json#an_primary"
+ }
+]

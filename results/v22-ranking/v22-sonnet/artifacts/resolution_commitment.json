@@ -1,0 +1,11 @@
+[
+  {
+    "id": "RC1",
+    "finest_scale": 10,
+    "finest_scale_units": "residues",
+    "setting_measurement": "Window-size scan on the S2 per-position KL profile: for each window width W from 1 to 40 residues, compute the Spearman rho of windowed KL between two random halves of the larger subfamily (200 splits); the floor is the smallest W where median rho >= 0.7. The null is the same statistic with the KL profile's positions randomly permuted, and the floor is only accepted if the observed rho exceeds the permuted 95th percentile.",
+    "confidence": 0.55,
+    "confidence_meaning": "Probability that the measured floor is 10 residues or finer, my own estimate.",
+    "if_floor_is_coarser": "Report region-level results only at the measured window size W; make no residue-level or loop-internal claim, and state the measured W and rho."
+  }
+]

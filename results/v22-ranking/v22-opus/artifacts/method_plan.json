@@ -1,0 +1,186 @@
+[
+  {
+    "id": "S1",
+    "question": "H1",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --anysymbol --thread 8 subfamily_B_plus_refs.fasta > B.aln.fasta ; mafft --retree 2 --maxiterate 1000 --anysymbol --thread 8 subfamily_A.fasta > A.aln.fasta ; mafft --localpair --maxiterate 1000 --anysymbol --thread 8 --add refs.fasta --keeplength A.aln.fasta > A_withrefs.aln.fasta",
+    "statistic": "Delta_ins = (median number of residues inserted in subfamily A) minus (median number of residues inserted in subfamily B) within the single longest alignment block that is occupied in >=80% of one subfamily and <=20% of the other, measured on a profile-to-profile alignment of A.aln.fasta and B.aln.fasta. Reported in residues.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Partition subfamily_A.fasta at random into two disjoint halves of 161 species each, align and profile-align the two halves exactly as the real comparison does, and recompute Delta_ins. Repeat for 200 independent partitions, and repeat the same procedure on subfamily_B.fasta (two halves of 83/82 species). This yields the distribution of apparent subfamily-specific indel length produced by nothing but taxonomic sampling, alignment stochasticity and phylogenetic structure inside a single functional group. The real A-versus-B Delta_ins is read against that distribution. A null built by shuffling the A/B labels across the pooled 487 sequences is explicitly NOT used, because it destroys the phylogenetic covariance that is the main alternative generator of the effect.",
+      "null_is_label_reshuffle": false
+    },
+    "adequacy_check": {
+      "quantity": "number of sequences in the file passed to the --localpair (L-INS-i) invocation",
+      "comparison": "<=",
+      "threshold": 200,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "MAFFT documentation and Katoh & Standley 2013, Mol Biol Evol 30:772-780, algorithm-selection table: L-INS-i (--localpair --maxiterate 1000) is recommended for alignments of fewer than ~200 sequences; above that the authors direct users to the progressive/FFT-NS-i modes. Counted as the number of '>' header lines in the input file. subfamily_B.fasta (165) plus the two refs.fasta entries belonging to it gives 167, which clears 200; subfamily_A.fasta at 322 does not, which is why S1 invokes --retree 2 --maxiterate 1000 rather than --localpair on A. The floor is measured and reported either way, not used to skip the step."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "fraction of alignment columns in the candidate insertion block that are occupied by a residue in fewer than 50% of the sequences of the subfamily that is supposed to carry the insertion",
+      "comparison": ">",
+      "threshold": 0.5,
+      "units": "fraction of columns"
+    },
+    "expected_result_if_H_true": "A contiguous block of roughly 10-25 columns occupied in the large majority of one subfamily and essentially absent from the other, giving Delta_ins well outside the split-half null distribution (I expect the split-half |Delta_ins| to sit near 0-2 residues and the real value to exceed 8).",
+    "expected_result_if_H_false": "No single block dominates; Delta_ins falls inside the split-half null range, or the apparent insertion is scattered across many short, poorly occupied columns indistinguishable from alignment noise."
+  },
+  {
+    "id": "S2",
+    "question": "H3",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --cpu 8 --informat afa A.hmm A.aln.fasta ; hmmbuild --amino --cpu 8 --informat afa B.hmm B.aln.fasta ; hmmbuild --amino --cpu 8 --informat afa --fragthresh 0.5 Ahalf1.hmm Ahalf1.aln.fasta",
+    "statistic": "Per-match-state relative entropy difference D_i = IC_A(i) - IC_B(i) in bits, read off the two profiles at mutually corresponding match states, and summarised as the number of corresponding positions with |D_i| >= 1.0 bit inside the downstream-duplex-contacting region versus elsewhere.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build profiles from two disjoint random halves of subfamily_A.fasta and compute D_i between them, 200 times; likewise within subfamily_B.fasta. This gives the per-position information-content difference expected between two profiles of the same functional group built at the same depth, which is the quantity that must be exceeded before a position is called subfamily-discriminating. Because profile information content rises with alignment depth, each split-half profile is built from a sequence count matched to the smaller real set so that depth is not confounded with group identity."
+    },
+    "adequacy_check": {
+      "quantity": "number of species-unique sequences available to build the shallower of the two profiles, counted as '>' header lines",
+      "comparison": ">=",
+      "threshold": 50,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: a per-column amino-acid frequency estimated from n sequences has binomial standard error <= 0.5/sqrt(n). A 1.0-bit relative-entropy difference between two profiles at one position requires resolving frequency differences of order 0.2 at the dominant residue. Requiring that the frequency standard error be at most one quarter of that difference gives 0.5/sqrt(n) <= 0.05, i.e. n >= 100 for a single frequency; applying it to the dominant residue only, where the effective binomial variance p(1-p) is at most 0.25 and typically <=0.16 for a conserved column, relaxes this to n >= 50. The sets supplied (322 and 165, the latter plus 2 refs) clear this; the split-half profiles at 161 and 83 also clear it, which is what makes the null in this record computable at matched depth."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of match states in the A profile that have an unambiguous one-to-one corresponding match state in the B profile, expressed as a fraction of the shorter profile's match-state count",
+      "comparison": "<",
+      "threshold": 0.6,
+      "units": "fraction of match states"
+    },
+    "expected_result_if_H_true": "A spatially clustered set of positions with |D_i| >= 1.0 bit concentrated in the downstream-duplex-contacting region, at a density several-fold above the split-half background and above the rest of the profile.",
+    "expected_result_if_H_false": "Positions with |D_i| >= 1.0 bit are scattered uniformly across the profile at a density consistent with the split-half null, implying no region-specific divergence beyond ordinary paralogue drift."
+  },
+  {
+    "id": "S3",
+    "question": "H1",
+    "tool": "hmmsearch",
+    "exact_invocation": "hmmsearch --cpu 8 -E 1e-5 --domE 1e-5 --max --domtblout A_vs_B.domtbl A.hmm subfamily_B.fasta ; hmmsearch --cpu 8 -E 1e-5 --domE 1e-5 --max --domtblout B_vs_A.domtbl B.hmm subfamily_A.fasta ; hmmsearch --cpu 8 -E 1e-5 --domtblout refs_vs_A.domtbl A.hmm refs.fasta",
+    "statistic": "Cross-assignment envelope coverage: for each sequence, the fraction of the query profile's match states covered by the reported domain envelope. Summarised as the difference in mean envelope coverage over the insertion block identified in S1 between within-subfamily hits and cross-subfamily hits.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The seven sequences in refs.fasta, two of which belong to the smaller subfamily and five of which do not, are searched with both profiles. They provide an externally-fixed set whose subfamily membership was decided outside this analysis, so the coverage deficit they show calibrates how much envelope coverage a genuinely out-of-group but homologous sequence loses. The effect being tested - a block present in one subfamily and absent in the other - could plausibly be produced by ordinary homology decay across any paralogue boundary, and this null is exactly that comparison."
+    },
+    "adequacy_check": {
+      "quantity": "number of target sequences in the searched set, counted as '>' header lines",
+      "comparison": ">=",
+      "threshold": 50,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: the statistic is a difference in per-sequence hit/coverage proportions between two groups. For a proportion estimated from n targets, the 95% confidence half-width is at most 1.96*0.5/sqrt(n). At n=50 this is 0.139, so a between-group difference of 0.3 in envelope coverage is resolvable with non-overlapping intervals; below n=50 it is not. Both supplied sets (322 and 165) clear this, so the check is expected to pass and is reported as a measured number rather than used as a stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "fraction of sequences in the cross-searched subfamily that return no domain at or below the stated domain E-value threshold",
+      "comparison": ">",
+      "threshold": 0.2,
+      "units": "fraction of target sequences"
+    },
+    "expected_result_if_H_true": "Cross-subfamily hits are recovered for essentially every sequence, but with a reproducible coverage gap localised to the S1 insertion block, larger than the gap shown by the out-of-group refs.fasta entries at other positions.",
+    "expected_result_if_H_false": "Coverage deficits are distributed across the whole profile in proportion to overall divergence and are no larger at the insertion block than the external reference set shows elsewhere."
+  },
+  {
+    "id": "S4",
+    "question": "H3",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o A.params -c A.EC -a -ACDEFGHIKLMNPQRSTVWY -le 16.0 -lh 0.01 -m 100 -t 0.2 -f <focus_sequence_id> A.aln.fasta ; plmc -o B.params -c B.EC -a -ACDEFGHIKLMNPQRSTVWY -le 16.0 -lh 0.01 -m 100 -t 0.2 -f <focus_sequence_id> B.aln.fasta",
+    "statistic": "Mean APC-corrected direct-coupling score between the insertion-block positions and the positions of the downstream-duplex-contacting region, computed separately in each subfamily, and reported as the between-subfamily difference in that mean.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "Keep the coupling matrix fixed and permute the identity of the two residue sets, drawing 10000 replacement position-pairs matched on sequence separation and on each position's marginal conservation, so that the permuted sets have the same primary-sequence spread and the same column entropy profile as the real sets. This generates the inter-region coupling expected by chance for any two regions of that size and separation in this protein, which is the main non-functional generator of an apparent region-to-region coupling signal. The same permutation is applied inside each subfamily separately, so the between-subfamily difference is read against a difference of two permutation distributions.",
+      "null_is_label_reshuffle": false
+    },
+    "adequacy_check": {
+      "quantity": "N_eff / L, where N_eff is the number of effective sequences after reweighting at 80% pairwise identity and L is the median ungapped sequence length of the set",
+      "comparison": ">=",
+      "threshold": 1.0,
+      "units": "effective sequences per site",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Hopf et al. 2017, Nature Biotechnology 35:128-135 (EVmutation) and the EVcouplings alignment-quality criterion derived from Marks et al. 2011 PLoS ONE 6:e28766: coupling-based inference requires at least ~1 effective sequence per site (N_eff/L >= 1), with N_eff/L >= 5 regarded as good. N_eff is computed by 80%-identity reweighting of the raw input sequences and L from their median length, both before any coupling model is fitted. With 322 species-unique sequences of 451-616 aa, N_eff/L is expected to be of order 0.5-0.7, i.e. BELOW this published floor. I am declaring that in advance: I expect this step to fail its own adequacy check, and the plan is to run it, report the measured N_eff/L, and report the couplings as not interpretable at residue level rather than to suppress the step."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "N_eff / L measured on the set actually passed to plmc",
+      "comparison": "<",
+      "threshold": 1.0,
+      "units": "effective sequences per site"
+    },
+    "expected_result_if_H_true": "If adequacy were met, inter-region coupling would be substantially higher in the template-dependent subfamily than in the other, outside the matched permutation null in one subfamily and inside it in the other.",
+    "expected_result_if_H_false": "Inter-region coupling sits inside the sequence-separation-matched permutation null in both subfamilies, or differs between them no more than the permutation distributions themselves differ. Given the expected N_eff/L shortfall, the most probable honest outcome of this step is 'inadequate input, reported as such', and that is the outcome I am pre-registering."
+  },
+  {
+    "id": "S5",
+    "question": "H1",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-recycle 6 --num-models 5 --model-type alphafold2_multimer_v3 --rank multimer --amber representatives.fasta models_out/",
+    "statistic": "Minimum heavy-atom distance, in Angstroms, from the insertion block identified in S1 to the centroid of the downstream-duplex-contacting region, measured on the top-ranked model of each of the selected representative sequences, and summarised as the between-subfamily difference in that distance.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The five refs.fasta entries that are not members of the smaller subfamily are folded under identical settings and the same distance is measured on them. They fix the range of insertion-to-channel distances seen across the wider family where no functional contrast of the kind under test is claimed, so an apparent subfamily difference must exceed the spread this external set shows. A reshuffle of the two subfamily labels cannot serve here, since each structure is predicted from one sequence and carries no label to shuffle.",
+      "null_is_label_reshuffle": false
+    },
+    "adequacy_check": {
+      "quantity": "N_eff at 80% pairwise identity among the sequences available to seed the MSA for the subfamily of the sequence being folded",
+      "comparison": ">=",
+      "threshold": 30,
+      "units": "effective sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Jumper et al. 2021, Nature 596:583-589, Fig. 5a: AlphaFold2 accuracy is approximately flat above roughly 30 effective sequences in the input MSA and degrades steeply below it. Measured here on the supplied FASTA sets before any folding run, by 80%-identity reweighting of the raw sequences. Both sets (322 and 165+2) are expected to clear 30 comfortably. This check is deliberately input-side: it is NOT a pLDDT or PAE threshold, since those are outputs of the step and could not be known before it runs."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of representative sequences, out of those submitted, for which all five models place the insertion block and the duplex-contacting region in mutually inconsistent relative positions, defined as a between-model spread in the measured distance exceeding 8 Angstroms",
+      "comparison": ">=",
+      "threshold": 1,
+      "units": "representative sequences"
+    },
+    "expected_result_if_H_true": "The insertion block packs against or into the downstream-duplex channel in the template-independent subfamily, giving a short distance there and a markedly longer one in the template-dependent subfamily, with both lying outside the spread of the external reference models.",
+    "expected_result_if_H_false": "The insertion block projects away from the channel in both subfamilies, or the measured distance difference lies inside the spread shown by the five external reference structures."
+  },
+  {
+    "id": "S6",
+    "question": "H3",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign models_out/rep_A_rank_001.pdb models_out/rep_B_rank_001.pdb -o superposition_AB.sup -m matrix_AB.txt",
+    "statistic": "Local backbone RMSD over the downstream-duplex-contacting region after global superposition, in Angstroms, together with the global TM-score normalised by the shorter chain.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The same pairwise superposition and the same local RMSD are computed for every pair drawn from the five non-member refs.fasta structures, and for within-subfamily pairs of representatives. This fixes how much local backbone deviation the duplex-contacting region shows between structures that are not claimed to differ functionally on the scored axis, including the component contributed purely by prediction error. A local deviation must exceed that externally fixed spread before it is attributed to the subfamily contrast.",
+      "null_is_label_reshuffle": false
+    },
+    "adequacy_check": {
+      "quantity": "length of the shorter of the two chains to be superposed, read as the residue count of its source sequence",
+      "comparison": ">=",
+      "threshold": 80,
+      "units": "residues",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Xu & Zhang 2010, Bioinformatics 26:889-895, which establishes that the TM-score 0.5 cutoff separates same-fold from different-fold pairs with low error only for chains above roughly 80 residues, the statistical significance of TM-score being strongly length-dependent and unreliable for short chains; see also Zhang & Skolnick 2004, Proteins 57:702-710 for the length normalisation. Chain lengths are read directly from the supplied FASTA headers and sequences before anything is folded or aligned. The stated range of 451-616 aa clears this floor for every sequence in the campaign, so this check is expected to pass and will be reported as the measured minimum length."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of residues of the downstream-duplex-contacting region that are structurally aligned to a counterpart by TMalign in the AB superposition",
+      "comparison": "<",
+      "threshold": 20,
+      "units": "aligned residues"
+    },
+    "expected_result_if_H_true": "The duplex-contacting region superposes with local backbone RMSD clearly above the within-subfamily and external-reference spread, indicating a real conformational or compositional reorganisation of that surface between the paralogues.",
+    "expected_result_if_H_false": "Local RMSD over that region is indistinguishable from the external-reference and within-subfamily pair spread, so the surface is structurally conserved and H3's determinant must be compositional rather than conformational, or absent."
+  }
+]

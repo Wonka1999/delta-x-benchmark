@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H0",
+    "statement": "Template-dependence is conferred by one template-contacting element at the active-site cleft of the template-dependent paralog, positioned to hold the templating base. The template-independent paralog lacks an equivalent element at that position.",
+    "prediction": "Transplanting the element into the template-independent paralog raises its templated share toward the template-dependent level. Removing it from the template-dependent paralog lowers that share toward the independent level.",
+    "intervention": "Reciprocal exchange of the element between the two paralogs. Measure templated share on the same primer-template substrate at matched enzyme concentration.",
+    "validity_conditions": "Constructs fold and bind DNA like wild type. The substrate has a defined templating base. Reactions use identical buffer and time.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Element-swap chimera in the template-independent paralog background",
+      "inverting_verdict": "After transplantation the chimera's templated share stays within the template-independent paralog's range, and the chimera is correctly folded and DNA-bound.",
+      "observable": "Templated share of added nucleotides on the matched substrate"
+    }
+  },
+  {
+    "id": "H1",
+    "statement": "Template-independence comes from an open templating pocket in the template-independent paralog. The pocket is wide enough that the incoming base is not held in register by the templating base, so base pairing is not enforced.",
+    "prediction": "Adding a steric gate at the pocket of the template-independent paralog raises its templated share. Its untemplated addition rate stays roughly unchanged.",
+    "intervention": "Introduce a bulky residue at the proposed gate position in the template-independent paralog. Measure templated share and untemplated addition rate separately on matched substrates.",
+    "validity_conditions": "The substitution does not destabilise the fold. Untemplated and templated rates are measured separately on the same preparation.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Steric-gate substitution in the template-independent paralog",
+      "inverting_verdict": "With the fold intact, the gate substitution leaves templated share unchanged, or it changes untemplated rate without changing templated share.",
+      "observable": "Templated share and untemplated addition rate on matched substrates"
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Template-dependence is carried by a separate template-strand-binding domain that holds the downstream template strand in cis. Losing that domain abolishes templated addition but leaves untemplated addition intact.",
+    "prediction": "Deleting the domain from the template-dependent paralog abolishes templated addition. Untemplated addition on a primer with no template stays measurable.",
+    "intervention": "Delete the candidate domain from the template-dependent paralog. Compare templated and untemplated activity on two substrate classes.",
+    "validity_conditions": "The deletion preserves the catalytic core. Untemplated activity remains measurable above background.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Domain deletion in the template-dependent paralog",
+      "inverting_verdict": "The deletion leaves templated share unchanged, or it abolishes untemplated addition as well as templated addition.",
+      "observable": "Templated share and untemplated activity on the two substrate classes"
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Template-dependence is a downstream result of incoming-nucleotide selection. The template-dependent paralog checks pairing geometry of the incoming dNTP, and the template-independent paralog does not. A pairing-check mutation therefore switches the outcome, not a template-contact mutation.",
+    "prediction": "Mutating the pairing-check residues of the template-dependent paralog lowers its templated share while leaving DNA binding intact. The same mutation in the template-independent paralog leaves its share unchanged.",
+    "intervention": "Mutate pairing-check residues in both paralogs. Measure templated share with matched and mismatched incoming nucleotides on matched substrates.",
+    "validity_conditions": "Mutants retain DNA binding. Matched and mismatched nucleotide conditions use the same enzyme concentration.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Pairing-check substitutions in the template-dependent paralog",
+      "inverting_verdict": "The substitutions leave templated share unchanged across all tested nucleotide and template contexts.",
+      "observable": "Templated share with matched and mismatched incoming nucleotide"
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Template-dependence is a context-dependent property rather than a fixed enzyme property. Both paralogs can use a template, and the observed split reflects primer-terminus type and annealed duplex length.",
+    "prediction": "Varying duplex length and terminus type shifts the templated share of both paralogs. The rank order between the two paralogs reverses under at least one context.",
+    "intervention": "Run a matrix of duplex lengths and terminus types on both wild-type enzymes at matched enzyme concentration and buffer.",
+    "validity_conditions": "Enzyme concentration and buffer are held fixed across the matrix. Each substrate context is measured on both enzymes.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Substrate-context matrix on both wild-type paralogs",
+      "inverting_verdict": "The rank order between the two paralogs is the same in every tested substrate context, and neither paralog's templated share changes across contexts.",
+      "observable": "Templated share per paralog per substrate context"
+    }
+  },
+  {
+    "id": "H-R",
+    "statement": "The true explanation lies outside this set. It could be a structural element I have not named, or a difference that appears only in a cellular or partner-protein context.",
+    "prediction": "No single prediction. This record is not testable on its own and is recorded so that the set is not read as exhaustive.",
+    "intervention": "None specified at this stage.",
+    "validity_conditions": "Applies whenever H0 through H4 all fail their falsifiers.",
+    "residual": true
+  }
+]

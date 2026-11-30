@@ -1,0 +1,47 @@
+{
+ "length": {
+  "nA": 322,
+  "nB": 167,
+  "sdA": 0.2786391062876764,
+  "sdB": 2.146499424466894,
+  "sd_diff_A_minus_B": -1.8678603181792175,
+  "null_q95_abs_sd_diff": 0.9752955673396392,
+  "exceeds_null": true
+ },
+ "gly_pro_fraction": {
+  "nA": 322,
+  "nB": 167,
+  "sdA": 0.01118174591147199,
+  "sdB": 0.05857142841512402,
+  "sd_diff_A_minus_B": -0.04738968250365203,
+  "null_q95_abs_sd_diff": 0.014967183534032024,
+  "exceeds_null": true
+ },
+ "net_charge_per_residue": {
+  "nA": 322,
+  "nB": 167,
+  "sdA": 0.033346226505647,
+  "sdB": 0.0644398345091073,
+  "sd_diff_A_minus_B": -0.031093608003460296,
+  "null_q95_abs_sd_diff": 0.010587113231815156,
+  "exceeds_null": true
+ },
+ "kyte_doolittle_mean": {
+  "nA": 322,
+  "nB": 167,
+  "sdA": 0.15554192608903356,
+  "sdB": 0.28825377434394844,
+  "sd_diff_A_minus_B": -0.1327118482549149,
+  "null_q95_abs_sd_diff": 0.07140181841504872,
+  "exceeds_null": true
+ },
+ "ser_thr_fraction": {
+  "nA": 322,
+  "nB": 167,
+  "sdA": 0.023551175673141155,
+  "sdB": 0.05997536405314934,
+  "sd_diff_A_minus_B": -0.03642418838000819,
+  "null_q95_abs_sd_diff": 0.013220169133607611,
+  "exceeds_null": true
+ }
+}

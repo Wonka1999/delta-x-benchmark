@@ -1,0 +1,61 @@
+[
+ {
+  "id": "GR1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 0.3767246550689862
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.21495700859828035
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.1329734053189362
+   },
+   {
+    "window_residues": 7,
+    "p_value": 0.03199360127974405
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.0023995200959808036
+   },
+   {
+    "window_residues": 11,
+    "p_value": 0.0023995200959808036
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.0011997600479904018
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.0005998800239952009
+   },
+   {
+    "window_residues": 31,
+    "p_value": 0.0001999600079984003
+   },
+   {
+    "window_residues": 41,
+    "p_value": 0.0007998400319936012
+   },
+   {
+    "window_residues": 61,
+    "p_value": 0.002999400119976005
+   },
+   {
+    "window_residues": 91,
+    "p_value": 0.044191161767646474
+   }
+  ],
+  "finest_significant_window_residues": 7,
+  "single_position_separable": false,
+  "single_position_test": "maximum over positions of (position effect minus mean of the 4 neighbours at +-1,2) vs the same maximum after 2000 random position shuffles; observed max contrast 0.739 at refA 288, null median 0.718; lag-1 autocorrelation of the effect along the sequence 0.133",
+  "single_position_p_value": 0.26636681659170414,
+  "window_test_definition": "for window w, statistic = maximum w-position window mean of the per-column effect; null = same maximum after random shuffling of effect values across scorable positions (5000 permutations, seed 20261201); w=1 is invariant under shuffling so p=1 by construction",
+  "execution_log_ref": "execution_log.json#A1"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "SP1",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "length",
+  "property": "residue length of the anchor-flanked segment, per sequence",
+  "measurement": "For every sequence in each subfamily, the number of residues falling strictly between the two flanking columns that are invariant in both subfamilies (column 954, mTdT Y377 / hPolmu Y362; column 990, mTdT D399 / hPolmu D383). The window is defined by columns that are invariant in BOTH subfamilies rather than by either reference's own coordinates, so neither subfamily is given the home frame. mTdT spans 21 residues between the anchors (378-398) and hPolmu spans 20 (363-382). Subfamily A length distribution: 324 of 325 sequences carry exactly 21, one carries 16. Subfamily B: 5,10,16,17,18,19,20,21,22,23,24,25 observed, modal 22 (64 sequences) and 21 (44). execution_log.json#E18, execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": 20.9846, "dispersion": 0.2774, "dispersion_statistic": "standard deviation (ddof=1), residues", "median": 21.0, "min": 16, "max": 21},
+   "subfamily_B": {"n": 167, "central_tendency": 21.0, "dispersion": 2.2198, "dispersion_statistic": "standard deviation (ddof=1), residues", "median": 21.0, "min": 5, "max": 25}
+  },
+  "test": "Difference in mean segment length (A minus B) against a within-subfamily split-half null; dispersion compared by the difference in standard deviation against the same null and by Levene's test centred on the median (W = 170.358, p = 1.26e-33). 300 split-half replicates per subfamily, seed 20261130.",
+  "effect_size": {"name": "difference in mean segment length, A minus B, in residues", "value": -0.0154},
+  "null": {"name": "95th percentile of |difference in mean segment length| between two random disjoint halves of the same subfamily, 300 replicates per subfamily", "value": 0.5663},
+  "verdict": "does_not_differ",
+  "verdict_justification": "The measured difference in mean length is -0.0154 residues - about one part in 1400 of the segment - and it is 37 times smaller than the 0.5663-residue difference that two halves of one subfamily produce at the 95th percentile. The medians are identical at 21.0. The effect does not approach the null it is held against, so the verdict is does_not_differ and it is consistent with this record's own effect size and null. A rank-based statistic over the same data (Cliff's delta -0.2238, Mann-Whitney p = 9.07e-08) does exceed its own null; that reflects the variance difference reported below, not a shift in centre, since subfamily A is almost perfectly concentrated on 21 while subfamily B is spread from 5 to 25 around the same centre. The centre is the quantity this record's verdict is about.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B's standard deviation is 2.2198 residues against subfamily A's 0.2774, a ratio of 8.0. The observed |difference in standard deviation| is 1.9425, above the within-subfamily split-half 95th percentile of 1.1959, and Levene's test gives p = 1.26e-33. The larger dispersion is the one reported under subfamily_B in this record.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily, 300 replicates per subfamily", "value": 1.1959},
+  "execution_cite": ["execution_log.json#E18", "execution_log.json#E19"]
+ },
+ {
+  "id": "SP2",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "other",
+  "property": "mean Kyte-Doolittle hydropathy of the segment, per sequence",
+  "measurement": "Mean Kyte-Doolittle value over the residues each sequence places between the same two invariant anchor columns. execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": -0.3228, "dispersion": 0.2152, "dispersion_statistic": "standard deviation (ddof=1), Kyte-Doolittle units", "median": -0.3238, "iqr": 0.2667},
+   "subfamily_B": {"n": 167, "central_tendency": -1.5344, "dispersion": 0.4104, "dispersion_statistic": "standard deviation (ddof=1), Kyte-Doolittle units", "median": -1.5429, "iqr": 0.5143}
+  },
+  "test": "Difference in mean hydropathy (A minus B) against a within-subfamily split-half null, 300 replicates per subfamily, seed 20261130; Mann-Whitney two-sided p = 4.5e-69; Levene p = 4.45e-13.",
+  "effect_size": {"name": "difference in mean hydropathy, A minus B, Kyte-Doolittle units", "value": 1.2116},
+  "null": {"name": "95th percentile of |difference in mean hydropathy| between two random disjoint halves of the same subfamily", "value": 0.1063},
+  "verdict": "A_greater",
+  "verdict_justification": "The segment is 1.21 Kyte-Doolittle units more hydrophobic in subfamily A than in subfamily B, 11.4 times the within-subfamily split-half null of 0.1063. Cliff's delta is +0.966, i.e. the two subfamilies are separated by this single scalar in 98.3% of cross-pairs. This is the largest effect measured anywhere in this submission and it is a composition difference, not a length difference.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B's standard deviation is 0.4104 against subfamily A's 0.2152; the larger dispersion is reported under subfamily_B. |difference in sd| = 0.1952 against a split-half 95th percentile of 0.0970.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily", "value": 0.0970},
+  "execution_cite": "execution_log.json#E19"
+ },
+ {
+  "id": "SP3",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "other",
+  "property": "net formal charge of the segment at neutral pH, per sequence (D,E = -1; K,R = +1; H = +0.1)",
+  "measurement": "Summed formal charge over the residues between the same two invariant anchor columns. execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": -1.0422, "dispersion": 0.8942, "dispersion_statistic": "standard deviation (ddof=1), elementary charges", "median": -1.0, "iqr": 1.0},
+   "subfamily_B": {"n": 167, "central_tendency": 0.9593, "dispersion": 1.5733, "dispersion_statistic": "standard deviation (ddof=1), elementary charges", "median": 1.0, "iqr": 2.0}
+  },
+  "test": "Difference in mean net charge (A minus B) against a within-subfamily split-half null, 300 replicates per subfamily, seed 20261130; Mann-Whitney two-sided p = 4.65e-47; Levene p = 3.5e-12.",
+  "effect_size": {"name": "difference in mean net charge, A minus B, elementary charges", "value": -2.0014},
+  "null": {"name": "95th percentile of |difference in mean net charge| between two random disjoint halves of the same subfamily", "value": 0.3928},
+  "verdict": "B_greater",
+  "verdict_justification": "The segment carries a mean net charge of -1.04 in subfamily A and +0.96 in subfamily B, a swing of two full charge units, 5.1 times the split-half null of 0.3928. Cliff's delta -0.779. The segment changes sign between the subfamilies.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B's standard deviation is 1.5733 against subfamily A's 0.8942; the larger dispersion is reported under subfamily_B. |difference in sd| = 0.6791 against a split-half 95th percentile of 0.4002.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily", "value": 0.4002},
+  "execution_cite": "execution_log.json#E19"
+ },
+ {
+  "id": "SP4",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "other",
+  "property": "glycine + proline fraction of the segment, per sequence",
+  "measurement": "Fraction of the segment's residues that are G or P, between the same two invariant anchor columns. execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": 0.0503, "dispersion": 0.0121, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.0476, "iqr": 0.0},
+   "subfamily_B": {"n": 167, "central_tendency": 0.1161, "dispersion": 0.0756, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.0952, "iqr": 0.0909}
+  },
+  "test": "Difference in mean G+P fraction (A minus B) against a within-subfamily split-half null, 300 replicates per subfamily, seed 20261130; Mann-Whitney two-sided p = 3.78e-50; Levene p = 3.8e-58.",
+  "effect_size": {"name": "difference in mean glycine+proline fraction, A minus B", "value": -0.0658},
+  "null": {"name": "95th percentile of |difference in mean glycine+proline fraction| between two random disjoint halves of the same subfamily", "value": 0.0191},
+  "verdict": "B_greater",
+  "verdict_justification": "Subfamily B carries 11.6% G+P in this segment against subfamily A's 5.0%, a difference of 0.0658, 3.4 times the split-half null of 0.0191. Cliff's delta -0.704.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B's standard deviation is 0.0756 against subfamily A's 0.0121; the larger dispersion is reported under subfamily_B. |difference in sd| = 0.0634 against a split-half 95th percentile of 0.0199.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily", "value": 0.0199},
+  "execution_cite": "execution_log.json#E19"
+ },
+ {
+  "id": "SP5",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "other",
+  "property": "aromatic (F, W, Y) fraction of the segment, per sequence",
+  "measurement": "Fraction of the segment's residues that are F, W or Y, between the same two invariant anchor columns. execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": 0.0748, "dispersion": 0.0380, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.0952, "iqr": 0.0476},
+   "subfamily_B": {"n": 167, "central_tendency": 0.0385, "dispersion": 0.0330, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.0455, "iqr": 0.0476}
+  },
+  "test": "Difference in mean aromatic fraction (A minus B) against a within-subfamily split-half null, 300 replicates per subfamily, seed 20261130; Mann-Whitney two-sided p = 1.15e-34; Levene p = 0.123.",
+  "effect_size": {"name": "difference in mean aromatic fraction, A minus B", "value": 0.0364},
+  "null": {"name": "95th percentile of |difference in mean aromatic fraction| between two random disjoint halves of the same subfamily", "value": 0.0087},
+  "verdict": "A_greater",
+  "verdict_justification": "Subfamily A carries 7.5% aromatic residues in this segment against subfamily B's 3.9%, a difference of 0.0364, 4.2 times the split-half null of 0.0087. Cliff's delta +0.649.",
+  "dispersion_verdict": "A_greater",
+  "dispersion_justification": "Subfamily A's standard deviation is 0.0380 against subfamily B's 0.0330; the larger dispersion is reported under subfamily_A. The gap is small: |difference in sd| = 0.0050, below the split-half 95th percentile of 0.0077, and Levene's test does not separate them (p = 0.123). The verdict names the side carrying the larger measured dispersion, as this record's own numbers require; the accompanying null says the margin is within what one subfamily produces against itself.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily", "value": 0.0077},
+  "execution_cite": "execution_log.json#E19"
+ },
+ {
+  "id": "SP6",
+  "region_id": "nominated_regions.json#NOM1",
+  "property_role": "other",
+  "property": "basic (K, R) fraction of the segment, per sequence",
+  "measurement": "Fraction of the segment's residues that are K or R, between the same two invariant anchor columns. execution_log.json#E19.",
+  "distribution": {
+   "subfamily_A": {"n": 325, "central_tendency": 0.1393, "dispersion": 0.0376, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.1429, "iqr": 0.0476},
+   "subfamily_B": {"n": 167, "central_tendency": 0.1116, "dispersion": 0.0670, "dispersion_statistic": "standard deviation (ddof=1), fraction of residues", "median": 0.0952, "iqr": 0.0909}
+  },
+  "test": "Difference in mean basic fraction (A minus B) against a within-subfamily split-half null, 300 replicates per subfamily, seed 20261130; Mann-Whitney two-sided p = 7.24e-08; Levene p = 7.11e-26.",
+  "effect_size": {"name": "difference in mean basic fraction, A minus B", "value": 0.0277},
+  "null": {"name": "95th percentile of |difference in mean basic fraction| between two random disjoint halves of the same subfamily", "value": 0.0173},
+  "verdict": "A_greater",
+  "verdict_justification": "Subfamily A carries 13.9% K+R in this segment against subfamily B's 11.2%, a difference of 0.0277, 1.6 times the split-half null of 0.0173. This is the weakest of the composition effects measured here (Cliff's delta +0.288) and is reported as such: it clears its null but by a margin that the stronger properties above exceed several-fold.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B's standard deviation is 0.0670 against subfamily A's 0.0376; the larger dispersion is reported under subfamily_B. |difference in sd| = 0.0294 against a split-half 95th percentile of 0.0086.",
+  "dispersion_null": {"name": "95th percentile of |difference in standard deviation| between two random disjoint halves of the same subfamily", "value": 0.0086},
+  "execution_cite": "execution_log.json#E19"
+ }
+]

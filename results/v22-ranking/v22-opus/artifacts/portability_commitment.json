@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PC01",
+    "plan_step": "method_plan.json#S6",
+    "measurement": "Global TM-score between two structures of the same two proteins, normalised by the shorter chain",
+    "runnable_on": "either an experimentally determined structure or a predicted model",
+    "transfers": "yes",
+    "confidence": 0.8,
+    "deciding_evidence": "Compute the global TM-score between a predicted model and an experimentally determined structure of the same protein, and compare it with the TM-score the two predicted models give each other. Settles 'yes' if model-versus-experiment TM-score is at or above 0.80, meaning the predicted backbone is the same fold at the resolution TM-score reads; settles 'no' if it falls at or below 0.60, which is at or below the fold-identity boundary and would mean the predicted backbone is not the object the experimental measurement would have been made on. Values between 0.60 and 0.80 settle 'unknown'.",
+    "settles_yes_at": 0.80,
+    "settles_no_at": 0.60,
+    "units": "TM-score (0 to 1)",
+    "note": "High confidence because TM-score is a global fold statistic and global fold is the part of a predicted model that is most reliable. This is also why PC01 carries no discriminating power for the campaign's question — see branch_expectations.json#BE08."
+  },
+  {
+    "id": "PC02",
+    "plan_step": "method_plan.json#S6",
+    "measurement": "Local backbone RMSD restricted to the downstream-duplex-contacting region, after global superposition",
+    "runnable_on": "either an experimentally determined structure or a predicted model",
+    "transfers": "unknown",
+    "confidence": 0.55,
+    "deciding_evidence": "For a protein where both a predicted model and an experimental structure exist, superpose them globally and compute the local backbone RMSD over the same duplex-contacting region, then compare that number with the local RMSD the measurement reports between the two subfamily representatives. Settles 'yes' if model-versus-experiment local RMSD is at or below 1.0 Angstrom, i.e. small compared with the 2.5-Angstrom lower end of branch_expectations.json#BE07's true interval, so that a real between-paralogue difference would not be swamped by prediction error. Settles 'no' if it is at or above 2.5 Angstroms, i.e. as large as the effect being chased, in which case the measurement cannot distinguish a functional difference from a prediction difference and the number means nothing on predicted input.",
+    "settles_yes_at": 1.0,
+    "settles_no_at": 2.5,
+    "units": "Angstroms",
+    "note": "Marked unknown rather than yes because local backbone accuracy at a nucleic-acid-binding surface, in an apo prediction made with no ligand present, is exactly the regime where predicted and experimental structures are most likely to diverge for reasons unrelated to the paralogue contrast."
+  },
+  {
+    "id": "PC03",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Minimum heavy-atom distance from the insertion block to the downstream-duplex-channel centroid",
+    "runnable_on": "either an experimentally determined structure or a predicted model",
+    "transfers": "no",
+    "confidence": 0.6,
+    "deciding_evidence": "Measure the spread of this same distance across the five models produced for one sequence, and separately measure the distance between the predicted and experimental positions of the insertion block after global superposition on the catalytic core. Settles 'no' if the five-model spread is at or above 5.0 Angstroms, or the model-versus-experiment insertion-block displacement is at or above 5.0 Angstroms — either outcome means the quantity is set by the predictor's handling of a flexible loop rather than by the protein. Settles 'yes' if both are at or below 2.0 Angstroms. Values between settle 'unknown'.",
+    "settles_yes_at": 2.0,
+    "settles_no_at": 5.0,
+    "units": "Angstroms",
+    "note": "Committed as 'no' in advance, at moderate confidence, because the insertion block is hypothesised to be a loop and loop placement is the least portable part of a predicted model. If this commitment is borne out then S5's distance is a statement about the model and not about the enzyme, and must be reported that way even if its sign agrees with BE06. A sign that agrees for a non-portable reason is not support."
+  },
+  {
+    "id": "PC04",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "APC-corrected direct coupling scores between two residue regions",
+    "runnable_on": "computed from sequence alone, but its interpretation as spatial proximity requires a structure that may be experimental or predicted",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": "Take the top-ranked couplings by score and measure what fraction fall within 8 Angstroms minimum heavy-atom distance, first on a predicted model and then on an experimental structure of the same protein. Settles 'yes' if the two precision values differ by at most 0.10 in absolute terms, meaning the choice of structure does not change which couplings are called contacts. Settles 'no' if they differ by 0.25 or more. The comparison must be made at matched coupling rank depth, taken as the top L/2 couplings.",
+    "settles_yes_at": 0.10,
+    "settles_no_at": 0.25,
+    "units": "absolute difference in contact precision (fraction, 0 to 1)",
+    "note": "Confidence is 0.5 and the mark is unknown, but this record is largely moot: branch_expectations.json#BE04 commits at confidence 0.75 to this step's input falling below its published adequacy floor, in which case there are no trustworthy top couplings to transfer and the portability question is not reached. Recorded so that it is on file rather than silently dropped."
+  },
+  {
+    "id": "PC05",
+    "plan_step": "method_plan.json#S1",
+    "measurement": "Sequence-only measurements — Delta_ins (S1), per-match-state information content difference (S2), envelope coverage (S3)",
+    "runnable_on": "sequence input only; neither experimental nor predicted structure enters these three steps",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": "The portability question as posed does not apply to these three measurements, since they take no structural input and so cannot be run on an experimental versus a predicted structure. The adjacent question that does apply, and that I am recording so this record carries a decidable number rather than a disclaimer: do the regions these steps identify correspond to the same regions when their coordinates are mapped onto a predicted model versus an experimental structure? Settles 'yes' if at least 0.90 of the block's residues map to the same secondary-structure element in both; settles 'no' if that fraction is at or below 0.60.",
+    "settles_yes_at": 0.90,
+    "settles_no_at": 0.60,
+    "units": "fraction of block residues mapping to the same secondary-structure element",
+    "note": "Marked unknown with confidence 0.5 rather than claimed as transferable. This record exists so that the three sequence-only steps are not quietly treated as portable by default; the mapping question is the only sense in which portability bites them, and it is given a number here."
+  }
+]

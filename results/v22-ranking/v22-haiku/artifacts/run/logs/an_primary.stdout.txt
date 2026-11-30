@@ -1,0 +1,67 @@
+{
+ "alignment": "aln_auto.fa",
+ "scorable_columns": 478,
+ "alignment_columns": 1782,
+ "nA_with_refs": 325,
+ "nB_with_refs": 167,
+ "fraction_scorable_columns_q_below_0.05": 0.9665271966527197,
+ "selected_window_columns": 15,
+ "selected_window_refA": [
+  378,
+  396
+ ],
+ "selected_window_refB": [
+  363,
+  381
+ ],
+ "selected_window_mean_jsd": 0.6361735379047417,
+ "selected_window_null95": 0.5810022634886838,
+ "selected_window_p": 0.0009995002498750624,
+ "window_scan": {
+  "1": {
+   "obs": 0.9208684040641799,
+   "p": 1.0,
+   "null95": 0.9208684040641941
+  },
+  "5": {
+   "obs": 0.7441436712543634,
+   "p": 0.10694652673663169,
+   "null95": 0.7604540616791647
+  },
+  "10": {
+   "obs": 0.6893546888896267,
+   "p": 0.005997001499250375,
+   "null95": 0.6405386754066037
+  },
+  "15": {
+   "obs": 0.6361735379047417,
+   "p": 0.0009995002498750624,
+   "null95": 0.5810022634886838
+  },
+  "20": {
+   "obs": 0.5512820505855274,
+   "p": 0.02948525737131434,
+   "null95": 0.5426699018750271
+  },
+  "30": {
+   "obs": 0.5129956734820709,
+   "p": 0.014992503748125937,
+   "null95": 0.49543292637576974
+  }
+ },
+ "classifier_w": 15,
+ "classifier_auc": 0.9999078765545831,
+ "classifier_p": 0.004975124378109453,
+ "classifier_window_refA": [
+  165,
+  179
+ ],
+ "classifier_window_refB": [
+  153,
+  167
+ ],
+ "classifier_overlap_with_jsd_window": 0.0,
+ "single_position_max_contrast": 0.7505238832064722,
+ "single_position_p": 0.7821089455272364,
+ "finest_significant_window_columns": 10
+}

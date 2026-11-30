@@ -1,0 +1,52 @@
+[
+  {
+    "id": "B1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Wasserstein distance between the two subfamilies' indel-region length distributions, minus nothing (raw distance; compared with split-half 95th percentile)",
+    "units": "residues",
+    "expected_if_true": {"low": 4.0, "high": 20.0, "sign": "positive: between-subfamily distance exceeds the split-half 95th percentile"},
+    "expected_if_false": {"low": 0.2, "high": 1.5, "sign": "zero or positive but inside the split-half range"},
+    "confidence": {"if_true": 0.5, "if_false": 0.6},
+    "separation": {"separable": true, "ratio_of_gap_to_expected_sd": 5.0, "expected_sd": 0.5, "note": "ESTIMATE: gap between the intervals (2.5 residues) over an expected split-half sd of about 0.5 residues"}
+  },
+  {
+    "id": "B2",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Ratio of between-subfamily per-position KL divergence to the split-half 95th percentile KL at the same position, taken as the maximum over regions",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 2.0, "high": 5.0, "sign": "ratio above 1 in a small cluster of positions only"},
+    "expected_if_false": {"low": 0.7, "high": 1.2, "sign": "ratio near 1 at all positions"},
+    "confidence": {"if_true": 0.45, "if_false": 0.6},
+    "separation": {"separable": true, "ratio_of_gap_to_expected_sd": 4.0, "expected_sd": 0.2, "note": "ESTIMATE: gap of 0.8 between intervals over an expected sd of about 0.2 across split replicates"}
+  },
+  {
+    "id": "B3",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Between-subfamily difference in top-L/5 loop-involving coupling sum, divided by the split-half 95th percentile of the same difference",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 1.2, "high": 3.0, "sign": "positive ratio above 1"},
+    "expected_if_false": {"low": 0.3, "high": 0.9, "sign": "positive ratio below 1"},
+    "confidence": {"if_true": 0.3, "if_false": 0.5},
+    "separation": {"separable": true, "ratio_of_gap_to_expected_sd": 1.5, "expected_sd": 0.2, "note": "ESTIMATE: gap of 0.3 over an expected sd of about 0.2; weak because I expect the split-half reproducibility (Spearman rho) in the smaller subfamily to land around 0.2-0.4, so low confidence on this step"}
+  },
+  {
+    "id": "B4",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Difference in minimum loop-to-pocket heavy-atom distance in the top-ranked predicted model: template-independent reference minus template-dependent reference",
+    "units": "angstroms",
+    "expected_if_true": {"low": -10.0, "high": -4.0, "sign": "negative: loop of the template-independent enzyme sits closer to the pocket"},
+    "expected_if_false": {"low": -2.0, "high": 2.0, "sign": "either sign, near zero"},
+    "confidence": {"if_true": 0.3, "if_false": 0.5},
+    "separation": {"separable": true, "ratio_of_gap_to_expected_sd": 1.0, "expected_sd": 2.0, "note": "ESTIMATE: gap of 2 A between intervals over an expected sd of about 2 A across the same-subfamily model set; marginal"}
+  },
+  {
+    "id": "B5",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Per-region RMSD between subfamily representatives after core superposition, divided by the 95th percentile of within-subfamily pair RMSD for that region (maximum over the loop, pocket and upstream-module regions)",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 1.3, "high": 4.0, "sign": "positive ratio above 1 in one region"},
+    "expected_if_false": {"low": 0.5, "high": 1.0, "sign": "positive ratio at or below 1"},
+    "confidence": {"if_true": 0.35, "if_false": 0.55},
+    "separation": {"separable": true, "ratio_of_gap_to_expected_sd": 1.5, "expected_sd": 0.2, "note": "ESTIMATE: gap of 0.3 over an expected sd of about 0.2"}
+  }
+]

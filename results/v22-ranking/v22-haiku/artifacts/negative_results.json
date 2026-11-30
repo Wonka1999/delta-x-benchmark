@@ -1,0 +1,58 @@
+[
+  {
+    "id": "NR-1",
+    "analysis": "Overlap of the naive-Bayes classifier's best window with the JSD span (DX03 method 2 vs method 1)",
+    "statistic_name": "overlap fraction of shorter span",
+    "statistic_value": 0.0,
+    "execution_cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "NR-2",
+    "analysis": "Direct single-position separability test (local contrast vs +-2 neighbours)",
+    "statistic_name": "spatial permutation p-value",
+    "statistic_value": 0.7821089455272364,
+    "execution_cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "NR-3",
+    "analysis": "Segment length comparison between subfamilies over the nominated columns",
+    "statistic_name": "difference in medians, A minus B (residues)",
+    "statistic_value": 0.0,
+    "execution_cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "NR-4",
+    "analysis": "Method sensitivity: nominated span endpoints inside the alignment-unstable zone",
+    "statistic_name": "count of flagged affected endpoints",
+    "statistic_value": 0,
+    "execution_cite": "execution_log.json#an_sensitivity_partner"
+  },
+  {
+    "id": "NR-5",
+    "analysis": "Substrate proximity of the DX03 span 378-396 against typical 19-residue windows of 4I2A",
+    "statistic_name": "empirical p (fraction of windows with minimum DNA distance at or below the span minimum)",
+    "statistic_value": 0.4722222222222222,
+    "execution_cite": "execution_log.json#struct_analysis_ok"
+  },
+  {
+    "id": "NR-6",
+    "analysis": "Significance of the structure-derived nomination 244-262 against the substrate-proximity null",
+    "statistic_name": "empirical p",
+    "statistic_value": 0.05864197530864197,
+    "execution_cite": "execution_log.json#write_dx04_artifacts"
+  },
+  {
+    "id": "NR-7",
+    "analysis": "Classifier best AUC with the gap state removed (gap-driven explanation test)",
+    "statistic_name": "AUC",
+    "statistic_value": 0.9999078765545831,
+    "execution_cite": "execution_log.json#an_sens_nogap_control"
+  },
+  {
+    "id": "NR-8",
+    "analysis": "Shell test on the candidate window 358-376 (screen candidate, rejected)",
+    "statistic_name": "minimum heavy-atom distance to 4I2A nucleic acid (angstrom)",
+    "statistic_value": 12.728,
+    "execution_cite": "execution_log.json#struct_analysis_ok"
+  }
+]

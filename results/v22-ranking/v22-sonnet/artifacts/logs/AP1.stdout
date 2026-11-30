@@ -1,0 +1,203 @@
+{
+"n_shared_positions": 336,
+"spearman_pred_vs_exp_consensus": 0.7264783630257172,
+"spearman_pred_vs_X1": 0.6628676976135869,
+"median_dev_pred_cross": 0.855,
+"median_dev_exp_cross_consensus": 0.9652499999999999,
+"exp_top8_windows": [
+[
+[
+276,
+284
+],
+true
+],
+[
+[
+478,
+486
+],
+true
+],
+[
+[
+357,
+365
+],
+true
+],
+[
+[
+376,
+384
+],
+false
+],
+[
+[
+209,
+217
+],
+false
+],
+[
+[
+258,
+266
+],
+true
+],
+[
+[
+320,
+328
+],
+false
+],
+[
+[
+345,
+353
+],
+false
+]
+],
+"n_exp_top8_recovered_in_pred_top8": 4,
+"pred_top8_windows": [
+[
+386,
+394,
+5.951777777777778
+],
+[
+419,
+427,
+4.828444444444444
+],
+[
+478,
+486,
+2.347888888888889
+],
+[
+357,
+365,
+2.184333333333333
+],
+[
+406,
+414,
+2.122111111111111
+],
+[
+147,
+155,
+2.1124444444444443
+],
+[
+258,
+266,
+2.092888888888889
+],
+[
+273,
+281,
+2.0060000000000002
+]
+],
+"pred_cross_dev_mean_in_span": 3.1057599999999996,
+"exp_cross_dev_mean_in_span": 2.3804999999999996,
+"plddt_mTdT_span": {
+"span_mean": 78.82444444444445,
+"catalytic_domain_mean": 93.27138504155126,
+"span_min": 50.3
+},
+"plddt_hPolmu_span": {
+"span_mean": 62.66769230769231,
+"catalytic_domain_mean": 92.618,
+"span_min": 42.92
+},
+"tm": {
+"PX1": {
+"a": "pred_mTdT",
+"b": "pred_hPolmu",
+"tm_norm_struct1": 0.66677,
+"tm_norm_struct2": 0.68775,
+"rmsd": 1.95,
+"n_aligned": 355
+},
+"PE1": {
+"a": "pred_mTdT",
+"b": "4I27_A",
+"tm_norm_struct1": 0.69967,
+"tm_norm_struct2": 0.98491,
+"rmsd": 0.91,
+"n_aligned": 361
+},
+"PE2": {
+"a": "pred_hPolmu",
+"b": "4M04_A",
+"tm_norm_struct1": 0.65704,
+"tm_norm_struct2": 0.98966,
+"rmsd": 0.7,
+"n_aligned": 327
+},
+"PE3": {
+"a": "pred_mTdT",
+"b": "4QZ9_A",
+"tm_norm_struct1": 0.68128,
+"tm_norm_struct2": 0.98627,
+"rmsd": 0.82,
+"n_aligned": 351
+},
+"PE4": {
+"a": "pred_hPolmu",
+"b": "5TWP_A",
+"tm_norm_struct1": 0.654,
+"tm_norm_struct2": 0.9916,
+"rmsd": 0.62,
+"n_aligned": 325
+},
+"PE5": {
+"a": "pred_mPolmu",
+"b": "2IHM_A",
+"tm_norm_struct1": 0.64965,
+"tm_norm_struct2": 0.9614,
+"rmsd": 1.43,
+"n_aligned": 331
+},
+"PE6": {
+"a": "pred_hTdT",
+"b": "4I27_A",
+"tm_norm_struct1": 0.6901,
+"tm_norm_struct2": 0.96799,
+"rmsd": 1.23,
+"n_aligned": 358
+},
+"PE7": {
+"a": "pred_hTdT",
+"b": "pred_mTdT",
+"tm_norm_struct1": 0.71062,
+"tm_norm_struct2": 0.70924,
+"rmsd": 1.63,
+"n_aligned": 370
+}
+},
+"pred_span_distance_to_exp_DNA_after_superposition": {
+"pred_mTdT_onto_4I27_A": 2.9214506045195683,
+"pred_hPolmu_onto_4M04_A": 0.3656128933917827
+},
+"pred_residues_with_coordinates_fraction": {
+"pred_mTdT": 1.0,
+"pred_hPolmu": 1.0
+},
+"pred_vs_exp_dev_in_span": {
+"PE1": 1.0008260869565218,
+"PE2": 1.594714285714286,
+"PE3": 1.1458,
+"PE4": 0.9743333333333332,
+"PE5": 2.9311666666666665,
+"PE6": 1.597478260869565,
+"PE7": 1.3094074074074074
+}
+}

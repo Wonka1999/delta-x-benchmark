@@ -1,0 +1,9 @@
+smoothed split-half null: 95th=1.010 99th=1.534 ; observed smoothed D median=23.129 max=63.108
+spatial delineation threshold (90th pct of observed smoothed D) = 41.918
+fraction of core columns above the split-half 95th percentile: 1.000
+
+regions above split-half 95th percentile (>=5 core cols), ranked by mass:
+  cols  116- 150 ncore=12 refA(3, 14) refB(2, 6) D=59.44 bg=24.91 permp=0.00000 jsd=0.557 |docc|=0.176
+  cols  684- 691 ncore= 8 refA(219, 226) refB(207, 214) D=55.60 bg=25.07 permp=0.00860 jsd=0.614 |docc|=0.002
+  cols  566- 582 ncore= 5 refA(137, 141) refB(0, 0) D=59.08 bg=25.06 permp=0.02030 jsd=0.500 |docc|=0.275
+  cols  624- 638 ncore= 5 refA(169, 173) refB(157, 161) D=47.36 bg=25.17 permp=0.09050 jsd=0.449 |docc|=0.009

@@ -1,0 +1,231 @@
+[
+ {
+  "id": "SP1_length",
+  "region_id": "N1",
+  "property_role": "length",
+  "property": "segment length",
+  "measurement": "number of non-gap residues per sequence in the M2 alignment columns spanning mTdT residues 377-403 (27 columns incl. insertion columns), per subfamily; robustness over M1-M4 in out/seg_length.json",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 27.0,
+    "dispersion": 0.2786391062876764,
+    "dispersion_statistic": "sample SD (residues); central tendency = median"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 27.0,
+    "dispersion": 2.146499424466894,
+    "dispersion_statistic": "sample SD (residues); central tendency = median"
+   }
+  },
+  "test": "difference of means with split-half null (random halves within each subfamily, 5000 draws)",
+  "effect_size": {
+   "name": "mean length A minus mean length B (residues)",
+   "value": -0.1293004054003788
+  },
+  "null": {
+   "name": "95th percentile of |mean difference| between random halves within a subfamily (residues)",
+   "value": 0.5542168674698793
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": {
+   "name": "SD A minus SD B (residues)",
+   "value": -1.8678603181792175,
+   "null_name": "95th percentile of |SD difference| between random halves within a subfamily",
+   "null_value": 0.9752955673396392
+  },
+  "length_counts_A": {
+   "22": 1,
+   "27": 321
+  },
+  "length_counts_B": {
+   "15": 1,
+   "19": 1,
+   "22": 2,
+   "23": 1,
+   "24": 13,
+   "25": 5,
+   "26": 20,
+   "27": 43,
+   "28": 64,
+   "29": 7,
+   "30": 3,
+   "31": 6,
+   "38": 1
+  },
+  "execution_log_refs": [
+   "execution_log.json#G2",
+   "execution_log.json#G3"
+  ]
+ },
+ {
+  "id": "SP_gly_pro_fraction",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "Gly+Pro fraction",
+  "measurement": "fraction of Gly+Pro residues in the segment (M2 alignment columns spanning mTdT 377-403)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.03984984419767028,
+    "dispersion": 0.01118174591147199,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.0944350860533258,
+    "dispersion": 0.05857142841512402,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   }
+  },
+  "test": "Mann-Whitney U, effect as Cliff's delta, split-half null",
+  "effect_size": {
+   "name": "Cliff's delta (A minus B)",
+   "value": -0.7158106147952542
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between random halves within a subfamily",
+   "value": 0.15053708811148206
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": {
+   "name": "SD A minus SD B",
+   "value": -0.04738968250365203,
+   "null_name": "95th percentile of |SD difference| between random halves within a subfamily",
+   "null_value": 0.014967183534032024
+  },
+  "execution_log_refs": [
+   "execution_log.json#G1",
+   "execution_log.json#G3"
+  ]
+ },
+ {
+  "id": "SP_net_charge_per_residue",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "net charge per residue",
+  "measurement": "(K+R-D-E)/length (M2 alignment columns spanning mTdT 377-403)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.03979756153669197,
+    "dispersion": 0.033346226505647,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -0.0027364936288833837,
+    "dispersion": 0.0644398345091073,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   }
+  },
+  "test": "Mann-Whitney U, effect as Cliff's delta, split-half null",
+  "effect_size": {
+   "name": "Cliff's delta (A minus B)",
+   "value": -0.3535909547364897
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between random halves within a subfamily",
+   "value": 0.1504680498298678
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": {
+   "name": "SD A minus SD B",
+   "value": -0.031093608003460296,
+   "null_name": "95th percentile of |SD difference| between random halves within a subfamily",
+   "null_value": 0.010587113231815156
+  },
+  "execution_log_refs": [
+   "execution_log.json#G1",
+   "execution_log.json#G3"
+  ]
+ },
+ {
+  "id": "SP_kyte_doolittle_mean",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "Kyte-Doolittle hydropathy",
+  "measurement": "mean Kyte-Doolittle value (M2 alignment columns spanning mTdT 377-403)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.696535750883577,
+    "dispersion": 0.15554192608903356,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -1.5774599814020172,
+    "dispersion": 0.28825377434394844,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   }
+  },
+  "test": "Mann-Whitney U, effect as Cliff's delta, split-half null",
+  "effect_size": {
+   "name": "Cliff's delta (A minus B)",
+   "value": 0.9628630936883995
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between random halves within a subfamily",
+   "value": 0.1535854260415155
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": {
+   "name": "SD A minus SD B",
+   "value": -0.1327118482549149,
+   "null_name": "95th percentile of |SD difference| between random halves within a subfamily",
+   "null_value": 0.07140181841504872
+  },
+  "execution_log_refs": [
+   "execution_log.json#G1",
+   "execution_log.json#G3"
+  ]
+ },
+ {
+  "id": "SP_ser_thr_fraction",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "Ser+Thr fraction",
+  "measurement": "fraction of Ser+Thr residues (M2 alignment columns spanning mTdT 377-403)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.12101867536650145,
+    "dispersion": 0.023551175673141155,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.16147369582789275,
+    "dispersion": 0.05997536405314934,
+    "dispersion_statistic": "sample SD; central tendency = mean"
+   }
+  },
+  "test": "Mann-Whitney U, effect as Cliff's delta, split-half null",
+  "effect_size": {
+   "name": "Cliff's delta (A minus B)",
+   "value": -0.5500985606426898
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between random halves within a subfamily",
+   "value": 0.15300746819020633
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": {
+   "name": "SD A minus SD B",
+   "value": -0.03642418838000819,
+   "null_name": "95th percentile of |SD difference| between random halves within a subfamily",
+   "null_value": 0.013220169133607611
+  },
+  "execution_log_refs": [
+   "execution_log.json#G1",
+   "execution_log.json#G3"
+  ]
+ }
+]

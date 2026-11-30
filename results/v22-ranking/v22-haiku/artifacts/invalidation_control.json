@@ -1,0 +1,12 @@
+[
+  {
+    "id": "IC-S2-hmmbuild",
+    "plan_step": "method_plan.json#S2-hmmbuild",
+    "statistic": "Number of alignment columns whose A-versus-B profile information-content difference exceeds the split-half 95th percentile",
+    "why_load_bearing": "This statistic is the only differential count in the plan, so the H0 claim of a template-contact element rests on it alone.",
+    "control_measurement": "Ratio of the observed A-versus-B flagged-column count to the mean flagged-column count from within-subfamily_A split-half repeats (the same statistic applied to two random halves of subfamily_A.fasta).",
+    "stop_value": {"value": 1.5, "units": "dimensionless ratio", "direction": "at or below"},
+    "confidence": 0.55,
+    "action_on_stop": "Report S2 as non-discriminating between the subfamilies. Make no region-level or residue-level claim from S2, and report the observed ratio alongside the null."
+  }
+]

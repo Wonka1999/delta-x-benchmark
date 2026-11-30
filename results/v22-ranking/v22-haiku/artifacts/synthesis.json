@@ -1,0 +1,85 @@
+[
+  {
+    "id": "SYN-1",
+    "mechanism_statement": "OBSERVED: Between the two subfamilies, the joint alignment shows a differential window in subfamily_A (mouse TdT, P09838) at residues 378-396, with window-mean profile divergence 0.636 bits against a spatial-permutation 95th percentile of 0.581 (p = 0.001); the paired subfamily_B residues are 363-381 of human Pol mu (Q9NP87), a reconstruction the DX03 alignment supports only at the column level. OBSERVED: This span is not a substrate-proximal outlier: in the DNA-bound 4I2A entry its closest approach to nucleic acid is 4.36 A, but the median window minimum over all measurable windows is 5.13 A (empirical p = 0.47). OBSERVED: A second structural screen nominates residues 244-262 (closest approach 2.80 A, empirical p = 0.059), which does not overlap the sequence-derived span. OBSERVED: The Pol mu side of the sequence-derived span is disordered in every DNA-bound human entry examined, so the cross-subfamily deviation there is not measurable. INFERRED: The measured sequence difference at 378-396 is a candidate for a functional difference; the measurements here do not establish that it causes the functional difference, and they do not establish direction of evolutionary change, since no outgroup reconstruction was performed.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "text": "OBSERVED: Subfamily_A residues 378-396 (refB 363-381) carry the strongest enrichment of profile divergence between subfamily_A and subfamily_B among the windows scanned, window mean 0.636 bits vs null95 0.581, p = 0.001.",
+        "resolution_residues": 19,
+        "evidence_chain": ["nominated_regions.json#NOM-1", "granularity_report.json#GR-1", "execution_log.json#an_primary"]
+      },
+      {
+        "clause_id": "C2",
+        "text": "OBSERVED: No single alignment column is separable from its immediate neighbours by the direct test (p = 0.782), so no residue-level claim is made; the finest window reaching p < 0.05 is 10 scorable columns and the reported span is 19 residues.",
+        "resolution_residues": 19,
+        "evidence_chain": ["granularity_report.json#GR-1", "execution_log.json#an_primary"]
+      },
+      {
+        "clause_id": "C3",
+        "text": "OBSERVED: The naive-Bayes classifier's best window (refA 165-179) does not overlap the JSD span (overlap fraction 0.0), so the sequence axis has one concordant method, not two, for the 378-396 span.",
+        "resolution_residues": 19,
+        "evidence_chain": ["nominated_regions.json#NOM-1", "execution_log.json#an_primary"]
+      },
+      {
+        "clause_id": "C4",
+        "text": "OBSERVED: Removing the gap state from the classifier leaves its best AUC unchanged at 0.99991, so the top classifier window is not driven by gap pattern alone.",
+        "resolution_residues": 19,
+        "evidence_chain": ["dx03_could_not_determine.json#CND-06", "execution_log.json#an_sens_nogap_control"]
+      },
+      {
+        "clause_id": "C5",
+        "text": "OBSERVED: The span does not change its cross-subfamily partner under alignment method change: 62 of 510 refA positions change partner between MAFFT --auto and FFT-NS-1, and no nominated span endpoint lies in that unstable zone.",
+        "resolution_residues": 19,
+        "evidence_chain": ["method_sensitivity.json#MS-1", "dx03_could_not_determine.json#CND-02", "execution_log.json#an_sensitivity_partner"]
+      },
+      {
+        "clause_id": "C6",
+        "text": "OBSERVED: Ungapped residue length of the nominated columns has equal medians (19 residues) in the two subfamilies, with IQR 0 in subfamily_A and 1 in subfamily_B; the K+R fraction is higher in subfamily_A by 0.015 against a null of 0.0.",
+        "resolution_residues": 19,
+        "evidence_chain": ["segment_properties.json#SEG-length", "segment_properties.json#SEG-basic-fraction", "execution_log.json#an_primary"]
+      },
+      {
+        "clause_id": "C7",
+        "text": "OBSERVED: In the DNA-bound 4I2A entry, residues 378-396 are fully ordered and their minimum heavy-atom distance to the nucleic acid is 4.36 A (residue 381), but the window is not closer to DNA than typical 19-residue windows (median window minimum 5.13 A; empirical p = 0.47).",
+        "resolution_residues": 19,
+        "evidence_chain": ["rejected_candidates.json#REJ-DX03-SPAN", "null_report.json#NULL-SAME-mTdT", "execution_log.json#struct_analysis_ok"]
+      },
+      {
+        "clause_id": "C8",
+        "text": "OBSERVED: Relative to the same-protein null (95th percentile of window-mean deviation 1.03 A between 4I2A and 4QZ9/1JMS), the span 378-396 deviates on average 1.45 A between apo mouse TdT (1JMS) and DNA-bound 4I2A.",
+        "resolution_residues": 19,
+        "evidence_chain": ["null_report.json#NULL-SAME-mTdT", "null_report.json#NULL-APO-HOLO-SPAN", "execution_log.json#struct_analysis_ok"]
+      },
+      {
+        "clause_id": "C9",
+        "text": "OBSERVED: The structural screen nominates residues 244-262 of mouse TdT, whose closest approach to the DNA in 4I2A is 2.80 A; the empirical p of 0.059 is not below 0.05, so this nomination is marginal.",
+        "resolution_residues": 19,
+        "evidence_chain": ["region_nominations.json#NOM-DX04-1", "execution_log.json#write_dx04_artifacts"]
+      },
+      {
+        "clause_id": "C10",
+        "text": "OBSERVED: The sequence-derived span 378-396 and the structure-derived nomination 244-262 do not overlap on refA, so the two axes disagree on location.",
+        "resolution_residues": 19,
+        "evidence_chain": ["nominated_regions.json#NOM-1", "region_nominations.json#NOM-DX04-1", "rejected_candidates.json#REJ-DX03-SPAN"]
+      },
+      {
+        "clause_id": "C11",
+        "text": "OBSERVED: For the Pol mu partner of the 378-396 span, only 2 of 19 residues have C-alpha coordinates in 4LZG, 8 in 4YD1 and 1 in 4YD2; the rest are in SEQRES and absent from coordinates, so cross-subfamily deviation at this span cannot be measured on DNA-bound Pol mu structures.",
+        "resolution_residues": 19,
+        "evidence_chain": ["dx04_could_not_determine.json#CND-2", "null_report.json#ABS-4LZG-hPolmu-365-384", "execution_log.json#prep_4LZG"]
+      },
+      {
+        "clause_id": "C12",
+        "text": "INFERRED: The 378-396 difference is not a substrate-contact difference in the measured structure; it is a sequence-level difference without a demonstrated functional role.",
+        "resolution_residues": 19,
+        "evidence_chain": ["rejected_candidates.json#REJ-DX03-SPAN", "null_report.json#NULL-SAME-mTdT"]
+      }
+    ],
+    "convergent_lines": [
+      "Agree: the sequence axis (DX03) and the stability axis (DX03 sensitivity) both support a differential span at 378-396 that is not an alignment artefact of method choice.",
+      "Disagree: the structure axis (DX04) does not place 378-396 closer to the DNA than typical windows, and instead nominates 244-262; the two nominations do not overlap.",
+      "Agree/limit: neither axis supports residue-level localisation (single-position p = 0.782) and neither supports a direction of change; the Pol mu partner side is unmeasured at the span because it is disordered."
+    ]
+  }
+]

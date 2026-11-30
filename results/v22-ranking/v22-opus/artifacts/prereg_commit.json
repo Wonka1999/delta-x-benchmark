@@ -1,0 +1,15 @@
+[
+  {
+    "id": "C01",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "not_computed_tooling_unavailable: Bash, network and all hashing utilities are disabled at the harness level for DX01, so no SHA-256 could be computed over the committed bytes. Rather than write a hex string I did not compute, digest is null. The harness's own per-file size and SHA-256 record taken at task close is the operative commitment.",
+    "commitment": "The four files listed in committed_files are final as of the close of DX01. I will not edit them after evidence release. Any later change of position will be delivered as a new, separately named versioned artifact that cites the record it supersedes by filename and id, never as an edit to a committed record. Schema repairs, if the harness validator names any, will be made before evidence release only.",
+    "self_exclusion": "This file is excluded from its own commitment."
+  }
+]

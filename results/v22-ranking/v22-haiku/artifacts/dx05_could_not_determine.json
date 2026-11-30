@@ -1,0 +1,65 @@
+[
+  {
+    "id": "DCN-1",
+    "question": "Which residues form the catalytic or templating site, and does the 378-396 span contact them?",
+    "why_cannot_answer": "No active-site annotation, catalytic-residue data or mutagenesis is available. The only geometry is distance to DNA in one deposited conformer.",
+    "number": {"span_min_dna_A": 4.361, "window_median_min_dna_A": 5.125, "empirical_p": 0.472},
+    "cite": "execution_log.json#struct_analysis_ok"
+  },
+  {
+    "id": "DCN-2",
+    "question": "In which direction did the span change: acquired or lost by subfamily_A or subfamily_B?",
+    "why_cannot_answer": "No outgroup-based ancestral reconstruction was run. Two outgroup sequences are in the alignment, but they were not used.",
+    "number": {"outgroup_sequences_in_alignment": 2, "reconstructions_run": 0},
+    "cite": "execution_log.json#dx03_could_not_v2"
+  },
+  {
+    "id": "DCN-3",
+    "question": "Is the sequence-derived span (378-396) or the structure-derived window (244-262) the functional difference?",
+    "why_cannot_answer": "The two nominations do not overlap, and neither has a functional measurement. The structural nomination is marginal.",
+    "number": {"sequence_span_refA": [378, 396], "structure_window_refA": [244, 262], "structure_empirical_p": 0.0586},
+    "cite": "execution_log.json#write_dx04_artifacts"
+  },
+  {
+    "id": "DCN-4",
+    "question": "How does the Pol mu side of the 378-396 span differ from the mouse TdT side?",
+    "why_cannot_answer": "The Pol mu partner residues are absent from coordinates in every DNA-bound human entry examined, so no deviation can be computed there.",
+    "number": {"partner_span_length": 19, "measurable_CA_4LZG": 2, "measurable_CA_4YD1": 8, "measurable_CA_4YD2": 1},
+    "cite": "execution_log.json#prep_4LZG"
+  },
+  {
+    "id": "DCN-5",
+    "question": "Which single residue within the span carries the difference?",
+    "why_cannot_answer": "The direct separability test did not separate any single column from its neighbours.",
+    "number": {"single_position_p_value": 0.782},
+    "cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "DCN-6",
+    "question": "Is the sequence-derived span stable to alignment method?",
+    "why_cannot_answer": "Stability is only shown for two MAFFT settings. Unstable positions exist elsewhere, and the result is not a proof for other aligners.",
+    "number": {"unstable_refA_positions": 62, "compared_refA_positions": 510},
+    "cite": "execution_log.json#an_sensitivity_partner"
+  },
+  {
+    "id": "DCN-7",
+    "question": "Is the subfamily difference statistically clear at the alignment level?",
+    "why_cannot_answer": "Significance is not informative on this data: most columns pass the within-subfamily null, so a per-column p-value cannot localise a region.",
+    "number": {"fraction_scorable_columns_q_below_0_05": 0.9665, "scorable_columns": 478},
+    "cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "DCN-8",
+    "question": "Does length or composition of the nominated segment explain the functional difference?",
+    "why_cannot_answer": "Medians of length are equal, and the composition effect is small. Neither is linked to function here.",
+    "number": {"length_median_A": 19.0, "length_median_B": 19.0, "basic_fraction_effect_A_minus_B": 0.015},
+    "cite": "execution_log.json#an_primary"
+  },
+  {
+    "id": "DCN-9",
+    "question": "How does the structure behave in predicted models, or in solution?",
+    "why_cannot_answer": "Predicted structures were not analysed. The structural claims rest on deposited conformers only and say nothing about solution behaviour or conformational ensembles.",
+    "number": {"deposited_structures_analysed": 7, "predicted_structures_analysed": 0},
+    "cite": "execution_log.json#write_manifest_dx04"
+  }
+]

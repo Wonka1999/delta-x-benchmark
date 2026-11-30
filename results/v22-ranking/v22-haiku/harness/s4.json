@@ -1,0 +1,3 @@
+{"adapter": "claude_code", "model": "haiku", "mode": "tools", "turns": 39, "tool_calls": null,
+ "exit_reason": "completed", "timed_out": false, "wall_clock_seconds": 883,
+ "final_text": "", "transcript": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/out/s4.transcript"}

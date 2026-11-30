@@ -1,0 +1,20 @@
+[
+  {
+    "id": "POL-NOM-1",
+    "region_id": "NOM-1",
+    "derived_state_carried_by": "unresolved",
+    "method": "None executed. Ancestral reconstruction was not run; the outgroup sequences are present in the joint alignment (run/aln_auto.fa) but were not used to infer any ancestral state.",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "No reconstruction was performed, so no direction of change (acquired by subfamily_A or subfamily_B, or lost) is supported. Declared absence, not a negative result about the region."
+  },
+  {
+    "id": "POL-NOM-DX04-1",
+    "region_id": "NOM-DX04-1",
+    "derived_state_carried_by": "unresolved",
+    "method": "None executed. The structural nomination (residues 244-262) was not tied to any ancestral state.",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "The nomination is marginal (empirical p 0.059) and carries no outgroup-based reconstruction; no polarity is assigned."
+  }
+]

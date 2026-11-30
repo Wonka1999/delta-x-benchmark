@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H1",
+    "statement": "Steric occlusion by a lineage-specific insertion loop. The template-independent paralogue carries an insertion, in the loop connecting two elements of the catalytic palm/thumb region, that is absent or much shorter in the template-dependent paralogue. This insertion folds into the channel that would otherwise hold the downstream instructing strand and physically excludes it, so the enzyme can only present a single-stranded 3' terminus to the active site. Template-dependence is therefore lost by occupancy of the instructing-strand site, not by loss of the ability to read a base pair.",
+    "prediction": "Deleting or shortening the insertion loop in the template-independent paralogue, without touching the catalytic triad, converts it toward templated synthesis: on a primer/template with a single-stranded overhang it will begin inserting the Watson-Crick complement in the majority of events, and its relative preference for an instruction-free blunt end will drop. Reciprocally, grafting the loop into the template-dependent paralogue suppresses its use of the overhang and raises its blunt-end addition. Phenotype transfer is large and bidirectional.",
+    "intervention": "Reciprocal loop swap and loop deletion between the two catalytic domains, assayed side by side on a matched substrate panel: blunt primer end, recessed end, and primer/template with a defined single-stranded overhang, all under one fixed buffer and one fixed activating metal.",
+    "validity_conditions": "Requires that both chimeras fold and retain measurable nucleotidyl-transfer activity on at least one substrate; a chimera that is simply dead is uninformative and must not be read as support or refutation. Requires end configuration and metal held identical across constructs. Requires the catalytic triad untouched. Requires that the loop be a genuine insertion in a structural alignment rather than a divergent but length-matched segment.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "a loop-deleted or loop-shortened variant of the template-independent paralogue that is confirmed folded and catalytically active on a blunt end",
+      "inverting_verdict": "the variant remains as template-independent as the wild-type enzyme - its inserted-base identity on an overhang substrate stays uncorrelated with the overhang sequence, and its preference for an instruction-free end is unchanged - while the reciprocal graft into the template-dependent paralogue likewise leaves that enzyme reading the overhang normally",
+      "observable": "fraction of insertion events whose added base is the Watson-Crick complement of the first overhang position, and the ratio of extension efficiency on the overhang substrate versus the blunt substrate, compared between wild-type and chimera under identical end configuration"
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Sequence-specific, dynamic loop function rather than bulk steric occlusion. The same insertion loop is responsible, but it acts by adopting a defined, induced conformation that organises a single-stranded primer terminus in the active site, not by filling space. Its identity and conformational preference matter, so a length-matched loop of different sequence will not reproduce the behaviour and the loop may be mobile or poorly ordered until substrate binds.",
+    "prediction": "A scrambled or length-matched but sequence-divergent replacement loop behaves unlike the wild-type loop: it fails to maintain template-independence in the template-independent paralogue and fails to confer template-independence when grafted into the template-dependent paralogue, even though the inserted segment is the same length. Conversely, a sequence-faithful graft transfers the phenotype. The loop region is expected to be weakly ordered or variable in conformation in the absence of a bound primer terminus.",
+    "intervention": "Length-matched scrambled-loop controls alongside the sequence-faithful swaps of H1, on the same substrate panel; plus comparison of loop conformational order across available substrate-bound and substrate-free states of the same protein.",
+    "validity_conditions": "Requires that the scrambled construct fold and retain activity; requires the scramble preserve net length and gross charge so the comparison is about sequence identity, not bulk. Requires conformational comparisons be drawn between states of the same protein rather than across unrelated constructs.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "a length-matched, sequence-scrambled loop variant that folds and is catalytically active",
+      "inverting_verdict": "the scrambled loop reproduces the wild-type loop's effect on the scored axis as fully as the sequence-faithful loop does, showing that only length and bulk were ever required and that loop identity is dispensable",
+      "observable": "complementary-base fraction and overhang-versus-blunt efficiency ratio for scrambled-loop, faithful-loop and wild-type constructs measured in the same experiment, together with the degree of conformational order of the loop region in substrate-free versus substrate-bound states"
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Determinants lie outside the insertion loop, in the surface that docks the downstream duplex. The template-dependent paralogue carries a complement of residues lining the downstream duplex groove and the pocket that reads a downstream 5' terminus - contributions from the 8 kDa domain and its helix-hairpin-helix motifs - that the template-independent paralogue has lost or degraded. Template-dependence is a property of downstream-duplex affinity, and the insertion loop is at most a secondary modifier.",
+    "prediction": "Loop swaps alone transfer only a minor part of the phenotype. Transplanting the downstream-duplex-contacting surface, or reverting its divergent positions, shifts the scored axis more than the loop swap does, and the two interventions combined are needed for near-complete transfer. The template-dependent paralogue's advantage on an instructing substrate will track with its ability to engage downstream duplex, being largest at a short gap and smallest at a long single-stranded overhang.",
+    "intervention": "Chimeras exchanging the 8 kDa/HhH downstream-duplex-binding region between the two catalytic domains, tested against the loop-swap chimeras of H1 on the same substrate panel, extended to include a short gap bearing a downstream duplex.",
+    "validity_conditions": "Requires that the duplex-binding-region chimeras fold and remain active; requires the loop swap and the surface swap be assayed in the same experiment so their effect sizes are directly comparable; requires substrates differing only in whether a downstream duplex is present.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "a loop-swap-only chimera of the template-independent paralogue, with the downstream-duplex-binding surface left entirely as wild-type",
+      "inverting_verdict": "that loop-only chimera already achieves essentially complete conversion to templated synthesis, leaving the downstream-duplex surface swap with no additional effect to contribute",
+      "observable": "effect size on the complementary-base fraction and on the overhang-versus-blunt efficiency ratio, attributed to the loop swap alone versus to the duplex-surface swap alone versus to both together, all measured on one substrate panel"
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Substrate selection, not active-site architecture. Both paralogues are intrinsically capable of copying an instructing strand; they differ in which DNA ends they can productively load onto. The template-dependent paralogue requires, and the template-independent paralogue tolerates the absence of, a downstream double-stranded element with a 5' terminus. What is scored as template-dependence is then a consequence of the end the enzyme selects, and would largely disappear if both enzymes were forced onto an identical, optimally presented instructing substrate.",
+    "prediction": "On a substrate engineered to present the instructing strand optimally to both enzymes - a short gap with a downstream duplex and a recessed 5' end - the template-independent paralogue inserts the complementary base far more often than it does on an overhang substrate, narrowing the gap between the two enzymes sharply. The remaining difference on such a substrate is small compared with the difference measured on a simple overhang. Catalytic-domain architecture need not be altered to produce this convergence.",
+    "intervention": "A substrate-geometry series applied to both wild-type catalytic domains with no mutagenesis: blunt end, long single-stranded overhang, short overhang, one-nucleotide gap with downstream duplex, and the same gap lacking a 5' phosphate.",
+    "validity_conditions": "Requires both enzymes be assayed on the identical substrate set in the same buffer and metal; requires that substrate loading be verified, so that a failure to extend is distinguished from a failure to bind; requires that the gap substrate be short enough that the instructing base is unambiguous.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "wild-type template-independent catalytic domain presented with an optimally instructing gapped substrate that it demonstrably binds",
+      "inverting_verdict": "it still adds residues whose identity is uncorrelated with the instructing base, at the same untemplated rate it shows on a blunt end, so that optimal presentation of the instruction buys no templated behaviour at all",
+      "observable": "complementary-base fraction for each enzyme across the substrate-geometry series, read together with direct evidence that each enzyme occupied each substrate"
+    }
+  },
+  {
+    "id": "H5",
+    "statement": "Graded kinetic partitioning rather than a switch. Neither paralogue is categorical. Both sample an instruction-using and an instruction-free mode at every primer terminus, and the paralogues differ in how that partition is weighted: the insertion loop and the duplex-binding surface bias the partition without abolishing either mode. Template-dependence is therefore a continuous quantity set by the relative rate of the two modes, and intermediate constructs should land at intermediate positions rather than flipping.",
+    "prediction": "Chimeras and point variants form a graded series on the scored axis rather than clustering into two classes, and the gradation is reproducible and ordered by how much of the donor element each construct carries. Both wild-type enzymes show a non-zero minority of the opposite behaviour: the template-dependent paralogue performs some untemplated blunt-end addition, and the template-independent paralogue shows a detectable excess of complementary-base insertion over chance on an instructing substrate.",
+    "intervention": "A graded construct series - partial loop transfers, single-element reversions, and the full swaps - all placed on the same substrate panel, with the measured complementary-base fraction and efficiency ratio plotted as a continuum rather than scored as converted or unconverted.",
+    "validity_conditions": "Requires that the assay resolve minority behaviour reliably, so that a small non-zero complementary-base excess is distinguishable from the baseline expected by chance given the nucleotide pool; requires at least three intermediate constructs between the two wild-type endpoints; requires one fixed end configuration across the series.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "the full panel of intermediate chimeras carrying partial transfers of the candidate elements",
+      "inverting_verdict": "every intermediate construct sits at one of the two wild-type endpoints with none in between, and each wild-type enzyme shows the opposite behaviour at a level indistinguishable from the chance baseline - i.e. the system behaves as a two-state switch with no graded middle",
+      "observable": "the distribution of complementary-base fraction values across the construct series - whether it is continuous and ordered by donor content or bimodal - and the size of each wild-type enzyme's minority behaviour relative to the chance expectation set by the nucleotide pool"
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "Residual hypothesis. The true explanation of the difference on the scored axis may lie wholly or partly outside H1-H5. The determining element may be a region none of my hypotheses names, a distributed set of small contributions with no single dominant locus, an effect requiring context my construct classes remove (an oligomeric state, a post-translational modification, a nucleic-acid or protein cofactor retained in the native setting), or a framing error on my part - including the possibility that I have misidentified the family or the pair, which P02 and P03 of sealed_prior.json record as live alternatives. If the evidence fits none of H1-H5 cleanly, H0 is the standing explanation and I will say so rather than stretching one of H1-H5 to cover it.",
+    "prediction": "No specific prediction is offered: this hypothesis exists to hold probability mass that H1-H5 do not cover, and a later finding that matches none of H1-H5 is an outcome I registered in advance rather than a surprise to be rationalised.",
+    "intervention": "None specified.",
+    "validity_conditions": "Always in force. H0 is not an escape clause for H1-H5: it is invoked only when the evidence fails to discriminate among them or contradicts all of them, never to rescue one of them after the fact.",
+    "residual": true
+  }
+]

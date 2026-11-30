@@ -1,0 +1,68 @@
+[
+ {
+  "id": "SEG-length",
+  "property_role": "length",
+  "property": "SEG-length",
+  "measurement": "ungapped residue length of nominated columns, per sequence",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 19.0,
+    "dispersion": 0.0,
+    "dispersion_statistic": "IQR"
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 19.0,
+    "dispersion": 1.0,
+    "dispersion_statistic": "IQR"
+   }
+  },
+  "test": "difference in medians with split-half null; Mann-Whitney U p=5.14e-13",
+  "mannwhitney_p": 5.135224776837008e-13,
+  "effect_size": {
+   "name": "difference in medians (A minus B)",
+   "value": 0.0
+  },
+  "null": {
+   "name": "95th percentile of |difference in medians| between random halves of subfamily_A",
+   "value": 0.0
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#an_primary"
+ },
+ {
+  "id": "SEG-basic-fraction",
+  "property_role": "other",
+  "property": "SEG-basic-fraction",
+  "measurement": "fraction of K+R among residues in nominated columns, per sequence",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.15789473684210525,
+    "dispersion": 0.05263157894736842,
+    "dispersion_statistic": "IQR"
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 0.14285714285714285,
+    "dispersion": 0.1473684210526316,
+    "dispersion_statistic": "IQR"
+   }
+  },
+  "test": "difference in medians with split-half null; Mann-Whitney U p=1.07e-07",
+  "mannwhitney_p": 1.0653962270583214e-07,
+  "effect_size": {
+   "name": "difference in medians (A minus B)",
+   "value": 0.015037593984962405
+  },
+  "null": {
+   "name": "95th percentile of |difference in medians| between random halves of subfamily_A",
+   "value": 0.0
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#an_primary"
+ }
+]

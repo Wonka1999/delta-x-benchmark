@@ -1,0 +1,23 @@
+[
+ {
+  "id": "PV-1",
+  "test_name": "window minimum distance to nucleic acid (substrate shell)",
+  "transfers": false,
+  "evidence": "Predicted coordinates in this run carry no nucleic acid, so the substrate distance cannot be computed on them. Not run on predicted coordinates.",
+  "value": 4.361
+ },
+ {
+  "id": "PV-2",
+  "test_name": "same-protein 95th percentile window deviation null",
+  "transfers": false,
+  "evidence": "Null was computed only between deposited experimental structures; no predicted-structure null exists in this run.",
+  "value": 1.0342506143821228
+ },
+ {
+  "id": "PV-3",
+  "test_name": "construct and disorder classification from absent coordinates",
+  "transfers": false,
+  "evidence": "Disorder is defined by missing density in deposited coordinates; predicted structures have no missing density, so this classification does not transfer.",
+  "value": 19
+ }
+]

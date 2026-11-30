@@ -1,0 +1,58 @@
+[
+ {
+  "id": "AL_M1",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "6fde4754fe67c63b816e8a9f91c7a2787648d4867fcbdb2ed2e5735d6ab58ade",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --thread 12 aln/all.fasta",
+  "algorithm_actually_selected": "FFT-NS-i (selected by --auto)",
+  "column_count": 1699,
+  "output_file": "aln/M1.fasta",
+  "checksum_sha256": "b2d76c763ed4f278bcd8aaf54c21ab60520663fdd511ac851cd8d155f2df915a",
+  "primary_alignment": false,
+  "execution_log_ref": "execution_log.json#M1",
+  "notes": "aln/all.fasta = TDT.curated.fasta (322; refs mTdT|P09838,hTdT|P04053,bTdT|P06526 are already present by sequence) + POLM.curated.fasta (165) + refs hPolmu|Q9NP87, mPolmu|Q9JIW4 (167 in subfamily B); outgroups hPollam, hPolbeta not included. Subfamily sub-alignments (aln/M*_A.sto etc.) are row/column subsets of these, not new alignments."
+ },
+ {
+  "id": "AL_M2",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "6fde4754fe67c63b816e8a9f91c7a2787648d4867fcbdb2ed2e5735d6ab58ade",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --thread 12 aln/all.fasta",
+  "algorithm_actually_selected": "L-INS-i",
+  "column_count": 1743,
+  "output_file": "aln/M2.fasta",
+  "checksum_sha256": "f0114d13f2c2d4e9b40bc3832e71ff4952bb810f7dcfa68d81c5b859d7989938",
+  "primary_alignment": true,
+  "execution_log_ref": "execution_log.json#M2",
+  "notes": "aln/all.fasta = TDT.curated.fasta (322; refs mTdT|P09838,hTdT|P04053,bTdT|P06526 are already present by sequence) + POLM.curated.fasta (165) + refs hPolmu|Q9NP87, mPolmu|Q9JIW4 (167 in subfamily B); outgroups hPollam, hPolbeta not included. Subfamily sub-alignments (aln/M*_A.sto etc.) are row/column subsets of these, not new alignments."
+ },
+ {
+  "id": "AL_M3",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "6fde4754fe67c63b816e8a9f91c7a2787648d4867fcbdb2ed2e5735d6ab58ade",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 0 --thread 12 aln/all.fasta",
+  "algorithm_actually_selected": "FFT-NS-2",
+  "column_count": 1728,
+  "output_file": "aln/M3.fasta",
+  "checksum_sha256": "372ba250bfadf727916646f160f357013cca3942c8fd3e31bcb6e1cc516adf66",
+  "primary_alignment": false,
+  "execution_log_ref": "execution_log.json#M3",
+  "notes": "aln/all.fasta = TDT.curated.fasta (322; refs mTdT|P09838,hTdT|P04053,bTdT|P06526 are already present by sequence) + POLM.curated.fasta (165) + refs hPolmu|Q9NP87, mPolmu|Q9JIW4 (167 in subfamily B); outgroups hPollam, hPolbeta not included. Subfamily sub-alignments (aln/M*_A.sto etc.) are row/column subsets of these, not new alignments."
+ },
+ {
+  "id": "AL_M4",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "6fde4754fe67c63b816e8a9f91c7a2787648d4867fcbdb2ed2e5735d6ab58ade",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --globalpair --maxiterate 1000 --thread 12 aln/all.fasta",
+  "algorithm_actually_selected": "G-INS-i",
+  "column_count": 1605,
+  "output_file": "aln/M4.fasta",
+  "checksum_sha256": "3f26e1c819243a6c4c329310b48e25512556cb2bcdb3210213434414eb9a3cc0",
+  "primary_alignment": false,
+  "execution_log_ref": "execution_log.json#M4",
+  "notes": "aln/all.fasta = TDT.curated.fasta (322; refs mTdT|P09838,hTdT|P04053,bTdT|P06526 are already present by sequence) + POLM.curated.fasta (165) + refs hPolmu|Q9NP87, mPolmu|Q9JIW4 (167 in subfamily B); outgroups hPollam, hPolbeta not included. Subfamily sub-alignments (aln/M*_A.sto etc.) are row/column subsets of these, not new alignments."
+ }
+]

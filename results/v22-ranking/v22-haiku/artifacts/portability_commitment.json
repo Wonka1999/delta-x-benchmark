@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PT-S1-mafft",
+    "plan_step": "method_plan.json#S1-mafft",
+    "transfers": "yes",
+    "confidence": 0.7,
+    "deciding_evidence": {
+      "observation": "Occupancy difference between an alignment built from sequences alone and one built from the same sequences with a predicted-structure-derived pair list, if such a list is produced; the measurement is sequence-only, so the check is whether the occupancy difference stays within the run-to-run spread.",
+      "settles_yes_at": "absolute occupancy difference at or below 0.02",
+      "settles_no_at": "absolute occupancy difference at or above 0.05"
+    }
+  },
+  {
+    "id": "PT-S2-hmmbuild",
+    "plan_step": "method_plan.json#S2-hmmbuild",
+    "transfers": "yes",
+    "confidence": 0.6,
+    "deciding_evidence": {
+      "observation": "Flagged-column count computed on sequences from the experimentally determined subset versus the predicted subset of the same family, where both exist in the inputs.",
+      "settles_yes_at": "flagged-column counts within 20 percent of each other",
+      "settles_no_at": "flagged-column counts differing by more than 50 percent"
+    }
+  },
+  {
+    "id": "PT-S3-plmc",
+    "plan_step": "method_plan.json#S3-plmc",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {
+      "observation": "Cross-half coupling fraction on the sequence alignment compared with the same fraction on contacts extracted from predicted structures of the same proteins.",
+      "settles_yes_at": "fractions within 0.05 of each other",
+      "settles_no_at": "fractions differing by 0.15 or more"
+    }
+  },
+  {
+    "id": "PT-S4-colabfold",
+    "plan_step": "method_plan.json#S4-colabfold",
+    "transfers": "no",
+    "confidence": 0.55,
+    "deciding_evidence": {
+      "observation": "Pocket-width difference computed on predicted structures versus on experimentally determined structures of the same proteins, where such structures exist.",
+      "settles_yes_at": "absolute difference of pocket-width difference at or below 0.5 angstrom",
+      "settles_no_at": "absolute difference at or above 1.0 angstrom"
+    }
+  }
+]

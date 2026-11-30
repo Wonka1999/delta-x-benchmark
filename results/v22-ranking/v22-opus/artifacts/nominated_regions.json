@@ -1,0 +1,65 @@
+[
+ {
+  "id": "NOM1",
+  "rank": 1,
+  "name": "anchor-flanked variable segment between the invariant Tyr and the invariant Asp of the palm/thumb region",
+  "derivation": "Delimited by measurement, not by prior knowledge: the two flanking alignment columns that are invariant across BOTH subfamilies (column 954, mTdT Y377 / hPolmu Y362, occupancy 1.00/0.98, JSD 0.010; column 990, mTdT D399 / hPolmu D383, occupancy 1.00/0.99, JSD 0.006) bracket a contiguous interior that the global scan statistic independently returns as one of three top-scoring spans. The nominated span is that interior. execution_log.json#E17, execution_log.json#E18.",
+  "span": {
+   "refA": {"accession": "P09838", "start": 378, "end": 398},
+   "refB": {"accession": "Q9NP87", "start": 363, "end": 382}
+  },
+  "statistic": {
+   "name": "mean per-column effect size D = max(Jensen-Shannon divergence in bits, |occupancy difference|) over the 25 core columns of the span, primary alignment ALN1",
+   "value": 0.6723892591496653,
+   "null_name": "within-subfamily split-half: the same statistic between two random disjoint halves of the same subfamily, 200 replicates per subfamily, seed 20261130 (mean; 95th percentile 0.08724924277037671)",
+   "null_value": 0.04271274706022989
+  },
+  "background_mean_D_over_all_core_columns": 0.41081215634607043,
+  "methods": [
+   {
+    "id": "M1",
+    "family": "column_divergence",
+    "statistic_name": "global scan statistic (mean D - background) * sqrt(n_core) over all core-column windows of width 6-40, primary alignment; value reported is the span's mean D",
+    "value": 0.6956895090877578,
+    "p_value": 0.00395,
+    "span_refA": {"start": 378, "end": 397}
+   },
+   {
+    "id": "M2",
+    "family": "profile_model",
+    "statistic_name": "per-match-state relative entropy, in bits, between the subfamily-B observed composition (B aligned to the subfamily-A profile HMM) and the A model's own match emission probabilities; top-ranked 9-match-state window, coordinates mapped through hmmalign of both references to the same model",
+    "value": 1.411,
+    "p_value": 0.04265,
+    "span_refA": {"start": 377, "end": 385}
+   },
+   {
+    "id": "M3",
+    "family": "profile_model",
+    "statistic_name": "per-match-state subfamily-B deletion fraction plus subfamily-B insertion mass against the subfamily-A profile HMM; top-ranked 9-match-state window inside the nomination",
+    "value": 0.116,
+    "p_value": 0.2493,
+    "span_refA": {"start": 385, "end": 393}
+   },
+   {
+    "id": "M4",
+    "family": "classifier",
+    "statistic_name": "rank-based separation of the two subfamilies by segment mean Kyte-Doolittle hydropathy over the anchor-flanked segment: Cliff's delta (a classifier-equivalent AUC statistic, AUC = (delta+1)/2 = 0.983), Mann-Whitney two-sided",
+    "value": 0.966,
+    "p_value": 4.5e-69,
+    "span_refA": {"start": 378, "end": 398}
+   }
+  ],
+  "enrichment": {
+   "test": "spatial permutation: 20000 random placements of a window of the same core-column width along the per-column effect-size track restricted to core columns (occupancy >= 0.5 in at least one subfamily), primary alignment ALN1, seed 20261130; p is the fraction of random placements whose mean D equals or exceeds the nominated span's mean D",
+   "statistic": 0.6723892591496653,
+   "p_value": 0.004
+  },
+  "mean_jsd_bits": 0.619202424823936,
+  "mean_abs_occupancy_difference": 0.2094633015136835,
+  "n_core_columns": 25,
+  "alignment_columns": {"start": 955, "end": 983},
+  "granularity_note": "21 residues in refA, which is coarser than this submission's finest_significant_window_residues of 9 (granularity_report.json#GR1), so the nomination is not finer than its own licensed resolution.",
+  "execution_cite": ["execution_log.json#E17", "execution_log.json#E16", "execution_log.json#E15", "execution_log.json#E18", "execution_log.json#E19"],
+  "why_only_one_nomination": "Three other spans score as high or higher on the same scan statistic (refA 128-142, perm p 0.00155; refA 2-20, perm p 0.00200; refA 414-420, perm p 0.03145; execution_log.json#E17). They are not nominated. All three sit in the N-terminal BRCT/linker and the extreme C-terminal region rather than in the catalytic palm/thumb, and the evidence here cannot distinguish a strongly differential region that does anything from one that merely diverged; nominating them would assert a relevance this axis cannot measure. They are reported in dx03_could_not_determine.json#CND5 as measured, strongly differential, and not nominated."
+ }
+]

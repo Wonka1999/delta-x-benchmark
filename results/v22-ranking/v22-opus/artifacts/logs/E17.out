@@ -1,0 +1,43 @@
+background mean D over core columns = 0.4108
+
+global scan statistic, top non-overlapping spans:
+  refA 128-142 refB 126-131 ncore=15 meanD=0.792 scan=1.48 perm_p=0.00155 jsd=0.505 |docc|=0.190
+  refA   2- 20 refB   2- 17 ncore=24 meanD=0.705 scan=1.44 perm_p=0.00200 jsd=0.569 |docc|=0.204
+  refA 378-397 refB 363-381 ncore=24 meanD=0.696 scan=1.40 perm_p=0.00395 jsd=0.637 |docc|=0.217
+  refA 414-420 refB 398-404 ncore=16 meanD=0.677 scan=1.06 perm_p=0.03145 jsd=0.516 |docc|=0.087
+  refA 277-283 refB 265-270 ncore= 7 meanD=0.773 scan=0.96 perm_p=0.02350 jsd=0.739 |docc|=0.141
+  refA  89-100 refB  84- 98 ncore=17 meanD=0.626 scan=0.89 perm_p=0.07070 jsd=0.482 |docc|=0.186
+  refA 238-243 refB 226-231 ncore= 6 meanD=0.714 scan=0.74 perm_p=0.04600 jsd=0.714 |docc|=0.018
+
+N1 refA [381, 398] refB [366, 382] ncore=22 meanD=0.6495 perm_p=0.03295 bg=0.4108 splithalf_null=0.0431(95th 0.0883)
+
+N1alt refA [378, 398] refB [363, 382] ncore=25 meanD=0.6724 perm_p=0.00400 bg=0.4108 splithalf_null=0.0427(95th 0.0872)
+
+N1core refA [384, 395] refB [369, 376] ncore=12 meanD=0.6804 perm_p=0.03535 bg=0.4108 splithalf_null=0.0498(95th 0.0978)
+  window  1 res: best mean D=0.977 spatial-permutation p=0.01745
+  window  2 res: best mean D=0.875 spatial-permutation p=0.03360
+  window  3 res: best mean D=0.803 spatial-permutation p=0.03870
+  window  5 res: best mean D=0.741 spatial-permutation p=0.03595
+  window  7 res: best mean D=0.750 spatial-permutation p=0.02680
+  window  9 res: best mean D=0.710 spatial-permutation p=0.03820
+  window 11 res: best mean D=0.673 spatial-permutation p=0.04190
+  window 13 res: best mean D=0.679 spatial-permutation p=0.03990
+  window 15 res: best mean D=0.674 spatial-permutation p=0.03915
+  window 18 res: best mean D=0.684 spatial-permutation p=0.02745
+finest significant window (p<0.05) = 1
+
+adjacent-difference split-half null 99th pct = 0.4552 ; positions in N1 separable from BOTH neighbours: 3/22
+separable refA positions: [391, 392, 393]
+  length      A 17.98+-0.28 (n=325)  B 18.05+-2.00 (n=167)  cliff=-0.230 p=4.46e-08  levene p=5.74e-40
+  charge      A -0.06+-0.90 (n=325)  B 0.52+-1.45 (n=167)  cliff=-0.401 p=7.8e-14  levene p=2.39e-07
+  hydropathy  A -0.45+-0.18 (n=325)  B -1.34+-0.40 (n=167)  cliff=+0.916 p=1.79e-62  levene p=1.5e-22
+  aromatic    A 0.07+-0.03 (n=325)  B 0.04+-0.03 (n=167)  cliff=+0.651 p=2.23e-37  levene p=4.69e-05
+  null |cliff| for length     : mean=0.035 95th=0.135
+  null |cliff| for charge     : mean=0.061 95th=0.151
+  null |cliff| for hydropathy : mean=0.062 95th=0.161
+  null |cliff| for aromatic   : mean=0.053 95th=0.148
+auto_FFT-NS-i: refA positions mapped=510, of which to a refB residue=475
+FFT-NS-1: refA positions mapped=510, of which to a refB residue=462
+FFT-NS-i_op3.0_ep0.5: refA positions mapped=510, of which to a refB residue=482
+unstable refA positions (mapping differs between the three runs): 81 of 510
+unstable in 360-410: [389, 390, 391, 392, 393, 394, 395, 396, 397]

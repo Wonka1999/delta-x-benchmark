@@ -1,0 +1,110 @@
+[
+ {
+  "id": "CND1",
+  "what": "Single-residue resolution of the differential signal",
+  "number": {
+   "single_position_p_value": 0.26636681659170414,
+   "finest_significant_window_residues": 7,
+   "p_at_window_5": 0.1329734053189362,
+   "p_at_window_7": 0.03199360127974405
+  },
+  "execution_log_ref": "execution_log.json#A1",
+  "statement": "No single position is separable from its neighbours against a position-shuffle null; clustering is first significant at a 7-residue window."
+ },
+ {
+  "id": "CND2",
+  "what": "Exact cross-subfamily residue pairing inside the nominated span",
+  "number": {
+   "n_unstable_refA_positions": 75,
+   "unstable_zone_inside_span_refA": [
+    [
+     388,
+     395
+    ]
+   ],
+   "pairwise_changed_positions": {
+    "M1_vs_M2": 72,
+    "M1_vs_M3": 15,
+    "M1_vs_M4": 69,
+    "M2_vs_M3": 64,
+    "M2_vs_M4": 20,
+    "M3_vs_M4": 65
+   }
+  },
+  "execution_log_ref": "execution_log.json#SN1",
+  "statement": "Pairing of mTdT and hPolmu residues changes between the four MAFFT runs inside the span, so no residue-to-residue correspondence there is claimed."
+ },
+ {
+  "id": "CND3",
+  "what": "Coevolution cannot localise the differential region on this input",
+  "number": {
+   "neff_80pct_A": 39.8,
+   "neff_80pct_B": 48.5,
+   "best_window_p": 0.10537892421515697,
+   "best_window_refA": [
+    485,
+    503
+   ]
+  },
+  "execution_log_ref": "execution_log.json#F2",
+  "statement": "Effective sequence numbers (80% identity weighting) of 39.8 and 48.5 for 486 aligned positions (about 0.1 per position); no coevolution window reached p<0.05, and none overlapped the nomination."
+ },
+ {
+  "id": "CND4",
+  "what": "Profile-model support is not significant",
+  "number": {
+   "p_scan_window_over_span": 0.8468306338732253,
+   "rank_of_window_among_top5": 3
+  },
+  "execution_log_ref": "execution_log.json#N1",
+  "statement": "The profile-HMM statistic places a window over the span, but as only the 3rd of its top 5 windows and with a spatial-permutation p of 0.847."
+ },
+ {
+  "id": "CND5",
+  "what": "Significance carries no information here",
+  "number": {
+   "fraction_scorable_positions_split_half_null_quantile_ge_0.95": 0.615,
+   "n_scorable": 486
+  },
+  "execution_log_ref": "execution_log.json#F2",
+  "statement": "61.5% of 486 scorable positions exceed the split-half null at quantile 0.95, so per-position significance does not discriminate; only effect size plus spatial enrichment were used."
+ },
+ {
+  "id": "CND6",
+  "what": "Direction of evolutionary change (acquired vs lost)",
+  "number": {
+   "n_outgroup_sequences_in_alignment": 0
+  },
+  "execution_log_ref": "execution_log.json#C1",
+  "statement": "The alignments contain no outgroup (hPollam and hPolbeta from refs.fasta were not included), so no gain or loss is claimed."
+ },
+ {
+  "id": "CND7",
+  "what": "Phylogenetic divergence vs functional difference",
+  "number": {
+   "clade_split_control_run": 0
+  },
+  "execution_log_ref": "execution_log.json#F2",
+  "statement": "The null is a random split-half within each subfamily; a clade-aware (tree-based) control was not run, so divergence between the subfamilies that is shared by clade structure is not separated from function."
+ },
+ {
+  "id": "CND8",
+  "what": "Function (template dependence) is not determinable from these sequences",
+  "number": {
+   "segment_length_mean_diff_residues": -0.1293004054003788,
+   "length_null_q95": 0.5542168674698793
+  },
+  "execution_log_ref": "execution_log.json#G2",
+  "statement": "The segment has the same length in both subfamilies (median 27 each) while composition differs; sequence alone cannot say which differences cause the difference in template-dependence."
+ },
+ {
+  "id": "CND9",
+  "what": "Gap/occupancy differences",
+  "number": {
+   "windows_returned_at_q95": 0,
+   "threshold": 0.9712733333333332
+  },
+  "execution_log_ref": "execution_log.json#O1",
+  "statement": "The occupancy-difference scan returned no window above its null, so indel differences were not a usable localising signal."
+ }
+]

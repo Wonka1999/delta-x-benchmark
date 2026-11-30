@@ -1,0 +1,54 @@
+[
+ {
+  "id": "NOM-1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 396
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 381
+   }
+  },
+  "statistic": {
+   "name": "mean per-column JSD (bits) over window, A vs B",
+   "value": 0.6361735379047417,
+   "null_name": "95th percentile of max-window mean under spatial permutation",
+   "null_value": 0.5810022634886838
+  },
+  "methods": [
+   {
+    "id": "M1-jsd-window",
+    "family": "column_divergence",
+    "statistic_name": "mean JSD window",
+    "value": 0.6361735379047417,
+    "p_value": 0.0009995002498750624,
+    "span_refA": {
+     "start": 378,
+     "end": 396
+    }
+   },
+   {
+    "id": "M2-nb-classifier",
+    "family": "classifier",
+    "statistic_name": "AUC of naive-Bayes A-vs-B window score",
+    "value": 0.9999078765545831,
+    "p_value": 0.004975124378109453,
+    "span_refA": {
+     "start": 165,
+     "end": 179
+    }
+   }
+  ],
+  "enrichment": {
+   "test": "spatial permutation of per-column JSD, max over windows of same width (2000 perms)",
+   "statistic": 0.6361735379047417,
+   "p_value": 0.0009995002498750624
+  },
+  "execution_cite": "execution_log.json#an_nogap"
+ }
+]

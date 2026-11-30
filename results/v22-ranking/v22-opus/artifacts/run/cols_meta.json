@@ -1,0 +1,14 @@
+{
+ "L": 1799,
+ "nA": 325,
+ "nB": 167,
+ "null_global95": 0.03614457831325302,
+ "null_global99": 0.07228915662650603,
+ "splithalf_replicates": 400,
+ "seed": 20261130,
+ "jsd_null95": 0.5540157730728,
+ "jsd_null99": 1.0,
+ "scorable_columns": 529,
+ "refA_len": 510,
+ "refB_len": 494
+}

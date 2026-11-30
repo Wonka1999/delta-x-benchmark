@@ -1,0 +1,12 @@
+A=322 B=165 refs=7
+ref mTdT|P09838 len=510
+ref hTdT|P04053 len=509
+ref bTdT|P06526 len=509
+ref hPolmu|Q9NP87 len=494
+ref mPolmu|Q9JIW4 len=496
+ref hPollam|Q9UGP5 len=575
+ref hPolbeta|P06746 len=335
+A len min/med/max 460 505 591
+B len min/med/max 451 501 616
+A/B header overlap: 0
+wrote run/combined.fasta

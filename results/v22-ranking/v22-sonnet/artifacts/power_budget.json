@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PB1",
+    "step": "S1",
+    "raw_sequences": "322 in one subfamily, 165 in the other (which file is which is not yet known), plus the two refs in the smaller one",
+    "expected_effective_sample_size": "About 40-70% of raw, so roughly 130-230 in the larger set and 65-115 in the smaller; an estimate, not a measurement.",
+    "how_measured": "Neff from the S1 alignment by clustering at 80% identity (weights 1/cluster size, summed), per subfamily.",
+    "threshold_for_adequacy": "Neff of the smaller subfamily at least 50",
+    "action_if_below": "Report the step as underpowered with the measured Neff; keep the split-half calibration but do not draw a hypothesis verdict from it."
+  },
+  {
+    "id": "PB2",
+    "step": "S2",
+    "raw_sequences": "322 and 165 as above",
+    "expected_effective_sample_size": "Same estimate as PB1; HMMER's own effective sequence number (Meff, from hmmbuild --wblosum at 0.62) is expected near 20-60 per subfamily.",
+    "how_measured": "Meff reported in the hmmbuild output for each subfamily and for each split half; also Neff at 80% identity.",
+    "threshold_for_adequacy": "Meff of the smaller subfamily at least 20",
+    "action_if_below": "Subsample the larger subfamily to the smaller subfamily's Meff before comparing, and report that the comparison is limited to that depth; if the smaller set itself is below 20, report the step as not interpretable."
+  },
+  {
+    "id": "PB3",
+    "step": "S3",
+    "raw_sequences": "322 and 165 as above",
+    "expected_effective_sample_size": "Neff/L expected below 1 in the smaller subfamily (about 65-115 effective over length 451-616), which is probably short of what coupling analysis needs; stated as a prediction I expect to be borne out.",
+    "how_measured": "Neff at 80% identity from the subfamily alignments (the ccmpred default weighting), divided by the median aligned length; plus the split-half Spearman rho as an empirical reproducibility measure.",
+    "threshold_for_adequacy": "Neff/L at least 0.3 and split-half rho at least 0.4",
+    "action_if_below": "Report the coupling result as not reliable with the measured numbers; do not interpret loop-involving coupling and drop S3 from the verdict on H1 and H5."
+  }
+]

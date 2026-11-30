@@ -1,0 +1,9 @@
+[
+  {
+    "id": "RC-01",
+    "finest_scale": {"value": 5, "units": "residues", "meaning": "a run of at least 5 consecutive flagged alignment columns"},
+    "setting_measurement": "Adjacent-column control from granularity_declaration.json#G-S2-hmmbuild: for each flagged column i, the A-versus-B difference must exceed the split-half 95th percentile while columns i-1 and i+1 are also compared, tested against the within-subfamily_A split-half null.",
+    "confidence": 0.4,
+    "if_floor_is_coarser": "Report the finding at the region level (a window of 10 to 20 residues or wider) and make no claim at 5-residue scale. Record the measured floor and the window size actually reached."
+  }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "CD1",
+  "what": "conformation of the nominated span in solution or in Pol mu",
+  "number": 0.7001250781738586,
+  "statement": "about 70% of Pol mu (human) entry-residues in the span are in SEQRES but have no coordinates, so no per-residue position or deviation exists for them; the structures reach deposited crystal conformers only, not solution behaviour.",
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "CD2",
+  "what": "whether the span causes the difference in template dependence",
+  "number": 1.0,
+  "statement": "no activity or mutagenesis data were available; co-occurrence of subfamily-specific sequence, disorder and proximity to DNA gives no causal direction. Loop-exchange entries 6GO3-6GO7 exist in the search results but were not used as evidence.",
+  "execution_log_ref": "execution_log.json#P5D"
+ },
+ {
+  "id": "CD3",
+  "what": "same-protein null across species for TdT",
+  "number": 0,
+  "statement": "0 catalytic-domain structures of non-mouse TdT were found (human: NMR BRCT and an NLS-peptide complex only; bovine: no hits), so the TdT null contains only mouse structures; only the Pol mu null includes two species.",
+  "execution_log_ref": "execution_log.json#P5S_P04053"
+ },
+ {
+  "id": "CD4",
+  "what": "segment 398-409 of human Pol mu",
+  "number": 125.0,
+  "statement": "this segment is absent from SEQRES (construct deletion) in every human Pol mu construct counted here, so the structures say nothing about it; the mouse Pol mu entry 2IHM has it in SEQRES and lacks coordinates (disorder).",
+  "execution_log_ref": "execution_log.json#MP2"
+ },
+ {
+  "id": "CD5",
+  "what": "single-residue claims",
+  "number": 9,
+  "statement": "the deviation screen works on 9-residue windows and the nominated statistic is a mean over a 26-27 residue span; no test here separates one residue from its immediate neighbour, so no single-residue claim is made.",
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "CD6",
+  "what": "DNA-bound predicted structures",
+  "number": 0,
+  "statement": "Protenix was not run and ESMFold predicts the protein alone; no predicted protein-DNA complex exists, so substrate distance on predictions was measured only by superposition onto experimental complexes.",
+  "execution_log_ref": "execution_log.json#ESM3"
+ },
+ {
+  "id": "CD7",
+  "what": "species versus subfamily effects",
+  "number": 2.9311666666666665,
+  "statement": "all cross-subfamily DNA-bound pairs compare mouse TdT with human Pol mu, so subfamily and species are confounded; the mouse-versus-human Pol mu pairs give a partial species control only where coordinates exist.",
+  "execution_log_ref": "execution_log.json#SP2"
+ },
+ {
+  "id": "CD8",
+  "what": "deviation as a stand-alone screen",
+  "number": 1.1592806456101292,
+  "statement": "the top deviation-screen windows are 276-284 (9.3 A from DNA) and 478-486 (7.5 A from DNA); deviation alone did not rank the nominated span first, and its ratio to the largest same-protein deviation is only 1.16.",
+  "execution_log_ref": "execution_log.json#AN3"
+ }
+]

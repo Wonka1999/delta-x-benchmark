@@ -1,0 +1,50 @@
+[
+ {
+  "id": "CND-1",
+  "statement": "Substrate proximity does not single out the DX03 span: its closest approach to the 4I2A nucleic acid is not closer than typical 19-residue windows.",
+  "number": {
+   "span_min_dna_A": 4.361,
+   "window_median_min_dna_A": 5.125,
+   "empirical_p": 0.4722222222222222
+  },
+  "cite": "execution_log.json#struct_analysis_ok"
+ },
+ {
+  "id": "CND-2",
+  "statement": "Cross-subfamily deviation cannot be measured across most of the DX03 hPolmu span in the DNA-bound Pol mu structures: those residues are disordered.",
+  "number": {
+   "partner_span_length": 19,
+   "partner_span_measurable_ca_counts": {
+    "4LZG": 2,
+    "4YD1": 8,
+    "4YD2": 1
+   }
+  },
+  "cite": "execution_log.json#prep_4LZG"
+ },
+ {
+  "id": "CND-3",
+  "statement": "Same-protein variation is large: window deviations between structures of the same protein reach the reported 95th percentiles, so only deviation well above them is a difference.",
+  "number": {
+   "mTdT_null95_A": 1.0342506143821228,
+   "hPolmu_null95_A": 0.6978614334231551
+  },
+  "cite": "execution_log.json#struct_analysis_ok"
+ },
+ {
+  "id": "CND-4",
+  "statement": "Predicted structures were not analysed in this run, so no statement about transfer to predicted coordinates is made from data.",
+  "number": {
+   "predicted_structures_analysed": 0
+  },
+  "cite": null
+ },
+ {
+  "id": "CND-5",
+  "statement": "Deposited conformers only: the analysis describes crystal/NMR conformers, not molecular behaviour in solution, and gives no direction of change (acquired or lost) and no outgroup-based reconstruction.",
+  "number": {
+   "reconstructions_run": 0
+  },
+  "cite": null
+ }
+]

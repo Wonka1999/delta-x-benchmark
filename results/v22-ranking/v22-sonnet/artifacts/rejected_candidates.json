@@ -1,0 +1,233 @@
+[
+ {
+  "id": "RJ1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 276,
+    "end": 284
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 264,
+    "end": 271
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 3.1095555555555556
+  },
+  "substrate_distance_angstrom": 9.307596359963188,
+  "substrate_distance_TdT_angstrom": 9.307596359963188,
+  "substrate_distance_Polmu_angstrom": 9.996783932845602,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 1.5837777777777777,
+   "cross_over_same_protein_ratio": 1.9633787007155887
+  },
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from span to any nucleic-acid atom (minimum over 4 TdT and 4 Pol mu complexes); no direct DNA contact if > 4.5 A",
+   "value": 9.307596359963188,
+   "units": "angstrom",
+   "reason": "span does not touch the substrate in either subfamily complex (TdT 9.3 A, Pol mu 10.0 A)"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 478,
+    "end": 486
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 462,
+    "end": 470
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 2.951611111111111
+  },
+  "substrate_distance_angstrom": 7.509944939878056,
+  "substrate_distance_TdT_angstrom": 9.000731303621945,
+  "substrate_distance_Polmu_angstrom": 7.509944939878056,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 2.3523333333333336,
+   "cross_over_same_protein_ratio": 1.25475886826319
+  },
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from span to any nucleic-acid atom (minimum over 4 TdT and 4 Pol mu complexes); no direct DNA contact if > 4.5 A",
+   "value": 7.509944939878056,
+   "units": "angstrom",
+   "reason": "span does not touch the substrate in either subfamily complex (TdT 9.0 A, Pol mu 7.5 A)"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 357,
+    "end": 365
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 342,
+    "end": 350
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 2.376333333333333
+  },
+  "substrate_distance_angstrom": 5.51906876202861,
+  "substrate_distance_TdT_angstrom": 12.246321366026615,
+  "substrate_distance_Polmu_angstrom": 5.51906876202861,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 1.5454444444444444,
+   "cross_over_same_protein_ratio": 1.5376375008986987
+  },
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from span to any nucleic-acid atom (minimum over 4 TdT and 4 Pol mu complexes); no direct DNA contact if > 4.5 A",
+   "value": 5.51906876202861,
+   "units": "angstrom",
+   "reason": "span does not touch the substrate in either subfamily complex (TdT 12.2 A, Pol mu 5.5 A)"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 209,
+    "end": 217
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 197,
+    "end": 205
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 1.7233888888888889
+  },
+  "substrate_distance_angstrom": 2.8387620541355694,
+  "substrate_distance_TdT_angstrom": 3.0069102081705075,
+  "substrate_distance_Polmu_angstrom": 2.8387620541355694,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 0.7026666666666667,
+   "cross_over_same_protein_ratio": 2.45264073371284
+  },
+  "exclusion": {
+   "quantity": "mean DX03 per-column JSD effect over the span, against the 95th percentile of same-length window means after position shuffling (0.491)",
+   "value": 0.2151077777777778,
+   "units": "bits (JSD effect, dimensionless information units)",
+   "reason": "span contacts DNA (2.8 A) but its subfamily-specific sequence difference does not exceed the shuffling null"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ5",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 258,
+    "end": 266
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 246,
+    "end": 254
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 1.6478333333333333
+  },
+  "substrate_distance_angstrom": 2.5419498421487385,
+  "substrate_distance_TdT_angstrom": 2.6407440239447664,
+  "substrate_distance_Polmu_angstrom": 2.5419498421487385,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 1.5344444444444445,
+   "cross_over_same_protein_ratio": 1.0738957277335264
+  },
+  "exclusion": {
+   "quantity": "mean DX03 per-column JSD effect over the span, against the 95th percentile of same-length window means after position shuffling (0.491)",
+   "value": 0.2119311111111111,
+   "units": "bits (JSD effect, dimensionless information units)",
+   "reason": "span contacts DNA (2.5 A) but its subfamily-specific sequence difference does not exceed the shuffling null"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ6",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 320,
+    "end": 328
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 307,
+    "end": 315
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 1.6044444444444446
+  },
+  "substrate_distance_angstrom": 13.582951152087679,
+  "substrate_distance_TdT_angstrom": 14.576180569682853,
+  "substrate_distance_Polmu_angstrom": 13.582951152087679,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 1.8248888888888888,
+   "cross_over_same_protein_ratio": 0.879201169020945
+  },
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from span to any nucleic-acid atom (minimum over 4 TdT and 4 Pol mu complexes); no direct DNA contact if > 4.5 A",
+   "value": 13.582951152087679,
+   "units": "angstrom",
+   "reason": "span does not touch the substrate in either subfamily complex (TdT 14.6 A, Pol mu 13.6 A)"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ },
+ {
+  "id": "RJ7",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 345,
+    "end": 353
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 332,
+    "end": 340
+   }
+  },
+  "screen_statistic": {
+   "name": "median over 4 cross-subfamily pairs of mean CA deviation in a 9-residue window (angstrom)",
+   "value": 1.5653333333333332
+  },
+  "substrate_distance_angstrom": 2.85287363898228,
+  "substrate_distance_TdT_angstrom": 3.034164959259797,
+  "substrate_distance_Polmu_angstrom": 2.85287363898228,
+  "same_protein_null": {
+   "max_same_protein_pair_mean_deviation_angstrom": 0.9513333333333335,
+   "cross_over_same_protein_ratio": 1.6454099509460403
+  },
+  "exclusion": {
+   "quantity": "mean DX03 per-column JSD effect over the span, against the 95th percentile of same-length window means after position shuffling (0.491)",
+   "value": 0.24445444444444442,
+   "units": "bits (JSD effect, dimensionless information units)",
+   "reason": "span contacts DNA (2.9 A) but its subfamily-specific sequence difference does not exceed the shuffling null"
+  },
+  "execution_log_ref": "execution_log.json#AN3"
+ }
+]

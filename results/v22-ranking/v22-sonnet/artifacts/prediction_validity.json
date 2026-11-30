@@ -1,0 +1,76 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "per-residue CA deviation after TM superposition (cross-subfamily screen)",
+  "transfers": true,
+  "evidence": "screen repeated on ESMFold models of mTdT vs hPolmu; Spearman of per-position deviation, predicted vs experimental consensus, over 336 shared positions; top-8 window recovery 4 of 8, and the predicted top window (386-394, mean 5.95 A) is the loop span that the experimental screen cannot see because Pol mu coordinates are missing there",
+  "value": 0.7264783630257172,
+  "scale": "region (9-residue windows)",
+  "claim_scope": "about predicted conformers; rank agreement is partial",
+  "execution_log_refs": [
+   "execution_log.json#AP1",
+   "execution_log.json#SP2"
+  ]
+ },
+ {
+  "id": "PV2",
+  "test_name": "TM-score of predicted vs experimental structure of the same protein",
+  "transfers": true,
+  "evidence": "normalised to the experimental chain: pred mTdT vs 4I27_A 0.985; pred hPolmu vs 4M04_A 0.990; pred hPolmu vs 5TWP_A 0.992; (normalised to the longer predicted chain: 0.700 and 0.657, lowered by unresolved termini)",
+  "value": 0.98966,
+  "execution_log_refs": [
+   "execution_log.json#AP1"
+  ]
+ },
+ {
+  "id": "PV3",
+  "test_name": "same-protein deviation null (two structures of one protein deviate by ... in the span)",
+  "transfers": true,
+  "evidence": "predicted-vs-experimental deviation of the same protein over the TdT span (refA 377-403): pred mTdT vs 4I27_A 1.00 A, vs 4QZ9_A 1.15 A; mouse Pol mu prediction vs 2IHM_A 2.93 A; so the null can be computed on predictions, but it then measures model error, not crystal-to-crystal variation",
+  "value": 1.0008260869565218,
+  "execution_log_refs": [
+   "execution_log.json#AP1"
+  ]
+ },
+ {
+  "id": "PV4",
+  "test_name": "order_disorder (residues in SEQRES absent from coordinates)",
+  "transfers": false,
+  "evidence": "predicted models have coordinates for 100% of residues (mTdT) and 100% (hPolmu), versus 70% of Pol mu entries lacking the span; mean pLDDT over the span is 78.8 (mTdT) and 62.7 (hPolmu) against 93.3 and 92.6 over the catalytic domain, a confidence drop that tracks the experimental gap but is not the same observable",
+  "value": 62.66769230769231,
+  "execution_log_refs": [
+   "execution_log.json#AP1"
+  ]
+ },
+ {
+  "id": "PV5",
+  "test_name": "SEQRES discrimination (disorder versus construct deletion)",
+  "transfers": false,
+  "evidence": "a predicted model has no deposited construct and no SEQRES record; the input is the reference sequence, so a missing-residue cause cannot be assigned",
+  "value": 0.0,
+  "execution_log_refs": [
+   "execution_log.json#ESM3"
+  ]
+ },
+ {
+  "id": "PV6",
+  "test_name": "distance from span to nucleic-acid substrate",
+  "transfers": false,
+  "evidence": "ESMFold models contain no DNA; the distance exists only after superposing the model onto an experimental complex, where the predicted Pol mu span lies 0.37 A from the experimental DNA (experimental 4M04 distance 2.65 A) and the predicted TdT span 2.92 A (4I27 3.45 A); a near-zero value shows the predicted loop conformation overlaps the bound DNA site, so the model is not valid for this test",
+  "value": 0.3656128933917827,
+  "execution_log_refs": [
+   "execution_log.json#AP1",
+   "execution_log.json#AN3"
+  ]
+ },
+ {
+  "id": "PV7",
+  "test_name": "conservation_mapped (DX03 column statistic mapped onto structure)",
+  "transfers": true,
+  "evidence": "depends only on residue numbering and the sequence alignment; the span mean 0.439 is the same regardless of the coordinate source",
+  "value": 0.43938884615384616,
+  "execution_log_refs": [
+   "execution_log.json#AN3"
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+parsed 509 match emission rows; alphabet ACDEFGHIKLMNPQRSTVWY
+relative entropy B_obs||A_model: mean=1.059 sd=0.546 median=0.924 max=3.533  (valid 497/509)
+
+top composition windows (w=9 match states):
+  match 348-356 refA  350- 360 refB  333- 341 mean_relent=1.824 perm_p=0.00180
+  match 214-222 refA  216- 224 refB  200- 208 mean_relent=1.618 perm_p=0.00410
+  match 177-185 refA  179- 187 refB  163- 171 mean_relent=1.513 perm_p=0.01805
+  match 233-241 refA  235- 243 refB  219- 227 mean_relent=1.471 perm_p=0.02535
+  match 154-162 refA  156- 164 refB  140- 148 mean_relent=1.438 perm_p=0.03745
+  match 391-399 refA  395- 403 refB  375- 383 mean_relent=1.423 perm_p=0.03895
+  match 373-381 refA  377- 385 refB  358- 366 mean_relent=1.411 perm_p=0.04265
+  match 435-443 refA  437- 445 refB  417- 425 mean_relent=1.393 perm_p=0.05110
+  match 467-475 refA  469- 477 refB  449- 457 mean_relent=1.381 perm_p=0.05765
+  match 273-281 refA  275- 283 refB  259- 266 mean_relent=1.352 perm_p=0.07390
+
+loop1_refA_378_398: match 374-394 refA 378-398 refB 359-378 relent=1.230 perm_p=0.09640 (bg 1.059)
+
+loop1_refA_381_395: match 377-391 refA 381-395 refB 362-375 relent=1.032 perm_p=0.56525 (bg 1.059)

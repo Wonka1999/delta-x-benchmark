@@ -1,0 +1,64 @@
+[
+  {
+    "id": "G00",
+    "step_id": null,
+    "scope": "policy",
+    "finest_granularity": "none",
+    "statement": "Governing rule for this file. 'residue' granularity is claimed for a step only where that step's record names a measurement that would show one alignment position is separable from the position immediately beside it. Where no such measurement exists, the step reports at 'region' or 'domain' and any residue-level number it happens to produce is carried as illustration, never as a claim. The separability measurement used throughout, where it is used at all, is the adjacent-position discrimination test defined in G01 and referenced by the other records.",
+    "separability_test": "Not applicable; this record declares policy only."
+  },
+  {
+    "id": "G01",
+    "step_id": "S1",
+    "scope": "mafft alignment and insertion-block measurement",
+    "finest_granularity": "region",
+    "statement": "S1 may report the boundaries and length of the insertion block as a region. It may not report individual column identities as residue-level claims. The reason is that indel boundary placement is the least stable part of a progressive or consistency-based alignment: the same insertion recovered under a different guide tree or a different gap penalty typically shifts its boundary columns by several positions even when the block as a whole is reproduced.",
+    "separability_test": "Adjacent-position discrimination test, column-resampling form: generate 200 alignment replicates by (a) resampling the input sequence set with replacement and (b) varying the gap-open penalty over --op 1.0 to 2.5 and the offset over --ep 0.0 to 0.2; for each replicate record which columns fall inside the insertion block. A column is separable from its neighbour only if the two columns differ in block membership in at least 95% of replicates. Positions failing this are reported as part of a region with its boundary uncertainty stated in columns. I expect boundary columns to fail this test and interior columns to pass it trivially by being always inside, which is not separability; so the honest output of S1 is a region with a stated boundary tolerance.",
+    "promotion_condition": "S1 would be promoted to residue granularity only if at least one specific column met the 95% replicate-level block-membership discrimination against both of its neighbours, and that column's identity were also recovered independently in S2."
+  },
+  {
+    "id": "G02",
+    "step_id": "S2",
+    "scope": "hmmbuild per-match-state information content difference",
+    "finest_granularity": "residue",
+    "statement": "S2 is the one step permitted to report at residue granularity, and only for positions that pass the test named below. All other positions it touches are reported at region granularity as part of a contiguous run of elevated |D_i|.",
+    "separability_test": "Adjacent-position discrimination test, split-half calibrated form. For each pair of neighbouring corresponding match states (i, i+1), compute delta = |D_i - D_{i+1}| in bits. Build the reference distribution of delta from the 200 within-subfamily split-half profile pairs of S2's null, at matched alignment depth. Position i is declared separable from position i+1 only if the observed delta exceeds the 99th percentile of that split-half distribution AND the sign of D_i differs from the sign of D_{i+1} or |D_i| - |D_{i+1}| exceeds 1.0 bit. This is a measurement, computed from profiles already built, and it answers precisely the question of whether neighbouring columns carry distinguishable evidence or merely share one smeared signal. Positions that fail are merged into the enclosing region.",
+    "promotion_condition": "Already at residue; no promotion available. Demotion to region occurs for any position failing the test above."
+  },
+  {
+    "id": "G03",
+    "step_id": "S3",
+    "scope": "hmmsearch cross-assignment envelope coverage",
+    "finest_granularity": "domain",
+    "statement": "S3 reports at domain granularity only. Envelope coordinates reported by hmmsearch are probabilistic boundaries of a matched segment, and the per-sequence envelope start and end routinely vary by tens of residues between near-identical targets. A per-residue coverage claim from this step would be an over-reading of what the envelope represents.",
+    "separability_test": "None is offered, and therefore no residue or region claim is made from this step. For completeness, the test that would be required is: envelope boundary position must be reproducible to within one residue across targets of >90% mutual identity in at least 95% of cases. I do not expect this to hold and I am not proposing to spend the step on it. S3's output is used only as a domain-level statement that a region is or is not recovered across the subfamily boundary.",
+    "promotion_condition": "S3 would be promoted to region granularity if the envelope boundary distribution across all targets had an interquartile range below 5 residues; it would not be promoted to residue granularity under any outcome of this step."
+  },
+  {
+    "id": "G04",
+    "step_id": "S4",
+    "scope": "plmc direct coupling scores",
+    "finest_granularity": "region",
+    "statement": "S4 reports at region granularity at best, and under the N_eff/L shortfall declared in its own adequacy check it is expected to report at 'none' - that is, to report the measured adequacy number and no spatial claim at all. Residue-level coupling claims are explicitly excluded in advance, because the number of effective sequences expected here is below the published floor for residue-resolved coupling inference, and a coupling matrix fitted below that floor concentrates spurious signal on the most conserved columns.",
+    "separability_test": "Adjacent-position discrimination test, coupling form: a position i is separable from i+1 only if the rank of the (i, j) coupling and the rank of the (i+1, j) coupling to the same partner region differ by more than the 95th percentile of the rank difference seen between neighbouring positions in the sequence-separation-matched permutation null of S4. I am declaring in advance that this test is not expected to be reached, because the step's own input-side adequacy check (N_eff/L >= 1.0) is expected to fail first. If adequacy fails, the granularity of this step's output is 'none' and the step is reported as a measured negative.",
+    "promotion_condition": "Residue granularity for S4 would require N_eff/L >= 5 on the measured input, the value Hopf et al. 2017 treat as good rather than minimal. I do not expect the supplied sets to reach it and I am not planning around the possibility."
+  },
+  {
+    "id": "G05",
+    "step_id": "S5",
+    "scope": "colabfold_batch predicted models and insertion-to-channel distance",
+    "finest_granularity": "region",
+    "statement": "S5 reports the spatial relationship between two regions, not between residues. A single predicted model gives apparent atomic coordinates for every residue, and that apparent precision is not evidence: in a predicted loop, side-chain and backbone placement for an individual residue is typically the least reliable part of the model.",
+    "separability_test": "Adjacent-position discrimination test, inter-model form: residue i is separable from residue i+1 only if the measured distance-to-channel for i and for i+1 differ by more than the between-model spread of that same distance across the five models produced for the same sequence, and the ordering of i and i+1 by that distance is identical in all five models and preserved across the recycling-depth variants. In the insertion block, which is loop-like by hypothesis, I expect this test to fail for most positions, so the step reports the block as a region with its distance quoted as a range over models.",
+    "promotion_condition": "Residue granularity would require the five-model spread in the per-residue distance to be below 2 Angstroms for the specific residue claimed, with consistent ordering against both neighbours in every model."
+  },
+  {
+    "id": "G06",
+    "step_id": "S6",
+    "scope": "TMalign superposition and local backbone RMSD",
+    "finest_granularity": "region",
+    "statement": "S6 reports local backbone deviation over a named surface region. It does not report per-residue displacement as a claim, because the structural alignment itself decides which residue is paired with which, and that pairing is the quantity most sensitive to small changes in the global superposition.",
+    "separability_test": "Adjacent-position discrimination test, alignment-stability form: a residue pairing (i <-> i') is separable from the pairings of its neighbours only if the same pairing is recovered under all of (a) the default global superposition, (b) superposition restricted to the catalytic core, and (c) superposition of each of the five S5 models of one structure against each of the five of the other, i.e. in 25 of 25 model-pair superpositions. Only residues whose pairing survives all three conditions could carry a residue-level claim; the region-level RMSD is reported regardless, with the external-reference spread of S6's null beside it.",
+    "promotion_condition": "Residue granularity would require the 25-of-25 pairing stability above plus a local deviation at that residue exceeding the external-reference pair spread, both measured and reported."
+  }
+]

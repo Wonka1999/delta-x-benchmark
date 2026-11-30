@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SP-01",
+    "rank": 1,
+    "status": "belief, not verified",
+    "element": "The template-dependent paralog has a template-strand-contacting element next to the active site that the template-independent paralog lacks at the equivalent position.",
+    "confidence_band": "moderate"
+  },
+  {
+    "id": "SP-02",
+    "rank": 2,
+    "status": "belief, not verified",
+    "element": "The template-independent paralog has an open or under-constrained templating pocket, so the incoming base is not held in register against the template base.",
+    "confidence_band": "moderate"
+  },
+  {
+    "id": "SP-03",
+    "rank": 3,
+    "status": "belief, not verified",
+    "element": "The divergence between the two paralogs is concentrated in loop and accessory regions, not in the catalytic metal-binding carboxylates, which I expect to be conserved in both.",
+    "confidence_band": "moderate"
+  },
+  {
+    "id": "SP-04",
+    "rank": 4,
+    "status": "belief, not verified",
+    "element": "The two paralogs share the core two-domain nucleotidyltransferase architecture (catalytic core plus a DNA-binding or accessory domain).",
+    "confidence_band": "high"
+  },
+  {
+    "id": "SP-05",
+    "rank": 5,
+    "status": "belief, not verified",
+    "element": "A separate template-strand-binding domain, rather than the catalytic loops, carries the template-dependence.",
+    "confidence_band": "low"
+  },
+  {
+    "id": "SP-06",
+    "rank": 6,
+    "status": "declared uncertainty, not a claim",
+    "element": "No residue integers are stated. No accession has been supplied, so element locations are given by structural role only and are not numbered.",
+    "confidence_band": "low"
+  }
+]

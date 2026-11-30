@@ -1,0 +1,1 @@
+{"nominated": 244, "nominated_end": 262, "min_dna": 2.802, "p": 0.05864197530864197, "rejected_n": 2, "absent_records": 32}

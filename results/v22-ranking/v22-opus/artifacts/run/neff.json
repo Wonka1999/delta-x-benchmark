@@ -1,0 +1,18 @@
+{
+ "A": {
+  "n_sequences": 325,
+  "median_ungapped_length": 505,
+  "n_eff_80pct": 38.12800656076328,
+  "neff_over_L": 0.07550100309062036,
+  "columns_occupancy_ge_0.5": 513,
+  "neff_over_core_cols": 0.07432359953365163
+ },
+ "B": {
+  "n_sequences": 167,
+  "median_ungapped_length": 499,
+  "n_eff_80pct": 46.670432621439474,
+  "neff_over_L": 0.09352792108504905,
+  "columns_occupancy_ge_0.5": 495,
+  "neff_over_core_cols": 0.09428370226553429
+ }
+}

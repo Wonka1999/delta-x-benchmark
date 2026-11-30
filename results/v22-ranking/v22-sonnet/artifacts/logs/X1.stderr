@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-sonnet/work/scripts/explore.py", line 24, in <module>
+    print(col,'median',s[col].median().round(4),'top windows (centre refA pos):')
+                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'round'

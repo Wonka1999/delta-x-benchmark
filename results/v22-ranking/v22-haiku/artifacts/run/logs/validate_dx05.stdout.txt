@@ -1,0 +1,7 @@
+{
+ "schema": "delta-x-v2.2/validation/1",
+ "submission": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-haiku/work",
+ "artifacts_read": 31,
+ "findings": [],
+ "note": "severity `absent` and `mistyped` are both read as absent when scoring. This check reads no key and no point values, and is not a score."
+}

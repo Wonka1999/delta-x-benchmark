@@ -1,0 +1,25 @@
+nomination columns 958-983
+left anchor col 954 refA 377 (Y) refB 362 (Y) occA=1.00 occB=0.98 jsd=0.010
+right anchor col 990 refA 399 (D) refB 383 (D) occA=1.00 occB=0.99 jsd=0.006
+refA segment between anchors: 378-398 (21 res) ; refB: 363-382 (20 res)
+
+ANCHORED LENGTH  A: n=325 mean=20.985 sd=0.277 median=21.0 min=16 max=21
+                 B: n=167 mean=21.000 sd=2.220 median=21.0 min=5 max=25
+  cliffs_delta=-0.2238  mannwhitney p=9.069e-08  levene W=170.358 p=1.26e-33
+  A length histogram: {16.0: 1, 21.0: 324}
+  B length histogram: {5.0: 1, 10.0: 1, 16.0: 2, 17.0: 1, 18.0: 13, 19.0: 6, 20.0: 19, 21.0: 44, 22.0: 64, 23.0: 7, 24.0: 3, 25.0: 6}
+  split-half null |cliff|: mean=0.0387 95th=0.1479 99th=0.1983
+  split-half null |sd difference|: mean=0.5571 95th=1.1959
+  observed |sd difference| = 1.9425
+
+single-position separability inside the nomination (lower p = more separable):
+   refA 391 min-adjacent-delta=0.655 p=0.00298 alignment_unstable=True
+   refA 392 min-adjacent-delta=0.631 p=0.00300 alignment_unstable=True
+   refA 393 min-adjacent-delta=0.630 p=0.00300 alignment_unstable=True
+   refA 383 min-adjacent-delta=0.430 p=0.01298 alignment_unstable=False
+   refA 390 min-adjacent-delta=0.390 p=0.01467 alignment_unstable=True
+   refA 396 min-adjacent-delta=0.263 p=0.01742 alignment_unstable=True
+   refA 397 min-adjacent-delta=0.263 p=0.01742 alignment_unstable=True
+   refA 386 min-adjacent-delta=0.123 p=0.02506 alignment_unstable=False
+best p among positions that are ALSO stable across the three alignments: 0.01298 at refA 383
+n positions tested=22 ; passing p<0.05 =12 ; passing p<0.05 AND stable =4

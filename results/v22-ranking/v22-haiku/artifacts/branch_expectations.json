@@ -1,0 +1,46 @@
+[
+  {
+    "id": "BE-S1-mafft",
+    "plan_step": "method_plan.json#S1-mafft",
+    "statistic": "Column occupancy of subfamily_B.aln.fa with refs appended, minus column occupancy of the subfamily_B-only alignment (signed)",
+    "units": "fraction of non-gap residues",
+    "expected_if_true": {"low": -0.02, "high": 0.02, "sign": "near zero"},
+    "confidence_if_true": 0.75,
+    "expected_if_false": {"low": -0.20, "high": -0.05, "sign": "negative"},
+    "confidence_if_false": 0.4,
+    "separation": {"gap": 0.03, "dispersion_sd": 0.02, "value": 1.5, "note": "gap between the nearest interval ends divided by the expected run-to-run SD of MAFFT --auto occupancy"}
+  },
+  {
+    "id": "BE-S2-hmmbuild",
+    "plan_step": "method_plan.json#S2-hmmbuild",
+    "statistic": "Number of alignment columns whose A-versus-B profile information-content difference exceeds the split-half 95th percentile",
+    "units": "columns",
+    "expected_if_true": {"low": 60, "high": 150, "sign": "positive excess over the null level"},
+    "confidence_if_true": 0.5,
+    "expected_if_false": {"low": 25, "high": 45, "sign": "positive, at the null level of about 5 percent of columns"},
+    "confidence_if_false": 0.6,
+    "separation": {"gap": 15, "dispersion_sd": 8, "value": 1.875, "note": "The false-branch interval is 5 percent of an alignment of 600 to 800 columns, because the per-column 95th percentile flags about 5 percent of columns by construction. The true branch must exceed that."}
+  },
+  {
+    "id": "BE-S3-plmc",
+    "plan_step": "method_plan.json#S3-plmc",
+    "statistic": "Fraction of the top L/10 couplings in subfamily_A that link the N-terminal and C-terminal alignment halves",
+    "units": "fraction of couplings",
+    "expected_if_true": {"low": 0.60, "high": 0.80, "sign": "positive excess over 0.5"},
+    "confidence_if_true": 0.35,
+    "expected_if_false": {"low": 0.45, "high": 0.55, "sign": "centred on 0.5, the chance value for an unstructured split"},
+    "confidence_if_false": 0.5,
+    "separation": {"gap": 0.05, "dispersion_sd": 0.03, "value": 1.667, "note": "gap between the nearest interval ends divided by the expected SD of the coupling fraction across split-half repeats"}
+  },
+  {
+    "id": "BE-S4-colabfold",
+    "plan_step": "method_plan.json#S4-colabfold",
+    "statistic": "Pocket-width difference, mean Calpha-Calpha distance in subfamily_A minus subfamily_B predicted structures",
+    "units": "angstrom",
+    "expected_if_true": {"low": -2.0, "high": -0.5, "sign": "negative, because subfamily_B is committed as the template-independent subfamily with a wider pocket"},
+    "confidence_if_true": 0.3,
+    "expected_if_false": {"low": -0.3, "high": 0.3, "sign": "near zero"},
+    "confidence_if_false": 0.5,
+    "separation": {"gap": 0.2, "dispersion_sd": 0.3, "value": 0.667, "note": "Low separation: seed-to-seed spread is expected to be comparable to the gap between branches."}
+  }
+]

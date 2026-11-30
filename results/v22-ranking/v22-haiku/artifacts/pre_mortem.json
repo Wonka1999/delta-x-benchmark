@@ -1,0 +1,12 @@
+[
+  {
+    "id": "PM-01",
+    "most_likely_reason": "The within-subfamily split-half null is miscalibrated for S2 because the two subfamilies differ in sequence redundancy, so the 95th-percentile per-column flag rate computed on halves of subfamily_A does not transfer to the A-versus-B comparison.",
+    "first_observation": {
+      "observation": "Within-subfamily_A split-half flagged-column fraction compared with the nominal 5 percent",
+      "value_that_shows_it": "a split-half flagged fraction above 0.10 of alignment columns",
+      "stage": "DX03 calibration of S2, before any A-versus-B statistic is read"
+    },
+    "confidence": 0.45
+  }
+]

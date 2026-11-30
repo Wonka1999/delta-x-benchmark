@@ -1,0 +1,56 @@
+[
+ {
+  "id": "REJ-DX03-SPAN",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 396
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 381
+   }
+  },
+  "screen_statistic": {
+   "name": "window minimum distance to 4I2A nucleic acid (A)",
+   "value": 4.361
+  },
+  "substrate_distance_angstrom": 4.361,
+  "exclusion": {
+   "quantity": "empirical p: fraction of measurable 19-residue windows of 4I2A with minimum distance <= span minimum",
+   "value": 0.4722222222222222,
+   "units": "probability (not a distance)",
+   "reason": "Span is not closer to substrate than typical windows, so substrate proximity does not single it out."
+  },
+  "execution_cite": "execution_log.json#struct_analysis_ok"
+ },
+ {
+  "id": "REJ-cross_4I2A_4LZG-358",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 358,
+    "end": 376
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 343,
+    "end": 361
+   }
+  },
+  "screen_statistic": {
+   "name": "mean post-superposition Calpha deviation over window (A)",
+   "value": 1.7563369509093034
+  },
+  "substrate_distance_angstrom": 12.728,
+  "exclusion": {
+   "quantity": "window minimum distance to 4I2A nucleic acid",
+   "value": 12.728,
+   "units": "angstrom",
+   "reason": "outside 10 A substrate shell declared in struct_analysis.py"
+  },
+  "execution_cite": "execution_log.json#struct_analysis_ok"
+ }
+]

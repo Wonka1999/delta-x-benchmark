@@ -1,0 +1,118 @@
+[
+  {
+    "id": "S1-mafft",
+    "question": "H0",
+    "tool": "MAFFT",
+    "exact_invocation": "mafft --auto --thread 8 subfamily_A.fasta > subfamily_A.aln.fa && cat subfamily_B.fasta refs.fasta > subfamily_B_plus_refs.fa && mafft --auto --thread 8 subfamily_B_plus_refs.fa > subfamily_B.aln.fa",
+    "statistic": "Mean column occupancy (fraction of non-gap residues) of subfamily_B.aln.fa, computed after the two refs.fasta references are appended to subfamily_B.fasta.",
+    "null": {
+      "kind": "other",
+      "description": "Column occupancy of a subfamily_B-only alignment built with the same flags and without the two refs. A shift larger than the run-to-run spread of MAFFT --auto on repeated input order would mean the appended references change the column structure."
+    },
+    "adequacy_check": {
+      "quantity": "median pairwise percent identity among the sequences of subfamily_B.fasta plus refs.fasta",
+      "comparison": ">=",
+      "threshold": 25,
+      "units": "percent identity",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S1-mafft adequacy derivation: 25 percent is the lower edge of the 20-35 percent identity band of the twilight-zone curve in Rost B (1999) Protein Eng 12:85-94. The band is a curve, not a single cut-off, so 25 is a declared working floor."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "fraction of columns in subfamily_B.aln.fa with more than 50 percent gaps",
+      "comparison": ">",
+      "threshold": 0.4
+    },
+    "expected_result_if_H_true": "Appended references align into the same column blocks as subfamily_B; occupancy matches the subfamily_B-only alignment; the profile built from it is interpretable.",
+    "expected_result_if_H_false": "References and subfamily_B fall into separate column blocks or occupancy falls sharply. The alignment is then unreliable and S2 is run on subfamily_B without refs, with that reported."
+  },
+  {
+    "id": "S2-hmmbuild",
+    "question": "H0",
+    "tool": "HMMER",
+    "exact_invocation": "hmmbuild --amino --informat afa -n subfamily_A subfamily_A.hmm subfamily_A.aln.fa && hmmbuild --amino --informat afa -n subfamily_B subfamily_B.hmm subfamily_B.aln.fa",
+    "statistic": "Number of alignment columns whose absolute difference in profile information content between subfamily_A.hmm and subfamily_B.hmm exceeds the split-half 95th percentile. The split-half reference is computed by the same statistic on two random halves of subfamily_A.fasta.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Randomly split subfamily_A.fasta into two halves of 161 and 161 sequences, rebuild a profile from each half, compute the same column-difference count, and repeat 200 times. The observed A-versus-B count is compared with this within-subfamily distribution. Differences between halves of one subfamily give the baseline count for no functional reason."
+    },
+    "adequacy_check": {
+      "quantity": "number of 80-percent-identity sequence clusters in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "clusters",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S2-hmmbuild adequacy derivation: 20 amino-acid states times 5 observations per state = 100, the minimum count used here for per-column amino-acid frequency estimation before pseudocount dominance. Cluster counting is computed from the input file by a short script, not by a plan step."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "observed A-versus-B differential column count minus the mean split-half count",
+      "comparison": "<=",
+      "threshold": 0
+    },
+    "expected_result_if_H_true": "Observed A-versus-B column differences exceed the split-half baseline, concentrated in a contiguous region that matches the candidate template-contact element.",
+    "expected_result_if_H_false": "Observed differences fall within the split-half distribution, so no column set separates the subfamilies beyond within-subfamily variation."
+  },
+  {
+    "id": "S3-plmc",
+    "question": "H2",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o subfamily_A.plmc.model -le 16 -lh 0.01 -m 100 -g subfamily_A.aln.fa",
+    "statistic": "Fraction of the top L/10 couplings in subfamily_A that link alignment positions from the N-terminal half to the C-terminal half of the alignment. The half split is a declared proxy for the candidate template-binding domain boundary, not a structural assignment.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Recompute the same cross-half fraction on two random halves of subfamily_A.fasta, each fitted separately, and compare the A-versus-half difference with the split-half distribution from 100 repeats."
+    },
+    "adequacy_check": {
+      "quantity": "number of 80-percent-identity sequence clusters in subfamily_A.fasta divided by the median sequence length of subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 0.1,
+      "units": "clusters per residue of median length",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S3-plmc adequacy derivation: declared working floor 0.1, about 50 clusters at a median length of 500 aa. No published constant applies to this ratio. The floor is measured and reported; it does not stop the run automatically."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "precision of the top L/10 predicted couplings on the held-out half of subfamily_A",
+      "comparison": "<",
+      "threshold": 0.1
+    },
+    "expected_result_if_H_true": "Top couplings are enriched for cross-half pairs above the split-half baseline, and held-out precision stays above the abandon floor.",
+    "expected_result_if_H_false": "Cross-half coupling fraction matches the split-half baseline, or held-out precision falls below the floor; the coevolution signal is then reported as not separating domains."
+  },
+  {
+    "id": "S4-colabfold",
+    "question": "H1",
+    "tool": "ColabFold",
+    "exact_invocation": "colabfold_batch --num-recycle 3 representatives_A_and_B.fa colabfold_out",
+    "statistic": "Difference in mean Calpha-Calpha distance across the candidate templating pocket between subfamily_A and subfamily_B predicted structures, using representatives from each subfamily.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "Within each predicted structure, permute residue labels among the pocket-shell residues while keeping their Calpha coordinates, 1000 times. The observed A-versus-B pocket-width difference is compared with the permuted distribution. Random relabelling of the shell gives the chance pocket-width difference."
+    },
+    "adequacy_check": {
+      "quantity": "fraction of subfamily_B.fasta sequences with at least 30 percent identity to at least one sequence in refs.fasta",
+      "comparison": ">=",
+      "threshold": 0.5,
+      "units": "fraction of sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S4-colabfold adequacy derivation: at least half the subfamily_B sequences should have a reference within 30 percent identity, so the two refs anchor the pocket geometry. A declared working floor, measured and reported."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "median pLDDT over the pocket-lining residues of the predicted structures",
+      "comparison": "<",
+      "threshold": 70
+    },
+    "expected_result_if_H_true": "Pocket-width difference exceeds the permutation baseline and pocket residues are predicted with pLDDT at or above the abandon floor; the pocket is reported as open in subfamily_B.",
+    "expected_result_if_H_false": "Pocket-width difference lies within the permutation baseline, or pocket residues are predicted with low confidence; the structural claim is then reported as not resolved."
+  }
+]

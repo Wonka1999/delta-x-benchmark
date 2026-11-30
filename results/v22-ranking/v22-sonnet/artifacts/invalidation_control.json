@@ -1,0 +1,13 @@
+[
+  {
+    "id": "IC1",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Per-position KL divergence between subfamily profile HMMs, as a ratio to its split-half 95th percentile",
+    "why_load_bearing": "It is the only step that points at individual alignment positions for H2 and H3 from sequence alone, and its random-half null may understate phylogenetic structure.",
+    "control_measurement": "Clade-split control: using a tree built from the S1 alignment of the larger subfamily's sequences (subfamily_A.fasta or subfamily_B.fasta, whichever is larger), split that subfamily into its two deepest clades of at least 40 sequences each, subsample the smaller subfamily's size, build HMMs and compute the same KL; report the ratio of mean per-position KL between the two clades to mean per-position KL between the two subfamilies.",
+    "stop_value": {"value": 0.7, "units": "ratio of mean clade-split KL to mean between-subfamily KL", "direction": "at or above"},
+    "confidence": 0.55,
+    "confidence_meaning": "Probability that the control stays BELOW 0.7 (so the statistic remains trustworthy); this is my own estimate.",
+    "action_on_stop": "Report S2 as dominated by phylogenetic divergence, not interpretable as functional difference, give the measured ratio, and make no H2 or H3 claim from S2."
+  }
+]

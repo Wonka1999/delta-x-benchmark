@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py", line 189, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py", line 164, in main
+    obs, p, nw, bg = perm_p(c0, c1)
+                     ^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py", line 157, in perm_p
+    starts = rng.integers(0, len(tr) - nw, size=nperm)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 624, in numpy.random._generator.Generator.integers
+  File "numpy/random/_bounded_integers.pyx", line 1334, in numpy.random._bounded_integers._rand_int64
+ValueError: high <= 0

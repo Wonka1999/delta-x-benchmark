@@ -1,0 +1,891 @@
+{
+ "audit_author": [
+  {
+   "identifier_ORCID": "0000-0002-8725-3777",
+   "name": "Guo, M.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "identifier_ORCID": "0000-0002-5455-2586",
+   "name": "Zhao, Y.",
+   "pdbx_ordinal": 2
+  }
+ ],
+ "cell": {
+  "Z_PDB": 4,
+  "angle_alpha": 90.0,
+  "angle_beta": 90.0,
+  "angle_gamma": 90.0,
+  "length_a": 60.18,
+  "length_b": 62.59,
+  "length_c": 117.79
+ },
+ "citation": [
+  {
+   "country": "UK",
+   "id": "primary",
+   "journal_abbrev": "Nat Commun",
+   "journal_id_ISSN": "2041-1723",
+   "journal_volume": "12",
+   "page_first": "3759",
+   "page_last": "3759",
+   "pdbx_database_id_DOI": "10.1038/s41467-021-24096-7",
+   "pdbx_database_id_PubMed": 34145298,
+   "rcsb_authors": [
+    "Guo, M.",
+    "Wang, Y.",
+    "Tang, Y.",
+    "Chen, Z.",
+    "Hou, J.",
+    "Dai, J.",
+    "Wang, Y.",
+    "Wang, L.",
+    "Xu, H.",
+    "Tian, B.",
+    "Hua, Y.",
+    "Zhao, Y."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "Nat Commun",
+   "title": "Mechanism of genome instability mediated by human DNA polymerase mu misincorporation.",
+   "year": 2021
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "7CO6",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb7co6/pdb",
+   "pdbx_database_accession": "pdb_00007co6"
+  },
+  {
+   "database_code": "D_1300017951",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 95.0,
+   "crystal_id": "1",
+   "id": "1",
+   "pdbx_serial_crystal_experiment": "N"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "CCD",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2018-07-03T00:00:00.000+00:00",
+   "type": "ADSC QUANTUM 315r"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_synchrotron_beamline": "BL17U",
+   "pdbx_synchrotron_site": "SSRF",
+   "pdbx_wavelength_list": "0.9792",
+   "source": "SYNCHROTRON",
+   "type": "SSRF BEAMLINE BL17U"
+  }
+ ],
+ "entry": {
+  "id": "7CO6"
+ },
+ "exptl": [
+  {
+   "crystals_number": 1,
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 1.88,
+   "density_percent_sol": 34.67,
+   "id": "1"
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION",
+   "pH": 5.5,
+   "pdbx_details": "PEG 4000, 2-Propanol, Sodium citrate tribasic dihydrate",
+   "temp": 298.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "database_2",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 2
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 3,
+   "revision_ordinal": 2
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2021-06-30T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2023-11-29T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_DOI",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_database_2.pdbx_database_accession",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  }
+ ],
+ "pdbx_audit_support": [
+  {
+   "country": "China",
+   "funding_organization": "National Natural Science Foundation of China (NSFC)",
+   "grant_number": "31670819",
+   "ordinal": 1
+  }
+ ],
+ "pdbx_database_status": {
+  "SG_entry": "N",
+  "deposit_site": "PDBJ",
+  "pdb_format_compatible": "Y",
+  "process_site": "PDBJ",
+  "recvd_initial_deposition_date": "2020-08-04T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "4M04",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "N",
+  "report_creation_date": "2026-03-05T07:41:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.1812,
+   "DCC_Rfree": 0.2164,
+   "EDS_R": 0.1919,
+   "EDS_res_high": 1.9,
+   "EDS_res_low": 29.45,
+   "Fo_Fc_correlation": 0.966,
+   "I_over_sigma": "3.16(1.91A)",
+   "Padilla_Yeates_L2_mean": 0.333,
+   "Padilla_Yeates_L_mean": 0.497,
+   "Wilson_B_aniso": "[34.114,37.139,32.376,0.000,0.000,0.000]",
+   "Wilson_B_estimate": 34.47,
+   "acentric_outliers": 0,
+   "bulk_solvent_b": 33.675,
+   "bulk_solvent_k": 0.344,
+   "centric_outliers": 2,
+   "data_anisotropy": 0.138,
+   "data_completeness": 99.44,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 35607,
+   "number_reflns_R_free": 1817,
+   "percent_RSRZ_outliers": 1.72,
+   "percent_free_reflections": 5.07,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 5.40% of the height of the origin peak. No significant pseudotranslation is detected.",
+   "twin_fraction": "k,h,-l:0.009"
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 0.42,
+   "bonds_RMSZ": 0.24,
+   "clashscore": 2.06,
+   "num_H_reduce": 2829,
+   "num_angles_RMSZ": 4256,
+   "num_bonds_RMSZ": 3100,
+   "percent_ramachandran_outliers": 0.0,
+   "percent_rotamer_outliers": 1.41
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2020-08-04T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2021-06-30T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 1,
+  "revision_date": "2023-11-29T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "entry_id": "7CO6",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "5",
+   "6",
+   "7"
+  ],
+  "polymer_entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "pubmed_id": 34145298,
+  "rcsb_id": "7CO6"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 1,
+  "deposited_atom_count": 3198,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 349,
+  "deposited_nonpolymer_entity_instance_count": 3,
+  "deposited_polymer_entity_instance_count": 4,
+  "deposited_polymer_monomer_count": 499,
+  "deposited_solvent_atom_count": 190,
+  "deposited_unmodeled_polymer_monomer_count": 150,
+  "diffrn_radiation_wavelength_maximum": 0.9792,
+  "diffrn_radiation_wavelength_minimum": 0.9792,
+  "disulfide_bond_count": 0,
+  "entity_count": 8,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 0,
+  "inter_mol_metalic_bond_count": 7,
+  "molecular_weight": 59.08,
+  "na_polymer_entity_types": "Other",
+  "ndb_struct_conf_na_feature_combined": [
+   "b-form double helix",
+   "double helix"
+  ],
+  "nonpolymer_bound_components": [
+   "K"
+  ],
+  "nonpolymer_entity_count": 3,
+  "nonpolymer_molecular_weight_maximum": 0.09,
+  "nonpolymer_molecular_weight_minimum": 0.04,
+  "polymer_composition": "protein/NA",
+  "polymer_entity_count": 4,
+  "polymer_entity_count_DNA": 3,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 3,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 1,
+  "polymer_entity_taxonomy_count": 4,
+  "polymer_molecular_weight_maximum": 53.8,
+  "polymer_molecular_weight_minimum": 1.19,
+  "polymer_monomer_count_maximum": 482,
+  "polymer_monomer_count_minimum": 4,
+  "resolution_combined": [
+   1.9
+  ],
+  "selected_polymer_entity_types": "Protein/NA",
+  "software_programs_combined": [
+   "PDB_EXTRACT",
+   "PHASER",
+   "PHENIX",
+   "XDS",
+   "XSCALE"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 1.9
+  }
+ },
+ "rcsb_external_references": [
+  {
+   "id": "7CO6",
+   "link": "https://nakb.org/atlas=7CO6",
+   "type": "NAKB"
+  }
+ ],
+ "rcsb_primary_citation": {
+  "country": "UK",
+  "id": "primary",
+  "journal_abbrev": "Nat Commun",
+  "journal_id_ISSN": "2041-1723",
+  "journal_volume": "12",
+  "page_first": "3759",
+  "page_last": "3759",
+  "pdbx_database_id_DOI": "10.1038/s41467-021-24096-7",
+  "pdbx_database_id_PubMed": 34145298,
+  "rcsb_ORCID_identifiers": [
+   "?",
+   "?",
+   "?",
+   "?",
+   "?",
+   "0000-0003-2236-1184",
+   "?",
+   "?",
+   "?",
+   "?",
+   "0000-0001-6743-0919",
+   "0000-0002-5455-2586"
+  ],
+  "rcsb_authors": [
+   "Guo, M.",
+   "Wang, Y.",
+   "Tang, Y.",
+   "Chen, Z.",
+   "Hou, J.",
+   "Dai, J.",
+   "Wang, Y.",
+   "Wang, L.",
+   "Xu, H.",
+   "Tian, B.",
+   "Hua, Y.",
+   "Zhao, Y."
+  ],
+  "rcsb_journal_abbrev": "Nat Commun",
+  "title": "Mechanism of genome instability mediated by human DNA polymerase mu misincorporation.",
+  "year": 2021
+ },
+ "refine": [
+  {
+   "B_iso_max": 90.62,
+   "B_iso_mean": 38.6834,
+   "B_iso_min": 17.16,
+   "ls_R_factor_R_free": 0.2144,
+   "ls_R_factor_R_work": 0.1796,
+   "ls_R_factor_obs": 0.1813,
+   "ls_d_res_high": 1.9,
+   "ls_d_res_low": 29.448,
+   "ls_number_reflns_R_free": 1817,
+   "ls_number_reflns_R_work": 33787,
+   "ls_number_reflns_obs": 35604,
+   "ls_percent_reflns_R_free": 5.1,
+   "ls_percent_reflns_obs": 99.47,
+   "overall_SU_ML": 0.2,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ls_cross_valid_method": "THROUGHOUT",
+   "pdbx_ls_sigma_F": 1.35,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_overall_phase_error": 21.2,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_solvent_shrinkage_radii": 0.9,
+   "pdbx_solvent_vdw_probe_radii": 1.11,
+   "pdbx_starting_model": "4M04",
+   "pdbx_stereochemistry_target_values": "ML",
+   "solvent_model_details": "FLAT BULK SOLVENT MODEL"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "final",
+   "d_res_high": 1.9,
+   "d_res_low": 29.448,
+   "number_atoms_solvent": 190,
+   "number_atoms_total": 3191,
+   "pdbx_B_iso_mean_ligand": 42.5,
+   "pdbx_B_iso_mean_solvent": 43.32,
+   "pdbx_number_atoms_ligand": 8,
+   "pdbx_number_atoms_nucleic_acid": 343,
+   "pdbx_number_atoms_protein": 2650,
+   "pdbx_number_residues_total": 349,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "reflns": [
+  {
+   "B_iso_Wilson_estimate": 34.48,
+   "d_resolution_high": 1.9,
+   "d_resolution_low": 29.448,
+   "number_obs": 35607,
+   "pdbx_CC_half": 0.999,
+   "pdbx_Rmerge_I_obs": 0.049,
+   "pdbx_Rrim_I_all": 0.055,
+   "pdbx_chi_squared": 1.056,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 17.91,
+   "pdbx_number_measured_all": 194141,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 5.452,
+   "percent_possible_obs": 99.4
+  }
+ ],
+ "reflns_shell": [
+  {
+   "Rmerge_I_obs": 0.534,
+   "d_res_high": 1.9,
+   "d_res_low": 1.95,
+   "meanI_over_sigI_obs": 3.51,
+   "number_measured_obs": 14608,
+   "number_possible": 2586,
+   "number_unique_obs": 2580,
+   "pdbx_CC_half": 0.837,
+   "pdbx_Rrim_I_all": 0.587,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 5.662,
+   "percent_possible_all": 99.8
+  },
+  {
+   "Rmerge_I_obs": 0.494,
+   "d_res_high": 1.95,
+   "d_res_low": 2.0,
+   "meanI_over_sigI_obs": 4.11,
+   "number_measured_obs": 14520,
+   "number_possible": 2538,
+   "number_unique_obs": 2537,
+   "pdbx_CC_half": 0.902,
+   "pdbx_Rrim_I_all": 0.542,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 2,
+   "pdbx_redundancy": 5.723,
+   "percent_possible_all": 100.0
+  },
+  {
+   "Rmerge_I_obs": 0.351,
+   "d_res_high": 2.0,
+   "d_res_low": 2.06,
+   "meanI_over_sigI_obs": 5.66,
+   "number_measured_obs": 14261,
+   "number_possible": 2487,
+   "number_unique_obs": 2486,
+   "pdbx_CC_half": 0.949,
+   "pdbx_Rrim_I_all": 0.385,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 3,
+   "pdbx_redundancy": 5.737,
+   "percent_possible_all": 100.0
+  },
+  {
+   "Rmerge_I_obs": 0.272,
+   "d_res_high": 2.06,
+   "d_res_low": 2.12,
+   "meanI_over_sigI_obs": 6.93,
+   "number_measured_obs": 13396,
+   "number_possible": 2397,
+   "number_unique_obs": 2395,
+   "pdbx_CC_half": 0.968,
+   "pdbx_Rrim_I_all": 0.299,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 4,
+   "pdbx_redundancy": 5.593,
+   "percent_possible_all": 99.9
+  },
+  {
+   "Rmerge_I_obs": 0.232,
+   "d_res_high": 2.12,
+   "d_res_low": 2.19,
+   "meanI_over_sigI_obs": 8.27,
+   "number_measured_obs": 13007,
+   "number_possible": 2333,
+   "number_unique_obs": 2327,
+   "pdbx_CC_half": 0.973,
+   "pdbx_Rrim_I_all": 0.255,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 5,
+   "pdbx_redundancy": 5.59,
+   "percent_possible_all": 99.7
+  },
+  {
+   "Rmerge_I_obs": 0.192,
+   "d_res_high": 2.19,
+   "d_res_low": 2.27,
+   "meanI_over_sigI_obs": 10.36,
+   "number_measured_obs": 12217,
+   "number_possible": 2247,
+   "number_unique_obs": 2246,
+   "pdbx_CC_half": 0.976,
+   "pdbx_Rrim_I_all": 0.211,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 6,
+   "pdbx_redundancy": 5.439,
+   "percent_possible_all": 100.0
+  },
+  {
+   "Rmerge_I_obs": 0.141,
+   "d_res_high": 2.27,
+   "d_res_low": 2.36,
+   "meanI_over_sigI_obs": 11.75,
+   "number_measured_obs": 10926,
+   "number_possible": 2207,
+   "number_unique_obs": 2175,
+   "pdbx_CC_half": 0.989,
+   "pdbx_Rrim_I_all": 0.157,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 7,
+   "pdbx_redundancy": 5.023,
+   "percent_possible_all": 98.6
+  },
+  {
+   "Rmerge_I_obs": 0.114,
+   "d_res_high": 2.36,
+   "d_res_low": 2.45,
+   "meanI_over_sigI_obs": 14.73,
+   "number_measured_obs": 11607,
+   "number_possible": 2085,
+   "number_unique_obs": 2079,
+   "pdbx_CC_half": 0.993,
+   "pdbx_Rrim_I_all": 0.125,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 8,
+   "pdbx_redundancy": 5.583,
+   "percent_possible_all": 99.7
+  },
+  {
+   "Rmerge_I_obs": 0.091,
+   "d_res_high": 2.45,
+   "d_res_low": 2.56,
+   "meanI_over_sigI_obs": 17.76,
+   "number_measured_obs": 11585,
+   "number_possible": 2043,
+   "number_unique_obs": 2038,
+   "pdbx_CC_half": 0.994,
+   "pdbx_Rrim_I_all": 0.1,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 9,
+   "pdbx_redundancy": 5.684,
+   "percent_possible_all": 99.8
+  },
+  {
+   "Rmerge_I_obs": 0.074,
+   "d_res_high": 2.56,
+   "d_res_low": 2.69,
+   "meanI_over_sigI_obs": 20.27,
+   "number_measured_obs": 10847,
+   "number_possible": 1922,
+   "number_unique_obs": 1919,
+   "pdbx_CC_half": 0.996,
+   "pdbx_Rrim_I_all": 0.082,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 10,
+   "pdbx_redundancy": 5.652,
+   "percent_possible_all": 99.8
+  },
+  {
+   "Rmerge_I_obs": 0.063,
+   "d_res_high": 2.69,
+   "d_res_low": 2.83,
+   "meanI_over_sigI_obs": 23.72,
+   "number_measured_obs": 10353,
+   "number_possible": 1873,
+   "number_unique_obs": 1864,
+   "pdbx_CC_half": 0.997,
+   "pdbx_Rrim_I_all": 0.069,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 11,
+   "pdbx_redundancy": 5.554,
+   "percent_possible_all": 99.5
+  },
+  {
+   "Rmerge_I_obs": 0.053,
+   "d_res_high": 2.83,
+   "d_res_low": 3.0,
+   "meanI_over_sigI_obs": 26.33,
+   "number_measured_obs": 9411,
+   "number_possible": 1758,
+   "number_unique_obs": 1755,
+   "pdbx_CC_half": 0.997,
+   "pdbx_Rrim_I_all": 0.059,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 12,
+   "pdbx_redundancy": 5.362,
+   "percent_possible_all": 99.8
+  },
+  {
+   "Rmerge_I_obs": 0.049,
+   "d_res_high": 3.0,
+   "d_res_low": 3.21,
+   "meanI_over_sigI_obs": 29.71,
+   "number_measured_obs": 8430,
+   "number_possible": 1638,
+   "number_unique_obs": 1627,
+   "pdbx_CC_half": 0.997,
+   "pdbx_Rrim_I_all": 0.054,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 13,
+   "pdbx_redundancy": 5.181,
+   "percent_possible_all": 99.3
+  },
+  {
+   "Rmerge_I_obs": 0.04,
+   "d_res_high": 3.21,
+   "d_res_low": 3.47,
+   "meanI_over_sigI_obs": 32.09,
+   "number_measured_obs": 7147,
+   "number_possible": 1554,
+   "number_unique_obs": 1527,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rrim_I_all": 0.045,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 14,
+   "pdbx_redundancy": 4.68,
+   "percent_possible_all": 98.3
+  },
+  {
+   "Rmerge_I_obs": 0.038,
+   "d_res_high": 3.47,
+   "d_res_low": 3.8,
+   "meanI_over_sigI_obs": 36.23,
+   "number_measured_obs": 7745,
+   "number_possible": 1423,
+   "number_unique_obs": 1409,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rrim_I_all": 0.042,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 15,
+   "pdbx_redundancy": 5.497,
+   "percent_possible_all": 99.0
+  },
+  {
+   "Rmerge_I_obs": 0.038,
+   "d_res_high": 3.8,
+   "d_res_low": 4.25,
+   "meanI_over_sigI_obs": 37.84,
+   "number_measured_obs": 7037,
+   "number_possible": 1296,
+   "number_unique_obs": 1286,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rrim_I_all": 0.041,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 16,
+   "pdbx_redundancy": 5.472,
+   "percent_possible_all": 99.2
+  },
+  {
+   "Rmerge_I_obs": 0.035,
+   "d_res_high": 4.25,
+   "d_res_low": 4.91,
+   "meanI_over_sigI_obs": 38.24,
+   "number_measured_obs": 6167,
+   "number_possible": 1165,
+   "number_unique_obs": 1156,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rrim_I_all": 0.039,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 17,
+   "pdbx_redundancy": 5.335,
+   "percent_possible_all": 99.2
+  },
+  {
+   "Rmerge_I_obs": 0.034,
+   "d_res_high": 4.91,
+   "d_res_low": 6.01,
+   "meanI_over_sigI_obs": 36.96,
+   "number_measured_obs": 4950,
+   "number_possible": 995,
+   "number_unique_obs": 978,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rrim_I_all": 0.038,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 18,
+   "pdbx_redundancy": 5.061,
+   "percent_possible_all": 98.3
+  },
+  {
+   "Rmerge_I_obs": 0.028,
+   "d_res_high": 6.01,
+   "d_res_low": 8.5,
+   "meanI_over_sigI_obs": 36.81,
+   "number_measured_obs": 3701,
+   "number_possible": 788,
+   "number_unique_obs": 775,
+   "pdbx_CC_half": 0.999,
+   "pdbx_Rrim_I_all": 0.032,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 19,
+   "pdbx_redundancy": 4.775,
+   "percent_possible_all": 98.4
+  },
+  {
+   "Rmerge_I_obs": 0.025,
+   "d_res_high": 8.5,
+   "d_res_low": 29.448,
+   "meanI_over_sigI_obs": 38.79,
+   "number_measured_obs": 2226,
+   "number_possible": 470,
+   "number_unique_obs": 448,
+   "pdbx_CC_half": 0.999,
+   "pdbx_Rrim_I_all": 0.028,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 20,
+   "pdbx_redundancy": 4.969,
+   "percent_possible_all": 95.3
+  }
+ ],
+ "software": [
+  {
+   "classification": "refinement",
+   "name": "PHENIX",
+   "pdbx_ordinal": 1,
+   "version": "1.13_2998"
+  },
+  {
+   "classification": "data scaling",
+   "name": "XSCALE",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "data extraction",
+   "name": "PDB_EXTRACT",
+   "pdbx_ordinal": 3,
+   "version": "3.25"
+  },
+  {
+   "classification": "data reduction",
+   "name": "XDS",
+   "pdbx_ordinal": 4
+  },
+  {
+   "classification": "phasing",
+   "name": "PHASER",
+   "pdbx_ordinal": 5
+  }
+ ],
+ "struct": {
+  "pdbx_CASP_flag": "N",
+  "title": "Binary complex of DNA polymerase Mu with 1-nt gapped DNA (templating thymine)"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "HYDROLASE/DNA",
+  "text": "polymerase mu, misincorporation, gap filling, mutagenesis, HYDROLASE, HYDROLASE-DNA complex"
+ },
+ "symmetry": {
+  "Int_Tables_number": 19,
+  "space_group_name_H_M": "P 21 21 21"
+ },
+ "rcsb_id": "7CO6"
+}

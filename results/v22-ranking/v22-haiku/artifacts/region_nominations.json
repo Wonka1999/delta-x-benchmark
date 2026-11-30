@@ -1,0 +1,28 @@
+[
+ {
+  "id": "NOM-DX04-1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 244,
+    "end": 262
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 232,
+    "end": 250
+   }
+  },
+  "statistic": {
+   "name": "minimum heavy-atom distance from window to 4I2A nucleic acid (A)",
+   "family": "interface_geometry",
+   "value": 2.802,
+   "null_name": "median over all measurable 19-residue windows of 4I2A of the window minimum distance (A)",
+   "null_value": 5.125,
+   "p_value": 0.05864197530864197
+  },
+  "substrate_distance_angstrom": 2.802,
+  "note": "Nominated on substrate proximity among windows already above the same-protein deviation null. Refb span is taken from the DX03 partner map; its Calpha coverage in Pol mu DNA structures is partial (see could_not_determine).",
+  "execution_cite": "execution_log.json#struct_analysis_ok"
+ }
+]

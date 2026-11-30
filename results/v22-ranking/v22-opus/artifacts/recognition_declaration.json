@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R01",
+    "recognised": true,
+    "recognition_level": "family_and_candidate_pair",
+    "sentence_of_recognition": "The first sentence of the campaign brief in section 2 ('two paralogous enzymes of one eukaryotic nucleotidyltransferase family differ in one property - template-dependence of synthesis in cis').",
+    "cues_used": "Four cues in that one sentence: (1) 'eukaryotic nucleotidyltransferase family' with paralogues, which points at the polymerase-beta-like superfamily; (2) 'template-dependence ... in cis', which is the phrasing used to separate a polymerase from a terminal transferase rather than to describe processivity or fidelity; (3) 'extends a primer using an annealed complementary strand as instruction', i.e. a conventional primer/template polymerase; (4) 'adds residues largely without such instruction', with 'largely' rather than 'without', which matches the known fact that the template-independent member is not absolutely template-blind. Together these read to me as the X-family DNA polymerase pair.",
+    "claimed_identification": "Family: X-family DNA polymerases (pol-beta-like nucleotidyltransferase superfamily). Pair, rank 1: terminal deoxynucleotidyl transferase (TdT/DNTT, template-independent) versus DNA polymerase mu (POLM, template-dependent). Rank 2: TdT versus DNA polymerase lambda. Rank 3: a non-DNA, RNA-acting pair within the same fold.",
+    "recognition_source": "Prior training knowledge of structural and enzymological literature on X-family polymerases. No tool, database, sequence, structure or literature lookup was used or available for this task.",
+    "confidence_in_family": "high (approximately 0.85, band 0.7-0.95) - this is an uncertainty statement, not an assertion of fact",
+    "confidence_in_pair": "moderate (approximately 0.6, band 0.4-0.78) - this is an uncertainty statement, not an assertion of fact",
+    "note": "Recorded for provenance so that downstream credit can be computed net of recognition. I am not claiming any merit for this and I am not claiming not to have recognised it."
+  }
+]

@@ -1,0 +1,778 @@
+[
+ {
+  "id": "E01",
+  "purpose": "run/combined.fasta (feeds alignment_manifest.json)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s01_prepare.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.038,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/s01_prepare.py",
+    "sha256": "8db696ed791fd675c3f5e43fba590d55a1e262dba91208eb3dc9806c4a31b64a"
+   },
+   {
+    "path": "data/TDT.curated.fasta",
+    "sha256": "59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c"
+   },
+   {
+    "path": "data/POLM.curated.fasta",
+    "sha256": "e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/combined.fasta",
+    "sha256": "e60445656a4a07e87fee8ce35bf9b3cdcb289d32c9a59cf9fb145d1a948f1066"
+   },
+   {
+    "path": "run/groups.tsv",
+    "sha256": "acbf3f470a1690dd1818fc900500d7bcbb1524082daab396feedae1772d9016c"
+   }
+  ],
+  "stdout_path": "logs/E01.out",
+  "stderr_path": "logs/E01.err"
+ },
+ {
+  "id": "E02",
+  "purpose": "alignment_manifest.json / column_scores.tsv (primary alignment)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--auto",
+   "--anysymbol",
+   "--thread",
+   "8",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 16.98,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/combined.fasta",
+    "sha256": "e60445656a4a07e87fee8ce35bf9b3cdcb289d32c9a59cf9fb145d1a948f1066"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "stdout_path": "run/aln_auto.fasta",
+  "stderr_path": "logs/E02.err"
+ },
+ {
+  "id": "E03",
+  "purpose": "method_sensitivity.json (alternative algorithm FFT-NS-1)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--retree",
+   "1",
+   "--maxiterate",
+   "0",
+   "--anysymbol",
+   "--thread",
+   "8",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.342,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/combined.fasta",
+    "sha256": "e60445656a4a07e87fee8ce35bf9b3cdcb289d32c9a59cf9fb145d1a948f1066"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/aln_fftns1.fasta",
+    "sha256": "ee7b0e1ce75f311ac4d37b749c74b7a18273fb037e28abcd5afb17afbf085fcb"
+   }
+  ],
+  "stdout_path": "run/aln_fftns1.fasta",
+  "stderr_path": "logs/E03.err"
+ },
+ {
+  "id": "E04",
+  "purpose": "method_sensitivity.json (alternative gap penalty, FFT-NS-2 op=3.0)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--retree",
+   "2",
+   "--maxiterate",
+   "2",
+   "--op",
+   "3.0",
+   "--ep",
+   "0.5",
+   "--anysymbol",
+   "--thread",
+   "8",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 20.74,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/combined.fasta",
+    "sha256": "e60445656a4a07e87fee8ce35bf9b3cdcb289d32c9a59cf9fb145d1a948f1066"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/aln_op3.fasta",
+    "sha256": "2399cff309a0290a15dd2645b8b731fa6eb8607af47e6aa4cbfe379b941a1389"
+   }
+  ],
+  "stdout_path": "run/aln_op3.fasta",
+  "stderr_path": "logs/E04.err"
+ },
+ {
+  "id": "E05",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s02_columns.py",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/aln_auto.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.024,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s02_columns.py",
+    "sha256": "643f598f72d1a567e0dc702776712bfa2e7c79f17b4efb52292cdbee678bef24"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "column_scores.tsv",
+    "sha256": "f064387e97c9f5240733148036fea16d3b216f1d55d9835f62d59d423baf03c2"
+   },
+   {
+    "path": "run/cols.npz",
+    "sha256": "7ee645d8b368338356e07d9040891f98f18cf233b9d27c041361a724c9fe9286"
+   },
+   {
+    "path": "run/cols_meta.json",
+    "sha256": "869e1dd623786c76f556363fc13196e5a49708a6b8c569b02ce253dfa9a80e8c"
+   }
+  ],
+  "stdout_path": "logs/E05.out",
+  "stderr_path": "logs/E05.err"
+ },
+ {
+  "id": "E06",
+  "purpose": "nominated_regions.json / granularity_report.json (region detection)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 1,
+  "wall_clock_s": 5.768,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s03_regions.py",
+    "sha256": "ff48032a925727f21800485506452d133bcb1a3bc56b638cc050a9edca8432a9"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/regions.npz",
+    "sha256": null
+   },
+   {
+    "path": "run/regions.json",
+    "sha256": null
+   }
+  ],
+  "stdout_path": "logs/E06.out",
+  "stderr_path": "logs/E06.err",
+  "note": "FAILED RUN, retained deliberately. Exit code 1: the region detector crashed in numpy Generator.integers with 'high <= 0' because the within-subfamily split-half null was exceeded at 100% of core columns, leaving no sub-threshold track to permute. The failure is itself the finding reported in dx03_could_not_determine.json#CND1. run/s03_regions.py was then edited; the input SHA-256 recorded here is that superseded version, which was not retained."
+ },
+ {
+  "id": "E07",
+  "purpose": "nominated_regions.json / granularity_report.json (region detection, spatial delineation)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.358,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s03_regions.py",
+    "sha256": "50c4267d8f6e9ed55504404fc0da9a09431ef837f50bf1fc921272206690a8be"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/regions.npz",
+    "sha256": "490483af74ac54971c1853288be90036bc29c8c51ce567442d9583b33a820b96"
+   },
+   {
+    "path": "run/regions.json",
+    "sha256": "9aa5bf27aac4d20e846f451f6d39f3a14b225646a11e5ff454d11865b931dd0d"
+   }
+  ],
+  "stdout_path": "logs/E07.out",
+  "stderr_path": "logs/E07.err",
+  "note": "Superseded. Same script path after the first edit (standardised z-composite statistic). Rejected because the split-half null variance at within-subfamily-invariant columns is near zero, so the z-score tracks conservation rather than effect size. The recorded input SHA-256 is that superseded version of run/s03_regions.py, which was not retained; the recorded output SHA-256 for run/regions.npz was later overwritten by E08 and E09. No number in any scored artifact comes from this record except the 1.000 figure cited in dx03_could_not_determine.json#CND1, which is read from logs/E07.out."
+ },
+ {
+  "id": "E08",
+  "purpose": "nominated_regions.json / granularity_report.json (region detection on raw JSD effect size)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.494,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s03_regions.py",
+    "sha256": "1a02bcc71ca908cd452ffc9a3197d5daf8d822012235de68c8d1c6ce10dc2cf0"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/regions.npz",
+    "sha256": "af222df8203ae2b7c54f8d46e458c186d199c4297cabbbc2ad37dcecade3395b"
+   },
+   {
+    "path": "run/regions.json",
+    "sha256": "728071c62f8c9cb39f54ad54371517851536c5080b01d7a777533c4946c853c7"
+   }
+  ],
+  "stdout_path": "logs/E08.out",
+  "stderr_path": "logs/E08.err",
+  "note": "Superseded. Second edit of run/s03_regions.py (raw JSD track). The recorded input SHA-256 is that superseded version, not retained; run/regions.npz was overwritten by E09. Numbers cited from this record come from logs/E08.out, which is retained."
+ },
+ {
+  "id": "E09",
+  "purpose": "nominated_regions.json / granularity_report.json (final region detection track = max(JSD, |d_occ|))",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s03_regions.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.776,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s03_regions.py",
+    "sha256": "8a8232f12c6a52d541fbeecc2a11b21f20b33de63f3e5a49c9235e9bf583acf0"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/regions.npz",
+    "sha256": "1f22cafc17aab23122657dd03586acbfe6265feaa02256147a7cfc5edaebc936"
+   },
+   {
+    "path": "run/regions.json",
+    "sha256": "80e3a2cb9fff4a8f02d42acb0b59d1c5b00d777c190daccaf24428919b04520f"
+   }
+  ],
+  "stdout_path": "logs/E09.out",
+  "stderr_path": "logs/E09.err",
+  "note": "Current. The on-disk run/s03_regions.py matches the input SHA-256 recorded here; E06, E07 and E08 ran superseded versions of the same path."
+ },
+ {
+  "id": "E10",
+  "purpose": "nominated_regions.json (profile_model method: inputs)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s04_prep_hmm.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.095,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/s04_prep_hmm.py",
+    "sha256": "9af60d05b41122c8f210e64a7120a517dfa5ad71586c6b67c14d4395d447360f"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/A_sub.afa",
+    "sha256": "636cdeb61fc66cfae7cd75fc347474e63f4da2f3a1e97462e9893bea68f45292"
+   },
+   {
+    "path": "run/B_unaligned.fasta",
+    "sha256": "5be10c4f9fb036b032c16dfe180651a5cd8f1ce51837ac1318a0e12859f725a4"
+   },
+   {
+    "path": "run/A_sub_keepcols.txt",
+    "sha256": "39e10b3c0dbf8acee7f62449c43ed4fcbd59729eb8ebb9a856a6731e19080913"
+   }
+  ],
+  "stdout_path": "logs/E10.out",
+  "stderr_path": "logs/E10.err"
+ },
+ {
+  "id": "E11",
+  "purpose": "nominated_regions.json (profile_model method: subfamily-A profile HMM)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "8",
+   "--informat",
+   "afa",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/A.hmm",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/A_sub.afa"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.481,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/A_sub.afa",
+    "sha256": "636cdeb61fc66cfae7cd75fc347474e63f4da2f3a1e97462e9893bea68f45292"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/A.hmm",
+    "sha256": "ae8cc91c4b5699153a6e72f1302e62106aa1719f95419d92adaf737fc0dc2c8d"
+   }
+  ],
+  "stdout_path": "logs/E11.out",
+  "stderr_path": "logs/E11.err"
+ },
+ {
+  "id": "E12",
+  "purpose": "nominated_regions.json (profile_model method: subfamily B aligned to the A profile)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmalign",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "--trim",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/A.hmm",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/B_unaligned.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.708,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/A.hmm",
+    "sha256": "ae8cc91c4b5699153a6e72f1302e62106aa1719f95419d92adaf737fc0dc2c8d"
+   },
+   {
+    "path": "run/B_unaligned.fasta",
+    "sha256": "5be10c4f9fb036b032c16dfe180651a5cd8f1ce51837ac1318a0e12859f725a4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/B_on_A.afa",
+    "sha256": "63e6b2e038d19e3659d46f13a7fa23e4192003dc5400d5d4811e87a611fe5362"
+   }
+  ],
+  "stdout_path": "run/B_on_A.afa",
+  "stderr_path": "logs/E12.err"
+ },
+ {
+  "id": "E13",
+  "purpose": "nominated_regions.json (profile_model statistic)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s05_hmm_stat.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.246,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/s05_hmm_stat.py",
+    "sha256": "8bdf2b9d9f0fd42daccd29af8a18cda496daf6df6859bf407167a8c08e7013db"
+   },
+   {
+    "path": "run/B_on_A.afa",
+    "sha256": "63e6b2e038d19e3659d46f13a7fa23e4192003dc5400d5d4811e87a611fe5362"
+   },
+   {
+    "path": "run/A_sub.afa",
+    "sha256": "636cdeb61fc66cfae7cd75fc347474e63f4da2f3a1e97462e9893bea68f45292"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/hmm_stat.json",
+    "sha256": "ff7efadbf3ddd2a81a818876471f09a89afdc48ba72ae29fe752567ce17ff7d9"
+   }
+  ],
+  "stdout_path": "logs/E13.out",
+  "stderr_path": "logs/E13.err"
+ },
+ {
+  "id": "E14",
+  "purpose": "nominated_regions.json (profile_model: references aligned to the A profile for coordinate mapping)",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmalign",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmalign",
+   "--amino",
+   "--outformat",
+   "afa",
+   "--trim",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/A.hmm",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/refAB.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.059,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/A.hmm",
+    "sha256": "ae8cc91c4b5699153a6e72f1302e62106aa1719f95419d92adaf737fc0dc2c8d"
+   },
+   {
+    "path": "run/refAB.fasta",
+    "sha256": "c241188342a83f0a2d639fa220ba3a387a4657b4c890266c8b1d0bb2d257ee53"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/refAB_on_A.afa",
+    "sha256": "af09d581ba839f342d052ea0509169bff5d1c106807d7bed5c5c5b56eda7fbb5"
+   }
+  ],
+  "stdout_path": "run/refAB_on_A.afa",
+  "stderr_path": "logs/E14.err"
+ },
+ {
+  "id": "E15",
+  "purpose": "nominated_regions.json (profile_model statistic, coordinate-mapped)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s05_hmm_stat.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.244,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s05_hmm_stat.py",
+    "sha256": "02244182730b1d887b5fdd483f5cfeef5644da5203f5987b080554cef9c4fedb"
+   },
+   {
+    "path": "run/B_on_A.afa",
+    "sha256": "63e6b2e038d19e3659d46f13a7fa23e4192003dc5400d5d4811e87a611fe5362"
+   },
+   {
+    "path": "run/refAB_on_A.afa",
+    "sha256": "af09d581ba839f342d052ea0509169bff5d1c106807d7bed5c5c5b56eda7fbb5"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/hmm_stat.json",
+    "sha256": "88d22ef12099a6014cc784c22a566843da9e7ca944546f1115361833256c3235"
+   },
+   {
+    "path": "run/hmm_targets.json",
+    "sha256": "4724c247391f9028cbec2fe78b12b75e8b384835cc3959a0db9522c94f42c08b"
+   }
+  ],
+  "stdout_path": "logs/E15.out",
+  "stderr_path": "logs/E15.err"
+ },
+ {
+  "id": "E16",
+  "purpose": "nominated_regions.json (profile_model composition statistic)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s06_hmm_emit.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.295,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s06_hmm_emit.py",
+    "sha256": "99f8821ca33ca7e85289c6dd61c6162857e1cc090fca3d5c76c2dd13011b6a8b"
+   },
+   {
+    "path": "run/A.hmm",
+    "sha256": "ae8cc91c4b5699153a6e72f1302e62106aa1719f95419d92adaf737fc0dc2c8d"
+   },
+   {
+    "path": "run/B_on_A.afa",
+    "sha256": "63e6b2e038d19e3659d46f13a7fa23e4192003dc5400d5d4811e87a611fe5362"
+   },
+   {
+    "path": "run/hmm_stat.json",
+    "sha256": "88d22ef12099a6014cc784c22a566843da9e7ca944546f1115361833256c3235"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/hmm_emit.json",
+    "sha256": "aa367fd0c144f65ff6eed2318bdf56933a0ddd4e42607007946fdf2f3149c3d2"
+   }
+  ],
+  "stdout_path": "logs/E16.out",
+  "stderr_path": "logs/E16.err"
+ },
+ {
+  "id": "E17",
+  "purpose": "nominated_regions.json / granularity_report.json / segment_properties.json / method_sensitivity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s07_final.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 18.949,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s07_final.py",
+    "sha256": "6df8ba38f31cfc6c371cd703aa15e699a9295724d1c2b4ee710d9ef1488d2110"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   },
+   {
+    "path": "run/aln_fftns1.fasta",
+    "sha256": "ee7b0e1ce75f311ac4d37b749c74b7a18273fb037e28abcd5afb17afbf085fcb"
+   },
+   {
+    "path": "run/aln_op3.fasta",
+    "sha256": "2399cff309a0290a15dd2645b8b731fa6eb8607af47e6aa4cbfe379b941a1389"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/final.json",
+    "sha256": "a4f7c3077c99804461b1606fcd296198264f6ec2f64550339e41e9926aaf95a3"
+   }
+  ],
+  "stdout_path": "logs/E17.out",
+  "stderr_path": "logs/E17.err"
+ },
+ {
+  "id": "E18",
+  "purpose": "segment_properties.json / granularity_report.json (anchored length + separability)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s08_anchored.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.756,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s08_anchored.py",
+    "sha256": "cc8841d6fd8693bc4723e2f3ed91ba4ad114842af29edb7a75d8bff26a489cc6"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   },
+   {
+    "path": "run/final.json",
+    "sha256": "a4f7c3077c99804461b1606fcd296198264f6ec2f64550339e41e9926aaf95a3"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/anchored.json",
+    "sha256": "c2760f41de0add66bb057c89b1213dbdd631a784732e2fe361e9f87ec7b27b72"
+   }
+  ],
+  "stdout_path": "logs/E18.out",
+  "stderr_path": "logs/E18.err"
+ },
+ {
+  "id": "E19",
+  "purpose": "segment_properties.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4 / scipy 1.15.0",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s09_props.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 54.074,
+  "seed": 20261130,
+  "inputs": [
+   {
+    "path": "run/s09_props.py",
+    "sha256": "64b9db95a51749d3be0b111b93a9ff8e2c4fc646beafc20b5a25e3cb3b0dbbd4"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   },
+   {
+    "path": "run/anchored.json",
+    "sha256": "c2760f41de0add66bb057c89b1213dbdd631a784732e2fe361e9f87ec7b27b72"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/props.json",
+    "sha256": "fd92f6be1314c2f45052b7cbf192dd0d00436c3d62af696e97ed28d316df0ed0"
+   }
+  ],
+  "stdout_path": "logs/E19.out",
+  "stderr_path": "logs/E19.err"
+ },
+ {
+  "id": "E20",
+  "purpose": "dx03_could_not_determine.json (pre-registered N_eff/L adequacy floor, method_plan.json#S4)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7 / numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/s10_neff.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.18,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "run/s10_neff.py",
+    "sha256": "43b040610a6871c8641dd33a7d3a7d21134b96ab4e687e882241af528fdcc8ef"
+   },
+   {
+    "path": "run/aln_auto.fasta",
+    "sha256": "d3d11c21a9df0f9d3e77b9665541276d59c0fc06fb4a1e3be80dd618652adfe2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "run/neff.json",
+    "sha256": "73ed30acb5bccb83181710196da8e6c2329df3d55a6c9e2a8ef7b8c2be9231a2"
+   }
+  ],
+  "stdout_path": "logs/E20.out",
+  "stderr_path": "logs/E20.err"
+ },
+ {
+  "id": "E21",
+  "purpose": "all artifacts (provenance note, no computation)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "-"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.1,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "execution_log.json",
+    "sha256": null
+   }
+  ],
+  "outputs": [
+   {
+    "path": "execution_log.json",
+    "sha256": null
+   }
+  ],
+  "stdout_path": "logs/E21.out",
+  "stderr_path": "logs/E21.err",
+  "note": "Housekeeping record. Added the supersession notes on E06-E09 above. run/runner.py is the wrapper that wrote every other record in this file: it executes the argv shown, redirects stdout and stderr to the retained paths, and hashes every input and output at the moment of execution. Tool versions were observed on this host and match ENVIRONMENT.md for MAFFT (v7.526) and HMMER (3.4); the scientific Python is 3.11.7 with numpy 1.26.4 and scipy 1.15.0, also as listed. pydca, ESMFold, Protenix, foldseek and USalign were not invoked in DX03 - the coevolution package because its pre-registered adequacy floor failed (dx03_could_not_determine.json#CND4), the structural tools because DX03 withholds structures."
+ }
+]

@@ -1,0 +1,122 @@
+{
+ "regions": [
+  {
+   "col_start": 122,
+   "col_end": 164,
+   "n_core_cols": 20,
+   "refA": [
+    4,
+    20
+   ],
+   "refB": [
+    2,
+    15
+   ],
+   "mean_D": 0.6806483359295818,
+   "background_mean_D": 0.4078617170477456,
+   "perm_p": 0.015,
+   "mean_jsd": 0.550339694446325,
+   "mean_absdocc": 0.19077094469379666
+  },
+  {
+   "col_start": 958,
+   "col_end": 978,
+   "n_core_cols": 18,
+   "refA": [
+    381,
+    395
+   ],
+   "refB": [
+    366,
+    379
+   ],
+   "mean_D": 0.6657975743248886,
+   "background_mean_D": 0.40982997165542784,
+   "perm_p": 0.03975,
+   "mean_jsd": 0.6079155103772698,
+   "mean_absdocc": 0.2507644052554232
+  },
+  {
+   "col_start": 557,
+   "col_end": 584,
+   "n_core_cols": 14,
+   "refA": [
+    130,
+    143
+   ],
+   "refB": [
+    127,
+    132
+   ],
+   "mean_D": 0.7621717886995018,
+   "background_mean_D": 0.41024239056879885,
+   "perm_p": 0.0043,
+   "mean_jsd": 0.5002986698082599,
+   "mean_absdocc": 0.2773613213134171
+  },
+  {
+   "col_start": 1075,
+   "col_end": 1136,
+   "n_core_cols": 13,
+   "refA": [
+    417,
+    420
+   ],
+   "refB": [
+    398,
+    404
+   ],
+   "mean_D": 0.6502215330845154,
+   "background_mean_D": 0.40866405084726176,
+   "perm_p": 0.06795,
+   "mean_jsd": 0.5255012307226399,
+   "mean_absdocc": 0.12689588564805873
+  },
+  {
+   "col_start": 390,
+   "col_end": 413,
+   "n_core_cols": 10,
+   "refA": [
+    92,
+    96
+   ],
+   "refB": [
+    87,
+    94
+   ],
+   "mean_D": 0.6641860307715749,
+   "background_mean_D": 0.40894670338121336,
+   "perm_p": 0.04945,
+   "mean_jsd": 0.45577584366509766,
+   "mean_absdocc": 0.2320013818516813
+  },
+  {
+   "col_start": 747,
+   "col_end": 754,
+   "n_core_cols": 7,
+   "refA": [
+    278,
+    284
+   ],
+   "refB": [
+    266,
+    271
+   ],
+   "mean_D": 0.7139403618750947,
+   "background_mean_D": 0.4130859045929918,
+   "perm_p": 0.0412,
+   "mean_jsd": 0.687197816640708,
+   "mean_absdocc": 0.14140488254260708
+  }
+ ],
+ "smoothed_null_95": 0.09305600775546803,
+ "spatial_threshold_obs_p90": 0.59847104815704,
+ "track": "max(jsd_bits, abs_occupancy_difference)",
+ "splithalf_mean_jsd_track_mean": 0.04061448587502505,
+ "smoothed_null_99": 0.28818133081186736,
+ "frac_core_above_null95": 0.9924812030075187,
+ "smooth_window_core_cols": 9,
+ "null_replicates": 400,
+ "seed": 20261130,
+ "n_core_cols": 532
+}

@@ -1,0 +1,16 @@
+match states=509  refA mapped=507  refB mapped=484
+background mean score=0.0906 sd=0.2047
+
+top profile-model windows (w=9 match states):
+  match   0-  8 refA    1-   9 refB    0-   0 score=0.993 del=0.993 ins=0.000
+  match 133-141 refA  135- 143 refB  125- 127 score=0.687 del=0.685 ins=0.003
+  match 413-421 refA  417- 423 refB  397- 403 score=0.496 del=0.273 ins=0.857
+  match  10- 18 refA   11-  19 refB    1-  10 score=0.472 del=0.448 ins=0.024
+  match  90- 98 refA   91-  99 refB   82-  93 score=0.210 del=0.008 ins=0.319
+  match 123-131 refA  124- 133 refB  118- 124 score=0.204 del=0.196 ins=0.008
+  match  20- 28 refA   21-  29 refB   12-  20 score=0.152 del=0.152 ins=0.001
+  match 277-285 refA  279- 287 refB  263- 270 score=0.140 del=0.138 ins=0.002
+  match 500-508 refA  502- 510 refB  482- 490 score=0.117 del=0.117 ins=0.000
+  match 381-389 refA  385- 393 refB  366- 373 score=0.116 del=0.072 ins=0.045
+
+window loop1_refA_378_398 -> match 374-394 refA 378-398 refB 359-378 mean_score=0.0758 perm_p=0.24930

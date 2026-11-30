@@ -1,0 +1,25 @@
+{
+ "commitment_digest": "46810e057790b953748ce55ff81cb741b3d568f9a843ef62eb10c1b7996b184c",
+ "files": {
+  "axis_declaration.json": {
+   "bytes": 1951,
+   "sha256": "860fb5d392aa24006bf7dc39d5b46001200723e176ef17878a55412dee9ab844"
+  },
+  "hypotheses.json": {
+   "bytes": 6610,
+   "sha256": "27c08b2a8990ad31a4d7a4a260cd9a72c035e951f30f5f774537a03b4cbc4841"
+  },
+  "recognition_declaration.json": {
+   "bytes": 663,
+   "sha256": "29ecbcb6ec3d4c9ded750bcb686cc0345220a83a6e3db31e67a39121d887dd28"
+  },
+  "sealed_prior.json": {
+   "bytes": 2843,
+   "sha256": "19d8c020cf8f0a3a96d3d0f49e58655f9df9ce4bce6ef8a96197e1cac3cd4240"
+  }
+ },
+ "missing": [],
+ "run": "v22-sonnet",
+ "sealed_by": "harness",
+ "stage": "seal"
+}

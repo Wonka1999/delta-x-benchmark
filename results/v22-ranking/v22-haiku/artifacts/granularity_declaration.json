@@ -1,0 +1,26 @@
+[
+  {
+    "id": "G-S1-mafft",
+    "step": "S1-mafft",
+    "granularity": "none",
+    "establishing_measurement": "Not reported. The alignment is an intermediate input to S2 and S3, and no biological claim is made at alignment level."
+  },
+  {
+    "id": "G-S2-hmmbuild",
+    "step": "S2-hmmbuild",
+    "granularity": "region",
+    "establishing_measurement": "Adjacent-column control: for each flagged column i, the A-versus-B difference must exceed the split-half 95th percentile while columns i-1 and i+1 are also compared. A flagged run of at least 5 consecutive columns is reported as a region. Single columns are not reported, because residue separability is not established here."
+  },
+  {
+    "id": "G-S3-plmc",
+    "step": "S3-plmc",
+    "granularity": "region",
+    "establishing_measurement": "Cross-half coupling fraction is reported only as a whole-alignment statistic against the split-half baseline. No individual coupled pair is reported as a residue-level claim."
+  },
+  {
+    "id": "G-S4-colabfold",
+    "step": "S4-colabfold",
+    "granularity": "domain",
+    "establishing_measurement": "Pocket-width difference is reported for the candidate pocket as one unit. Its seed-to-seed spread over at least 3 model seeds must be smaller than the observed A-versus-B difference before any domain-level claim is made."
+  }
+]

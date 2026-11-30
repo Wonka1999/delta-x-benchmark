@@ -1,0 +1,5 @@
+unstable refA 75 refB 61
+zones A [[1, 28], [95, 96], [126, 149], [281, 282], [300, 302], [356, 360], [388, 395], [414, 419]]
+pairwise {'M1_vs_M2': 72, 'M1_vs_M3': 15, 'M1_vs_M4': 69, 'M2_vs_M3': 64, 'M2_vs_M4': 20, 'M3_vs_M4': 65}
+{'M1': {'refA_partner_in_B': 362, 'refB_partner_in_A': 377}, 'M2': {'refA_partner_in_B': 362, 'refB_partner_in_A': 377}, 'M3': {'refA_partner_in_B': 362, 'refB_partner_in_A': 377}, 'M4': {'refA_partner_in_B': 362, 'refB_partner_in_A': 377}}
+{'M1': {'refA_partner_in_B': 387, 'refB_partner_in_A': 403}, 'M2': {'refA_partner_in_B': 387, 'refB_partner_in_A': 403}, 'M3': {'refA_partner_in_B': 387, 'refB_partner_in_A': 403}, 'M4': {'refA_partner_in_B': 387, 'refB_partner_in_A': 403}}

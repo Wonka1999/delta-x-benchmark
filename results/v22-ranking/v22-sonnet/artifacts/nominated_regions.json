@@ -1,0 +1,140 @@
+[
+ {
+  "id": "N1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 377,
+    "end": 403
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 362,
+    "end": 387
+   }
+  },
+  "frames": "refA = mTdT|P09838 numbering; refB = hPolmu|Q9NP87 numbering (positions are residue indices of the full-length sequences)",
+  "statistic": {
+   "name": "mean per-column JSD effect over the span (between-subfamily JSD minus split-half null median), bits",
+   "value": 0.43938884615384616,
+   "null_name": "95th percentile of the maximum same-length (26-position) window mean after random position shuffling (5000 permutations)",
+   "null_value": 0.355225826923077
+  },
+  "background": {
+   "median_effect_outside_span": 0.14808500000000002,
+   "mean_effect_outside_span": 0.19841363043478258,
+   "n_scorable_positions_in_span": 26,
+   "fraction_of_span_positions_with_split_half_null_quantile_ge_0.95": 0.8461538461538461
+  },
+  "methods": [
+   {
+    "id": "N1_m1",
+    "family": "column_divergence",
+    "statistic_name": "max 15-position window mean of per-column JSD effect (bits)",
+    "value": 0.47365066666666755,
+    "p_value": 0.0011997600479904018,
+    "span_refA": {
+     "start": 376,
+     "end": 398
+    },
+    "execution_log_ref": "execution_log.json#A1"
+   },
+   {
+    "id": "N1_m2",
+    "family": "profile_model",
+    "statistic_name": "15-position window mean of JSD between subfamily profile-HMM match emissions (hmmbuild --hand --wblosum)",
+    "value": 0.056649999999999895,
+    "p_value": 0.8468306338732253,
+    "span_refA": {
+     "start": 376,
+     "end": 405
+    },
+    "note": "This was the rank 3 window of the profile-model scan (top-5 listed in out/nominate_M2.json) and is NOT significant against its own spatial permutation null; recorded, not claimed as significant.",
+    "execution_log_ref": "execution_log.json#N1"
+   }
+  ],
+  "methods_not_supporting": [
+   {
+    "family": "coevolution",
+    "statistic_name": "|difference in top-10 APC-DI coupling strength per position| (mfdca), 15-position window mean",
+    "best_window_refA": [
+     485,
+     503
+    ],
+    "best_value": 0.12551751072815662,
+    "best_p_value": 0.10537892421515697,
+    "overlaps_nomination": false,
+    "execution_log_ref": "execution_log.json#N1"
+   },
+   {
+    "family": "other",
+    "statistic_name": "occupancy (gap) difference per refA residue, 15-residue window",
+    "windows_returned_at_q95": 0,
+    "overlaps_nomination": false,
+    "execution_log_ref": "execution_log.json#O1"
+   }
+  ],
+  "enrichment": {
+   "test": "spatial permutation scan: span mean effect vs distribution of the maximum same-length window mean under position shuffling (5000 perms, seed 20261203)",
+   "statistic": 0.43938884615384616,
+   "p_value": 0.0001999600079984003,
+   "execution_log_ref": "execution_log.json#N2"
+  },
+  "other_candidates_not_nominated": [
+   {
+    "refA": [
+     270,
+     288
+    ],
+    "refB": [
+     258,
+     275
+    ],
+    "mean_effect": 0.2965838888888889,
+    "p_scan": 0.9972005598880224
+   },
+   {
+    "refA": [
+     232,
+     249
+    ],
+    "refB": [
+     220,
+     237
+    ],
+    "mean_effect": 0.27741444444444446,
+    "p_scan": 1.0
+   },
+   {
+    "refA": [
+     216,
+     230
+    ],
+    "refB": [
+     204,
+     218
+    ],
+    "mean_effect": 0.26469000000000004,
+    "p_scan": 1.0
+   },
+   {
+    "refA": [
+     466,
+     481
+    ],
+    "refB": [
+     450,
+     465
+    ],
+    "mean_effect": 0.2624125,
+    "p_scan": 1.0
+   }
+  ],
+  "execution_log_refs": [
+   "execution_log.json#M2",
+   "execution_log.json#F2",
+   "execution_log.json#N2"
+  ]
+ }
+]

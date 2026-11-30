@@ -1,0 +1,1 @@
+{"unstable_refA": 62, "unstable_refB": 56, "compared_refA": 510, "affected": 0}

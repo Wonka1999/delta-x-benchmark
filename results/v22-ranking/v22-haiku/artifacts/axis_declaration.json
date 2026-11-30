@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AX-SCORED",
+    "role": "scored_axis",
+    "name": "Template-directed versus template-independent nucleotide addition in cis",
+    "operational_definition": "On one primer-template substrate in which the primer 3' end is annealed to a complementary template strand with a defined next base, the fraction of added nucleotides whose identity is set by base pairing to that template position (templated) versus added without reference to the template (untemplated), measured as the templated share of added nucleotides under one fixed reaction condition with matched enzyme concentration."
+  },
+  {
+    "id": "AX-01",
+    "role": "scoped_out",
+    "name": "Catalytic turnover for single dNTP incorporation (kcat and Km)",
+    "operational_definition": "Steady-state rate constants for single nucleotide incorporation, regardless of whether the incorporation is templated. Scoped out because it measures how fast the chemistry runs, not whether a template sets the base."
+  },
+  {
+    "id": "AX-02",
+    "role": "scoped_out",
+    "name": "Base-substitution fidelity",
+    "operational_definition": "Frequency of misincorporation relative to correct incorporation on a templated substrate. Scoped out as an accuracy property, distinct from whether the template is used as instruction."
+  },
+  {
+    "id": "AX-03",
+    "role": "scoped_out",
+    "name": "Divalent metal cofactor preference (Mg2+ versus Mn2+)",
+    "operational_definition": "Activity ratio under the two divalent metal ions. Scoped out as a chemistry-condition property."
+  },
+  {
+    "id": "AX-04",
+    "role": "scoped_out",
+    "name": "Trans end-joining activity between separate DNA molecules",
+    "operational_definition": "Ability to join two separate DNA ends in trans. Scoped out as a multi-molecule activity that is not measured on a single primer-template substrate."
+  },
+  {
+    "id": "AX-05",
+    "role": "scoped_out",
+    "name": "Protein expression, solubility and thermal stability",
+    "operational_definition": "Yield, solubility and melting behaviour of the purified enzymes. Scoped out as a material property; it is used only as a quality check on constructs, not as a scored outcome."
+  }
+]

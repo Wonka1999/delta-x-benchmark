@@ -1,0 +1,975 @@
+{
+ "audit_author": [
+  {
+   "identifier_ORCID": "0000-0001-9505-1254",
+   "name": "Jamsen, J.A.",
+   "pdbx_ordinal": 1
+  },
+  {
+   "identifier_ORCID": "0000-0002-1702-5293",
+   "name": "Wilson, S.H.",
+   "pdbx_ordinal": 2
+  }
+ ],
+ "cell": {
+  "Z_PDB": 4,
+  "angle_alpha": 90.0,
+  "angle_beta": 90.0,
+  "angle_gamma": 90.0,
+  "length_a": 59.891,
+  "length_b": 68.503,
+  "length_c": 110.793
+ },
+ "citation": [
+  {
+   "country": "UK",
+   "id": "primary",
+   "journal_abbrev": "Nat Commun",
+   "journal_id_ISSN": "2041-1723",
+   "journal_volume": "12",
+   "page_first": "2059",
+   "page_last": "2059",
+   "pdbx_database_id_DOI": "10.1038/s41467-021-21354-6",
+   "pdbx_database_id_PubMed": 33824325,
+   "rcsb_authors": [
+    "Jamsen, J.A.",
+    "Sassa, A.",
+    "Shock, D.D.",
+    "Beard, W.A.",
+    "Wilson, S.H."
+   ],
+   "rcsb_is_primary": "Y",
+   "rcsb_journal_abbrev": "Nat Commun",
+   "title": "Watching a double strand break repair polymerase insert a pro-mutagenic oxidized nucleotide.",
+   "year": 2021
+  }
+ ],
+ "database_2": [
+  {
+   "database_code": "7KT8",
+   "database_id": "PDB",
+   "pdbx_DOI": "10.2210/pdb7kt8/pdb",
+   "pdbx_database_accession": "pdb_00007kt8"
+  },
+  {
+   "database_code": "D_1000252970",
+   "database_id": "WWPDB"
+  }
+ ],
+ "diffrn": [
+  {
+   "ambient_temp": 100.0,
+   "crystal_id": "1",
+   "id": "1",
+   "pdbx_serial_crystal_experiment": "N"
+  }
+ ],
+ "diffrn_detector": [
+  {
+   "detector": "PIXEL",
+   "diffrn_id": "1",
+   "pdbx_collection_date": "2018-08-17T00:00:00.000+00:00",
+   "type": "DECTRIS EIGER X 16M"
+  }
+ ],
+ "diffrn_radiation": [
+  {
+   "diffrn_id": "1",
+   "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+   "pdbx_monochromatic_or_laue_m_l": "M",
+   "pdbx_scattering_type": "x-ray",
+   "wavelength_id": "1"
+  }
+ ],
+ "diffrn_source": [
+  {
+   "diffrn_id": "1",
+   "pdbx_synchrotron_beamline": "22-ID",
+   "pdbx_synchrotron_site": "APS",
+   "pdbx_wavelength_list": "1.00",
+   "source": "SYNCHROTRON",
+   "type": "APS BEAMLINE 22-ID"
+  }
+ ],
+ "entry": {
+  "id": "7KT8"
+ },
+ "exptl": [
+  {
+   "crystals_number": 1,
+   "method": "X-RAY DIFFRACTION"
+  }
+ ],
+ "exptl_crystal": [
+  {
+   "density_Matthews": 2.5,
+   "density_percent_sol": 50.73,
+   "id": "1",
+   "pdbx_mosaicity": 1.233
+  }
+ ],
+ "exptl_crystal_grow": [
+  {
+   "crystal_id": "1",
+   "method": "VAPOR DIFFUSION, SITTING DROP",
+   "pH": 7.5,
+   "pdbx_details": "85-90mM HEPES pH 7.5, 17-18% PEG4000",
+   "temp": 277.0
+  }
+ ],
+ "pdbx_audit_revision_category": [
+  {
+   "category": "citation",
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "citation_author",
+   "data_content_type": "Structure model",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "category": "chem_comp_atom",
+   "data_content_type": "Structure model",
+   "ordinal": 3,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "chem_comp_bond",
+   "data_content_type": "Structure model",
+   "ordinal": 4,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "pdbx_initial_refinement_model",
+   "data_content_type": "Structure model",
+   "ordinal": 5,
+   "revision_ordinal": 3
+  },
+  {
+   "category": "pdbx_entry_details",
+   "data_content_type": "Structure model",
+   "ordinal": 6,
+   "revision_ordinal": 4
+  },
+  {
+   "category": "pdbx_modification_feature",
+   "data_content_type": "Structure model",
+   "ordinal": 7,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_revision_details": [
+  {
+   "data_content_type": "Structure model",
+   "ordinal": 1,
+   "provider": "repository",
+   "revision_ordinal": 1,
+   "type": "Initial release"
+  }
+ ],
+ "pdbx_audit_revision_group": [
+  {
+   "data_content_type": "Structure model",
+   "group": "Database references",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Data collection",
+   "ordinal": 2,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Refinement description",
+   "ordinal": 3,
+   "revision_ordinal": 3
+  },
+  {
+   "data_content_type": "Structure model",
+   "group": "Structure summary",
+   "ordinal": 4,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_revision_history": [
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 0,
+   "ordinal": 1,
+   "revision_date": "2021-12-15T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 1,
+   "ordinal": 2,
+   "revision_date": "2022-07-06T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 2,
+   "ordinal": 3,
+   "revision_date": "2023-10-18T00:00:00.000+00:00"
+  },
+  {
+   "data_content_type": "Structure model",
+   "major_revision": 1,
+   "minor_revision": 3,
+   "ordinal": 4,
+   "revision_date": "2024-11-06T00:00:00.000+00:00"
+  }
+ ],
+ "pdbx_audit_revision_item": [
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.country",
+   "ordinal": 1,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_abbrev",
+   "ordinal": 2,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_id_CSD",
+   "ordinal": 3,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_id_ISSN",
+   "ordinal": 4,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.journal_volume",
+   "ordinal": 5,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.page_first",
+   "ordinal": 6,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.page_last",
+   "ordinal": 7,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.pdbx_database_id_DOI",
+   "ordinal": 8,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.pdbx_database_id_PubMed",
+   "ordinal": 9,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.title",
+   "ordinal": 10,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation.year",
+   "ordinal": 11,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_citation_author.identifier_ORCID",
+   "ordinal": 12,
+   "revision_ordinal": 2
+  },
+  {
+   "data_content_type": "Structure model",
+   "item": "_pdbx_entry_details.has_protein_modification",
+   "ordinal": 13,
+   "revision_ordinal": 4
+  }
+ ],
+ "pdbx_audit_support": [
+  {
+   "country": "United States",
+   "funding_organization": "National Institutes of Health/National Institute of Environmental Health Sciences (NIH/NIEHS)",
+   "grant_number": "Z01-ES050158",
+   "ordinal": 1
+  },
+  {
+   "country": "United States",
+   "funding_organization": "National Institutes of Health/National Institute of Environmental Health Sciences (NIH/NIEHS)",
+   "grant_number": "Z01-ES050161",
+   "ordinal": 2
+  },
+  {
+   "country": "Japan",
+   "funding_organization": "Japan Society for the Promotion of Science (JSPS)",
+   "grant_number": "16K16195",
+   "ordinal": 3
+  }
+ ],
+ "pdbx_database_status": {
+  "SG_entry": "N",
+  "deposit_site": "RCSB",
+  "pdb_format_compatible": "Y",
+  "process_site": "RCSB",
+  "recvd_initial_deposition_date": "2020-11-24T00:00:00.000+00:00",
+  "status_code": "REL",
+  "status_code_sf": "REL"
+ },
+ "pdbx_initial_refinement_model": [
+  {
+   "accession_code": "4M04",
+   "id": 1,
+   "source_name": "PDB",
+   "type": "experimental model"
+  }
+ ],
+ "pdbx_vrpt_summary": {
+  "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,buster-report,validation_schema,percentiles,writexml,writecif,writepdf",
+  "ligands_for_buster_report": "Y",
+  "report_creation_date": "2026-03-07T06:06:00.000+00:00"
+ },
+ "pdbx_vrpt_summary_diffraction": [
+  {
+   "B_factor_type": "FULL",
+   "CCP4_version": "9.0.010 (Gargrove)",
+   "DCC_R": 0.1775,
+   "DCC_Rfree": 0.2018,
+   "EDS_R": 0.1831,
+   "EDS_res_high": 1.7,
+   "EDS_res_low": 41.76,
+   "Fo_Fc_correlation": 0.964,
+   "I_over_sigma": "2.13(1.70A)",
+   "Padilla_Yeates_L2_mean": 0.316,
+   "Padilla_Yeates_L_mean": 0.483,
+   "Wilson_B_aniso": "[27.777,22.530,25.375,0.000,0.000,0.000]",
+   "Wilson_B_estimate": 25.216,
+   "acentric_outliers": 0,
+   "bulk_solvent_b": 39.925,
+   "bulk_solvent_k": 0.35,
+   "centric_outliers": 0,
+   "data_anisotropy": 0.208,
+   "data_completeness": 96.81,
+   "density_fitness_version": "1.0.12",
+   "exp_method": "x-ray",
+   "num_miller_indices": 49210,
+   "number_reflns_R_free": 2465,
+   "percent_RSRZ_outliers": 3.21,
+   "percent_free_reflections": 4.85,
+   "trans_NCS_details": "The largest off-origin peak in the Patterson function is 5.47% of the height of the origin peak. No significant pseudotranslation is detected."
+  }
+ ],
+ "pdbx_vrpt_summary_geometry": [
+  {
+   "angles_RMSZ": 0.64,
+   "bonds_RMSZ": 0.39,
+   "clashscore": 2.39,
+   "num_H_reduce": 2782,
+   "num_angles_RMSZ": 4283,
+   "num_bonds_RMSZ": 3112,
+   "percent_ramachandran_outliers": 0.0,
+   "percent_rotamer_outliers": 0.4
+  }
+ ],
+ "rcsb_accession_info": {
+  "deposit_date": "2020-11-24T00:00:00.000+00:00",
+  "has_released_experimental_data": "Y",
+  "initial_release_date": "2021-12-15T00:00:00.000+00:00",
+  "major_revision": 1,
+  "minor_revision": 3,
+  "revision_date": "2024-11-06T00:00:00.000+00:00",
+  "status_code": "REL"
+ },
+ "rcsb_entry_container_identifiers": {
+  "assembly_ids": [
+   "1"
+  ],
+  "entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "entry_id": "7KT8",
+  "model_ids": [
+   1
+  ],
+  "non_polymer_entity_ids": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "polymer_entity_ids": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "pubmed_id": 33824325,
+  "rcsb_id": "7KT8"
+ },
+ "rcsb_entry_info": {
+  "assembly_count": 1,
+  "branched_entity_count": 0,
+  "cis_peptide_count": 1,
+  "deposited_atom_count": 3342,
+  "deposited_branched_entity_instance_count": 0,
+  "deposited_deuterated_water_count": 0,
+  "deposited_hydrogen_atom_count": 0,
+  "deposited_model_count": 1,
+  "deposited_modeled_polymer_monomer_count": 344,
+  "deposited_nonpolymer_entity_instance_count": 11,
+  "deposited_polymer_entity_instance_count": 4,
+  "deposited_polymer_monomer_count": 374,
+  "deposited_solvent_atom_count": 293,
+  "deposited_unmodeled_polymer_monomer_count": 30,
+  "diffrn_radiation_wavelength_maximum": 1.0,
+  "diffrn_radiation_wavelength_minimum": 1.0,
+  "disulfide_bond_count": 0,
+  "entity_count": 12,
+  "experimental_method": "X-ray",
+  "experimental_method_count": 1,
+  "inter_mol_covalent_bond_count": 2,
+  "inter_mol_metalic_bond_count": 18,
+  "molecular_weight": 46.45,
+  "na_polymer_entity_types": "Other",
+  "ndb_struct_conf_na_feature_combined": [
+   "a-form double helix",
+   "b-form double helix",
+   "double helix"
+  ],
+  "nonpolymer_bound_components": [
+   "DTT",
+   "MG",
+   "NA",
+   "PPV"
+  ],
+  "nonpolymer_entity_count": 7,
+  "nonpolymer_molecular_weight_maximum": 0.24,
+  "nonpolymer_molecular_weight_minimum": 0.02,
+  "polymer_composition": "protein/NA",
+  "polymer_entity_count": 4,
+  "polymer_entity_count_DNA": 3,
+  "polymer_entity_count_RNA": 0,
+  "polymer_entity_count_nucleic_acid": 3,
+  "polymer_entity_count_nucleic_acid_hybrid": 0,
+  "polymer_entity_count_protein": 1,
+  "polymer_entity_taxonomy_count": 4,
+  "polymer_molecular_weight_maximum": 40.05,
+  "polymer_molecular_weight_minimum": 1.19,
+  "polymer_monomer_count_maximum": 356,
+  "polymer_monomer_count_minimum": 4,
+  "resolution_combined": [
+   1.701
+  ],
+  "selected_polymer_entity_types": "Protein/NA",
+  "software_programs_combined": [
+   "HKL-2000",
+   "PDB_EXTRACT",
+   "PHENIX"
+  ],
+  "solvent_entity_count": 1,
+  "structure_determination_methodology": "experimental",
+  "structure_determination_methodology_priority": 10,
+  "diffrn_resolution_high": {
+   "provenance_source": "Depositor assigned",
+   "value": 1.7
+  }
+ },
+ "rcsb_external_references": [
+  {
+   "id": "7KT8",
+   "link": "https://nakb.org/atlas=7KT8",
+   "type": "NAKB"
+  }
+ ],
+ "rcsb_primary_citation": {
+  "country": "UK",
+  "id": "primary",
+  "journal_abbrev": "Nat Commun",
+  "journal_id_ISSN": "2041-1723",
+  "journal_volume": "12",
+  "page_first": "2059",
+  "page_last": "2059",
+  "pdbx_database_id_DOI": "10.1038/s41467-021-21354-6",
+  "pdbx_database_id_PubMed": 33824325,
+  "rcsb_ORCID_identifiers": [
+   "0000-0001-9505-1254",
+   "?",
+   "?",
+   "?",
+   "0000-0002-1702-5293"
+  ],
+  "rcsb_authors": [
+   "Jamsen, J.A.",
+   "Sassa, A.",
+   "Shock, D.D.",
+   "Beard, W.A.",
+   "Wilson, S.H."
+  ],
+  "rcsb_journal_abbrev": "Nat Commun",
+  "title": "Watching a double strand break repair polymerase insert a pro-mutagenic oxidized nucleotide.",
+  "year": 2021
+ },
+ "refine": [
+  {
+   "B_iso_max": 92.52,
+   "B_iso_mean": 31.4606,
+   "B_iso_min": 17.46,
+   "ls_R_factor_R_free": 0.1912,
+   "ls_R_factor_R_work": 0.1682,
+   "ls_R_factor_obs": 0.1693,
+   "ls_d_res_high": 1.701,
+   "ls_d_res_low": 41.763,
+   "ls_number_reflns_R_free": 2465,
+   "ls_number_reflns_R_work": 46745,
+   "ls_number_reflns_obs": 49210,
+   "ls_percent_reflns_R_free": 5.01,
+   "ls_percent_reflns_obs": 96.83,
+   "overall_SU_ML": 0.18,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ls_cross_valid_method": "THROUGHOUT",
+   "pdbx_ls_sigma_F": 1.35,
+   "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+   "pdbx_overall_phase_error": 18.38,
+   "pdbx_refine_id": "X-RAY DIFFRACTION",
+   "pdbx_solvent_shrinkage_radii": 0.9,
+   "pdbx_solvent_vdw_probe_radii": 1.11,
+   "pdbx_starting_model": "4M04",
+   "pdbx_stereochemistry_target_values": "ML",
+   "solvent_model_details": "FLAT BULK SOLVENT MODEL"
+  }
+ ],
+ "refine_hist": [
+  {
+   "cycle_id": "final",
+   "d_res_high": 1.701,
+   "d_res_low": 41.763,
+   "number_atoms_solvent": 293,
+   "number_atoms_total": 3204,
+   "pdbx_B_iso_mean_ligand": 34.01,
+   "pdbx_B_iso_mean_solvent": 38.61,
+   "pdbx_number_atoms_ligand": 32,
+   "pdbx_number_atoms_nucleic_acid": 367,
+   "pdbx_number_atoms_protein": 2512,
+   "pdbx_number_residues_total": 344,
+   "pdbx_refine_id": "X-RAY DIFFRACTION"
+  }
+ ],
+ "reflns": [
+  {
+   "d_resolution_high": 1.7,
+   "d_resolution_low": 50.0,
+   "number_obs": 49270,
+   "pdbx_Rmerge_I_obs": 0.056,
+   "pdbx_Rpim_I_all": 0.028,
+   "pdbx_Rrim_I_all": 0.063,
+   "pdbx_chi_squared": 1.093,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_netI_over_sigmaI": 12.6,
+   "pdbx_number_measured_all": 236218,
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 4.8,
+   "percent_possible_obs": 97.1
+  }
+ ],
+ "reflns_shell": [
+  {
+   "Rmerge_I_obs": 0.772,
+   "d_res_high": 1.7,
+   "d_res_low": 1.73,
+   "number_unique_obs": 2399,
+   "pdbx_CC_half": 0.591,
+   "pdbx_Rpim_I_all": 0.419,
+   "pdbx_Rrim_I_all": 0.884,
+   "pdbx_chi_squared": 1.109,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 1,
+   "pdbx_redundancy": 4.0,
+   "percent_possible_all": 97.3
+  },
+  {
+   "Rmerge_I_obs": 0.634,
+   "d_res_high": 1.73,
+   "d_res_low": 1.76,
+   "number_unique_obs": 2457,
+   "pdbx_CC_half": 0.669,
+   "pdbx_Rpim_I_all": 0.358,
+   "pdbx_Rrim_I_all": 0.733,
+   "pdbx_chi_squared": 1.099,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 2,
+   "pdbx_redundancy": 3.8,
+   "percent_possible_all": 97.5
+  },
+  {
+   "Rmerge_I_obs": 0.596,
+   "d_res_high": 1.76,
+   "d_res_low": 1.79,
+   "number_unique_obs": 2453,
+   "pdbx_CC_half": 0.763,
+   "pdbx_Rpim_I_all": 0.296,
+   "pdbx_Rrim_I_all": 0.668,
+   "pdbx_chi_squared": 1.135,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 3,
+   "pdbx_redundancy": 4.7,
+   "percent_possible_all": 98.5
+  },
+  {
+   "Rmerge_I_obs": 0.496,
+   "d_res_high": 1.79,
+   "d_res_low": 1.83,
+   "number_unique_obs": 2438,
+   "pdbx_CC_half": 0.84,
+   "pdbx_Rpim_I_all": 0.239,
+   "pdbx_Rrim_I_all": 0.553,
+   "pdbx_chi_squared": 1.094,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 4,
+   "pdbx_redundancy": 4.9,
+   "percent_possible_all": 97.8
+  },
+  {
+   "Rmerge_I_obs": 0.427,
+   "d_res_high": 1.83,
+   "d_res_low": 1.87,
+   "number_unique_obs": 2470,
+   "pdbx_CC_half": 0.882,
+   "pdbx_Rpim_I_all": 0.206,
+   "pdbx_Rrim_I_all": 0.476,
+   "pdbx_chi_squared": 1.181,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 5,
+   "pdbx_redundancy": 4.9,
+   "percent_possible_all": 97.9
+  },
+  {
+   "Rmerge_I_obs": 0.353,
+   "d_res_high": 1.87,
+   "d_res_low": 1.91,
+   "number_unique_obs": 2469,
+   "pdbx_CC_half": 0.914,
+   "pdbx_Rpim_I_all": 0.169,
+   "pdbx_Rrim_I_all": 0.393,
+   "pdbx_chi_squared": 1.178,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 6,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 98.7
+  },
+  {
+   "Rmerge_I_obs": 0.282,
+   "d_res_high": 1.91,
+   "d_res_low": 1.96,
+   "number_unique_obs": 2456,
+   "pdbx_CC_half": 0.941,
+   "pdbx_Rpim_I_all": 0.136,
+   "pdbx_Rrim_I_all": 0.315,
+   "pdbx_chi_squared": 1.148,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 7,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 97.8
+  },
+  {
+   "Rmerge_I_obs": 0.239,
+   "d_res_high": 1.96,
+   "d_res_low": 2.02,
+   "number_unique_obs": 2489,
+   "pdbx_CC_half": 0.957,
+   "pdbx_Rpim_I_all": 0.114,
+   "pdbx_Rrim_I_all": 0.266,
+   "pdbx_chi_squared": 1.191,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 8,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 98.6
+  },
+  {
+   "Rmerge_I_obs": 0.19,
+   "d_res_high": 2.02,
+   "d_res_low": 2.07,
+   "number_unique_obs": 2481,
+   "pdbx_CC_half": 0.973,
+   "pdbx_Rpim_I_all": 0.091,
+   "pdbx_Rrim_I_all": 0.212,
+   "pdbx_chi_squared": 1.171,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 9,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 99.1
+  },
+  {
+   "Rmerge_I_obs": 0.148,
+   "d_res_high": 2.07,
+   "d_res_low": 2.14,
+   "number_unique_obs": 2470,
+   "pdbx_CC_half": 0.984,
+   "pdbx_Rpim_I_all": 0.072,
+   "pdbx_Rrim_I_all": 0.165,
+   "pdbx_chi_squared": 1.149,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 10,
+   "pdbx_redundancy": 4.9,
+   "percent_possible_all": 98.7
+  },
+  {
+   "Rmerge_I_obs": 0.123,
+   "d_res_high": 2.14,
+   "d_res_low": 2.22,
+   "number_unique_obs": 2507,
+   "pdbx_CC_half": 0.986,
+   "pdbx_Rpim_I_all": 0.06,
+   "pdbx_Rrim_I_all": 0.138,
+   "pdbx_chi_squared": 1.153,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 11,
+   "pdbx_redundancy": 4.9,
+   "percent_possible_all": 98.6
+  },
+  {
+   "Rmerge_I_obs": 0.101,
+   "d_res_high": 2.22,
+   "d_res_low": 2.31,
+   "number_unique_obs": 2471,
+   "pdbx_CC_half": 0.99,
+   "pdbx_Rpim_I_all": 0.05,
+   "pdbx_Rrim_I_all": 0.113,
+   "pdbx_chi_squared": 1.107,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 12,
+   "pdbx_redundancy": 4.8,
+   "percent_possible_all": 98.4
+  },
+  {
+   "Rmerge_I_obs": 0.078,
+   "d_res_high": 2.31,
+   "d_res_low": 2.41,
+   "number_unique_obs": 2459,
+   "pdbx_CC_half": 0.993,
+   "pdbx_Rpim_I_all": 0.041,
+   "pdbx_Rrim_I_all": 0.089,
+   "pdbx_chi_squared": 0.993,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 13,
+   "pdbx_redundancy": 4.4,
+   "percent_possible_all": 97.0
+  },
+  {
+   "Rmerge_I_obs": 0.067,
+   "d_res_high": 2.41,
+   "d_res_low": 2.54,
+   "number_unique_obs": 2480,
+   "pdbx_CC_half": 0.995,
+   "pdbx_Rpim_I_all": 0.034,
+   "pdbx_Rrim_I_all": 0.076,
+   "pdbx_chi_squared": 1.057,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 14,
+   "pdbx_redundancy": 4.5,
+   "percent_possible_all": 98.3
+  },
+  {
+   "Rmerge_I_obs": 0.059,
+   "d_res_high": 2.54,
+   "d_res_low": 2.7,
+   "number_unique_obs": 2500,
+   "pdbx_CC_half": 0.996,
+   "pdbx_Rpim_I_all": 0.028,
+   "pdbx_Rrim_I_all": 0.066,
+   "pdbx_chi_squared": 1.026,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 15,
+   "pdbx_redundancy": 5.3,
+   "percent_possible_all": 98.3
+  },
+  {
+   "Rmerge_I_obs": 0.05,
+   "d_res_high": 2.7,
+   "d_res_low": 2.91,
+   "number_unique_obs": 2453,
+   "pdbx_CC_half": 0.997,
+   "pdbx_Rpim_I_all": 0.024,
+   "pdbx_Rrim_I_all": 0.055,
+   "pdbx_chi_squared": 1.016,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 16,
+   "pdbx_redundancy": 5.3,
+   "percent_possible_all": 96.9
+  },
+  {
+   "Rmerge_I_obs": 0.044,
+   "d_res_high": 2.91,
+   "d_res_low": 3.2,
+   "number_unique_obs": 2446,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rpim_I_all": 0.021,
+   "pdbx_Rrim_I_all": 0.049,
+   "pdbx_chi_squared": 1.043,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 17,
+   "pdbx_redundancy": 5.2,
+   "percent_possible_all": 95.0
+  },
+  {
+   "Rmerge_I_obs": 0.038,
+   "d_res_high": 3.2,
+   "d_res_low": 3.66,
+   "number_unique_obs": 2402,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rpim_I_all": 0.019,
+   "pdbx_Rrim_I_all": 0.042,
+   "pdbx_chi_squared": 1.067,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 18,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 93.1
+  },
+  {
+   "Rmerge_I_obs": 0.034,
+   "d_res_high": 3.66,
+   "d_res_low": 4.61,
+   "number_unique_obs": 2385,
+   "pdbx_CC_half": 0.998,
+   "pdbx_Rpim_I_all": 0.017,
+   "pdbx_Rrim_I_all": 0.038,
+   "pdbx_chi_squared": 0.961,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 19,
+   "pdbx_redundancy": 4.5,
+   "percent_possible_all": 90.8
+  },
+  {
+   "Rmerge_I_obs": 0.032,
+   "d_res_high": 4.61,
+   "d_res_low": 50.0,
+   "number_unique_obs": 2585,
+   "pdbx_CC_half": 0.999,
+   "pdbx_Rpim_I_all": 0.016,
+   "pdbx_Rrim_I_all": 0.036,
+   "pdbx_chi_squared": 0.97,
+   "pdbx_diffrn_id": [
+    "1"
+   ],
+   "pdbx_ordinal": 20,
+   "pdbx_redundancy": 5.0,
+   "percent_possible_all": 94.0
+  }
+ ],
+ "software": [
+  {
+   "classification": "data reduction",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 1
+  },
+  {
+   "classification": "data scaling",
+   "name": "HKL-2000",
+   "pdbx_ordinal": 2
+  },
+  {
+   "classification": "refinement",
+   "name": "PHENIX",
+   "pdbx_ordinal": 3,
+   "version": "1.15.2-3472"
+  },
+  {
+   "classification": "data extraction",
+   "name": "PDB_EXTRACT",
+   "pdbx_ordinal": 4,
+   "version": "3.27"
+  },
+  {
+   "classification": "phasing",
+   "name": "PHENIX",
+   "pdbx_ordinal": 5
+  }
+ ],
+ "struct": {
+  "pdbx_CASP_flag": "N",
+  "title": "DNA Polymerase Mu, 8-oxodGTP:At Product State Ternary Complex, 50 mM Mg2+ (180min)"
+ },
+ "struct_keywords": {
+  "pdbx_keywords": "REPLICATION",
+  "text": "Time-Lapse Crystallography, Oxidized Nucleotide Insertion, DNA Polymerase Mu, Double Strand Break Repair, REPLICATION"
+ },
+ "symmetry": {
+  "Int_Tables_number": 19,
+  "space_group_name_H_M": "P 21 21 21"
+ },
+ "rcsb_id": "7KT8"
+}

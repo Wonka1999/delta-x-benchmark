@@ -1,0 +1,8 @@
+PX1 pred_mTdT pred_hPolmu
+PE1 pred_mTdT 4I27_A
+PE2 pred_hPolmu 4M04_A
+PE3 pred_mTdT 4QZ9_A
+PE4 pred_hPolmu 5TWP_A
+PE5 pred_mPolmu 2IHM_A
+PE6 pred_hTdT 4I27_A
+PE7 pred_hTdT pred_mTdT

@@ -1,0 +1,5 @@
+mTdT|P09838 510 pred/mTdT.esmfold.pdb mean_plddt 0.809522807598114
+hPolmu|Q9NP87 494 pred/hPolmu.esmfold.pdb mean_plddt 0.8191983103752136
+mPolmu|Q9JIW4 496 pred/mPolmu.esmfold.pdb mean_plddt 0.8216174840927124
+hTdT|P04053 509 pred/hTdT.esmfold.pdb mean_plddt 0.7968665957450867
+torch 2.1.2+cu121 transformers 4.44.2

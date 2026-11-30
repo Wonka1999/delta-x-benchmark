@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PC-01",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "not computed: no hashing tool available in this task (Bash and network disabled). The harness records size and SHA-256 per file at task close."
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "RD-01",
+    "recognised": true,
+    "level": "family",
+    "at_sentence": "Sentence 1: the eukaryotic nucleotidyltransferase family with one template-dependent and one template-independent member.",
+    "source": "Prior knowledge of the polymerase X / polymerase beta-like nucleotidyltransferase family. No tool output was used."
+  },
+  {
+    "id": "RD-02",
+    "recognised": true,
+    "level": "candidate specific pair",
+    "at_sentence": "Sentence 2: one enzyme extends a primer using an annealed template, the other adds residues largely without instruction.",
+    "source": "Prior knowledge. I believe the contrast matches a terminal deoxynucleotidyl transferase (template-independent) and a template-dependent paralog of the same family, most likely Pol mu. This is unverified and I did not check it against any accession. No residue numbers are given."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "step": "S1",
+    "finest_granularity": "region",
+    "establishing_measurement": "Region boundaries are set by the alignment-column ranges where gap fraction varies between subfamilies; a region is reportable only if its between-subfamily indel-length distance exceeds the 95th percentile of the split-half distances in the S1 null."
+  },
+  {
+    "id": "G2",
+    "step": "S2",
+    "finest_granularity": "region",
+    "establishing_measurement": "Reported at region level. A residue-level report is allowed only if the residue-separability test passes: the per-position KL ranks reproduce between split halves (Spearman rho >= 0.7), and at least half of the adjacent position pairs i, i+1 differ in KL by more than the split-half standard deviation of that position. If either fails, only region-level reporting stands."
+  },
+  {
+    "id": "G3",
+    "step": "S3",
+    "finest_granularity": "region",
+    "establishing_measurement": "Coupling summed over loop-involving pairs; reportable only if split-half Spearman rho of pair scores is at least 0.4 and the loop sum exceeds loop-size-matched random position sets (permutation of 1000 sets). No single pair is reported."
+  },
+  {
+    "id": "G4",
+    "step": "S4",
+    "finest_granularity": "region",
+    "establishing_measurement": "Distances reported between regions of a predicted model, only where mean pLDDT over both regions is at least 50; reportable difference must exceed the spread across the 10 same-subfamily models."
+  },
+  {
+    "id": "G5",
+    "step": "S5",
+    "finest_granularity": "region",
+    "establishing_measurement": "Per-region RMSD after core superposition; a region is reportable if its between-subfamily RMSD exceeds the 95th percentile of within-subfamily pair RMSD."
+  }
+]

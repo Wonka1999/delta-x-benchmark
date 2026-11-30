@@ -1,0 +1,38 @@
+[
+  {
+    "id": "PB-S2-hmmbuild",
+    "step": "S2-hmmbuild",
+    "raw_n_A": 322,
+    "raw_n_B": 167,
+    "expected_effective_n_A": 120,
+    "expected_effective_n_B": 90,
+    "expected_basis": "Prior guess, not measured. Raw counts are 322 for subfamily_A and 165 plus 2 refs for subfamily_B.",
+    "measurement": "Count of 80-percent-identity sequence clusters in each set. Effective n equals the cluster count.",
+    "threshold": 100,
+    "action_if_below": "Report the S2 differential statistic as underpowered for subfamily_A. Keep the within-subfamily split-half null on the reduced set. Do not pool subfamily_A and subfamily_B to rescue the count, and do not change the threshold after seeing the value."
+  },
+  {
+    "id": "PB-S3-plmc",
+    "step": "S3-plmc",
+    "raw_n_A": 322,
+    "raw_n_B": 167,
+    "expected_effective_n_A": 120,
+    "expected_effective_n_B": 90,
+    "expected_basis": "Prior guess, not measured. The same clustering as PB-S2-hmmbuild, applied to subfamily_A.",
+    "measurement": "Count of 80-percent-identity sequence clusters in subfamily_A. The floor is 50 clusters, equal to 0.1 times the median length of about 500 aa.",
+    "threshold": 50,
+    "action_if_below": "Report the cross-half coupling fraction as underpowered. The held-out precision abandon condition still applies. Do not lower the floor after seeing the value."
+  },
+  {
+    "id": "PB-S4-colabfold",
+    "step": "S4-colabfold",
+    "raw_n_A": 322,
+    "raw_n_B": 167,
+    "expected_effective_n_A": 30,
+    "expected_effective_n_B": 30,
+    "expected_basis": "Prior guess, not measured. Expected representatives per subfamily after 80-percent-identity clustering, capped by the number of structures that fit the compute budget.",
+    "measurement": "Count of 80-percent-identity cluster representatives in each subfamily that are sent to colabfold_batch.",
+    "threshold": 20,
+    "action_if_below": "Report the pocket-width difference with its representative count stated. Do not run a pooled test across subfamilies to reach the threshold."
+  }
+]

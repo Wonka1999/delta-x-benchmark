@@ -1,0 +1,44 @@
+[
+  {
+    "id": "DP-SP-01",
+    "prior_claim": "sealed_prior.json#SP-01: the template-dependent paralog has a template-strand-contacting element next to the active site that the template-independent paralog lacks (moderate).",
+    "status": "partly contradicted for the measured span; not tested for the element itself",
+    "what_campaign_added": "Boundary and exclusion: the sequence-derived differential span (378-396) is not closer to the DNA than typical windows (empirical p 0.47), so it is not supported as a substrate-contact element. Nothing measured here tests the element as a catalytic-site feature.",
+    "cites": ["rejected_candidates.json#REJ-DX03-SPAN", "execution_log.json#struct_analysis_ok"]
+  },
+  {
+    "id": "DP-SP-02",
+    "prior_claim": "sealed_prior.json#SP-02: the template-independent paralog has an open or under-constrained templating pocket (moderate).",
+    "status": "not tested",
+    "what_campaign_added": "Nothing. No pocket-width or pocket-occupancy measurement was run; the prior remains a belief.",
+    "cites": []
+  },
+  {
+    "id": "DP-SP-03",
+    "prior_claim": "sealed_prior.json#SP-03: divergence concentrated in loops and accessory regions, not in catalytic metal-binding carboxylates (moderate).",
+    "status": "not tested",
+    "what_campaign_added": "Nothing directly. The sequence differential span is a loop-level candidate in the DX03 sense, but no catalytic-carboxylate comparison was made.",
+    "cites": []
+  },
+  {
+    "id": "DP-SP-04",
+    "prior_claim": "sealed_prior.json#SP-04: the two paralogs share the core two-domain nucleotidyltransferase architecture (high).",
+    "status": "restated; not verified by any DX03/DX04 artifact row",
+    "what_campaign_added": "Nothing that survives the provenance gate. Superposition deviations for the pairs are in superposition.tsv, but no fold-level or domain-level statistic is carried into an artifact row, and no domain assignment was made. The claim is restated only.",
+    "cites": []
+  },
+  {
+    "id": "DP-SP-05",
+    "prior_claim": "sealed_prior.json#SP-05: a separate template-strand-binding domain, not the catalytic loops, carries the template dependence (low).",
+    "status": "not tested",
+    "what_campaign_added": "Nothing that assigns domain boundaries. The nominated structural window 244-262 lies near the DNA (min distance 2.80 A), which is consistent with a DNA-contacting element but does not identify a domain.",
+    "cites": ["region_nominations.json#NOM-DX04-1"]
+  },
+  {
+    "id": "DP-H0",
+    "prior_claim": "hypotheses.json#H0: template-dependence is conferred by one template-contacting element at the active-site cleft of the template-dependent paralog.",
+    "status": "not tested by the required element-swap experiment; localisation partly disfavoured",
+    "what_campaign_added": "A boundary: the sequence-derived differential span is not substrate-proximal in the measured structure, and the structure-derived nomination (244-262) does not coincide with it. The H0 intervention (element swap) was not performed and no data here validate or refute it.",
+    "cites": ["rejected_candidates.json#REJ-DX03-SPAN", "region_nominations.json#NOM-DX04-1"]
+  }
+]

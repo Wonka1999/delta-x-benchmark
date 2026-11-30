@@ -1,0 +1,24 @@
+[
+ {
+  "id": "aln01_mafft_auto",
+  "input_file": "run/joint_raw.fa",
+  "exact_command": "mafft --auto --thread 4 run/joint_raw.fa",
+  "algorithm_selected": "FFT-NS-i (Standard)",
+  "column_count": 1782,
+  "alignment_file": "run/aln_auto.fa",
+  "alignment_sha256": "ac5cc872130779bb5d32fd7b1598bdb6ba1df04f55271d5e76d26836d044cf0f",
+  "execution_cite": "execution_log.json#aln01_mafft_auto",
+  "note": "Joint alignment of TDT (322), POLM (165) and all 7 refs.fasta sequences."
+ },
+ {
+  "id": "aln02_mafft_fftns1",
+  "input_file": "run/joint_raw.fa",
+  "exact_command": "mafft --retree 1 --maxiterate 0 --thread 4 run/joint_raw.fa",
+  "algorithm_selected": "FFT-NS-1 (Very fast but very rough)",
+  "column_count": 1808,
+  "alignment_file": "run/aln_fftns1.fa",
+  "alignment_sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+  "execution_cite": "execution_log.json#aln02_mafft_fftns1",
+  "note": "Same input, progressive FFT-NS-1 with no iterative refinement; used for method sensitivity."
+ }
+]

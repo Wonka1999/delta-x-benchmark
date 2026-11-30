@@ -1,0 +1,15 @@
+{
+ "span_min_dna_A": 4.361,
+ "span_min_pos": 381,
+ "all_window_median_min_dna": 5.125,
+ "p_span_window_min_le_observed": 0.4722222222222222,
+ "same_protein_null95_mTdT": 1.0342506143821228,
+ "same_protein_null95_hPolmu": 0.6978614334231551,
+ "species_null95_polmu": 1.4323773781198104,
+ "partner_span_measurable_ca_counts": {
+  "4LZG": 2,
+  "4YD1": 8,
+  "4YD2": 1
+ },
+ "span_apo_vs_holo_dev_mean": 1.447642894004313
+}

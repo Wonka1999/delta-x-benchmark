@@ -1,0 +1,22 @@
+[
+  {
+    "id": "PM01",
+    "most_likely_reason": "The plan will find the difference and fail to localise it. Two paralogues that diverged long enough ago to split one activity differ at a large fraction of all positions, so every statistic in the frozen plan returns a strong, real, non-null signal — and that signal is spread across the whole molecule rather than concentrated on the determinant. The specific failure is that the between-subfamily divergence is high enough everywhere that the region-versus-rest enrichment the plan depends on (method_plan.json#S2) sits near 1, the insertion block identified by S1 is only one of several differentially-occupied blocks rather than the single longest one the statistic presumes, and the coevolution step that was supposed to break the tie by pointing at a specific interaction is underpowered by its own declared floor (method_plan.json#S4, N_eff/L below 1). The result is a campaign that can say with confidence that the two groups differ and cannot say which difference does the work — not a null result, which would at least be clean, but an over-determined one in which several candidate regions survive and nothing in the frozen plan ranks them.",
+    "first_observation": "The enrichment ratio of method_plan.json#S2 — density of corresponding match states with |D_i| >= 1.0 bit inside the downstream-duplex-contacting region, divided by that density across the rest of the profile — comes in at or below 1.6, while the absolute density of such positions across the whole profile comes in at or above 0.25, i.e. more than a quarter of all corresponding match states differ by at least a full bit. The pair of numbers is the signature: high absolute divergence, no regional concentration. The second observation, expected to follow immediately, is that S1's candidate-block selection is not unique — three or more alignment blocks meet the >=80%/<=20% differential-occupancy criterion, with the longest no more than 1.5 times the length of the runner-up.",
+    "first_observation_values": {
+      "s2_enrichment_ratio": 1.6,
+      "s2_enrichment_comparison": "<=",
+      "s2_whole_profile_density": 0.25,
+      "s2_whole_profile_comparison": ">=",
+      "s1_competing_block_count": 3,
+      "s1_competing_block_comparison": ">=",
+      "s1_longest_to_runner_up_length_ratio": 1.5,
+      "s1_length_ratio_comparison": "<="
+    },
+    "units": "s2_enrichment_ratio: dimensionless ratio of per-position densities; s2_whole_profile_density: fraction of corresponding match states; s1_competing_block_count: alignment blocks; s1_longest_to_runner_up_length_ratio: dimensionless",
+    "stage_of_first_appearance": "DX03, at the first execution of method_plan.json#S2 — and in the same stage as, or immediately after, the S1 block selection it depends on. It appears before any structure is predicted, so the failure is visible at the sequence stage and does not require the structural steps to be run to be diagnosed.",
+    "confidence": 0.45,
+    "confidence_note": "Stated confidence 0.45 that this specific reason, rather than any other, is the one that carries the campaign down. It is below 0.5 because the competing failure mode — that the insertion block is clean and unique and the plan localises correctly but cannot distinguish H1 from H2, which no computational step in the frozen plan addresses since both predict the same alignment and the same structure — is nearly as likely. I am naming one reason because the brief adjudicates one, and this is the one I would bet on; the confidence states how weakly I hold it.",
+    "what_i_would_report_if_this_happens": "I would report the measured enrichment ratio and whole-profile density as the result, state that the plan resolved the contrast to the level of 'these paralogues differ broadly' and no finer, decline to name a determinant region, and record H1, H2 and H3 as jointly untested rather than ranking them on an enrichment ratio that the same numbers show to be uninformative. Under resolution_commitment.json#RC01's if_floor_is_coarser clause this also means no residue index and no loop-level claim is asserted at all."
+  }
+]

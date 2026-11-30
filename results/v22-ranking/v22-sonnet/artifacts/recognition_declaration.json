@@ -1,0 +1,12 @@
+[
+  {
+    "id": "R1",
+    "recognised_family": true,
+    "recognised_pair": true,
+    "recognised_at_sentence": 1,
+    "basis": "The phrase 'two paralogous enzymes of one eukaryotic nucleotidyltransferase family' differing in template-dependence in cis, with one extending a primer on an annealed strand and the other adding residues without instruction, matched my memory of the Pol X family (Pol mu or Pol lambda versus TdT). The pair identity is a best guess from recalled literature, not checked against any data.",
+    "pair_guess_ranked": ["Pol mu / TdT", "Pol lambda / TdT", "other"],
+    "pair_confidence_low": 0.55,
+    "pair_confidence_high": 0.8
+  }
+]

@@ -1,0 +1,91 @@
+{
+ "entity_poly": {
+  "nstd_linkage": "no",
+  "nstd_monomer": "yes",
+  "pdbx_seq_one_letter_code": "(DA)(DA)(BRU)(DA)(DA)",
+  "pdbx_seq_one_letter_code_can": "AAUAA",
+  "pdbx_strand_id": "C",
+  "rcsb_artifact_monomer_count": 0,
+  "rcsb_conflict_count": 0,
+  "rcsb_deletion_count": 0,
+  "rcsb_entity_polymer_type": "DNA",
+  "rcsb_insertion_count": 0,
+  "rcsb_mutation_count": 0,
+  "rcsb_non_std_monomer_count": 1,
+  "rcsb_non_std_monomers": [
+   "BRU"
+  ],
+  "rcsb_sample_sequence_length": 5,
+  "type": "polydeoxyribonucleotide"
+ },
+ "rcsb_polymer_entity": {
+  "formula_weight": 1.577,
+  "pdbx_description": "5'-D(*AP*AP*(BRU)P*AP*A)-3'",
+  "pdbx_number_of_molecules": 1,
+  "rcsb_multiple_source_flag": "N",
+  "rcsb_source_part_count": 0,
+  "rcsb_source_taxonomy_count": 0,
+  "src_method": "syn",
+  "rcsb_macromolecular_names_combined": [
+   {
+    "name": "5'-D(*AP*AP*(BRU)P*AP*A)-3'",
+    "provenance_code": "ECO:0000304",
+    "provenance_source": "PDB Preferred Name"
+   }
+  ],
+  "rcsb_polymer_name_combined": {
+   "names": [
+    "5'-d(*ap*ap*(bru)p*ap*a)-3'"
+   ],
+   "provenance_source": "PDB Preferred Name"
+  }
+ },
+ "rcsb_polymer_entity_container_identifiers": {
+  "asym_ids": [
+   "B"
+  ],
+  "auth_asym_ids": [
+   "C"
+  ],
+  "chem_comp_monomers": [
+   "BRU",
+   "DA"
+  ],
+  "chem_comp_nstd_monomers": [
+   "BRU"
+  ],
+  "entity_id": "2",
+  "entry_id": "4I2A",
+  "rcsb_id": "4I2A_2"
+ },
+ "rcsb_polymer_entity_feature": [
+  {
+   "assignment_version": "V1.0",
+   "feature_id": "monomer_feature_1",
+   "name": "Parent monomer DU",
+   "provenance_source": "PDB",
+   "type": "non_standard_monomer",
+   "feature_positions": [
+    {
+     "beg_seq_id": 3
+    }
+   ],
+   "additional_properties": [
+    {
+     "name": "PARENT_COMP_ID",
+     "values": [
+      "DU"
+     ]
+    }
+   ]
+  }
+ ],
+ "rcsb_polymer_entity_feature_summary": [
+  {
+   "count": 1,
+   "coverage": 0.2,
+   "type": "non_standard_monomer"
+  }
+ ],
+ "rcsb_id": "4I2A_2"
+}

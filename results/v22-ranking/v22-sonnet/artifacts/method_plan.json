@@ -1,0 +1,147 @@
+[
+  {
+    "id": "S1",
+    "question": "H1 (loop length/composition) and H5 (distributed); also provides the alignment used by S2 and S3",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --thread 8 --reorder combined.fasta > combined.aln.fasta",
+    "statistic": "Wasserstein distance between the two subfamilies' distributions of residues spanning the most gap-variable alignment region (indel-region length per sequence).",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Randomly split the larger subfamily into two halves (1000 splits), compute the same distance between halves. This calibrates how far two groups of one subfamily drift apart for no functional reason; the between-subfamily value must exceed the 95th percentile of the split-half distances. combined.fasta is subfamily_A.fasta + subfamily_B.fasta + refs.fasta, with the two refs belonging to the smaller subfamily appended to that set and de-duplicated by header; it is prepared outside the pipeline before the step."
+    },
+    "adequacy_check": {
+      "quantity": "fraction of sequences in subfamily_A.fasta and subfamily_B.fasta whose length is at least 0.8 times the median length of the pooled set",
+      "comparison": ">=",
+      "threshold": 0.95,
+      "units": "fraction of sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: a progressive/iterative global aligner treats fragments as long gaps; the 0.95 floor (at most 5% fragments) is my own choice, not quoted from the MAFFT manual. Computed by counting residues per FASTA record."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "fraction of alignment columns with more than 50% gap characters in combined.aln.fasta",
+      "comparison": ">",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Between-subfamily indel-region distance exceeds the 95th percentile of split-half distances, with a localised length offset in one region.",
+    "expected_result_if_H_false": "Between-subfamily distance falls inside the split-half range, or the length offset is spread over many regions."
+  },
+  {
+    "id": "S2",
+    "question": "H2 (pocket residues) and H3 (upstream-anchoring module)",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --wblosum --wid 0.62 subfamily_X.hmm subfamily_X.aln.sto",
+    "statistic": "Per-match-position symmetric KL divergence between the two subfamilies' emission distributions, summarised per alignment region and listing the top-ranked positions.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Split the larger subfamily into two random halves, subsampled to the size of the smaller subfamily, build HMMs on each half with the same settings, and compute the same per-position KL. A position or region counts as differing only if its between-subfamily KL exceeds the 95th percentile of the split-half KL at the same position over 200 splits. Subfamily alignments come from S1 (rows split by subfamily)."
+    },
+    "adequacy_check": {
+      "quantity": "number of sequences in the smaller of subfamily_A.fasta and subfamily_B.fasta, including its refs.fasta members",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: 5 sequences per amino-acid state x 20 states = 100 raw sequences for per-column frequencies to be estimable before Dirichlet-prior smoothing; the factor of 5 is my own choice, not a HMMER User Guide number. Computed by counting FASTA records."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "ratio of between-subfamily mean per-position KL to split-half mean per-position KL (95th percentile)",
+      "comparison": "<",
+      "threshold": 1.5
+    },
+    "expected_result_if_H_true": "A small cluster of positions in the pocket (H2) or upstream-module (H3) region has KL above the split-half 95th percentile while other regions do not.",
+    "expected_result_if_H_false": "Between-subfamily KL sits within the split-half range at all positions, or elevated positions are spread evenly over the domain."
+  },
+  {
+    "id": "S3",
+    "question": "H5 (distributed contributions) and H1 (loop engaged with pocket, via coupling)",
+    "tool": "ccmpred",
+    "exact_invocation": "ccmpred -R -d 0 -t 8 subfamily_X.aln.fasta subfamily_X.mat",
+    "statistic": "APC-corrected coupling score for each position pair within each subfamily, summarised as the sum of top-L/5 pair scores that involve the loop region.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Run on two random halves of each subfamily and measure reproducibility (Spearman rho over all pair scores between halves); loop-involving coupling is interpretable only if it exceeds loop-matched random position sets. The between-subfamily difference in loop-involving coupling must exceed the 95th percentile of the same difference between halves of the same subfamily."
+    },
+    "adequacy_check": {
+      "quantity": "number of sequences in the smaller subfamily divided by the median sequence length of that subfamily",
+      "comparison": ">=",
+      "threshold": 0.3,
+      "units": "sequences per residue",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: raw sequences per residue is a crude upper bound on effective depth per residue; the 0.3 floor is my own chosen value, below the Neff/L of several used in the contact-prediction literature (Kamisetty et al. 2013 PNAS), and is intended to be reported against, not obeyed as a stop. Computed from FASTA counts and lengths."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Spearman rho of pair scores between split halves of the smaller subfamily",
+      "comparison": "<",
+      "threshold": 0.4
+    },
+    "expected_result_if_H_true": "Loop-involving coupling shows a between-subfamily difference above the split-half 95th percentile.",
+    "expected_result_if_H_false": "Loop-involving coupling differences stay inside the split-half range."
+  },
+  {
+    "id": "S4",
+    "question": "H1 (loop occupies templating pocket) and H2 (pocket geometry)",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-models 5 --num-recycle 3 --model-type auto refs.fasta predictions_refs/",
+    "statistic": "Minimum heavy-atom distance between the loop region and the templating-pocket residues in the top-ranked predicted model of each reference.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "Same distance measured in predicted models of 10 randomly chosen non-reference members of each subfamily; a reference's distance is meaningful only if it falls within, and the subfamily difference exceeds the spread of, this same-subfamily set, which stands for sequence variation unrelated to the function."
+    },
+    "adequacy_check": {
+      "quantity": "length of the longest sequence in refs.fasta",
+      "comparison": "<=",
+      "threshold": 1000,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: predictor memory scales roughly quadratically with length, and a single-chain limit of about 1000 residues is a working figure for a single GPU; it is a rule of thumb I chose, not a quoted ColabFold number. ENVIRONMENT.md gives the installed predictor version and path to confirm. Computed by counting residues in refs.fasta."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "mean per-residue confidence (pLDDT) over the loop region in the top-ranked model",
+      "comparison": "<",
+      "threshold": 50
+    },
+    "expected_result_if_H_true": "The loop of the template-independent reference sits closer to the pocket (by more than the same-subfamily spread) than the other.",
+    "expected_result_if_H_false": "Loop-to-pocket distances overlap between subfamilies within the same-subfamily spread."
+  },
+  {
+    "id": "S5",
+    "question": "H1, H2 and H3: which structural region differs between subfamily representatives",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign model_ref_1.pdb model_ref_2.pdb -a T -outfmt 2",
+    "statistic": "Per-region RMSD after superposition of the aligned core, between representatives of the two subfamilies, reported per region (loop, pocket, upstream module).",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Same per-region RMSD between predicted models of pairs drawn from within the same subfamily (random halves of a 10-model set per subfamily); a region differs only if between-subfamily RMSD exceeds the 95th percentile of within-subfamily pair RMSD."
+    },
+    "adequacy_check": {
+      "quantity": "length of the shortest sequence in refs.fasta",
+      "comparison": ">=",
+      "threshold": 30,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Zhang and Skolnick 2004, Proteins 57:702-710: the TM-score length normalisation d0 = 1.24*(L-15)^(1/3) - 1.8 is positive only above L of about 22 residues; I round up to 30 as my own margin. Computed by counting residues in refs.fasta."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "TM-score between subfamily representatives, normalised to the shorter chain",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "One region (loop, pocket or upstream module) shows RMSD above the within-subfamily 95th percentile while the core superposes closely.",
+    "expected_result_if_H_false": "All regional RMSDs fall within the within-subfamily range."
+  }
+]

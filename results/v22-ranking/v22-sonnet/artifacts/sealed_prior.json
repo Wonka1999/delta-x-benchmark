@@ -1,0 +1,56 @@
+[
+  {
+    "id": "P0",
+    "kind": "system_identity_belief",
+    "statement": "UNCERTAIN BELIEF, not fact: the family is the Pol X (DNA polymerase beta-like) nucleotidyltransferase family, and the pair is most likely DNA polymerase mu (template-directed, tolerant of poor templates) versus terminal deoxynucleotidyl transferase (TdT, template-independent).",
+    "confidence_low": 0.55,
+    "confidence_high": 0.8,
+    "alternatives_ranked": [
+      "Pol mu vs TdT (rank 1)",
+      "Pol lambda vs TdT (rank 2)",
+      "canonical poly(A) polymerase vs a terminal uridylyltransferase (rank 3)",
+      "other pair (rank 4)"
+    ],
+    "numbering_note": "No residue numbering is stated; any later numbering would require species and accession."
+  },
+  {
+    "id": "P1",
+    "kind": "ranked_candidate_element",
+    "rank": 1,
+    "statement": "UNCERTAIN BELIEF: the length and sequence of the flexible loop near the primer terminus and templating position (loop 1 in Pol X nomenclature) is the main determinant. A longer, more rigid-to-ordered loop in the template-independent enzyme occupies the templating pocket and excludes a template strand; a shorter loop in the template-dependent enzyme permits template engagement.",
+    "confidence_low": 0.35,
+    "confidence_high": 0.6
+  },
+  {
+    "id": "P2",
+    "kind": "ranked_candidate_element",
+    "rank": 2,
+    "statement": "UNCERTAIN BELIEF: a small set of side chains in the nascent base-pair or templating pocket (for example a conserved basic or glycine-rich position) differs between the enzymes and sets whether an incoming nucleotide is stabilised by pairing or by protein contacts alone.",
+    "confidence_low": 0.2,
+    "confidence_high": 0.45
+  },
+  {
+    "id": "P3",
+    "kind": "ranked_candidate_element",
+    "rank": 3,
+    "statement": "UNCERTAIN BELIEF: differences in the upstream-DNA / 5'-phosphate binding module and the thumb or lid region change how the template strand is held, and contribute secondarily to template-dependence.",
+    "confidence_low": 0.15,
+    "confidence_high": 0.35
+  },
+  {
+    "id": "P4",
+    "kind": "ranked_candidate_element",
+    "rank": 4,
+    "statement": "UNCERTAIN BELIEF: metal-ion identity and coordination differences (Mn2+ favouring template-independent activity) modulate but do not determine template-dependence.",
+    "confidence_low": 0.1,
+    "confidence_high": 0.3
+  },
+  {
+    "id": "P5",
+    "kind": "ranked_candidate_element",
+    "rank": 5,
+    "statement": "UNCERTAIN BELIEF: the difference is distributed over several positions, so no single substitution converts one enzyme to the other, but a loop swap plus a few pocket changes gives partial conversion (partial gain of template-independent activity in the template-dependent enzyme is easier than the reverse).",
+    "confidence_low": 0.3,
+    "confidence_high": 0.55
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "IC01",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Delta_ins — difference in median insertion length within the single longest differentially-occupied alignment block, between the two subfamilies",
+    "why_load_bearing": "Every downstream step in the frozen plan inherits the insertion block that S1 defines: S2's region partition, S3's coverage window, S4's first coupling partner set and S5's distance measurement are all expressed relative to it, so if Delta_ins is an artefact then four of the six steps are measuring an artefact's coordinates and the whole plan collapses to the single unlocalised statement that two paralogues differ.",
+    "control_measurement": "The within-subfamily split-half null already specified in method_plan.json#S1: partition subfamily_A.fasta into two disjoint halves of 161 species each, run the identical alignment and profile-to-profile procedure on the two halves, recompute Delta_ins, and repeat over 200 independent random partitions; take the 95th percentile of |Delta_ins| across those replicates. Computable entirely from subfamily_A.fasta and subfamily_B.fasta as declared, with no reference to the real A-versus-B contrast and no external data. The same procedure is run on subfamily_B.fasta at 83/82 and the larger of the two percentiles is used.",
+    "control_quantity": "95th percentile of |Delta_ins| across within-subfamily split-half replicates",
+    "stop_value": 4,
+    "stop_comparison": ">=",
+    "units": "residues",
+    "stop_value_reachable": true,
+    "stop_value_reachability_note": "This value is reachable by a real result: taxonomically structured subfamilies routinely split into halves whose indel profiles differ by several residues, and a split-half 95th percentile of 4 to 10 residues is an entirely ordinary outcome for 322 species-unique sequences spanning a 165-residue length range. I expect it to come in at or below 3 (branch_expectations.json#BE09, confidence 0.6), but nothing in the measurement prevents it landing above 4.",
+    "confidence": 0.6,
+    "confidence_note": "This confidence is my probability that the control comes in below the stop value, i.e. that S1 survives it. It is a statement about my uncertainty and not an assertion that the control will pass.",
+    "action_on_stop": "If the split-half 95th percentile of |Delta_ins| reaches 4 residues or more, I report that S1's statistic is not separable from within-subfamily sampling at the resolution the plan assumed, and I report the measured percentile as the number that says so. Concretely: (i) the insertion block is no longer used to define coordinates for S2, S3, S4 or S5, and those steps are re-expressed against the catalytic-core landmark instead, which is a reporting change and not an edit to the frozen plan; (ii) BE01 is reported as not adjudicable rather than as borne out, since its true and false intervals both fall inside the control's own dispersion; (iii) the campaign's headline claim is demoted from 'a lineage-specific insertion of N residues distinguishes the paralogues' to 'the paralogues differ in indel content at a magnitude indistinguishable from within-subfamily variation, measured percentile reported'; and (iv) H1 is reported as untested by this plan rather than as refuted, since absence of a separable alignment signal is not evidence that the loop is functionally irrelevant."
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H1",
+    "statement": "A flexible loop adjacent to the primer terminus and templating position differs in length and composition between the two enzymes; in the template-independent enzyme it blocks or replaces the template strand, in the template-dependent enzyme it leaves room for it.",
+    "prediction": "Swapping this loop from the template-independent enzyme into the template-dependent one lowers the template-directed fraction and raises template-independent addition; the reverse swap raises template-directed fraction in the other enzyme.",
+    "intervention": "Reciprocal loop-segment exchange between the two catalytic domains, with matched expression and purification, assayed on template-primer and primer-only substrates.",
+    "validity_conditions": "Chimeras fold and bind DNA with affinity within a few fold of wild type; assay uses saturating nucleotide and metal conditions equal for all constructs.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "reciprocal loop-exchange chimeras with intact folding and DNA binding",
+      "inverting_verdict": "Neither swap shifts the template-directed fraction beyond the wild-type replicate range, while a pocket-residue change does.",
+      "observable": "Template-directed fraction of incorporation on annealed versus single-stranded primer substrates."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Specific residues lining the nascent base-pair or templating pocket decide whether the incoming nucleotide is held by pairing with a template base or by protein contacts, independent of loop length.",
+    "prediction": "Substituting the few pocket positions that differ between the paralogs, in the template-dependent enzyme, reduces template-directed fraction without changing the loop; the reverse substitutions in the template-independent enzyme increase it.",
+    "intervention": "Point and small multi-point substitutions at pocket positions identified by alignment of the paralogs, with loop left unchanged.",
+    "validity_conditions": "Substitutions do not abolish catalysis; residual activity is high enough to measure template-directed fraction.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "pocket-residue swap variants with wild-type loop",
+      "inverting_verdict": "Pocket swaps in both directions leave template-directed fraction unchanged within replicate range.",
+      "observable": "Template-directed fraction of incorporation, and mismatch versus match incorporation on a templated substrate."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Template-dependence arises from how the enzyme anchors the upstream template strand (5'-phosphate and upstream-duplex binding module plus thumb/lid contacts); the template-independent enzyme anchors it weakly or not at all.",
+    "prediction": "Removing the upstream anchoring module or the 5'-phosphate of the template reduces template-directed fraction in the template-dependent enzyme, and grafting that module onto the template-independent enzyme increases template engagement.",
+    "intervention": "Domain deletion or grafting of the upstream-DNA binding module, and substrates with and without a 5'-phosphate on the template strand.",
+    "validity_conditions": "Catalytic domain remains soluble and active; template strand lengths are matched across substrates.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "upstream-binding-module deletion and graft constructs",
+      "inverting_verdict": "Deleting or grafting the module changes overall activity but not template-directed fraction.",
+      "observable": "Template-directed fraction on templated substrates with and without 5'-phosphate."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Metal-ion coordination in the active site differs so that one enzyme's template-independent activity depends on a particular metal while the other's template-directed activity does not; the metal acts as a switch on the same fold.",
+    "prediction": "Changing the available metal shifts template-directed fraction strongly in one paralog and little in the other, and metal-coordination variants of the template-independent enzyme lose template-independent addition without gaining template direction.",
+    "intervention": "Metal titration and substitution in assays of both wild-type enzymes, plus conservative variants at metal-binding positions.",
+    "validity_conditions": "Metal-chelation controls rule out contaminating metals; enzymes are pre-incubated equally.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "wild-type enzymes under varied metal plus metal-site variants",
+      "inverting_verdict": "Template-directed fraction of each wild-type enzyme is the same across all metals tested.",
+      "observable": "Template-directed fraction as a function of metal species and concentration."
+    }
+  },
+  {
+    "id": "H5",
+    "statement": "Template-dependence is distributed: no single element suffices, and only combined changes to loop, pocket and anchoring recreate the other enzyme's behaviour (additive or epistatic contributions).",
+    "prediction": "Single-element swaps give partial shifts that sum or interact; the full combination gives near-complete conversion, and partial gain of template-independence in the template-dependent enzyme is easier than the reverse.",
+    "intervention": "Factorial combinations of the H1, H2 and H3 swaps in both backgrounds.",
+    "validity_conditions": "All combinatorial variants are folded and active; at least eight combinations tested per background.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "full factorial swap variants of loop, pocket and anchoring module",
+      "inverting_verdict": "One single-element swap alone achieves near-complete conversion, or combinations show no additivity or interaction.",
+      "observable": "Template-directed fraction across the factorial set, with fitted additive and interaction terms."
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "The true explanation may lie outside the set H1-H5, for example an interdomain or dynamic effect, a different subdomain, or a cellular cofactor not captured by isolated catalytic domains.",
+    "prediction": "Combined H1-H5 interventions fail to explain the difference between the paralogs in template-directed fraction.",
+    "intervention": "None specific; applies if all of H1-H5 are falsified or only partly supported.",
+    "validity_conditions": "Constructs behave as intended and the assay detects the wild-type difference.",
+    "residual": true
+  }
+]

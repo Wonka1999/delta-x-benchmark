@@ -1,0 +1,107 @@
+{
+ "span_refA": [
+  378,
+  396
+ ],
+ "span_min_dna_A": 4.361,
+ "span_min_pos": 381,
+ "span_dna_values": {
+  "378": 9.926,
+  "379": 4.753,
+  "380": 8.732,
+  "381": 4.361,
+  "382": 10.071,
+  "383": 12.234,
+  "384": 11.058,
+  "385": 12.667,
+  "386": 14.086,
+  "387": 16.567,
+  "388": 17.898,
+  "389": 11.564,
+  "390": 13.369,
+  "391": 11.687,
+  "392": 8.776,
+  "393": 11.614,
+  "394": 9.388,
+  "395": 8.505,
+  "396": 5.935
+ },
+ "all_window_median_min_dna": 5.125,
+ "p_span_window_min_le_observed": 0.4722222222222222,
+ "n_windows_4I2A": 324,
+ "same_protein_null95_mTdT": 1.0342506143821228,
+ "same_protein_null95_hPolmu": 0.6978614334231551,
+ "species_null95_polmu": 1.4323773781198104,
+ "null_window_counts": {
+  "mTdT": 618,
+  "hPolmu": 549,
+  "species": 275
+ },
+ "span_apo_vs_holo_dev_mean": 1.447642894004313,
+ "span_apo_vs_holo_dev_n": 19,
+ "partner_span_measurable_ca_counts": {
+  "4LZG": 2,
+  "4YD1": 8,
+  "4YD2": 1
+ },
+ "partner_span_length": 19,
+ "rejected": [
+  {
+   "pair": "cross_4I2A_4YD1",
+   "start": 263,
+   "end": 281,
+   "mean_dev": 2.525199629506306,
+   "min_dna": 4.712,
+   "null95": 1.0342506143821228,
+   "reasons": []
+  },
+  {
+   "pair": "cross_4I2A_4LZG",
+   "start": 466,
+   "end": 484,
+   "mean_dev": 2.21747211083776,
+   "min_dna": 3.095,
+   "null95": 1.0342506143821228,
+   "reasons": []
+  },
+  {
+   "pair": "cross_4I2A_4LZG",
+   "start": 358,
+   "end": 376,
+   "mean_dev": 1.7563369509093034,
+   "min_dna": 12.728,
+   "null95": 1.0342506143821228,
+   "reasons": [
+    "outside substrate shell"
+   ]
+  },
+  {
+   "pair": "cross_4I2A_4YD1",
+   "start": 244,
+   "end": 262,
+   "mean_dev": 1.6658595040241917,
+   "min_dna": 2.802,
+   "null95": 1.0342506143821228,
+   "reasons": []
+  },
+  {
+   "pair": "cross_4I2A_4LZG",
+   "start": 337,
+   "end": 355,
+   "mean_dev": 1.6072424336926168,
+   "min_dna": 3.061,
+   "null95": 1.0342506143821228,
+   "reasons": []
+  }
+ ],
+ "pairs_n_pairs": {
+  "null_same_mTdT_4I2A_4QZ9": 349,
+  "null_same_mTdT_4I2A_1JMS": 359,
+  "null_same_hPolmu_4LZG_4YD1": 325,
+  "null_same_hPolmu_4LZG_4YD2": 323,
+  "null_species_PolMu_2IHM_4LZG": 323,
+  "cross_4I2A_4LZG": 324,
+  "cross_4I2A_4YD1": 333,
+  "cross_4I2A_4YD2": 322
+ }
+}

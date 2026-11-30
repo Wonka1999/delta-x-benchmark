@@ -1,0 +1,2 @@
+struct/cif/2IHM.cif	751944	bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44
+struct/cif/4YD2.cif	671165	b5cf6be0f19d81f9cbf058ef766bd9985e01e8b149f7532372b9bf9aad2cb62c

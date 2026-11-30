@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PM1",
+    "most_likely_reason": "Phylogenetic divergence between the two subfamilies dominates the sequence statistics, so S1 and S2 exceed the random-half null at many positions without localising to any one region, and the plan cannot tell the hypotheses apart.",
+    "first_observation": {
+      "observation": "In S2, the between-subfamily to split-half KL ratio exceeds 1.5 at more than half of the alignment positions, and the clade-split control ratio in the invalidation control is at or above 0.7.",
+      "value": "fraction of positions with ratio > 1.5 is greater than 0.5",
+      "stage": "DX03 (first sequence-statistical step, after alignment)"
+    },
+    "confidence": 0.4,
+    "confidence_meaning": "My probability that this is the single reason the plan fails, if it fails; an estimate, not a fact."
+  }
+]

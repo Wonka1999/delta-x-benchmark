@@ -1,0 +1,12 @@
+deviation_screen [276, 284] [264, 271] cross 3.11 samep_max 1.58 ratio 1.96 dist T 9.3 dist P 10.0 dis T/P (0.0, 9) (0.0, 8)
+deviation_screen [478, 486] [462, 470] cross 2.95 samep_max 2.35 ratio 1.25 dist T 9.0 dist P 7.5 dis T/P (0.0, 9) (0.0, 9)
+deviation_screen [357, 365] [342, 350] cross 2.38 samep_max 1.55 ratio 1.54 dist T 12.2 dist P 5.5 dis T/P (0.0, 9) (0.0, 9)
+deviation_screen [376, 384] [361, 385] cross 1.84 samep_max 2.24 ratio 0.82 dist T 4.0 dist P 2.9 dis T/P (0.05925925925925926, 9) (0.728130081300813, 25)
+deviation_screen [209, 217] [197, 205] cross 1.72 samep_max 0.7 ratio 2.45 dist T 3.0 dist P 2.8 dis T/P (0.0, 9) (0.0, 9)
+deviation_screen [258, 266] [246, 254] cross 1.65 samep_max 1.53 ratio 1.07 dist T 2.6 dist P 2.5 dis T/P (0.0, 9) (0.0, 9)
+deviation_screen [320, 328] [307, 315] cross 1.6 samep_max 1.82 ratio 0.88 dist T 14.6 dist P 13.6 dis T/P (0.0, 9) (0.0, 9)
+deviation_screen [345, 353] [332, 340] cross 1.57 samep_max 0.95 ratio 1.65 dist T 3.0 dist P 2.9 dis T/P (0.0, 9) (0.0, 9)
+dx03_sequence_region [377, 403] [362, 387] cross 2.38 samep_max 2.05 ratio 1.16 dist T 3.3 dist P 2.6 dis T/P (0.22345679012345676, 27) (0.7001250781738586, 26)
+{"TdT": {"span": [377, 403], "mean_fraction_absent_from_coordinates_given_in_SEQRES": 0.22345679012345676, "n_positions_in_SEQRES": 27, "n_entries_max": 30, "null_n_windows": 365, "null_median": 0.0, "null_q95": 0.3699872286079187, "p_scan": 0.0821917808219178}, "Polmu": {"span": [362, 387], "mean_fraction_absent_from_coordinates_given_in_SEQRES": 0.7001250781738586, "n_positions_in_SEQRES": 26, "n_entries_max": 123, "null_n_windows": 432, "null_median": 0.0003126954346466542, "null_q95": 1.0, "p_scan": 0.28703703703703703}}
+{'4I27_A': (3, 23), '4QZ9_A': (2, 20), '4I2E_A': (0, 26), '4I2F_A': (2, 27), '4M04_A': (4, 7), '5TWP_A': (4, 6), '4YD1_A': (8, 15), '6P1N_A': (5, 8)}
+{'4QZ9_A_refA': {'n': 347, 'spearman_rho': 0.1551138345126455, 'perm_p_two_sided': 0.0034982508745627187, 'mean_effect_within_cut': 0.20345698529411768, 'n_within_cut': 136, 'mean_effect_beyond_cut': 0.2262355924170616, 'n_beyond_cut': 211}, '4M04_A_refB': {'n': 327, 'spearman_rho': 0.10419822102690944, 'perm_p_two_sided': 0.04897551224387806, 'mean_effect_within_cut': 0.21802132352941175, 'n_within_cut': 136, 'mean_effect_beyond_cut': 0.20555094240837696, 'n_beyond_cut': 191}}

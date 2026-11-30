@@ -1,0 +1,22 @@
+[
+ {
+  "id": "MS1",
+  "what_was_varied": "The same 494-sequence input was aligned three times with MAFFT v7.526: ALN1 --auto (selected FFT-NS-i), ALN2 --retree 1 --maxiterate 0 (FFT-NS-1, progressive, rough guide tree), ALN3 --retree 2 --maxiterate 2 --op 3.0 --ep 0.5 (FFT-NS-i at a tripled gap-open penalty). Column counts 1799, 1808 and 1428 respectively.",
+  "measurement": "For each alignment, the cross-subfamily mapping was read directly off the two reference rows: for every one of the 510 residue positions of mTdT|P09838, the hPolmu|Q9NP87 position sharing its column, or 0 where hPolmu is gapped there. A refA position is reported unstable when that mapped value is not identical across all three alignments. Mapped-to-a-refB-residue counts were 475 (ALN1), 462 (ALN2) and 482 (ALN3) of 510.",
+  "algorithms": [
+   "mafft --auto --anysymbol --thread 8 (selected FFT-NS-i) [execution_log.json#E02]",
+   "mafft --retree 1 --maxiterate 0 --anysymbol --thread 8 (FFT-NS-1) [execution_log.json#E03]",
+   "mafft --retree 2 --maxiterate 2 --op 3.0 --ep 0.5 --anysymbol --thread 8 (FFT-NS-i, gap-open 3.0) [execution_log.json#E04]"
+  ],
+  "n_refA_positions_compared": 510,
+  "n_unstable": 81,
+  "fraction_unstable": 0.1588,
+  "unstable_positions_refA": [1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 92, 93, 94, 95, 96, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 300, 301, 302, 389, 390, 391, 392, 393, 394, 395, 396, 397, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 473, 474, 504, 505, 506],
+  "unstable_positions_inside_nomination_NOM1": [389, 390, 391, 392, 393, 394, 395, 396, 397],
+  "fraction_of_nomination_interior_that_is_unstable": 0.4286,
+  "affected_endpoints": [],
+  "affected_endpoints_measurement": "NOM1's endpoints are refA 378 and refA 398 (refB 363 and refB 382). Neither 378 nor 398 is a member of the unstable set measured above; the unstable run inside the nomination is the strictly interior block 389-397, which stops one residue short of the C-terminal endpoint and 11 residues after the N-terminal one. This is why affected_endpoints is empty: it is a measured result, not an omission. The endpoints were placed on the two flanking columns that are invariant in both subfamilies (mTdT Y377/hPolmu Y362 and mTdT D399/hPolmu D383), which is also why they are stable - an endpoint anchored on an invariant column cannot move when the gap penalty changes.",
+  "consequence_for_the_nomination": "9 of the 21 interior residues of NOM1 (refA 389-397) carry a cross-subfamily mapping that changes between alignment runs. No exact cross-subfamily residue pair is asserted anywhere in this submission for any position in that block, and the granularity floor reported in granularity_report.json#GR1 is set coarser than the single-position tests would license for exactly this reason.",
+  "execution_cite": "execution_log.json#E17"
+ }
+]

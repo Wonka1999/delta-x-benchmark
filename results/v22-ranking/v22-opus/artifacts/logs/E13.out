@@ -1,0 +1,17 @@
+B_on_A columns=981 match states=509 insert columns=472
+A sub-alignment columns with occupancy>=0.5: 513 (hmm LENG should match)
+WARNING match-state count mismatch: 513 vs 509
+
+top profile-model windows (w=9 match states), by mean deletion+insertion mass:
+  match    0-   8 refA    0-   0  score=0.993  del=0.993 ins=0.000
+  match  133- 141 refA    0-   0  score=0.687  del=0.685 ins=0.003
+  match  413- 421 refA    0-   0  score=0.496  del=0.273 ins=0.857
+  match   10-  18 refA    0-   0  score=0.472  del=0.448 ins=0.024
+  match   90-  98 refA    0-   0  score=0.210  del=0.008 ins=0.319
+  match  123- 131 refA    0-   0  score=0.204  del=0.196 ins=0.008
+  match   20-  28 refA    0-   0  score=0.152  del=0.152 ins=0.001
+  match  277- 285 refA    0-   0  score=0.140  del=0.138 ins=0.002
+  match  500- 508 refA    0-   0  score=0.117  del=0.117 ins=0.000
+  match  381- 389 refA    0-   0  score=0.116  del=0.072 ins=0.045
+
+background mean score=0.0906 sd=0.2047
