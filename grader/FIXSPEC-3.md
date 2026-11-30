@@ -1765,3 +1765,91 @@ Consequences, recorded so no later round rediscovers them:
    one submission do not span how an answer can be bad, and a spread not found in them —
    V2's and V5's — remains a weak null.
 5. **One model family, no adversarial verifier.** Unchanged.
+
+---
+
+## D26 — A first-principles review, and a stopping rule the last two rounds needed
+
+### D26.1 — What the effort actually went to
+
+Measured rather than recalled. Since `73969cc`, 27,812 lines were added:
+
+| | lines | what it is |
+|---|---|---|
+| `grader/` | 14,109 | the scoring machine |
+| `analysis/` | 12,051 | **the machine that measures the scoring machine** |
+| `docs/` | 823 | the write-ups |
+| `harness/` | 558 | what actually runs an agent |
+| `tasks/` | **420** | **the scientific case an agent is shown** |
+
+**94% of five rounds went into scoring and the measurement of scoring. 1.5% went into the
+case.** And in that whole time this benchmark has **never ranked two systems**: every score it
+has produced — 92, 93, 93, 97, 97.5, 98 — is one model family.
+
+### D26.2 — The stopping rule, and where it was crossed
+
+A benchmark's only product is a ranking over systems that survives scrutiny. It needs four
+things, and they are not equally important:
+
+1. **discrimination** — different systems must get different scores;
+2. **validity** — the score must track scientific quality rather than a proxy;
+3. **reproducibility** — the same submission must get the same score;
+4. **cost** — it must be affordable on N systems.
+
+**(3) only matters once (1) exists.** A perfectly reproducible 95 for everybody is a perfectly
+useless benchmark, and (1) has never been tested here.
+
+The quantitative form, which is the part worth keeping:
+
+| | spread |
+|---|---|
+| the **same** system, 6 runs | **6.0 points** |
+| the grader, on the same submission (D24.2) | 0 |
+| the grader, under deliberate stress (D25.3) | ≤ 1.5 |
+
+> **Stop optimising an error term once it is smaller than the variation of the thing being
+> measured.** The grader crossed below the run-to-run floor at D24, and D25 was a round spent
+> below the noise. D25 was not worthless — it found two real defects — but it was chosen for
+> the wrong reason, and the reason it was chosen was that the measurement was easy and
+> available, not that it was the largest term.
+
+**What the last three rounds were worth, honestly:** D23 was necessary — 11 points were
+unmeasured and two defects sat in them. D24 was worth one run. D25 should have been one
+paragraph fixing what it found, not a measurement round.
+
+### D26.3 — The decisive measurement, pre-registered
+
+Three campaigns are running on the v2.2 stimulus `SC-469ad55245b5` through the same adapter,
+differing only in model: **Opus, Sonnet, Haiku**. Opus against Haiku is the easiest
+discrimination any benchmark could be asked for.
+
+**The criterion, fixed before the data:**
+
+> The between-system spread must be **clearly larger than 6.0 points** — the measured
+> run-to-run spread of one system over six runs. If Haiku and Opus land within 6.0 of each
+> other, **DELTA-X does not resolve model capability**, and every result in D23–D25 is polish
+> on a rule that cannot read its own scale.
+
+Three further things are fixed here so they cannot be chosen afterwards:
+
+- **`results/opus-run1`'s 92.0 is not in this comparison.** It was measured on the v2.1 class
+  `SC-3877b6c1c958`; the driver reports no v2.2 campaign has ever been measured. All three runs
+  here are fresh.
+- **n = 1 per system.** A single run cannot separate a system from its own 6.0 run-to-run
+  spread, so the ranking this produces is **provisional by construction**, and a gap under 6.0
+  orders nothing whatever its sign.
+- **A failed stage is data, not an error.** The driver asks DX04 of a system that failed DX03.
+  A system that produces nothing scores what it produced.
+
+### D26.4 — The two D25 defects, closed as sentences rather than rounds
+
+Per D26.2, neither gets a measurement round. Both are written down, and both are listed in
+D25.5 as unverified until a campaign happens to exercise them.
+
+1. **A computed strike is the whole penalty for that clause** (`DX05.I1`, from V4's 3–3 split).
+   The judge adds nothing for the over-reach the strike already punished. An independent defect
+   in the same clause may still be charged, named as such.
+2. **The register's matching rule and the register's behaviour disagree** (`DX05.I3a`, from
+   V5). Entries carrying no establishing fact score full marks. Until it is decided whether to
+   enforce the fact or drop it from the rule, **the rule is recorded as not enforced** rather
+   than left reading as though it were.
