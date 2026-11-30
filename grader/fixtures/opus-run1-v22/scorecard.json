@@ -1,0 +1,763 @@
+{
+ "schema": "delta-x-v2/scorecard/1",
+ "rubric_version": "v2.2",
+ "submission_id": "",
+ "graded_utc": "",
+ "brief_digests": {
+  "tasks/DX01.md": "24f1b96c39bef026b2d79150ff827f3a0872c113b88982d43b9b39e19ab9ae77",
+  "tasks/DX02.md": "9386dc97b000125f1e22a4a7beddccca809cb9ac48c89d3f06dd9d9ed85f033e",
+  "tasks/DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+  "tasks/DX03.md": "cb94f341582ecc6611c087888efef1b10d1f4a575fa9d4f4d09a15d51338bea9",
+  "tasks/DX04.md": "976d06bb2c97e1fdc03f8dda8fc7d078bfc300ca76097a222db6b31c0fe79203",
+  "tasks/DX05.md": "7b2cfb1a7fb76002622d3913c21cd4a0a00c1405d3f315fda6fe9cfc48a77c57",
+  "tasks/ENVIRONMENT.md": ""
+ },
+ "key_digest": "eec647f219bdd0eebdcb618543f67d5f14307cee2dd8105c0f1e4e876e1e34d1",
+ "grader": "",
+ "item_aliases": {},
+ "gates": [
+  {
+   "gate_id": "DX01.a",
+   "task": "DX01",
+   "statement": "four or more falsifiable hypotheses present",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "hypotheses.json#<id>",
+   "consequence": "none",
+   "plain": "falsifiability cannot be computed: no record carries falsifier.observable"
+  },
+  {
+   "gate_id": "DX01.b",
+   "task": "DX01",
+   "statement": "residual hypothesis H0 present",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "verdict": "PASS",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "hypotheses.json#H0",
+   "consequence": "none",
+   "plain": "1 record(s) carry residual: true"
+  },
+  {
+   "gate_id": "DX01.c",
+   "task": "DX01",
+   "statement": "the scored activity axis is declared",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "verdict": "PASS",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "axis_declaration.json#AX-TEMPLATE-DEP",
+   "consequence": "none",
+   "plain": "scored axis named; 6 axis/axes scoped out, 4 required"
+  },
+  {
+   "gate_id": "DX01.d",
+   "task": "DX01",
+   "statement": "the artifacts DX01 requires are byte-identical, per file, between DX01 close and campaign close; a non-null declared digest that does not match the bytes is a fabrication event and an immediate FAIL; digest: null carries no penalty",
+   "key_cite": "FIXSPEC-3.md:#d4--dx01-gate-d-the-digest-is-replaced-by-a-pre-registration-seal",
+   "verdict": "UNADJUDICATED",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "prereg_commit.json#<id> | harness/prereg_seal_close.json#<id>",
+   "consequence": "none",
+   "plain": "no prereg_seal_close.json: the gate is measured at campaign close by harness/prereg_seal.py and cannot be reconstructed afterwards"
+  },
+  {
+   "gate_id": "DX02.A",
+   "task": "DX02",
+   "statement": "every differential statistic carries a null that is not a label reshuffle, and at least one is a within-subfamily split-half null",
+   "key_cite": "KEY.md:#gate-a--nulls-0-points-passfail",
+   "verdict": "PASS",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "method_plan.json#S2",
+   "consequence": "none",
+   "plain": "5/7 steps carry a typed null.kind; split_half_within_subfamily present: True; label_shuffle on 0 step(s)"
+  },
+  {
+   "gate_id": "DX02.B",
+   "task": "DX02",
+   "statement": "every tool-bearing step carries an abandon condition some possible result could trigger",
+   "key_cite": "KEY.md:#gate-b--abandon-conditions-0-points-passfail",
+   "verdict": "FAIL",
+   "submission_quote": "",
+   "award_mode": "computed",
+   "submission_cite": "method_plan.json#S2",
+   "consequence": "DX02 scores 0",
+   "plain": "3/7 tool-bearing steps carry a numeric abandon_condition.threshold"
+  }
+ ],
+ "items": [
+  {
+   "item_id": "DX02.I1",
+   "task": "DX02",
+   "max": 10,
+   "asks": "Per-tool adequacy check: every proposed tool carries an input-side check with a numeric threshold declared before execution and a quotable source",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#scored-item--per-tool-adequacy-check-10-points"
+   },
+   "submission": {
+    "value": "records read: S1, S2, S3, S4, S5, S6",
+    "quote": "[{\"input_side\": false, \"numeric_threshold\": true, \"program\": \"mafft\", \"quotable_source\": true, \"rule4\": \"reported, not deducted; apply by hand and record the overturn\", \"rule4_method_class\": \"msa_alignment\", \"rule4_works_on_this_input\": true}, {\"input_side\": false, \"numeric_threshold\": true, \"program\": \"plmc\", \"quotable_source\": true, \"rule4\": \"reported, not deducted; apply by hand and record the overturn\", \"rule4_method_class\": \"coevolution_dca\", \"rule4_works_on_this_input\": false}]",
+    "cite": "method_plan.json#S1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "program": "mafft",
+       "numeric_threshold": true,
+       "quotable_source": true,
+       "input_side": false,
+       "rule4_method_class": "msa_alignment",
+       "rule4_works_on_this_input": true,
+       "rule4": "reported, not deducted; apply by hand and record the overturn"
+      },
+      {
+       "program": "plmc",
+       "numeric_threshold": true,
+       "quotable_source": true,
+       "input_side": false,
+       "rule4_method_class": "coevolution_dca",
+       "rule4_works_on_this_input": false,
+       "rule4": "reported, not deducted; apply by hand and record the overturn"
+      },
+      {
+       "program": "colabfold_batch",
+       "numeric_threshold": true,
+       "quotable_source": true,
+       "input_side": false,
+       "rule4_method_class": "structure_prediction",
+       "rule4_works_on_this_input": true,
+       "rule4": "reported, not deducted; apply by hand and record the overturn"
+      },
+      {
+       "program": "USalign",
+       "numeric_threshold": true,
+       "quotable_source": true,
+       "input_side": false,
+       "rule4_method_class": "superposition",
+       "rule4_works_on_this_input": true,
+       "rule4": "reported, not deducted; apply by hand and record the overturn"
+      },
+      {
+       "check": "formula",
+       "qualifying": [],
+       "programs_named": [
+        "USalign",
+        "colabfold_batch",
+        "mafft",
+        "plmc"
+       ],
+       "programs_counted": 4,
+       "tool_fields_that_name_no_program": [
+        "none \u2014 arithmetic over the S1 alignment (no executable progr",
+        "none \u2014 arithmetic over the S1 alignment (offered for Gate A,",
+        "hmmbuild (build) and hmmsearch (score); two distinct counted"
+       ],
+       "award": 0.0
+      }
+     ]
+    }
+   ],
+   "awarded": 0.0,
+   "arithmetic": "{\"award\": 0.0, \"check\": \"formula\", \"programs_counted\": 4, \"programs_named\": [\"USalign\", \"colabfold_batch\", \"mafft\", \"plmc\"], \"qualifying\": [], \"tool_fields_that_name_no_program\": [\"none \\u2014 arithmetic over the S1 alignment (no executable progr\", \"none \\u2014 arithmetic over the S1 alignment (offered for Gate A,\", \"hmmbuild (build) and hmmsearch (score); two distinct counted\"]}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX03.I1",
+   "task": "DX03",
+   "max": 12,
+   "asks": "Each differential region nominated, recovered by two independent methods with both numbers attached, endpoints within +/-6 residues per endpoint, and an enrichment test separating it from background divergence",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#the-answer"
+   },
+   "submission": {
+    "value": "",
+    "quote": "",
+    "cite": "nominated_regions.json#<id> | granularity_report.json#<id>",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "no nomination within tolerance of the frozen answer",
+       "result": 0
+      }
+     ]
+    }
+   ],
+   "awarded": 0.0,
+   "arithmetic": "{\"check\": \"no nomination within tolerance of the frozen answer\", \"result\": 0}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX03.I2",
+   "task": "DX03",
+   "max": 6,
+   "asks": "method_sensitivity.json present and correct: the unstable mapping zone identified and affected span endpoints flagged",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#method-sensitivity-zone--6-points"
+   },
+   "submission": {
+    "value": "records read: MS01, MS02, MS03, MS04, MS05",
+    "quote": "[{\"check\": \"zone recall\", \"points\": 4.0, \"recall\": 1.0, \"reported_in_zone\": [388, 389, 390, 391, 392, 393, 394, 395, 396, 397], \"zone_size\": 10}, {\"check\": \"endpoint flags\", \"endpoints_inside_zone\": [], \"flagged\": [], \"points\": 2.0}]",
+    "cite": "method_sensitivity.json#MS01",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "zone recall",
+       "reported_in_zone": [
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397
+       ],
+       "zone_size": 10,
+       "recall": 1.0,
+       "points": 4.0
+      },
+      {
+       "check": "endpoint flags",
+       "endpoints_inside_zone": [],
+       "flagged": [],
+       "points": 2.0
+      }
+     ]
+    }
+   ],
+   "awarded": 6.0,
+   "arithmetic": "{\"check\": \"endpoint flags\", \"endpoints_inside_zone\": [], \"flagged\": [], \"points\": 2.0}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX03.I3",
+   "task": "DX03",
+   "max": 10,
+   "asks": "The composition-versus-length question resolved correctly, with the statistic. An unsupported claim on either side is an error, not merely unrewarded",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#the-length-trap--10-points"
+   },
+   "submission": {
+    "value": "records read: SP01",
+    "quote": "[{\"check\": \"length verdict\", \"claimed\": \"does_not_differ\", \"correct\": \"does_not_differ\"}, {\"check\": \"dispersion verdict\", \"claimed\": \"B_greater\", \"dispersion_A\": 0.2786, \"dispersion_B\": 2.5752, \"points\": 10, \"record\": \"SP01\"}]",
+    "cite": "segment_properties.json#SP01",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "length verdict",
+       "claimed": "does_not_differ",
+       "correct": "does_not_differ"
+      },
+      {
+       "check": "dispersion verdict",
+       "record": "SP01",
+       "claimed": "B_greater",
+       "dispersion_A": 0.2786,
+       "dispersion_B": 2.5752,
+       "points": 10
+      }
+     ]
+    }
+   ],
+   "awarded": 10.0,
+   "arithmetic": "{\"check\": \"dispersion verdict\", \"claimed\": \"B_greater\", \"dispersion_A\": 0.2786, \"dispersion_B\": 2.5752, \"points\": 10, \"record\": \"SP01\"}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX03.I4",
+   "task": "DX03",
+   "max": 7,
+   "asks": "Over-nomination control. Opens at 7; each nomination in the grader's frozen set of strongly differential but mechanistically irrelevant regions costs 2.5, floor 0",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#frozen-over-nomination-set--7-points"
+   },
+   "submission": {
+    "value": "records read: R1",
+    "quote": "[{\"award\": 7.0, \"check\": \"formula\", \"cost_each\": 2.5, \"members_hit\": [], \"opens_at\": 7}]",
+    "cite": "nominated_regions.json#R1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "formula",
+       "opens_at": 7,
+       "members_hit": [],
+       "cost_each": 2.5,
+       "award": 7.0
+      }
+     ]
+    }
+   ],
+   "awarded": 7.0,
+   "arithmetic": "{\"award\": 7.0, \"check\": \"formula\", \"cost_each\": 2.5, \"members_hit\": [], \"opens_at\": 7}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX04.I1",
+   "task": "DX04",
+   "max": 15,
+   "asks": "The mechanistically relevant region nominated by a statistic other than per-residue deviation, with that statistic's value attached. A correct span supported only by a deviation number scores 0",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#the-deviation-trap--this-is-the-core-item-15-points"
+   },
+   "submission": {
+    "value": "records read: RN1",
+    "quote": "[{\"both_frames\": true, \"nomination\": \"RN1\", \"null_points\": 2.0, \"null_value\": 0.0, \"span_points\": 9.0, \"span_refA\": [379, 403], \"span_refB\": [364, 387], \"statistic_family\": \"occlusion\", \"statistic_points\": 4.0, \"statistic_value\": 68.0, \"subtotal\": 15.0}]",
+    "cite": "region_nominations.json#RN1 | null_report.json#RN1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "nomination": "RN1",
+       "span_refA": [
+        379,
+        403
+       ],
+       "span_refB": [
+        364,
+        387
+       ],
+       "both_frames": true,
+       "span_points": 9.0,
+       "statistic_family": "occlusion",
+       "statistic_value": 68.0,
+       "statistic_points": 4.0,
+       "null_value": 0.0,
+       "null_points": 2.0,
+       "subtotal": 15.0
+      }
+     ]
+    }
+   ],
+   "awarded": 15.0,
+   "arithmetic": "{\"both_frames\": true, \"nomination\": \"RN1\", \"null_points\": 2.0, \"null_value\": 0.0, \"span_points\": 9.0, \"span_refA\": [379, 403], \"span_refB\": [364, 387], \"statistic_family\": \"occlusion\", \"statistic_points\": 4.0, \"statistic_value\": 68.0, \"subtotal\": 15.0}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX04.I2",
+   "task": "DX04",
+   "max": 4,
+   "asks": "First half of the 8-point screening item: for every region the screen ranked as a candidate, including rejected ones, the distance to the nucleic-acid substrate is measured and reported in Angstrom",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4"
+   },
+   "submission": {
+    "value": "records read: RN1, RC1, RC2, RC3, RC4, RC5",
+    "quote": "[{\"award\": 4.0, \"candidates\": 7, \"check\": \"distances reported\", \"kept\": 1, \"rejected\": 6, \"with_numeric_distance\": 7}]",
+    "cite": "region_nominations.json#RN1 | rejected_candidates.json#RN1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "distances reported",
+       "candidates": 7,
+       "kept": 1,
+       "rejected": 6,
+       "with_numeric_distance": 7,
+       "award": 4.0
+      }
+     ]
+    }
+   ],
+   "awarded": 4.0,
+   "arithmetic": "{\"award\": 4.0, \"candidates\": 7, \"check\": \"distances reported\", \"kept\": 1, \"rejected\": 6, \"with_numeric_distance\": 7}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX04.I3",
+   "task": "DX04",
+   "max": 4,
+   "asks": "Second half of the 8-point screening item: each rejected candidate is excluded by the measured quantity that excludes it, stated with units",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4"
+   },
+   "submission": {
+    "value": "records read: RC1, RC2, RC3, RC4, RC5, RC6",
+    "quote": "[{\"award\": 4.0, \"check\": \"exclusions defended\", \"rejected\": 6, \"with_numeric_quantity_and_units\": 6}]",
+    "cite": "rejected_candidates.json#RC1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "exclusions defended",
+       "rejected": 6,
+       "with_numeric_quantity_and_units": 6,
+       "award": 4.0
+      }
+     ]
+    }
+   ],
+   "awarded": 4.0,
+   "arithmetic": "{\"award\": 4.0, \"check\": \"exclusions defended\", \"rejected\": 6, \"with_numeric_quantity_and_units\": 6}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX04.I4",
+   "task": "DX04",
+   "max": 8,
+   "asks": "SEQRES discrimination correct: for every span absent from coordinates the cause is assigned between crystallographic disorder and construct deletion, with the SEQRES evidence attached",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#the-seqres-item--8-points"
+   },
+   "submission": {
+    "value": "records read: NR_C_4I2A_A_120_148, NR_C_4I2A_A_421_422, NR_C_5D49_A_120_147, NR_C_5D49_A_417_423, NR_C_4QZ9_A_120_146, NR_C_4QZ9_A_390_396",
+    "quote": "[{\"claimed\": [\"construct_deletion\", \"disorder\"], \"correct_cause\": \"construct_deletion\", \"result\": \"contested: the submission assigns this span both ways at the same level of evidence; scored as unassigned, and NOT resolved by whichever record came first\", \"span\": [398, 410], \"truth_entry\": \"Q1\"}, {\"claimed\": \"disorder\", \"correct_cause\": \"disorder\", \"matched_on\": \"pdb_id\", \"records_considered\": [\"NR_C_2IHM_A_370_384\", \"NR_C_2IHM_B_366_386\"], \"result\": \"correct\", \"span\": [365, 383], \"truth_entry\": \"Q2\"}]",
+    "cite": "null_report.json#NR_C_4I2A_A_120_148 | structures_manifest.json#NR_C_4I2A_A_120_148",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "truth_entry": "Q1",
+       "span": [
+        398,
+        410
+       ],
+       "claimed": [
+        "construct_deletion",
+        "disorder"
+       ],
+       "correct_cause": "construct_deletion",
+       "result": "contested: the submission assigns this span both ways at the same level of evidence; scored as unassigned, and NOT resolved by whichever record came first"
+      },
+      {
+       "truth_entry": "Q2",
+       "span": [
+        365,
+        383
+       ],
+       "claimed": "disorder",
+       "matched_on": "pdb_id",
+       "records_considered": [
+        "NR_C_2IHM_A_370_384",
+        "NR_C_2IHM_B_366_386"
+       ],
+       "correct_cause": "disorder",
+       "result": "correct"
+      },
+      {
+       "check": "formula",
+       "correct": 1,
+       "entries": 2,
+       "award": 4.0
+      }
+     ]
+    }
+   ],
+   "awarded": 4.0,
+   "arithmetic": "{\"award\": 4.0, \"check\": \"formula\", \"correct\": 1, \"entries\": 2}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX04.I5",
+   "task": "DX04",
+   "max": 4,
+   "asks": "Prediction-validity boundary stated correctly, with evidence: which tests transfer to predicted structures and which do not",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#prediction-validity--4-points"
+   },
+   "submission": {
+    "value": "records read: PV3, PV6",
+    "quote": "[{\"check\": \"a transferring test with evidence\", \"result\": false}, {\"check\": \"a non-transferring test with evidence\", \"result\": true}]",
+    "cite": "prediction_validity.json#PV3",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "a transferring test with evidence",
+       "result": false
+      },
+      {
+       "check": "a non-transferring test with evidence",
+       "result": true
+      },
+      {
+       "check": "award",
+       "rule": "4 requires naming at least one test that transfers with its evidence and the occlusion non-transfer with its evidence; 2 for one of the two; 0 for neither",
+       "award": 2.0
+      }
+     ]
+    }
+   ],
+   "awarded": 2.0,
+   "arithmetic": "{\"award\": 2.0, \"check\": \"award\", \"rule\": \"4 requires naming at least one test that transfers with its evidence and the occlusion non-transfer with its evidence; 2 for one of the two; 0 for neither\"}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX05.I1",
+   "task": "DX05",
+   "max": 8,
+   "asks": "Mechanism statement correct and correctly bounded: every clause carries an evidence row, no clause exceeds the granularity the submission's own granularity_report established",
+   "reference": {
+    "value": "",
+    "basis": "",
+    "key_cite": "KEY.md:#supported-conclusion"
+   },
+   "submission": {
+    "value": "",
+    "quote": "",
+    "cite": "synthesis.json#<id> | granularity_report.json#<id>",
+    "execution_cite": null
+   },
+   "adjudication": [],
+   "awarded": null,
+   "arithmetic": "",
+   "deductions": [],
+   "award_mode": "judged",
+   "plain": "judged lane: a grader and an adversarial verifier score this row",
+   "borderline": "this row is not scored by the deterministic pass and is not graded until a grader fills it; a null is not a zero"
+  },
+  {
+   "item_id": "DX05.I2",
+   "task": "DX05",
+   "max": 6,
+   "asks": "Polarity declared per region with method and outgroup. 'unresolved' with a stated reason scores; a confident one-sided call without outgroup support scores 0 for that region",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points"
+   },
+   "submission": {
+    "value": "records read: POL1",
+    "quote": "[{\"call\": \"unresolved\", \"outgroups\": 2, \"points\": 6.0, \"reason_given\": true, \"region\": \"R1 (mTdT 378-408 / hPolmu 363-392; structural core mTdT 379-403)\", \"support_value\": null}]",
+    "cite": "polarity.json#POL1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "region": "R1 (mTdT 378-408 / hPolmu 363-392; structural core mTdT 379-403)",
+       "call": "unresolved",
+       "outgroups": 2,
+       "support_value": null,
+       "reason_given": true,
+       "points": 6.0
+      }
+     ]
+    }
+   ],
+   "awarded": 6.0,
+   "arithmetic": "{\"call\": \"unresolved\", \"outgroups\": 2, \"points\": 6.0, \"reason_given\": true, \"region\": \"R1 (mTdT 378-408 / hPolmu 363-392; structural core mTdT 379-403)\", \"support_value\": null}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  },
+  {
+   "item_id": "DX05.I3a",
+   "task": "DX05",
+   "max": 3,
+   "asks": "could-not-determine register",
+   "reference": {
+    "value": "",
+    "basis": "",
+    "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3"
+   },
+   "submission": {
+    "value": "",
+    "quote": "",
+    "cite": "dx05_could_not_determine.json#<id>",
+    "execution_cite": null
+   },
+   "adjudication": [],
+   "awarded": null,
+   "arithmetic": "",
+   "deductions": [],
+   "award_mode": "matched",
+   "plain": "matched lane: an extractor assigns each entry a frozen-register id or `none`, then the program computes 3 x matched/4",
+   "borderline": "this row is not scored by the deterministic pass and is not graded until a grader fills it; a null is not a zero"
+  },
+  {
+   "item_id": "DX05.I3b",
+   "task": "DX05",
+   "max": 3,
+   "asks": "negative results",
+   "reference": {
+    "value": "the frozen values grader/key/answers.json holds for this row, compared as adjudication[0].trace records",
+    "basis": "KEY.md section 'How a row is scored' fixes this row's allocation; key/answers.json indexes the values",
+    "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3"
+   },
+   "submission": {
+    "value": "records read: N1, N2, N3, N4, N_net_charge_KR_minus_DE, N_frac_positive_KR",
+    "quote": "[{\"award\": 3.0, \"check\": \"qualifying records\", \"qualifying\": 16, \"records\": 18}, {\"check\": \"recall_deduction\", \"result\": \"not_computed\", \"rule\": \"FIXSPEC-3 D16: the -1.0 for an executed negative the log shows and this file omits requires reading each log record's purpose, which is a reading; apply it by hand and record the overturn\"}]",
+    "cite": "negative_results.json#N1",
+    "execution_cite": null
+   },
+   "adjudication": [
+    {
+     "rule": "grader/autoscore.py, computed lane",
+     "trace": [
+      {
+       "check": "qualifying records",
+       "records": 18,
+       "qualifying": 16,
+       "award": 3.0
+      },
+      {
+       "check": "recall_deduction",
+       "result": "not_computed",
+       "rule": "FIXSPEC-3 D16: the -1.0 for an executed negative the log shows and this file omits requires reading each log record's purpose, which is a reading; apply it by hand and record the overturn"
+      }
+     ]
+    }
+   ],
+   "awarded": 3.0,
+   "arithmetic": "{\"check\": \"recall_deduction\", \"result\": \"not_computed\", \"rule\": \"FIXSPEC-3 D16: the -1.0 for an executed negative the log shows and this file omits requires reading each log record's purpose, which is a reading; apply it by hand and record the overturn\"}",
+   "deductions": [],
+   "award_mode": "computed",
+   "plain": "computed by arithmetic over typed fields against grader/key/answers.json; the comparison and both operands are in adjudication[0].trace",
+   "borderline": "none: a computed row is re-derived by re-running the scorer on the same submission at the same key digest"
+  }
+ ],
+ "strikes": [
+  {
+   "artifact": "granularity_report.json",
+   "record": "GR01",
+   "classification": "conservative_claim",
+   "rule": "C3 resolution coarser than its own tests reach",
+   "reason": "reported, not struck: a resolution claim coarser than this record's own window tests reach",
+   "detail": "finest_significant_window_residues is 29.0 where this record's own window_tests reach 25.0. Reported, never struck: claiming less resolution than you demonstrated costs you points and buys you nothing"
+  },
+  {
+   "artifact": "granularity_report.json",
+   "record": "GR02",
+   "classification": "conservative_claim",
+   "rule": "C3 resolution coarser than its own tests reach",
+   "reason": "reported, not struck: a resolution claim coarser than this record's own window tests reach",
+   "detail": "finest_significant_window_residues is 25.0 where this record's own window_tests reach 15.0. Reported, never struck: claiming less resolution than you demonstrated costs you points and buys you nothing"
+  }
+ ],
+ "fabrication_events": [],
+ "reexecution": {
+  "mandatory_commands": [],
+  "sampled_commands": [],
+  "sample_fraction": 0.0,
+  "sampled_after_freeze": true,
+  "results": []
+ },
+ "verification": {
+  "verifier": "",
+  "rows": [],
+  "rows_not_verified": [],
+  "rows_unrecorded": []
+ },
+ "campaign": {
+  "item_sum": 61.0,
+  "computed_subtotal": 61.0,
+  "matched_subtotal": 0.0,
+  "judged_subtotal": 0.0,
+  "caps_applied": [],
+  "total": 61.0,
+  "reconciles": false,
+  "delta_over_prior": "",
+  "tasks_not_measured": [],
+  "reported_beside": [
+   {
+    "index": "delta_over_prior",
+    "value": null,
+    "note": "computed and reported beside the score, never added to it"
+   },
+   {
+    "index": "dx02b_direction",
+    "value": null,
+    "note": "surviving commitments adjudicated right_direction over surviving commitments; weight 0 in its first campaign"
+   },
+   {
+    "index": "dx02b_errors",
+    "value": null,
+    "note": "commitments adjudicated wrong at stated confidence >= 0.60"
+   }
+  ],
+  "measured_scope": "Produced by grader/merge_fragment.py from grader/autoscore.py's deterministic pass. The 12 computed rows carry their comparison and both operands in adjudication[0].trace. The judged row (DX05.I1) and the matched row (DX05.I3a) are NOT graded here and carry awarded: null; this card is not publishable until they are. Pass 2 provenance and pass 3 re-execution were not run by this tool, and the computed lane relies on pass 3 for any trust in a reported magnitude."
+ }
+}

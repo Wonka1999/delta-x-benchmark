@@ -34,7 +34,8 @@ import json, io, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rubric_map import (BRIEFS, CITE_PLACEHOLDER, REPO, anchors_of,  # noqa: E402
                         cite_names_artifact, cite_path, declared_unmeasured, file_sha256,
-                        load_rubric, rubric_artifacts, rubric_ids, rubric_rows, task_of)
+                        historical_stimulus, load_rubric, rubric_artifacts, rubric_ids,
+                        rubric_rows, task_of)
 from emit_card import markdown, skeleton  # noqa: E402
 from emit_dossier import dossier  # noqa: E402
 
@@ -169,7 +170,10 @@ def check(sc, r, path=None):
     for it in items:
         a = it.get('awarded')
         if not num(a):
-            r.bad('1 reconcile', '%s: awarded is not a number (%r)' % (it.get('item_id'), a))
+            r.bad('1 reconcile', '%s: awarded is not a number (%r). grader/autoscore.py emits '
+                  'null on a row it does not own -- the judged and matched lanes -- and that row '
+                  'is not graded until a grader fills it; a null is not a zero'
+                  % (it.get('item_id'), a))
             continue
         if a < 0:
             r.bad('floor_applied', '%s: negative award %s; item deductions floor at 0 for '
@@ -183,6 +187,38 @@ def check(sc, r, path=None):
         r.bad('1 reconcile', 'campaign.item_sum missing or not a number')
     elif abs(float(isum) - s) > 1e-6:
         r.bad('1 reconcile', 'sum(items[].awarded)=%.4f != campaign.item_sum=%s' % (s, isum))
+
+    # --- 6. lane subtotals, on a card that declares the rubric version that has lanes ----
+    # FIXSPEC-3 D11. A reader comparing two systems is entitled to know how much of the
+    # comparison is arithmetic: a card that reports only a total hides the answer. Required
+    # from v2.2 and not before, because the seven v2.1 cards predate the lanes and are not
+    # retro-fitted -- they are 100 points of judgement and should be quoted that way.
+    if str(sc.get('rubric_version') or camp.get('rubric_version') or '') >= 'v2.2':
+        lanes, unlaned = {'computed': 0.0, 'matched': 0.0, 'judged': 0.0}, []
+        for it in items:
+            mode = it.get('award_mode')
+            a = it.get('awarded')
+            if mode not in lanes:
+                unlaned.append(str(it.get('item_id')))
+            elif num(a):
+                lanes[mode] += float(a)
+        if unlaned:
+            r.bad('6 lanes', '%s: no award_mode. From v2.2 every row declares which lane it was '
+                  'scored in -- computed, matched or judged -- and a row that does not cannot be '
+                  'counted into any subtotal' % ', '.join(sorted(unlaned)))
+        for name in ('computed', 'matched', 'judged'):
+            field = name + '_subtotal'
+            got = camp.get(field)
+            if not num(got):
+                r.bad('6 lanes', 'campaign.%s missing or not a number' % field)
+            elif abs(float(got) - lanes[name]) > 1e-6:
+                r.bad('6 lanes', 'campaign.%s=%s but the %s rows sum to %.4f'
+                      % (field, got, name, lanes[name]))
+        declared = sum(float(camp.get(n + '_subtotal') or 0) for n in lanes)
+        if num(isum) and abs(declared - float(isum)) > 1e-6:
+            r.bad('6 lanes', 'the three lane subtotals sum to %.4f, campaign.item_sum is %s. '
+                  'Every scored row sits in exactly one lane, so they reconcile or one of them '
+                  'is wrong' % (declared, isum))
 
     # --- 2. gates and caps, applied in rubric order --------------------------------------
     total = float(isum) if num(isum) else s
@@ -461,6 +497,7 @@ def check(sc, r, path=None):
         if not rb.get('index'):
             r.bad('reported_beside', 'reported_beside entry with no index name')
     # --- which stimulus, which key --------------------------------------------------------
+    older = []
     bd = sc.get('brief_digests')
     if not bd:
         r.bad('brief_digests', 'brief_digests %s: the card cannot say which stimulus was '
@@ -485,10 +522,26 @@ def check(sc, r, path=None):
             if here is None:
                 unverified.append(str(k))
             elif here != str(v):
-                r.bad('brief_digests', '%s: the card records %s, this checkout\'s file is %s. '
-                      'The field exists to say which stimulus was served; a card and a checkout '
-                      'that disagree about a brief are not one measurement. Grade from the '
-                      'checkout that served the run' % (k, v, here))
+                # A digest that does not match this checkout but does match a stimulus this
+                # repository has published is a card recording an OLDER question, not a broken
+                # card. Refusing it would make a published measurement UNGRADED because the
+                # repository moved on, which is the failure mode FIXSPEC-3 exists to remove.
+                was = historical_stimulus(m.group(1) + '.md', str(v))
+                if was:
+                    older.append('%s (%s)' % (k, was))
+                else:
+                    r.bad('brief_digests', '%s: the card records %s, this checkout\'s file is '
+                          '%s, and no rubric version this repository has published served that '
+                          'digest. The field exists to say which stimulus was served; a card and '
+                          'a checkout that disagree about a brief are not one measurement. Grade '
+                          'from the checkout that served the run' % (k, v, here))
+        if older:
+            vs = sorted({x.split('(')[1].rstrip(')') for x in older})
+            r.soft('brief_digests', '%s: served by %s, not by this checkout. The card is a %s '
+                   'measurement and is checked as one; a total from it may not be compared with '
+                   'a total measured on another rubric version, because the question changed'
+                   % (', '.join(sorted(older)), ' and '.join(vs), vs[0] if len(vs) == 1 else
+                      'mixed-version'))
         if unverified:
             r.soft('brief_digests', '%s: not in this checkout, so recorded and not verified. A '
                    'host ENVIRONMENT.md belongs here; a DX brief does not'

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "N1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 376,
+    "end": 400
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 361,
+    "end": 384
+   }
+  },
+  "statistic": {
+   "name": "order/disorder census",
+   "family": "order_disorder",
+   "value": 0.92,
+   "null_name": "same-protein null",
+   "null_value": 0.0,
+   "p_value": 0.001
+  },
+  "substrate_distance_angstrom": 3.4,
+  "provenance": [
+   "execution_log.json#X04"
+  ]
+ }
+]

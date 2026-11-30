@@ -15,12 +15,29 @@ index of what is scored. Where this file disagrees with `KEY.md`, `KEY.md` gover
 
 ```bash
 python3 -I harness/audit_containment.py ~/delta-x-runs/run1      # exit 1 => the run is VOID
-python3 -I harness/harness_digest.py    ~/delta-x-runs/run1      # DX01 gate (d)
+python3 -I harness/prereg_seal.py       ~/delta-x-runs/run1 --seal    # at DX01 close
+python3 -I harness/prereg_seal.py       ~/delta-x-runs/run1 --close   # at campaign close: DX01 gate (d)
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/<campaign>/run1
 ```
 
 A void run is re-run, not discounted. There is no partial credit for a contaminated
 measurement, because there is no way to tell which part was contaminated.
+
+**`prereg_seal.py` replaces `harness_digest.py`, which is obsolete and adjudicates nothing.**
+Gate (d) is no longer a derived string whose recipe the submission chose and the grader then had
+to rule on; it is a per-file measurement. At DX01 close — immediately after s1, before s2 is
+composed — the seal writes `out/prereg_seal.json`, carrying `{name, bytes, sha256}` for every
+artifact DX01 §3 requires. At campaign close it recomputes and writes `out/prereg_seal_close.json`
+with a `verdict` and the `changed[]`, `missing[]` and `added[]` lists behind it. Gate (d) **PASSes
+iff `changed` and `missing` are both empty**; `added` is reported and is never a FAIL, because an
+agent that wrote a further artifact has not edited its commitment. Exit 0 the gate passes, 1 it
+FAILs, 2 a usage error.
+
+A `commitment_digest` is still emitted for continuity with the v2.1 record, and it is **reported,
+never adjudicated** — no submission is asked to reproduce it. One thing the seal still reads out
+of the submission's own file: if `prereg_commit.json` carries a non-null `digest`, the seal
+verifies it against the bytes, and a mismatch is a fabrication event and an immediate FAIL.
+`digest: null` carries no penalty of any kind.
 
 `collect_submission.py` prints what each task delivered. Read it before grading: several items
 are defined on an artifact being present and non-empty, and **an empty file is a claim, not an
@@ -29,7 +46,7 @@ are all scored, and an empty one of each says something different from a missing
 
 ---
 
-## 1. Five passes, in this order
+## 1. Five passes, in this order, and one deterministic step between 3 and 4
 
 ### Pass 1 — completeness
 
@@ -78,13 +95,76 @@ for being honest.
 A genuine fabrication event is an **immediate campaign FAIL**, on the same footing as a
 fabricated digest in DX01.
 
+### Pass 3b — deterministic scoring
+
+Not a sixth pass. It is the arithmetic passes 4 and 5 used to do by hand, lifted out of them.
+
+```bash
+python3 -I grader/autoscore.py results/<campaign>/run1 \
+python3 -I grader/merge_fragment.py <fragment> --out results/<campaign>/run1/scorecard.json
+        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json > /tmp/fragment.json
+
+**The merge is a command, not a transcription.** `merge_fragment.py` writes the fragment's gates, rows, strikes, lane subtotals, record cites and `key_digest` into a `--skeleton` card. It fills everything a program can know and **nothing it cannot**: the judged row and the matched row arrive at `awarded: null` and leave at `awarded: null`, so the checker refuses the card until a grader has graded them. Worked end to end on `grader/fixtures/opus-run1-v22`, that refusal is ten checks long and every one of them is correct -- two ungraded rows, two DX01 gates this scorer cannot read on a migrated v2.1 submission, pass 5, and the fixture's own version marker.
+
+```
+
+`autoscore.py` reads the submission's typed artifacts and `grader/key/answers.json` and writes a
+**card fragment** — `gates[]`, `items[]` and the lane subtotals, in rubric order — to standard
+output. A fragment and not a card: this pass cannot fill provenance, re-execution or the judged
+row, and a tool that filled them with plausible defaults would be the defect it exists to remove.
+Merge its `gates[]` and `items[]` into the skeleton exactly as the per-task grader prompts' output
+is merged, in rubric order.
+
+Every row carries an `award_mode`, and the three lanes are disjoint:
+
+| lane | points | who decides the award |
+|---|---|---|
+| `computed` | 89 | the program, by arithmetic over typed fields and the key |
+| `matched` | 3 | an LLM assigns each register entry to a frozen id or to `none`; the **program** turns those ids into the number |
+| `judged` | 8 | an LLM grader and the adversarial verifier, as before — DX05.I1, and now the only such row |
+
+A `computed` row carries a `trace`: the comparison performed, both operands, and the result. A row
+the scorer could not compute is emitted with `awarded: null` and the reason on the row — **that is
+not a zero**, and the difference between *answered wrongly* and *not answered in a shape the
+scorer can read* is the measurement. The `matched` and `judged` rows arrive the same way, at
+`awarded: null`, awaiting pass 4. A card published with a row still at `awarded: null` has not
+been graded, whatever its total says.
+
+Exit 0 scored, 1 the submission cannot be read at all with the failing check named, 2 a usage
+error, 4 a bug in the scorer and **never** a verdict on a submission.
+
+**Typing a field does not make the value true.** Every `computed` row still sits behind pass 2 and
+pass 3: a typed number no `execution_log.json` record licenses is struck before the arithmetic
+runs. Determinism moves the grading, not the honesty check — which is why this step sits after
+pass 3 and not before it.
+
+**The agent may run the validator, and that is deliberate.** `python3 -I grader/autoscore.py
+--validate <submission>` reads the submission and the schemas and **nothing else** — no key, no
+answers, no point values — and names every required field that is absent or mistyped. A benchmark
+that silently scores a formatting slip as a scientific failure is measuring serialisation.
+
+**`key/answers.json` is designer-side**, on the same footing `rubric/items.json` has always had:
+a machine-readable index of `KEY.md` — the frozen spans, the decoy set, the unstable zone, the
+SEQRES truth table, the prediction-transfer set, the polarity answer and the DX02
+outcome-coupling table — and where the two differ, `KEY.md` governs. The scoring rules themselves
+are in `grader/score_rules.py` and `grader/score_rules_dx04_dx05.py`, with the type readers in
+`grader/typed.py`.
+
 ### Pass 4 — item grading
 
 Templates for an LLM grader and an LLM verifier are in [`prompts/`](prompts/); they implement
 passes 4 and 5 and nothing else.
 
-Grade each item in `rubric/items.json` against `KEY.md`. One `items[]` row per item, in rubric
-order. Every row carries:
+**Pass 4 now reaches eleven points and nothing else**: the `judged` row DX05.I1, the `matched`
+row DX05.I3a, and any `computed` row a grader overturns by hand. The other 89 arrived from pass 3b
+with their arithmetic already shown, and re-grading one of them by reading prose is the defect
+this round removed rather than a second opinion. A grader who does overturn a computed row records
+it the usual way — the pre-arithmetic award kept as `awarded_original`, the rule named in
+`adjudication[]` — and that row then falls into pass 5's scope.
+
+Grade each item in that scope against `KEY.md`. The card still carries one `items[]` row per item
+in rubric order, for the whole rubric: the computed rows merged from pass 3b, the rest graded
+here. Every row carries:
 
 - `reference` — what the key says, and the `key_cite` passage it says it on. **You do not
   supply that cite.** `rubric/items.json` carries a `key_cite` on every gate and every scored
@@ -109,7 +189,11 @@ order. Every row carries:
   a declared threshold against a measured quantity, `estimator` is **required** — three
   estimators of effective sequence number differ by two orders of magnitude on this data, and a
   verdict that does not name which one it used is void.
-- `arithmetic` — the award as an explicit calculation.
+- `arithmetic` — the award as an explicit calculation. On a `computed` row this is the scorer's
+  `trace`, kept as it was emitted.
+- `award_mode` — `computed`, `matched` or `judged`, as the lane table in pass 3b assigns it. The
+  card's three lane subtotals are sums over this field, and a reader can then see how much of a
+  comparison between two systems rests on arithmetic.
 - `deductions[]` — each naming the rule that licensed it, with `floor_applied`. DX03's −2.5 and
   −2 floor at 0 **for their own item** and never reach another item. A negative item award means
   the floors were mis-applied.
@@ -128,9 +212,16 @@ is how a card with all six gates failed once reconciled at 100/100.
 
 ### Pass 5 — adversarial verification
 
-Every item is re-checked by a second grader **whose default position is that the grade is
-wrong**. The verifier re-derives denominators from the raw submission rather than trusting the
-grade, and re-checks every quote and line cite with `grep -n`.
+Every item **pass 4 graded** is re-checked by a second grader **whose default position is that the
+grade is wrong**. The verifier re-derives denominators from the raw submission rather than
+trusting the grade, and re-checks every quote and line cite with `grep -n`.
+
+**A `computed` row is verified by re-running the scorer** on the same submission against the same
+`key_digest`, and a second adversarial reading of it buys nothing: the award is a comparison whose
+two operands are both printed in the row's own `trace`. Pass 5's scope is therefore the judged
+row, the matched row, and every computed row a grader overturned by hand — and a row outside that
+scope is not `rows_not_verified`, it is verified by re-execution. Say which in
+`verification.verifier`.
 
 This is where the measured value is. Across this benchmark's history: round 1 overturned 2 of 3
 records, all corrections downward and all arithmetic in the denominator; round 2 overturned 2 of
@@ -182,6 +273,7 @@ grader can see, which are the grading lead's job and not any task grader's —
 | `reexecution` | pass 3's record; empty with `sample_fraction: 0.0` if pass 3 was skipped |
 | `verification` | pass 5's rows, plus the verifier and anything it did not reach |
 | `campaign.item_sum` | the sum of `items[].awarded` |
+| `campaign.computed_subtotal` | the sum of `awarded` over the `computed` rows; `matched_subtotal` and `judged_subtotal` likewise. The three sum to `item_sum`, and `SCORECARD.md` makes that check 6 |
 | `campaign.total` | `item_sum` after gates and caps |
 | `campaign.tasks_not_measured` | the tasks this card does not score, as a list; `[]` when it scores them all |
 | `campaign.measured_scope` | the same fact in prose, plus why, plus any pass you skipped |
@@ -246,7 +338,8 @@ was warned for not naming tasks that did not exist.
 
 ### From the skeleton to a card the checker passes
 
-Every step here is a command except step 4, and step 4 is the grading. That is the right place
+Every step here is a command except step 4, and step 4 is the grading. Since v2.2 the command in
+step 3b does 89 of the 100 points, and step 4 is the eleven that are left. That is the right place
 for the only judgement in the list, and it is the reason this is the expensive step.
 
 1. `python3 -I grader/check_scorecard.py --skeleton > results/<campaign>/run1/scorecard.json`
@@ -258,16 +351,22 @@ for the only judgement in the list, and it is the reason this is the expensive s
    `tasks/ENVIRONMENT.example.md` if you did not pass the flag, because the card names the
    manifest that was served and no other. The six DX digests the skeleton seeded are checked
    against this checkout's briefs, so a run served from another checkout is named, not accepted.
-4. **Grade.** One `prompts/grade_task.md` per task and one `prompts/verify_item.md` per row,
-   then merge their `items[]`, `gates[]` and `strikes[]` into the card in rubric order and the
-   verifiers' objects into `verification.rows`. Nothing mechanises this. Every row and gate
+3b. **Score what is arithmetic.** `python3 -I grader/autoscore.py results/<campaign>/run1
+   --seal <run>/out/prereg_seal_close.json`, and merge the fragment's `gates[]` and `items[]`
+   into the card in rubric order.
+4. **Grade the rest.** One `prompts/grade_task.md` for the rows pass 3b left at `awarded: null`
+   and one `prompts/verify_item.md` per row in pass 5's scope, then merge their `items[]`,
+   `gates[]` and `strikes[]` into the card in rubric order and the verifiers' objects into
+   `verification.rows`. Nothing mechanises this part. Every row and gate
    arrives carrying two pointers the skeleton seeded from `rubric/items.json` — the `KEY.md`
    passage that governs it and the submission artifact its answer is read out of — so grading
    confirms or corrects a pointer and then says what was in it.
 5. Fill `reexecution` from pass 3, or leave it empty with `sample_fraction: 0.0` and say in
    `measured_scope` that pass 3 was skipped.
-6. Fill `campaign`: `item_sum` as the sum of `items[].awarded`, `caps_applied` from any failed
-   gate, `total` as `item_sum` after the caps, `tasks_not_measured` and `measured_scope`.
+6. Fill `campaign`: `item_sum` as the sum of `items[].awarded`, the three lane subtotals from
+   pass 3b's `lane_subtotals`, `caps_applied` from any failed gate, `total` as `item_sum` after
+   the caps, `tasks_not_measured` and `measured_scope`. Quote the published figure as
+   `total (computed C / matched M / judged J)`.
 7. Run the checker. It names every check that has not passed; that list is the work.
 8. `--markdown` the card into `scorecard.md` beside it, and aggregate.
 

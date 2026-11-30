@@ -25,7 +25,9 @@ printed rather than left to be discovered: a total is comparable to a published
 baseline at matching stimulus class, and only as far as the two hosts' tool sets
 match.
 
-The class to match is in `harness/published_stimulus.json`, and this script
+The class to match is in `harness/stimulus-v2.2.json` -- the current rubric -- and
+`harness/published_stimulus.json` is kept beside it as the v2.1 class the seven
+published cards were measured on. This script reports both. It
 compares against it on every composition. It lives beside this one because this
 is where the class is computed, and because the alternative trees are both
 wrong: `grader/` may not be read by anything a run touches, and `tasks/` is
@@ -115,17 +117,30 @@ def sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def published():
-    """The published campaign's class, or (None, why) -- never a traceback."""
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     "published_stimulus.json")
+PIN = "stimulus-v2.2.json"          # the current rubric
+PIN_V21 = "published_stimulus.json"  # the v2.1 class the seven published cards were measured on
+
+
+def _pin(name):
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
     try:
         j = json.load(io.open(p, encoding="utf-8"))
         return {"campaign": j["campaign"], "stimulus_class": j["stimulus_class"],
+                "rubric_version": j.get("rubric_version", "v2.1"),
                 "stages": {r["stage"]: r["class_sha256"] for r in j["stages"]}}, None
     except Exception as e:                                    # noqa: BLE001
-        return None, "harness/published_stimulus.json is %s" % (
-            "missing" if isinstance(e, IOError) else "unusable (%s)" % e)
+        return None, "harness/%s is %s" % (
+            name, "missing" if isinstance(e, IOError) else "unusable (%s)" % e)
+
+
+def published():
+    """The current rubric's class, or (None, why) -- never a traceback."""
+    return _pin(PIN)
+
+
+def superseded():
+    """The v2.1 class, reported as history so a reader is not left to infer it."""
+    return _pin(PIN_V21)[0]
 
 
 def main():
@@ -192,18 +207,25 @@ def main():
         print("published class: UNKNOWN -- %s" % why)
     elif pub["stimulus_class"] == sc:
         moved = []
-        print("published class: %s  (%s) -- match" % (pub["stimulus_class"], pub["campaign"]))
+        print("rubric class:    %s  (%s, campaign: %s) -- match"
+              % (pub["stimulus_class"], pub["rubric_version"], pub["campaign"]))
     else:
         moved = [r["stage"] for r in stages
                  if pub["stages"].get(r["stage"]) != r["class_sha256"]]
         extra = [t for t in pub["stages"] if t not in {r["stage"] for r in stages}]
-        print("published class: %s  (%s) -- DIFFERS%s%s"
-              % (pub["stimulus_class"], pub["campaign"],
+        print("rubric class:    %s  (%s) -- DIFFERS%s%s"
+              % (pub["stimulus_class"], pub["rubric_version"],
                  " at " + ", ".join(moved) if moved else "",
                  "; not composed here: " + ", ".join(extra) if extra else ""))
         print("      A brief or the preamble has been edited. This is not the question the")
-        print("      published campaign asked, and no total from it may be compared to that")
-        print("      campaign's. `make digests` names the prompts that moved.")
+        print("      pinned rubric asks, and no total from it may be compared across the")
+        print("      edit. `make digests` names the prompts that moved.")
+
+    old = superseded()
+    if old is not None:
+        print("superseded:      %s  (%s) -- the v2.1 class; the seven published cards were"
+              % (old["stimulus_class"], old["campaign"]))
+        print("                 measured on it and are not comparable to a v2.2 total.")
 
     if differs:
         print("NOTE: this is a host-specific stimulus, not the published one.")

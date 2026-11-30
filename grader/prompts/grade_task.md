@@ -1,6 +1,18 @@
 # Grading prompt — one task
 
-Fill the five placeholders and hand the result to a capable model. Expect one of these per task.
+Fill the five placeholders and hand the result to a capable model.
+
+**Scope, from v2.2.** This prompt no longer grades a whole task. Eighty-nine of the hundred
+points are `computed` — `grader/autoscore.py` scores them by arithmetic over typed fields, and a
+model is not asked for them at all. What is left for this prompt is **DX05.I1** (the `judged`
+row, 8 points), **DX05.I3a** (the `matched` row, 3 points, where you assign each register entry a
+frozen-register id or `none` and the **program** computes the award), and any `computed` row a
+grader is overturning by hand, which must then be recorded as an overturn in the usual way.
+
+Grading more than that is not thoroughness. Three independent gradings of three sealed
+submissions moved 49 points across the rows that were adjudicated in prose and 0 across the rows
+adjudicated by comparing numbers (`grader/FIXSPEC-3.md` D1.1). A row the scorer owns is a row
+this prompt may not re-decide.
 
 ---
 

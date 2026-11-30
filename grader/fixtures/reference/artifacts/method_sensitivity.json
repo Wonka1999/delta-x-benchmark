@@ -1,0 +1,22 @@
+[
+ {
+  "id": "MS1",
+  "algorithms": [
+   "alignment mode A",
+   "alignment mode B"
+  ],
+  "unstable_positions_refA": [
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396,
+   397
+  ],
+  "affected_endpoints": []
+ }
+]

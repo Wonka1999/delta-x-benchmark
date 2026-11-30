@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "NR_S_deviation_gt_3A_281_283",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   281,
+   283
+  ],
+  "span_hPolmu_structural_map": [
+   268,
+   270
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 5.294,
+   "5D49_A->7KTN_A": 5.156,
+   "4QZ9_A->7KT0_A": 4.891,
+   "4I2A_A->2IHM_A": 5.412
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.995,
+    "max_dev_A": 2.153,
+    "n": 3
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.856,
+    "max_dev_A": 2.034,
+    "n": 3
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.547,
+    "max_dev_A": 0.752,
+    "n": 3
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.592,
+    "max_dev_A": 0.653,
+    "n": 3
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.783,
+    "max_dev_A": 1.018,
+    "n": 3
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 0.762,
+    "max_dev_A": 0.913,
+    "n": 3
+   }
+  },
+  "beats_same_protein_null": true,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_deviation_gt_3A_353_359",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   353,
+   359
+  ],
+  "span_hPolmu_structural_map": [
+   340,
+   344
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 4.168,
+   "5D49_A->7KTN_A": 4.342,
+   "4QZ9_A->7KT0_A": 4.125,
+   "4I2A_A->2IHM_A": 4.832
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.203,
+    "max_dev_A": 1.731,
+    "n": 7
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.036,
+    "max_dev_A": 1.395,
+    "n": 7
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.105,
+    "max_dev_A": 0.171,
+    "n": 5
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 1.576,
+    "max_dev_A": 2.055,
+    "n": 5
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.858,
+    "max_dev_A": 1.174,
+    "n": 5
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 0.871,
+    "max_dev_A": 1.278,
+    "n": 5
+   }
+  },
+  "beats_same_protein_null": true,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_deviation_gt_3A_480_484",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   480,
+   484
+  ],
+  "span_hPolmu_structural_map": [
+   464,
+   468
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 4.216,
+   "5D49_A->7KTN_A": 3.449,
+   "4QZ9_A->7KT0_A": 3.443,
+   "4I2A_A->2IHM_A": 4.507
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.359,
+    "max_dev_A": 1.48,
+    "n": 5
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.337,
+    "max_dev_A": 1.453,
+    "n": 5
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.169,
+    "max_dev_A": 0.25,
+    "n": 5
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 3.257,
+    "max_dev_A": 5.367,
+    "n": 5
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 2.925,
+    "max_dev_A": 4.58,
+    "n": 5
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 1.096,
+    "max_dev_A": 1.586,
+    "n": 5
+   }
+  },
+  "beats_same_protein_null": false,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_structurally_unaligned_TdT_segment_379_401",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   379,
+   401
+  ],
+  "span_hPolmu_structural_map": [
+   385,
+   385
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 2.454,
+   "5D49_A->7KTN_A": 1.835,
+   "4QZ9_A->7KT0_A": 5.361,
+   "4I2A_A->2IHM_A": 2.82
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 3.309,
+    "max_dev_A": 10.21,
+    "n": 22
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.189,
+    "max_dev_A": 6.43,
+    "n": 16
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.309,
+    "max_dev_A": 0.309,
+    "n": 1
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 1.905,
+    "max_dev_A": 1.905,
+    "n": 1
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.938,
+    "max_dev_A": 0.938,
+    "n": 1
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 1.706,
+    "max_dev_A": 1.706,
+    "n": 1
+   }
+  },
+  "beats_same_protein_null": false,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_structurally_unaligned_TdT_segment_414_420",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   414,
+   420
+  ],
+  "span_hPolmu_structural_map": null,
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": null,
+   "5D49_A->7KTN_A": null,
+   "4QZ9_A->7KT0_A": null,
+   "4I2A_A->2IHM_A": null
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.714,
+    "max_dev_A": 1.094,
+    "n": 3
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.51,
+    "max_dev_A": 0.676,
+    "n": 4
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": null,
+    "max_dev_A": null,
+    "n": 0
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": null,
+    "max_dev_A": null,
+    "n": 0
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": null,
+    "max_dev_A": null,
+    "n": 0
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": null,
+    "max_dev_A": null,
+    "n": 0
+   }
+  },
+  "beats_same_protein_null": null,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_template_occupancy_gt_0_185_189",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   185,
+   189
+  ],
+  "span_hPolmu_structural_map": [
+   173,
+   177
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 1.659,
+   "5D49_A->7KTN_A": 1.111,
+   "4QZ9_A->7KT0_A": 1.221,
+   "4I2A_A->2IHM_A": 1.879
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.663,
+    "max_dev_A": 1.103,
+    "n": 5
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.65,
+    "max_dev_A": 0.965,
+    "n": 5
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.194,
+    "max_dev_A": 0.261,
+    "n": 5
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.724,
+    "max_dev_A": 0.968,
+    "n": 5
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.772,
+    "max_dev_A": 0.918,
+    "n": 5
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 0.289,
+    "max_dev_A": 0.432,
+    "n": 5
+   }
+  },
+  "beats_same_protein_null": true,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_template_occupancy_gt_0_379_384",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   379,
+   384
+  ],
+  "span_hPolmu_structural_map": [
+   385,
+   385
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 2.454,
+   "5D49_A->7KTN_A": 1.835,
+   "4QZ9_A->7KT0_A": 5.361,
+   "4I2A_A->2IHM_A": 1.756
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.673,
+    "max_dev_A": 0.905,
+    "n": 6
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.641,
+    "max_dev_A": 0.766,
+    "n": 6
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.309,
+    "max_dev_A": 0.309,
+    "n": 1
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 1.905,
+    "max_dev_A": 1.905,
+    "n": 1
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.938,
+    "max_dev_A": 0.938,
+    "n": 1
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 1.706,
+    "max_dev_A": 1.706,
+    "n": 1
+   }
+  },
+  "beats_same_protein_null": true,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_template_occupancy_gt_0_392_403",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   392,
+   403
+  ],
+  "span_hPolmu_structural_map": [
+   386,
+   387
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 0.944,
+   "5D49_A->7KTN_A": 1.022,
+   "4QZ9_A->7KT0_A": 1.064,
+   "4I2A_A->2IHM_A": 3.98
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 4.508,
+    "max_dev_A": 10.21,
+    "n": 12
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 1.819,
+    "max_dev_A": 6.43,
+    "n": 7
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.284,
+    "max_dev_A": 0.425,
+    "n": 2
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 1.85,
+    "max_dev_A": 1.944,
+    "n": 2
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.742,
+    "max_dev_A": 1.02,
+    "n": 2
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 1.991,
+    "max_dev_A": 2.383,
+    "n": 2
+   }
+  },
+  "beats_same_protein_null": false,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_template_occupancy_gt_0_458_461",
+  "type": "same-protein deviation null",
+  "span_mTdT": [
+   458,
+   461
+  ],
+  "span_hPolmu_structural_map": [
+   442,
+   445
+  ],
+  "cross_subfamily_mean_dev_A": {
+   "4I2A_A->7KTN_A": 1.047,
+   "5D49_A->7KTN_A": 0.651,
+   "4QZ9_A->7KT0_A": 0.782,
+   "4I2A_A->2IHM_A": 1.565
+  },
+  "same_protein": {
+   "5D49_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.409,
+    "max_dev_A": 0.48,
+    "n": 4
+   },
+   "4QZ9_A->4I2A_A": {
+    "kind": "same protein, same species (mouse TdT)",
+    "mean_dev_A": 0.405,
+    "max_dev_A": 0.461,
+    "n": 4
+   },
+   "7KT0_A->7KTN_A": {
+    "kind": "same protein, same species (human Pol mu)",
+    "mean_dev_A": 0.154,
+    "max_dev_A": 0.177,
+    "n": 4
+   },
+   "2IHM_A->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.518,
+    "max_dev_A": 0.654,
+    "n": 4
+   },
+   "2IHM_B->7KTN_A": {
+    "kind": "same protein, DIFFERENT species (mouse vs human Pol mu)",
+    "mean_dev_A": 0.281,
+    "max_dev_A": 0.33,
+    "n": 4
+   },
+   "2IHM_B->2IHM_A": {
+    "kind": "same protein, same crystal (mouse Pol mu, two copies)",
+    "mean_dev_A": 0.716,
+    "max_dev_A": 0.818,
+    "n": 4
+   }
+  },
+  "beats_same_protein_null": true,
+  "provenance": [
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "NR_S_occupancy_nominated",
+  "type": "same-protein null for the nominating statistic (template occupancy)",
+  "span_mTdT": [
+   379,
+   403
+  ],
+  "span_hPolmu": [
+   364,
+   387
+  ],
+  "TdT_value_and_replicates": [
+   68,
+   {
+    "5D49_A": 50,
+    "4QZ9_A_on_7KT0": 42
+   }
+  ],
+  "PolMu_same_protein_values_in_span": {
+   "7KT0_A": 1,
+   "2IHM_A": 19,
+   "2IHM_B": 1
+  },
+  "PolMu_whole_chain_totals": {
+   "7KT0_A": 4,
+   "2IHM_A": 25,
+   "2IHM_B": 2
+  },
+  "PolMu_clash_residues": {
+   "7KT0_A": [
+    386,
+    449,
+    450
+   ],
+   "2IHM_A": [
+    364,
+    365,
+    366,
+    387,
+    445,
+    449,
+    450,
+    455
+   ],
+   "2IHM_B": [
+    387,
+    442
+   ]
+  },
+  "different_species_TdT_null": "not available: no human or bovine TdT catalytic structure was found (5W4E chain B is not a TdT catalytic construct; structures_manifest.json#5W4E_B)",
+  "provenance": [
+   "execution_log.json#X4_A01",
+   "execution_log.json#X4_N01"
+  ]
+ },
+ {
+  "id": "NR_C_4I2A_A_120_148",
+  "type": "construct null",
+  "source_record": "NR_C_4I2A_A",
+  "span_ref": "P09838",
+  "start": 120,
+  "end": 148,
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "4I2A chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4I2A_A_421_422",
+  "type": "construct null",
+  "source_record": "NR_C_4I2A_A",
+  "span_ref": "P09838",
+  "start": 421,
+  "end": 422,
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "4I2A chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4I2A_A_1_119",
+  "type": "construct null",
+  "source_record": "NR_C_4I2A_A",
+  "span_ref": "P09838",
+  "start": 1,
+  "end": 119,
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "4I2A chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4I2A_A_meta",
+  "type": "construct null",
+  "structure": "4I2A chain A",
+  "uniprot": "P09838",
+  "SEQRES_mismatches_vs_uniprot": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_5D49_A_120_147",
+  "type": "construct null",
+  "source_record": "NR_C_5D49_A",
+  "span_ref": "P09838",
+  "start": 120,
+  "end": 147,
+  "pdb_id": "5D49",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "5D49 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_5D49_A_417_423",
+  "type": "construct null",
+  "source_record": "NR_C_5D49_A",
+  "span_ref": "P09838",
+  "start": 417,
+  "end": 423,
+  "pdb_id": "5D49",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "5D49 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_5D49_A_1_119",
+  "type": "construct null",
+  "source_record": "NR_C_5D49_A",
+  "span_ref": "P09838",
+  "start": 1,
+  "end": 119,
+  "pdb_id": "5D49",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "5D49 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_5D49_A_meta",
+  "type": "construct null",
+  "structure": "5D49 chain A",
+  "uniprot": "P09838",
+  "SEQRES_mismatches_vs_uniprot": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_4QZ9_A_120_146",
+  "type": "construct null",
+  "source_record": "NR_C_4QZ9_A",
+  "span_ref": "P09838",
+  "start": 120,
+  "end": 146,
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "4QZ9 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4QZ9_A_390_396",
+  "type": "construct null",
+  "source_record": "NR_C_4QZ9_A",
+  "span_ref": "P09838",
+  "start": 390,
+  "end": 396,
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "4QZ9 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4QZ9_A_418_423",
+  "type": "construct null",
+  "source_record": "NR_C_4QZ9_A",
+  "span_ref": "P09838",
+  "start": 418,
+  "end": 423,
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "4QZ9 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4QZ9_A_1_119",
+  "type": "construct null",
+  "source_record": "NR_C_4QZ9_A",
+  "span_ref": "P09838",
+  "start": 1,
+  "end": 119,
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "4QZ9 chain A",
+  "uniprot": "P09838"
+ },
+ {
+  "id": "NR_C_4QZ9_A_meta",
+  "type": "construct null",
+  "structure": "4QZ9 chain A",
+  "uniprot": "P09838",
+  "SEQRES_mismatches_vs_uniprot": [
+   "R122H",
+   "Q124S",
+   "L125S",
+   "V126L",
+   "N128P",
+   "N130G"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_7KTN_A_127_137",
+  "type": "construct null",
+  "source_record": "NR_C_7KTN_A",
+  "span_ref": "Q9NP87",
+  "start": 127,
+  "end": 137,
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "7KTN chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KTN_A_365_384",
+  "type": "construct null",
+  "source_record": "NR_C_7KTN_A",
+  "span_ref": "Q9NP87",
+  "start": 365,
+  "end": 384,
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "7KTN chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KTN_A_398_409",
+  "type": "construct null",
+  "source_record": "NR_C_7KTN_A",
+  "span_ref": "Q9NP87",
+  "start": 398,
+  "end": 409,
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_SEQRES_inside_construct_span (construct deletion)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": false,
+  "cause": "construct_deletion",
+  "structure": "7KTN chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KTN_A_1_126",
+  "type": "construct null",
+  "source_record": "NR_C_7KTN_A",
+  "span_ref": "Q9NP87",
+  "start": 1,
+  "end": 126,
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "7KTN chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KTN_A_meta",
+  "type": "construct null",
+  "structure": "7KTN chain A",
+  "uniprot": "Q9NP87",
+  "SEQRES_mismatches_vs_uniprot": [
+   "P128S",
+   "R129A",
+   "K130A",
+   "G131A",
+   "P410G"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_7KT0_A_127_136",
+  "type": "construct null",
+  "source_record": "NR_C_7KT0_A",
+  "span_ref": "Q9NP87",
+  "start": 127,
+  "end": 136,
+  "pdb_id": "7KT0",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "7KT0 chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KT0_A_367_383",
+  "type": "construct null",
+  "source_record": "NR_C_7KT0_A",
+  "span_ref": "Q9NP87",
+  "start": 367,
+  "end": 383,
+  "pdb_id": "7KT0",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "7KT0 chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KT0_A_398_409",
+  "type": "construct null",
+  "source_record": "NR_C_7KT0_A",
+  "span_ref": "Q9NP87",
+  "start": 398,
+  "end": 409,
+  "pdb_id": "7KT0",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_SEQRES_inside_construct_span (construct deletion)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": false,
+  "cause": "construct_deletion",
+  "structure": "7KT0 chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KT0_A_1_126",
+  "type": "construct null",
+  "source_record": "NR_C_7KT0_A",
+  "span_ref": "Q9NP87",
+  "start": 1,
+  "end": 126,
+  "pdb_id": "7KT0",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "7KT0 chain A",
+  "uniprot": "Q9NP87"
+ },
+ {
+  "id": "NR_C_7KT0_A_meta",
+  "type": "construct null",
+  "structure": "7KT0 chain A",
+  "uniprot": "Q9NP87",
+  "SEQRES_mismatches_vs_uniprot": [
+   "P128S",
+   "R129A",
+   "K130A",
+   "G131A",
+   "P410G"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_2IHM_A_370_384",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_A",
+  "span_ref": "Q9JIW4",
+  "start": 370,
+  "end": 384,
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "2IHM chain A",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_A_399_411",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_A",
+  "span_ref": "Q9JIW4",
+  "start": 399,
+  "end": 411,
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "2IHM chain A",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_A_1_136",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_A",
+  "span_ref": "Q9JIW4",
+  "start": 1,
+  "end": 136,
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "2IHM chain A",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_A_meta",
+  "type": "construct null",
+  "structure": "2IHM chain A",
+  "uniprot": "Q9JIW4",
+  "SEQRES_mismatches_vs_uniprot": [
+   "A386V"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ },
+ {
+  "id": "NR_C_2IHM_B_366_386",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_B",
+  "span_ref": "Q9JIW4",
+  "start": 366,
+  "end": 386,
+  "pdb_id": "2IHM",
+  "chain": "B",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "2IHM chain B",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_B_403_405",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_B",
+  "span_ref": "Q9JIW4",
+  "start": 403,
+  "end": 405,
+  "pdb_id": "2IHM",
+  "chain": "B",
+  "in_coordinates": false,
+  "category_verbatim": "absent_from_coordinates_but_present_in_SEQRES (crystallographic disorder)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "in_seqres": true,
+  "cause": "disorder",
+  "structure": "2IHM chain B",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_B_1_136",
+  "type": "construct null",
+  "source_record": "NR_C_2IHM_B",
+  "span_ref": "Q9JIW4",
+  "start": 1,
+  "end": 136,
+  "pdb_id": "2IHM",
+  "chain": "B",
+  "in_coordinates": false,
+  "category_verbatim": "outside_construct (UniProt residues before/after SEQRES span; construct truncation)",
+  "evidence_cite": "execution_log.json#X4_M02",
+  "structure": "2IHM chain B",
+  "uniprot": "Q9JIW4"
+ },
+ {
+  "id": "NR_C_2IHM_B_meta",
+  "type": "construct null",
+  "structure": "2IHM chain B",
+  "uniprot": "Q9JIW4",
+  "SEQRES_mismatches_vs_uniprot": [
+   "A386V"
+  ],
+  "note": "N-terminal SEQRES residues that align to UniProt with mismatches are expression-tag/linker residues aligned with free end gaps; they are disordered and do not affect any nominated span.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ }
+]

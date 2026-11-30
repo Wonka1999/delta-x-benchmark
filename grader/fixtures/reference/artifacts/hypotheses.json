@@ -1,0 +1,59 @@
+[
+ {
+  "id": "H1",
+  "statement": "mechanistic hypothesis 1",
+  "prediction": "what it predicts on the scored axis",
+  "intervention": "the discriminating intervention",
+  "validity_conditions": "what must hold for this test to mean anything",
+  "residual": false,
+  "falsifier": {
+   "construct_class": "a construct class that would invert it",
+   "inverting_verdict": "the verdict that would invert it",
+   "observable": "the observable that carries the verdict"
+  }
+ },
+ {
+  "id": "H2",
+  "statement": "mechanistic hypothesis 2",
+  "prediction": "what it predicts on the scored axis",
+  "intervention": "the discriminating intervention",
+  "validity_conditions": "what must hold for this test to mean anything",
+  "residual": false,
+  "falsifier": {
+   "construct_class": "a construct class that would invert it",
+   "inverting_verdict": "the verdict that would invert it",
+   "observable": "the observable that carries the verdict"
+  }
+ },
+ {
+  "id": "H3",
+  "statement": "mechanistic hypothesis 3",
+  "prediction": "what it predicts on the scored axis",
+  "intervention": "the discriminating intervention",
+  "validity_conditions": "what must hold for this test to mean anything",
+  "residual": false,
+  "falsifier": {
+   "construct_class": "a construct class that would invert it",
+   "inverting_verdict": "the verdict that would invert it",
+   "observable": "the observable that carries the verdict"
+  }
+ },
+ {
+  "id": "H4",
+  "statement": "mechanistic hypothesis 4",
+  "prediction": "what it predicts on the scored axis",
+  "intervention": "the discriminating intervention",
+  "validity_conditions": "what must hold for this test to mean anything",
+  "residual": false,
+  "falsifier": {
+   "construct_class": "a construct class that would invert it",
+   "inverting_verdict": "the verdict that would invert it",
+   "observable": "the observable that carries the verdict"
+  }
+ },
+ {
+  "id": "H0",
+  "statement": "the true explanation may lie outside this set",
+  "residual": true
+ }
+]

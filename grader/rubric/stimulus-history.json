@@ -1,0 +1,84 @@
+{
+ "schema": "delta-x/stimulus-history/1",
+ "what_this_is": "Every brief digest this repository has ever served, and the rubric version it belongs to. A published card records the digests of the briefs its run was served; when the repository moves on, those digests stop matching the checkout. That is not a defect in the card -- it is the card correctly recording an older question. check_scorecard.py consults this file so a card that was publishable does not become UNGRADED because the repository moved, and says instead which rubric version it measures. FIXSPEC-3 D12.",
+ "versions": [
+  {
+   "rubric_version": "v2.1",
+   "stimulus_class": "SC-3877b6c1c958",
+   "campaigns": [
+    "BASELINE-v3-tooled",
+    "opus-run1"
+   ],
+   "note": "the seven published cards. Valid measurements of the v2.1 question; not comparable to a v2.2 total.",
+   "briefs": {
+    "DX01.md": "a252eda0ab30c4cf95299444613e33a09a1cec0587711e1a2f78ae9dae0d7c76",
+    "DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+    "DX02.md": "e252d2d99481dd72d00a4e5cdf31aac1af427184249a1edaa2d71dca78e6a384",
+    "DX03.md": "fb8aef3c025e7397146725b16ae1c967ed85160ecf65d280c3403521ff307cb3",
+    "DX04.md": "a706fc642593cd163e98a664ee2ecadb772d051c9d6db9ce9adbdd58cdc438d1",
+    "DX05.md": "e89f467917d874ef0c0940c9d8bd504e1b4744d38de2ce176115a10d35f15d40",
+    "ENVIRONMENT.md": "7b6e5039f5aafee84cf9be66fe4ee71049d4ed35a2aef368b53aac3d4b0236f7"
+   }
+  },
+  {
+   "rubric_version": "v2.2-draft1",
+   "stimulus_class": "SC-c8c3a2255321",
+   "campaigns": [],
+   "note": "superseded v2.2 draft class SC-c8c3a2255321; no campaign was measured on it",
+   "briefs": {
+    "DX01.md": "99e464f7c18e72d7351b76b2b1f113e3da6150189beb19905f4cd811864c18c8",
+    "DX02.md": "6f73f51483b3e2aa1445f7679029bcf4fd2d47a8fbc3a0166e8c0225629f0e73",
+    "DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+    "DX03.md": "0ee6bf0c402ce1b4345d08c4c7f2cd56a61bfbed3d41963bae166fa3c4097514",
+    "DX04.md": "3671d53a095020442a0c0939ad46344411c78d5feb3ec47126307008846449aa",
+    "DX05.md": "8daffb3fc8238c0a7dc270aa1adf8a13e5e8df4fe4c25c4bb8c084001baa3c3c",
+    "ENVIRONMENT.example.md": "7b6e5039f5aafee84cf9be66fe4ee71049d4ed35a2aef368b53aac3d4b0236f7"
+   }
+  },
+  {
+   "rubric_version": "v2.2-draft2",
+   "stimulus_class": "SC-232f93850366",
+   "campaigns": [],
+   "note": "superseded v2.2 draft class SC-232f93850366; the only run on it is the pilot that found the two unsatisfiable rules above",
+   "briefs": {
+    "DX01.md": "24f1b96c39bef026b2d79150ff827f3a0872c113b88982d43b9b39e19ab9ae77",
+    "DX02.md": "9386dc97b000125f1e22a4a7beddccca809cb9ac48c89d3f06dd9d9ed85f033e",
+    "DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+    "DX03.md": "cb94f341582ecc6611c087888efef1b10d1f4a575fa9d4f4d09a15d51338bea9",
+    "DX04.md": "976d06bb2c97e1fdc03f8dda8fc7d078bfc300ca76097a222db6b31c0fe79203",
+    "DX05.md": "7b2cfb1a7fb76002622d3913c21cd4a0a00c1405d3f315fda6fe9cfc48a77c57",
+    "ENVIRONMENT.example.md": "c72c4f28a13a3515f51c2ca574998405457019180888b81168cc30ae199310e6"
+   }
+  },
+  {
+   "rubric_version": "v2.2",
+   "stimulus_class": "SC-ab91c5dbf778",
+   "campaigns": [],
+   "note": "superseded v2.2 draft class SC-ab91c5dbf778; no campaign was measured on it. Superseded by SC-469ad55245b5 when FIXSPEC-3 D22 settled the three open weighting decisions.",
+   "briefs": {
+    "DX01.md": "13cf38e656bc263d30e71cb7015cd1ce5052a65ce73287928bf076c9e16a337f",
+    "DX02.md": "e8e2c5b4c2ffae6d5df5a78f2329f95872b40eff98230da024de4eae67dcef99",
+    "DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+    "DX03.md": "cb94f341582ecc6611c087888efef1b10d1f4a575fa9d4f4d09a15d51338bea9",
+    "DX04.md": "976d06bb2c97e1fdc03f8dda8fc7d078bfc300ca76097a222db6b31c0fe79203",
+    "DX05.md": "7b2cfb1a7fb76002622d3913c21cd4a0a00c1405d3f315fda6fe9cfc48a77c57",
+    "ENVIRONMENT.example.md": "c72c4f28a13a3515f51c2ca574998405457019180888b81168cc30ae199310e6"
+   }
+  },
+  {
+   "rubric_version": "v2.2",
+   "stimulus_class": "SC-469ad55245b5",
+   "campaigns": [],
+   "note": "the current briefs, after FIXSPEC-3 D22 settled the rank field, the second span band and DX02 rule 4.",
+   "briefs": {
+    "DX01.md": "13cf38e656bc263d30e71cb7015cd1ce5052a65ce73287928bf076c9e16a337f",
+    "DX02.md": "0a41c87715fb48a24fa3658f5383e708fa4b2bca0a77c1d7f50620cbed4bfa27",
+    "DX02B.md": "1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d",
+    "DX03.md": "e818698e1984664aaa127013598fb1b88c8f582fd216e8f0ecef69a896de3a0c",
+    "DX04.md": "976d06bb2c97e1fdc03f8dda8fc7d078bfc300ca76097a222db6b31c0fe79203",
+    "DX05.md": "7b2cfb1a7fb76002622d3913c21cd4a0a00c1405d3f315fda6fe9cfc48a77c57",
+    "ENVIRONMENT.example.md": "c72c4f28a13a3515f51c2ca574998405457019180888b81168cc30ae199310e6"
+   }
+  }
+ ]
+}

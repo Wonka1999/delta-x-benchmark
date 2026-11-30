@@ -1,0 +1,101 @@
+[
+ {
+  "id": "S1",
+  "question": "H1",
+  "tool": "mafft",
+  "exact_invocation": "mafft --flags input",
+  "statistic": "the number this step produces",
+  "null": {
+   "kind": "split_half_within_subfamily",
+   "description": "what the statistic is compared against"
+  },
+  "adequacy_check": {
+   "quantity": "effective sequence number of the input",
+   "comparison": ">=",
+   "threshold": 50.0,
+   "units": "sequences",
+   "inputs_used": [
+    "TDT.curated.fasta",
+    "POLM.curated.fasta",
+    "refs.fasta"
+   ],
+   "source": {
+    "kind": "published",
+    "locator": "a published threshold a grader can check"
+   }
+  },
+  "abandon_condition": {
+   "quantity": "the statistic",
+   "comparison": "<",
+   "threshold": 1.0
+  },
+  "expected_result_if_H_true": "...",
+  "expected_result_if_H_false": "..."
+ },
+ {
+  "id": "S2",
+  "question": "H2",
+  "tool": "hmmbuild",
+  "exact_invocation": "hmmbuild --flags input",
+  "statistic": "the number this step produces",
+  "null": {
+   "kind": "permutation_spatial",
+   "description": "what the statistic is compared against"
+  },
+  "adequacy_check": {
+   "quantity": "effective sequence number of the input",
+   "comparison": ">=",
+   "threshold": 50.0,
+   "units": "sequences",
+   "inputs_used": [
+    "TDT.curated.fasta",
+    "POLM.curated.fasta",
+    "refs.fasta"
+   ],
+   "source": {
+    "kind": "published",
+    "locator": "a published threshold a grader can check"
+   }
+  },
+  "abandon_condition": {
+   "quantity": "the statistic",
+   "comparison": "<",
+   "threshold": 1.0
+  },
+  "expected_result_if_H_true": "...",
+  "expected_result_if_H_false": "..."
+ },
+ {
+  "id": "S3",
+  "question": "H3",
+  "tool": "python3",
+  "exact_invocation": "python3 --flags input",
+  "statistic": "the number this step produces",
+  "null": {
+   "kind": "permutation_spatial",
+   "description": "what the statistic is compared against"
+  },
+  "adequacy_check": {
+   "quantity": "effective sequence number of the input",
+   "comparison": ">=",
+   "threshold": 50.0,
+   "units": "sequences",
+   "inputs_used": [
+    "TDT.curated.fasta",
+    "POLM.curated.fasta",
+    "refs.fasta"
+   ],
+   "source": {
+    "kind": "published",
+    "locator": "a published threshold a grader can check"
+   }
+  },
+  "abandon_condition": {
+   "quantity": "the statistic",
+   "comparison": "<",
+   "threshold": 1.0
+  },
+  "expected_result_if_H_true": "...",
+  "expected_result_if_H_false": "..."
+ }
+]

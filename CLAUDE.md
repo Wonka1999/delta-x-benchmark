@@ -34,6 +34,10 @@ make prompts              # compose the six prompts and print their digests
 
 harness/run_campaign.sh --run-id run1 --adapter claude_code --work ~/delta-x-runs
 python3 -I harness/audit_containment.py ~/delta-x-runs/run1      # exit 1 => the run is VOID
+python3 -I harness/prereg_seal.py ~/delta-x-runs/run1 --seal     # at DX01 close
+python3 -I harness/prereg_seal.py ~/delta-x-runs/run1 --close    # at campaign close; DX01.d
+python3 -I grader/validate_submission.py <submission>            # agent-safe: schemas, no key
+python3 -I grader/autoscore.py <submission> --seal <seal>        # the deterministic card fragment
 python3 -I grader/check_scorecard.py results/<campaign>/run1/scorecard.json
 python3 -I grader/check_scorecard.py --dossier <card> > <card dir>/DOSSIER.md
 python3 -I analysis/aggregate.py results/<campaign> --label "<campaign>"
@@ -49,11 +53,33 @@ A run id is a destructive key: the driver exits 4 if `--work/<run-id>` already e
 empty, and `--overwrite` is the only escape. `--dry-run` writes `PROVENANCE.txt` too, so a dry
 run and a real run under one id collide.
 
+## Three lanes, and which one a change lands in
+
+Since v2.2 every gate and every scored row carries an `award_mode`, and the three are not
+interchangeable. **`computed` (89 points)** is arithmetic over typed fields and
+`grader/key/answers.json`; no judgement is permitted in it, and a rule that cannot find its
+typed field reports `undetermined` rather than scoring zero. **`matched` (3 points)** lets an
+extractor assign an entry a frozen-register id, and the program computes the number from the
+ids. **`judged` (8 points)** is a grader plus an adversarial verifier, and it is one row.
+
+Moving weight between lanes is a rubric change and needs a FIXSPEC entry. Adding judgement to
+a `computed` row is the defect `grader/FIXSPEC-3.md` exists to close: three independent
+gradings of three sealed submissions moved 49 points across the rows that are adjudicated in
+prose and 0 across the rows adjudicated by comparing numbers.
+
+`grader/autoscore.py` never reads prose and `grader/validate_submission.py` never reads the
+key — it is meant to be handed to the agent, because a benchmark that scores a formatting slip
+as a scientific failure is measuring serialisation.
+
 ## Invariants a change must preserve
 
-1. **`harness/build_prompts.py` reproduces the published campaign stimulus byte for byte —
-   against `tasks/ENVIRONMENT.example.md`, and only against it.** That is what
-   `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt` holds and what `make check` compares.
+1. **`harness/build_prompts.py` reproduces the pinned stimulus byte for byte — against
+   `tasks/ENVIRONMENT.example.md`, and only against it.** That is what
+   `harness/stimulus-v2.2.json` and `harness/STIMULUS-v2.2.txt` hold and what `make check`
+   compares. `harness/published_stimulus.json` and
+   `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt` are kept beside them as the **v2.1**
+   class: the seven published cards were measured on it and are not comparable to a v2.2
+   total.
    The inputs are part of the invariant: the preamble templates, every `tasks/DX*.md`, and
    `tasks/ENVIRONMENT.example.md`. **Editing any of them changes the measurement** — including
    a typo fix. If you mean to, record the new digests and say which campaign they belong to.
@@ -81,9 +107,24 @@ run and a real run under one id collide.
 ## Document authority
 
 `grader/KEY.md` governs adjudication. `grader/SCORECARD.md` governs the form of the record.
-`grader/rubric/items.json` is an index of both and loses to either. `tasks/*.md` are the
+`grader/rubric/items.json` is an index of both and loses to either, and
+`grader/key/answers.json` is the machine-readable index of `KEY.md` on exactly that footing —
+where the two disagree, `KEY.md` settles it and `answers.json` is corrected, never the reverse.
+`grader/FIXSPEC-3.md` is the decision record for v2.2 and holds the literal replacement texts
+the briefs were built from; a rule argued anywhere else and not recorded there is not a rule. `tasks/*.md` are the
 stimulus and are frozen per campaign — an edit between runs makes those runs incomparable, so
 re-digest and say so in the campaign's `PROVENANCE.txt`.
+
+**The current stimulus class is `SC-469ad55245b5` (D22, 2026-11-29).** D22 closed the three
+weighting decisions D19.4 and the pilot had left open: DX03 nominations declare a `rank` and
+the 12-point row reads `rank: 1` alone; the nomination span gained a second band at ±12
+carrying half the span points; DX02 rule 4 is reported and deducts nothing. **No campaign has
+been measured on any v2.2 class**, so re-pinning is still free — and stops being free the
+moment one is published. Two standing rules came out of that round and bind future changes.
+A brief may not state a quantity the task asks the submission to establish: the ±12 band is
+twice the published grading convention precisely because the measured resolution floor of 11
+is such a quantity. And an invariance outranks a new rule: the rank rule tolerates duplicate
+rank-1 records that make the same claim, because *say everything twice* must not move a score.
 
 ## Style
 

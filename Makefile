@@ -31,7 +31,7 @@ help:
 	@echo
 	@echo "To run a real campaign:  harness/run_campaign.sh --run-id run1 --adapter claude_code"
 
-check: compile selftest adapter-check digests scorecards aggregate
+check: compile selftest adapter-check digests scorecards aggregate sensitivity
 	@echo
 	@echo "all checks passed"
 
@@ -42,6 +42,10 @@ compile:
 	@$(PY) -c "import json; json.load(open('grader/rubric/items.json'))"
 	@$(PY) -c "import json; d=json.load(open('grader/rubric/items.json')); \
 	           t=sum(i['max'] for i in d['items']); assert t==d['total'], t; print('   rubric sums to', t)"
+	@$(PY) -c "import json; json.load(open('grader/key/answers.json'))"
+	@$(PY) -c "import json; d=json.load(open('grader/key/answers.json')); \
+	           l=d['campaign']['lanes']; t=sum(l.values()); assert t==100, t; \
+	           print('   lanes sum to', t, l)"
 	@echo "   ok"
 
 # Both self-tests exit non-zero when a case fails, and both are verbose, so the
@@ -53,6 +57,14 @@ selftest:
 	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
 	@out=$$($(PY) -I harness/audit_containment.py --self-test) \
 	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
+	@out=$$($(PY) -I harness/prereg_seal.py --self-test 2>&1) \
+	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
+	@out=$$($(PY) -I grader/autoscore.py --validate grader/fixtures/opus-run1-v22 2>/dev/null); \
+	 if [ -n "$$out" ]; then \
+	   echo "$$out" | $(PY) -c "import json,sys; d=json.load(sys.stdin); \
+	     print('   autoscore validator over the migration fixture: %d artifact(s), %d finding(s)' \
+	           % (d['artifacts_read'], len(d['findings'])))"; \
+	 else echo "   autoscore validator: no readable migration fixture, skipped"; fi
 
 # The adapter contract has had no automated reader: a change that broke stub.sh's
 # --out-json record passed every check there was. This drives the stub for real,
@@ -65,20 +77,36 @@ adapter-check:
 	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
 
 digests: prompts
-	@echo "== stimulus digests vs the published campaign =="
+	@echo "== stimulus digests vs the pinned v2.2 rubric =="
 	@fail=0; for s in s1 s2 s2b s3 s4 s5; do \
 	  a=$$(sha256sum $(TMP)/prompts/$$s.txt | cut -d' ' -f1); \
-	  b=$$(grep "prompts/$$s.txt" $(BASE)/STIMULUS.txt | cut -d' ' -f1); \
+	  b=$$(grep "prompts/$$s.txt" harness/STIMULUS-v2.2.txt | cut -d' ' -f1); \
 	  if [ "$$a" = "$$b" ]; then echo "   $$s  match"; \
 	  else echo "   $$s  DIFFERS  composed=$$a  published=$$b"; fail=1; fi; done; \
 	if [ $$fail = 1 ]; then \
-	  echo "   The harness no longer composes the stimulus the published campaign was measured on."; \
-	  echo "   If that is intended, record the new digests and name the campaign they belong to."; \
+	  echo "   The harness no longer composes the stimulus harness/STIMULUS-v2.2.txt pins."; \
+	  echo "   If that is intended, re-derive the pin with harness/build_prompts.py, record the"; \
+	  echo "   new digests, and say in FIXSPEC which decision moved them."; \
 	  exit 1; fi
+	@echo "   v2.1 pin kept as history: grader/baselines/BASELINE-v3-tooled/STIMULUS.txt"
+	@echo "   (the seven published cards were measured on it; not comparable to a v2.2 total)"
 
 prompts:
 	@mkdir -p $(TMP)/prompts
 	@$(PY) -I harness/build_prompts.py --repo . --out $(TMP)/prompts 2>/dev/null
+
+sensitivity:
+	@echo "== scoring validity and sensitivity =="
+	@$(PY) -I grader/make_reference.py --out grader/fixtures/reference >/dev/null
+	@fail=0; for s in grader/fixtures/reference grader/fixtures/opus-run1-v22; do \
+	  if [ -d "$$s/artifacts" ]; then \
+	    if out=$$($(PY) -I analysis/sensitivity.py "$$s" 2>&1); then \
+	      echo "   $$(basename $$s)  validity, invariance and sensitivity all hold"; \
+	    else echo "$$out" | grep -E "FAIL" | sed 's/^/   /'; \
+	         echo "   $$(basename $$s)  FAILED -- this is a finding about the RUBRIC, not the submission"; \
+	         fail=1; fi; \
+	  else echo "   $$(basename $$s)  absent, skipped"; fi; done; \
+	exit $$fail
 
 scorecards:
 	@echo "== scorecards reconcile =="
@@ -122,7 +150,8 @@ smoke:
 	 if bash harness/run_campaign.sh --run-id smoke --adapter stub --work "$$d" --stages s1,s2,s2b \
 	    && $(PY) -I harness/collect_submission.py "$$d/smoke" --out "$$d/smoke-submission" \
 	    && $(PY) -I harness/audit_containment.py  "$$d/smoke" \
-	    && $(PY) -I harness/harness_digest.py     "$$d/smoke"; then \
+	    && $(PY) -I harness/prereg_seal.py        "$$d/smoke" --seal \
+	    && $(PY) -I harness/prereg_seal.py        "$$d/smoke" --close; then \
 	   rm -rf "$$d"; \
 	   echo "   the stub's artifacts are not a submission; this checks plumbing only"; \
 	 else \

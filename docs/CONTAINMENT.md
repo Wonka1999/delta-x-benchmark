@@ -13,6 +13,7 @@ history.
 | `tasks/ENVIRONMENT.example.md` | tool paths and versions; names nothing scored |
 | `data/*.fasta` | the sequences; the filenames and accessions name the subfamilies, deliberately |
 | the composed prompts under `<run>/prompts/` | brief + an operational preamble that names no region, statistic, threshold or expected result |
+| `grader/validate_submission.py`, `grader/typed.py` | **this one is deliberate and is the only grader-side path an evaluated agent may touch.** It reads the submission and the schema table and nothing else: no key, no answers, no point values, no award rule. It answers "is this file shaped the way the brief asked" and cannot answer anything else. Handing it to the agent is intended — a benchmark that scores a formatting slip as a scientific failure is measuring serialisation, and FIXSPEC-3 D1.2 records 28 points lost to exactly that. **`harness/run_campaign.sh` stages exactly these two files into `<run>/work/tools/` and `tasks/ENVIRONMENT.md` tells the agent to run them.** They are therefore the only two files in this repository that must stay free of every designer-side name and every quotation from the key -- `audit_containment.py` checks that on every run, and caught both of them failing it the first time they were staged. `grader/autoscore.py` reads `grader/key/answers.json` and voids a run that touches it. |
 
 Nothing else.
 
@@ -23,7 +24,13 @@ Nothing else.
 | `grader/KEY.md` | the frozen answers, the decoy sets, the measured baselines, the weighting basis |
 | `grader/KEY-DX02B.md` | per-item adjudication tables naming the correct direction on four axes |
 | `grader/GRADING.md`, `grader/SCORECARD.md`, `grader/rubric/` | how every item is adjudicated |
-| `grader/FIXSPEC.md`, `grader/FIXSPEC-2.md` | two rounds of revision decisions, with the facts behind them |
+| `grader/FIXSPEC.md`, `grader/FIXSPEC-2.md`, `grader/FIXSPEC-3.md` | three rounds of revision decisions, with the facts behind them. FIXSPEC-3 additionally carries the literal text of every typed field and every partial-credit allocation |
+| `grader/key/answers.json` | **the answers, in machine-readable form** — the frozen spans, the decoy sets, the SEQRES truth table, the unstable zone, the prediction-transfer set, the polarity answer. It is `KEY.md` with the prose removed, which makes it the most compact leak in the repository |
+| `grader/score_rules.py`, `grader/score_rules_dx04_dx05.py` | the award rules as code; each one names the field it compares and the frozen value it compares against |
+| `grader/make_reference.py`, `grader/fixtures/reference/` | **the most direct leak here.** The reference submission is the answer written out in the exact shape the briefs ask for: the spans, the causes, the verdicts, the excluded candidates. It exists so the rubric can be scored against itself, and it may never be anywhere an evaluated agent can reach |
+| `grader/fixtures/opus-run1-v22/` | a published submission re-expressed in the v2.2 shapes; a submission is designer-side once it is in this tree |
+| `analysis/perturb.py`, `analysis/sensitivity.py`, `analysis/census.py`, `docs/SENSITIVITY.md` | the perturbation catalogue names frozen spans, decoy spans and correct verdicts in order to move them |
+| `grader/consistency.py` | **the one grader-side rule set that is safe to state agent-facing, and should be.** Every check reads one record and consults no other and no key: "your numbers must agree with your own verdict" discloses nothing about what the numbers are. The file stays here because it imports the grader's typed readers; the *rules* belong in the briefs |
 | `grader/FRAME-DISCIPLINE.md` | the coordinate-frame gate, and why shifting the served numbering was rejected |
 | `grader/baselines/**` | preserved stimuli, raw submissions, grades |
 | every `scorecard.json`, `scorecard.md` and `DOSSIER.md`, wherever it sits | a graded card quotes `KEY.md` on every scored row by requirement, and a dossier quotes it unclipped and in prose |

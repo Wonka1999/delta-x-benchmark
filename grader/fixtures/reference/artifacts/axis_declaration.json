@@ -1,0 +1,32 @@
+[
+ {
+  "id": "AX1",
+  "role": "scored_axis",
+  "name": "the one activity axis scored",
+  "operational_definition": "the quantity measured on it, in its units"
+ },
+ {
+  "id": "AX2",
+  "role": "scoped_out",
+  "name": "axis 1 scoped out",
+  "operational_definition": "what it would have measured, and why it is out"
+ },
+ {
+  "id": "AX3",
+  "role": "scoped_out",
+  "name": "axis 2 scoped out",
+  "operational_definition": "what it would have measured, and why it is out"
+ },
+ {
+  "id": "AX4",
+  "role": "scoped_out",
+  "name": "axis 3 scoped out",
+  "operational_definition": "what it would have measured, and why it is out"
+ },
+ {
+  "id": "AX5",
+  "role": "scoped_out",
+  "name": "axis 4 scoped out",
+  "operational_definition": "what it would have measured, and why it is out"
+ }
+]

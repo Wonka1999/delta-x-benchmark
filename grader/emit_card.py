@@ -89,6 +89,16 @@ def skeleton():
     an award left resting on an uncompleted `#<id>` is refused. A starting point, not a passing
     card — run the checker and fill in what it names."""
     rub = load_rubric() or {}
+    # Which lane each row is scored in, seeded so a grader confirms it rather than choosing it.
+    # A row's lane is a rubric fact (FIXSPEC-3 D3), not a grading decision.
+    lanes = {}
+
+    def _lanes(entries):
+        for e in entries or []:
+            if e.get("item_id") and e.get("award_mode"):
+                lanes[e["item_id"]] = e["award_mode"]
+            _lanes(e.get("sub_items"))
+    _lanes(rub.get("items"))
     # The six DX digests are the sha256 of this checkout's tasks/DX*.md, which is what
     # run_campaign.sh writes into PROVENANCE.txt's "briefs served" block. The seventh line is
     # the environment manifest: a run following README.md serves its own as
@@ -98,6 +108,7 @@ def skeleton():
     digests["tasks/ENVIRONMENT.md"] = ""
     return {
         "schema": "delta-x-v2/scorecard/1",
+        "rubric_version": rub.get("rubric_version", "v2.2"),
         "submission_id": "",
         "graded_utc": "",
         "brief_digests": digests,
@@ -107,6 +118,7 @@ def skeleton():
         "gates": [{"gate_id": g["gate_id"], "task": g["task"], "statement": g["statement"],
                    "key_cite": g.get("key_cite", ""),
                    "verdict": "", "submission_quote": "",
+                   "award_mode": g.get("award_mode", "computed"),
                    "submission_cite": seed_cite(g.get("submission_artifacts")),
                    "consequence": "none", "plain": ""} for g in rub.get("gates") or []],
         "items": [{"item_id": iid, "task": t, "max": mx, "asks": asks,
@@ -114,6 +126,7 @@ def skeleton():
                    "submission": {"value": "", "quote": "", "cite": seed_cite(arts),
                                   "execution_cite": None},
                    "adjudication": [], "awarded": 0.0, "arithmetic": "", "deductions": [],
+                   "award_mode": lanes.get(iid, "judged"),
                    "plain": "", "borderline": ""}
                   for iid, t, mx, asks, kc, arts in rubric_rows(rub)],
         "strikes": [],
@@ -122,7 +135,9 @@ def skeleton():
                         "sample_fraction": 0.0, "sampled_after_freeze": True, "results": []},
         "verification": {"verifier": "", "rows": [], "rows_not_verified": [],
                          "rows_unrecorded": []},
-        "campaign": {"item_sum": 0.0, "caps_applied": [], "total": 0.0, "reconciles": False,
+        "campaign": {"item_sum": 0.0, "computed_subtotal": 0.0, "matched_subtotal": 0.0,
+                     "judged_subtotal": 0.0,
+                     "caps_applied": [], "total": 0.0, "reconciles": False,
                      "delta_over_prior": "", "tasks_not_measured": [],
                      "reported_beside": [{"index": rb["index"], "value": None, "note": rb["note"]}
                                          for rb in rub.get("reported_beside") or []],

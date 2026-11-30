@@ -173,3 +173,28 @@ def cite_path(cite):
     grader/, as every cite in the published cards is; any other path is from the repo root."""
     f = cite.partition(':')[0]
     return os.path.join(REPO, f) if '/' in f else os.path.join(HERE, f)
+
+
+_HISTORY = None
+
+
+def historical_stimulus(brief_name, digest):
+    """Which rubric version served this brief at this digest, or None.
+
+    A published card records the digests of the briefs its run was actually served. When the
+    repository edits a brief the card stops matching the checkout -- and the card is still a
+    correct record of an older question. This is the lookup that lets the checker say which
+    version it is instead of refusing the card. `grader/rubric/stimulus-history.json` is the
+    table; a version missing from it is a version nobody wrote down, which is its own defect.
+    """
+    global _HISTORY
+    if _HISTORY is None:
+        p = os.path.join(HERE, 'rubric', 'stimulus-history.json')
+        try:
+            _HISTORY = json.load(io.open(p, encoding='utf-8')).get('versions', [])
+        except Exception:                                          # noqa: BLE001
+            _HISTORY = []
+    for v in _HISTORY:
+        if (v.get('briefs') or {}).get(brief_name) == digest:
+            return v.get('rubric_version') or 'an unnamed version'
+    return None

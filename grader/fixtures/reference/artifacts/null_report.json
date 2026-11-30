@@ -1,0 +1,26 @@
+[
+ {
+  "id": "Q1",
+  "span_ref": "refB",
+  "start": 398,
+  "end": 410,
+  "pdb_id": "4M04",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": false,
+  "cause": "construct_deletion",
+  "evidence_cite": "execution_log.json#X06"
+ },
+ {
+  "id": "Q2",
+  "span_ref": "refB",
+  "start": 365,
+  "end": 383,
+  "pdb_id": "4M04",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "evidence_cite": "execution_log.json#X06"
+ }
+]

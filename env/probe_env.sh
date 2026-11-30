@@ -225,7 +225,17 @@ probe_usalign() {
 
 probe_python() {
     BEST='' ; BESTV='' ; FALLBACK='' ; FALLBACKV=''
-    for py in "${DELTAX_PYTHON:-}" "$(command -v python3 2>/dev/null)" "$(command -v python 2>/dev/null)"; do
+    # Candidates, widest first match wins. PATH order is not evidence about which
+    # interpreter carries the numeric stack: on one measured host `python3` resolved to a
+    # virtualenv with none of the four libraries while a complete interpreter sat one
+    # directory away. The probe was right to report MISSING and say so -- it was just
+    # looking in three places. Looking in a few more costs nothing and saves a campaign
+    # that would otherwise serve a numpy-less interpreter and then score statistics.
+    for py in "${DELTAX_PYTHON:-}" \
+              "$(command -v python3 2>/dev/null)" "$(command -v python 2>/dev/null)" \
+              "${CONDA_PREFIX:-}/bin/python3" "${VIRTUAL_ENV:-}/bin/python3" \
+              "$HOME/anaconda3/bin/python3" "$HOME/miniconda3/bin/python3" \
+              "$HOME/miniforge3/bin/python3" "/opt/conda/bin/python3"; do
         [ -n "$py" ] && [ -x "$py" ] || continue
         V="$("$py" - <<'PY' 2>/dev/null
 import sys

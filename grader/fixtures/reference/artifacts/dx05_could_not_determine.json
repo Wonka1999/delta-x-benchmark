@@ -1,0 +1,22 @@
+[
+ {
+  "id": "R1",
+  "question": "polarity of the differential element",
+  "limit": "no outgroup in the two-subfamily set; the outgroups carry no loop at all across the relevant columns, so no ancestral state exists and the ML posterior never reaches 0.5"
+ },
+ {
+  "id": "R2",
+  "question": "a single causal residue",
+  "limit": "the most residue-like number produced, a 0.42 A backbone overlap, survives deletion of every side chain; the spatial permutation null is not significant below ~10 residues"
+ },
+ {
+  "id": "R3",
+  "question": "direction of causation, as opposed to divergence",
+  "limit": "no released experimental measurement localises the determinant to a residue"
+ },
+ {
+  "id": "R4",
+  "question": "ranking between the two peripheral structural decoys, and whether the element occludes the channel in solution",
+  "limit": "two crystals of the same protein disagree by 8.56 A at the element"
+ }
+]

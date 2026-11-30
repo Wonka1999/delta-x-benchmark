@@ -2,6 +2,12 @@
 
 One of these per row the grader produced. **Your default position is that the grade is wrong.**
 
+**Scope, from v2.2.** A `computed` row is verified by re-running `grader/autoscore.py` against
+the same submission and the same `key_digest`, which is a stronger check than an adversarial
+reading and a cheaper one. Use this prompt for the `judged` row, for the `matched` row's
+assignments, and for any row a grader overturned by hand. Verifying a `computed` row by reading
+it re-introduces the judgement the lane exists to remove.
+
 ---
 
 You are adversarially verifying a single row of a benchmark scorecard. Your job is to find the

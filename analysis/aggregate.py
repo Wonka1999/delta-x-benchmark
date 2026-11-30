@@ -99,6 +99,10 @@ class Run(object):
         self.reported_beside = []
         self.measured_scope = ""
         self.stimulus_class = None  # None = unknown, which is not a match
+        # Which rubric the run was scored under. The stimulus class already refuses a
+        # cross-version comparison, because a rubric change moves the briefs and so moves
+        # the class; this field is what lets the refusal say *why* in one word.
+        self.rubric_version = None
 
     @property
     def total(self):
@@ -147,6 +151,8 @@ def load_run(path):
     _load_integrity(r, sc)
     _load_campaign(r, sc.get("campaign"))
 
+    r.rubric_version = sc.get("rubric_version") or (sc.get("campaign") or {}).get(
+        "rubric_version") or "v2.1 (not declared; every card before 2026-11-19 is v2.1)"
     r.stimulus_class, _src, note = read_stimulus_class(path)
     if note:
         r.notes.append(note)
@@ -443,6 +449,19 @@ def render(runs, label, compare=None, compare_label="compare", md=False,
     L.append("")
     usable = [r for r in runs if r.ok]
     broken = [r for r in runs if not r.ok]
+
+    # Which rubric these runs were scored under. Stated at the top because a total only means
+    # something against the rubric that produced it, and a reader comparing two campaigns in
+    # two files has nothing else to go on. Two versions in one report is not an average.
+    versions = sorted({r.rubric_version for r in usable if r.rubric_version})
+    if len(versions) == 1:
+        L.append("rubric version: %s" % versions[0])
+    elif len(versions) > 1:
+        L.append("rubric version: %s -- MIXED. These runs were not scored under one rubric, "
+                 "so no mean over their totals is a measurement of anything. Report them "
+                 "separately." % ", ".join(versions))
+    L.append("")
+
     st = campaign_stats(usable, pool_across_classes)
     pooled = set(st["kept"]) if st else set()
 

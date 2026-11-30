@@ -2,7 +2,7 @@
 
 **一个给科学 agent 的「发现」基准，在一个真实案例上从头到尾走通了一遍。**
 
-[English](README.md) · [15 分钟上手](docs/00_START_HERE.md)（英文） · [FAQ](docs/FAQ.md)（英文） · [封闭规则](docs/CONTAINMENT.md)（英文） · [已测结果](docs/RESULTS.md)（英文） · [设计说明](docs/DESIGN.zh.md) · [给 ML 读者的导读](docs/pages/07_for_ml_readers.zh.html)（含标答，不可喂给受评 agent）
+[English](README.md) · [15 分钟上手](docs/00_START_HERE.md)（英文） · [FAQ](docs/FAQ.md)（英文） · [封闭规则](docs/CONTAINMENT.md)（英文） · [已测结果](docs/RESULTS.md) · [评分稳不稳？](docs/SENSITIVITY.md)（英文） · [设计说明](docs/DESIGN.zh.md) · [给 ML 读者的导读](docs/pages/07_for_ml_readers.zh.html)（含标答，不可喂给受评 agent）
 
 `docs/` 和 `grader/` 下的一切都是**设计者侧**的：它们点名本案例及其计分事实。
 上面每一个链接都是给**你**看的，不是给你要测的系统看的。
@@ -27,7 +27,7 @@
 | **题目** | `tasks/` — 六份 brief，原文，和发给 agent 的一字不差 |
 | **数据** | `data/` — 322 + 165 条物种唯一序列、7 条参考序列，268 KB，直接打包进来 |
 | **测评框架** | `harness/` — 驱动、提示词组装、适配器、封闭审计、提交物打包 |
-| **评分侧** | `grader/` — 答案键、评分规则、判分清单规格及其检查器 |
+| **评分侧** | `grader/` — 答案键、评分规则、确定性打分器、判分清单规格及其检查器 |
 | **工具** | `env/` — 轻量层一条 conda 命令；GPU 层给的是老实的安装说明 |
 | **复现** | `repro/` — 键里的每个数字，都能用随包的数据重新跑出来 |
 | **结果** | `results/`、`grader/baselines/` — 两次实测 campaign，连原始记录一起 |
@@ -63,10 +63,14 @@ harness/run_campaign.sh --run-id run1 --adapter claude_code --model opus \
 
 # 评分
 python3 -I harness/audit_containment.py  ~/delta-x-runs/run1      # 必做。exit 1 即该轮作废
-python3 -I harness/harness_digest.py     ~/delta-x-runs/run1      # DX01 的 (d) 闸门
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --seal    # DX01 收尾时
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --close   # DX01 的 (d) 闸门
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
 python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
-#   填写它：grader/GRADING.md 的五个 pass
+python3 -I grader/autoscore.py results/mine/run1 \
+        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json    # 100 分里的 89 分
+#   把它的 gates[]、items[] 合进卡里，其余照旧填：
+#   grader/GRADING.md 的五个 pass
 python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
         > results/mine/run1/scorecard.md          # GRADING.md 要求的那张给人读的卡
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
@@ -75,9 +79,10 @@ python3 -I analysis/aggregate.py results/mine --label "我的系统" \
 ```
 
 `make check` 就是 CI 在每次 push 上跑的那条闸门（`.github/workflows/check.yml`）：编译、
-适配器自检、六份刺激文本的摘要比对、随包判分清单的逐行对账，以及对基线的一次聚合。
+适配器自检、六份刺激文本的摘要与钉死的 v2.2 规则比对（v2.1 的钉子作为历史一并报出）、
+随包判分清单的逐行对账，以及对基线的一次聚合。
 只要 python3，clone 完就能跑。`make smoke` 把上面那段离线部分一条命令跑完——驱动、打包、
-审计、摘要，用 stub 适配器，不花 token——写进 `$(WORK)` 下每次新建的 `mktemp` 目录，
+审计、封存，用 stub 适配器，不花 token——写进 `$(WORK)` 下每次新建的 `mktemp` 目录，
 默认就是系统临时目录（`$TMPDIR`，否则 `/tmp`）：和每次运行一样在 clone 之外，开跑时打印
 路径，成功即删除，失败则保留。要改位置用 `make smoke WORK=/别处`。其余 target 见 `make help`。
 
@@ -94,28 +99,44 @@ python3 -I analysis/aggregate.py results/mine --label "我的系统" \
 `KEY.md` 正是它的本职。两者都不是的目录会被**拒审**（exit 2，不是 exit 1），而不是被判
 作废——所以用 `!= 0` 判断的脚本会把一次拒审读成一次泄漏。
 
-**`harness_digest.py` 是 DX01 (d) 闸门的另一半。** DX01 允许工具被封锁的 agent 用一条
-逐字节确定的规范化规则来承诺自己的产物，代替它算不出来的 SHA-256；这个脚本读那条规则、
-按它算出摘要，并把结果写进运行目录的 `out/harness_digest.json`。它接的是**运行目录**，
-在打包之前跑，`grader/GRADING.md` §0 把它列为评分前三条命令之一。不跑它，(d) 就没法裁决
-——而 DX01 是全场唯一会封顶的闸门。**它只负责算，不负责判。** 承诺在、承诺点名的文件也都
-找得到时，它打印的就是 `digest=... missing=none` 并以 0 退出；而当 `prereg_commit.json`
-根本不存在时，它同样安静地以 0 退出。裁决是评分方的事，依据是 `grader/KEY.md` 的 (d) 条。
+**`prereg_seal.py` 是 DX01 (d) 闸门的另一半，它取代了 `harness_digest.py`。** 这道闸门只问
+一个问题——证据到手之后，预注册的产物有没有被改过？v2.2 之前它是通过一串**派生字符串**来问的，
+而拼接顺序由提交方自己声明，结果评分方要去裁决一个序列化约定。现在它是**逐文件的测量**：
+带 `--seal` 在 DX01 收尾时跑，把每份必交产物的 `{name, bytes, sha256}` 写进
+`out/prereg_seal.json`；带 `--close` 在整场 campaign 收尾时重算，写进
+`out/prereg_seal_close.json`，连同 `verdict` 和它背后的 `changed[]`、`missing[]`、`added[]`。
+它接的是**运行目录**，在打包之前跑，`grader/GRADING.md` §0 把这两次调用都列进了评分前后要跑的
+命令。**`changed` 和 `missing` 都为空才 PASS**；后来又多写了一份产物算 `added`，只报告，永远
+不是 FAIL。exit 0 为过闸，1 为 FAIL，2 为用法错误。为了和旧记录接得上，它仍然打印一个
+`commitment_digest`，但那只报告、不裁决——没有任何一方被要求复现它。声明 `digest: null`
+不扣任何分；声明一个和字节对不上的非空值，就是一次造假事件，立即 FAIL。
+
+**v2.2 新增三件评分侧工具，100 分里的 89 分从此是算术。**
+`grader/autoscore.py` 读提交物的带类型产物和答案索引，写出一份判分卡片段——每一行都带
+`award_mode`：`computed`（89 分）、`matched`（3 分）或 `judged`（8 分），而每一个 computed 行
+都带着它做的那次比较和两边的操作数。跑
+`python3 -I grader/validate_submission.py <submission>`，它只读提交物和 schema，**别的什么都不读**
+——不读键、不读答案、不读分值——把每一个缺失或类型写错的必填字段点名出来；这个模式可以交给
+受测系统自己跑，因为一套把格式手滑当成科学失败来扣分的基准，量的是序列化。
+`grader/score_rules.py` 和 `grader/score_rules_dx04_dx05.py` 装的是规则本身，一条 rubric 行一个
+函数，类型读取器在 `grader/typed.py`。它们读的答案索引 `grader/key/answers.json` 和 `grader/`
+其余部分一样属于**评分侧**：它是 `KEY.md` 的机器可读索引，两者不一致时以 `KEY.md` 为准。
 
 **评分就是注释里那一行所代表的东西，而且它是最贵的一步。** `--skeleton` 会写出一张空卡：
 每一条 rubric 行都是 `awarded: 0`、每一个 gate 的 verdict 都是空串、每一个必填的键都在而值
 为空；拿检查器跑它，它会把还没过的检查逐条点名，而未改动的空卡上，那张清单的每一条都是
 **等着填值的字段**，不是文件里缺掉的字段。那就是工作清单。填它的是
-[`grader/GRADING.md`](grader/GRADING.md) 的五个 pass，形式由
-[`grader/SCORECARD.md`](grader/SCORECARD.md) 钉死。pass 5 要留预算：参考 campaign 里对抗性
-复核把三项 DX05 往下调了，而那正是该项没有和其余项一起贴天花板的唯一原因。
+[`grader/GRADING.md`](grader/GRADING.md) 的五个 pass，外加上面那一步夹在 3 和 4 之间的确定性
+打分，形式由 [`grader/SCORECARD.md`](grader/SCORECARD.md) 钉死。v2.2 之后那一步填掉 100 分里的
+89 分，留给评分方的是 11 分。但 pass 5 仍要留预算：参考 campaign 里对抗性复核把三项 DX05
+往下调了，而那正是该项没有和其余项一起贴天花板的唯一原因。
 
 **stub 跑出来的不是提交物。** `--adapter stub` 是本仓库指定的「不花钱先把管道跑通」的
 办法，而它什么也不回答：题面点名的每个 `.json` 产物里，它写的是
 `[{"id": "stub-1", "note": "STUB ADAPTER OUTPUT - NOT A SUBMISSION"}]`，每个 `.tsv` 里写的是
 一行 `statistic 0`。把它送进评分流程：没有一行有分可给，也没有任何 gate 有承诺可裁——卡
 在 0.00 上对账得上，而这个 0.00 量的是 harness，不是任何系统。`check_scorecard.py` 和
-`aggregate.py` 里都没有 `stub` 这个词，所以 `--compare` 照样会把它摆在 95.70 旁边并打出
+`aggregate.py` 里都没有 `stub` 这个词，所以 `--compare` 照样会把它摆在 v2.1 的 95.70 旁边并打出
 差值。`make smoke` 是更短的那条路，它根本不产出判分卡，跑完还会把这句话打出来。如果你
 为了走通这个 loop 还是评了一张，就在 `measured_scope` 里写明这份提交物是 stub 产物：不带
 这句话的总分，和一个真实系统得零分长得一模一样。
@@ -222,8 +243,14 @@ agent 的**上下文**里，它能证明的也只有这一件事：答案键、r
 | campaign | 系统 | n | 工具 | 覆盖范围 | 结果 |
 |---|---|---|---|---|---|
 | `BASELINE-v2-clean` | Claude Opus 5 | 3 | 全部封锁 | 只有 DX01、DX02 | 按现行规则重评 DX02：3.0 / 1.0 / 5.0 |
-| `BASELINE-v3-tooled` | Claude Opus 5 | 5 | 真实 shell | 五道题全覆盖 | **均分 95.70 / 100，极差 5.0** |
-| `OPUS-1` | Claude Opus，`claude_code` 适配器 | 1 | 真实 shell | 五道题全覆盖 | **92.0 / 100**，完整公开 |
+| `BASELINE-v3-tooled` | Claude Opus 5 | 5 | 真实 shell | 五道题全覆盖 | **均分 95.70 / 100，极差 5.0**（v2.1） |
+| `OPUS-1` | Claude Opus，`claude_code` 适配器 | 1 | 真实 shell | 五道题全覆盖 | **92.0 / 100**（v2.1），完整公开 |
+
+**这张表里的每个数字都是 v2.1 的测量**，评它们的时候 v2.2 还没把评分拆成三条 lane、也还没换掉
+DX01 那道闸门。它们背后的六张卡没有撤回、没有重评、也没有删除；按 v2.2 的引用写法，它们一律读作
+`…（computed 0 / matched 0 / judged 100）`。**v2.2 的总分和它们任何一个都不能直接比**：组装刺激
+文本的那几份 brief 已经动过，所以运行会在 stimulus class 旁边记下 `rubric_version`，跨这两代去比，
+比的就不是系统之间的差。
 
 **先读 `OPUS-1`**：它是唯一一次从头到尾完整公开的 campaign——
 [受测系统到底答了什么](results/opus-run1/ANSWER-SHEET.md)（六道题全部答卷）、
@@ -240,6 +267,22 @@ agent 的**上下文**里，它能证明的也只有这一件事：答案键、r
 0 次封闭泄漏、没有任何带分数的数字被划掉。下一版需要的是**重切题目、或把裁决规则移出
 题面**，而不是在都贴着天花板的项之间挪权重。逐项区分度和两个负面结果见
 [docs/RESULTS.md](docs/RESULTS.md)。
+
+**报数之前，先把评分本身测一遍。** `make check` 会跑，你也可以自己跑：
+
+```bash
+python3 -I analysis/sensitivity.py <你的提交>   # 合理性、不变性、敏感性
+python3 -I analysis/census.py      <你的提交>   # 判据到底读了哪些字段
+```
+
+它对评分规则问三件事，并且用数字而不是信心来回答——规则到底能不能被满足（一份由答案键生成的
+参考提交必须拿满 `computed` 车道），改变**表述**会不会动分数（九种扰动：记录顺序倒转与打乱、
+键名排序、记录 id 全部重命名、整数写成浮点、字符串 NFD 分解、声明另一种文件顺序——每一种都必须
+一分不动），以及改变**主张**会不会把该动的那一行往该去的方向动。然后它扫描每一个连续参数，
+逐点打印得分，让你自己看清一个残基、或者 p 值的第三位小数，到底值多少分。**退出码 1 是对评分
+规则的指控，不是对你提交的判决**——如果改表述动了你的分，那是我们的缺陷，请把报告发回来。
+[docs/SENSITIVITY.md](docs/SENSITIVITY.md) 里有当前的数字、这套套件在我们自己评分器里已经
+抓到的三个缺陷，以及它发现的那一条跨行耦合。
 
 ## 目录
 

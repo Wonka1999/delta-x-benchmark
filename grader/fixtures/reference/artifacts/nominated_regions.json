@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 376,
+    "end": 400
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 361,
+    "end": 384
+   }
+  },
+  "statistic": {
+   "name": "windowed differential enrichment",
+   "value": 0.5,
+   "null_name": "within-subfamily split-half",
+   "null_value": 0.16
+  },
+  "methods": [
+   {
+    "id": "M1",
+    "family": "column_divergence",
+    "statistic_name": "column divergence",
+    "value": 0.5,
+    "p_value": 1.6e-05,
+    "span_refA": {
+     "start": 376,
+     "end": 400
+    }
+   },
+   {
+    "id": "M2",
+    "family": "profile_model",
+    "statistic_name": "profile emission divergence",
+    "value": 0.577,
+    "p_value": null,
+    "span_refA": {
+     "start": 378,
+     "end": 388
+    }
+   }
+  ],
+  "enrichment": {
+   "test": "spatial block permutation",
+   "statistic": 15.9,
+   "p_value": 0.0002
+  },
+  "provenance": [
+   "execution_log.json#X01"
+  ]
+ }
+]

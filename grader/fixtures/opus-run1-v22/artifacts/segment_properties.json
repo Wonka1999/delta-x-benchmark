@@ -1,0 +1,456 @@
+[
+ {
+  "id": "SP01",
+  "region": "R1",
+  "property": "segment_length_residues",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "length",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 31.0,
+    "central_tendency_statistic": "median",
+    "mean": 30.9845,
+    "dispersion": 0.2786,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     31.0,
+     31.0
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 31.0,
+    "central_tendency_statistic": "median",
+    "mean": 30.9162,
+    "dispersion": 2.5752,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     30.0,
+     32.0
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 1.0155720464889651e-07,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.2238
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": -0.2238,
+   "mean_diff_A_minus_B": 0.0683
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.4195
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.2786, sd B = 2.5752); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP02",
+  "region": "R1",
+  "property": "net_charge_KR_minus_DE",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -1.0,
+    "central_tendency_statistic": "median",
+    "mean": -1.0745,
+    "dispersion": 0.9003,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     -1.0,
+     -1.0
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.0,
+    "central_tendency_statistic": "median",
+    "mean": -0.0778,
+    "dispersion": 1.7528,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     -1.0,
+     1.5
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 4.052197018563576e-13,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.383
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": -0.383,
+   "mean_diff_A_minus_B": -0.9967
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.6471
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.9003, sd B = 1.7528); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP03",
+  "region": "R1",
+  "property": "frac_positive_KR",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.12903225806451613,
+    "central_tendency_statistic": "median",
+    "mean": 0.1266,
+    "dispersion": 0.0256,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.0967741935483871,
+     0.12903225806451613
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.1,
+    "central_tendency_statistic": "median",
+    "mean": 0.114,
+    "dispersion": 0.0529,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.06666666666666667,
+     0.15877016129032256
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 0.0001646671667526733,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": 0.2021
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": 0.2021,
+   "mean_diff_A_minus_B": 0.0126
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.6547
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0256, sd B = 0.0529); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP04",
+  "region": "R1",
+  "property": "frac_negative_DE",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.16129032258064516,
+    "central_tendency_statistic": "median",
+    "mean": 0.1612,
+    "dispersion": 0.0154,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.16129032258064516,
+     0.16129032258064516
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.125,
+    "central_tendency_statistic": "median",
+    "mean": 0.1167,
+    "dispersion": 0.0277,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.0967741935483871,
+     0.125
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 9.379627834600896e-62,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": 0.8371
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": 0.8371,
+   "mean_diff_A_minus_B": 0.0446
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.3568
+  },
+  "verdict": "differs",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0154, sd B = 0.0277); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP05",
+  "region": "R1",
+  "property": "frac_hydrophobic_AVILMFWC",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.4838709677419355,
+    "central_tendency_statistic": "median",
+    "mean": 0.4658,
+    "dispersion": 0.0287,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.45161290322580644,
+     0.4838709677419355
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.2962962962962963,
+    "central_tendency_statistic": "median",
+    "mean": 0.3046,
+    "dispersion": 0.0471,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.28125,
+     0.3333333333333333
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 6.082530466973174e-76,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": 0.9858
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": 0.9858,
+   "mean_diff_A_minus_B": 0.1612
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.6025
+  },
+  "verdict": "differs",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0287, sd B = 0.0471); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP06",
+  "region": "R1",
+  "property": "frac_aromatic_FWY",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.0967741935483871,
+    "central_tendency_statistic": "median",
+    "mean": 0.1166,
+    "dispersion": 0.0273,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.0967741935483871,
+     0.12903225806451613
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.11538461538461539,
+    "central_tendency_statistic": "median",
+    "mean": 0.1127,
+    "dispersion": 0.0268,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.0967741935483871,
+     0.125
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 0.5763002483604449,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": 0.0294
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": 0.0294,
+   "mean_diff_A_minus_B": 0.0039
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.7731
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "A_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0273, sd B = 0.0268); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP07",
+  "region": "R1",
+  "property": "frac_G_or_P",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.03225806451612903,
+    "central_tendency_statistic": "median",
+    "mean": 0.0348,
+    "dispersion": 0.0098,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.03225806451612903,
+     0.03225806451612903
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.09375,
+    "central_tendency_statistic": "median",
+    "mean": 0.0829,
+    "dispersion": 0.0544,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.03571428571428571,
+     0.125
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 2.699797970997927e-50,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.7139
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": -0.7139,
+   "mean_diff_A_minus_B": -0.0481
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.583
+  },
+  "verdict": "differs",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0098, sd B = 0.0544); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP08",
+  "region": "R1",
+  "property": "frac_polar_STNQH",
+  "measurement": "per-sequence value over residues in alignment columns 985-1029 of M1 (R1, mTdT 378-408)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.1935483870967742,
+    "central_tendency_statistic": "median",
+    "mean": 0.2024,
+    "dispersion": 0.0339,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.1935483870967742,
+     0.22580645161290322
+    ]
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.3548387096774194,
+    "central_tendency_statistic": "median",
+    "mean": 0.3621,
+    "dispersion": 0.0761,
+    "dispersion_statistic": "sd",
+    "IQR": [
+     0.28125,
+     0.41935483870967744
+    ]
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "p_value": 4.965276298072964e-72,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.9661
+  },
+  "effect_size_verbatim": {
+   "cliffs_delta_A_vs_B": -0.9661,
+   "mean_diff_A_minus_B": -0.1598
+  },
+  "null": {
+   "name": "within-subfamily split-half: |Cliff's delta| between two halves of the same subfamily built from whole 80%-identity clusters, 100 splits of A + 100 of B",
+   "value": 0.5683
+  },
+  "verdict": "differs",
+  "dispersion_verdict": "B_greater",
+  "dispersion_verdict_basis": "direction of the record's own two reported dispersion statistics (sd A = 0.0339, sd B = 0.0761); no dispersion test was run",
+  "provenance": "execution_log.json#P1"
+ },
+ {
+  "id": "SP09",
+  "region": "R1",
+  "property": "composition_vs_length_decomposition_columnwise",
+  "measurement": "mean over R1 columns of (a) JSD among residues only (gaps removed) and (b) |gap fraction A - gap fraction B|; compared with equal-length random contiguous segments (5000 circular draws)",
+  "property_role": "other",
+  "distribution": {
+   "subfamily_A": {
+    "note": "column-level statistic, not per-sequence"
+   },
+   "subfamily_B": {
+    "note": "column-level statistic, not per-sequence"
+   }
+  },
+  "test": "equal-length random segment null (circular)",
+  "effect_size": {
+   "name": "JSD_aa_region_minus_background",
+   "value": 0.2401
+  },
+  "effect_size_verbatim": {
+   "JSD_aa_region_minus_background": 0.2401,
+   "gapdiff_region_minus_background": 0.0202
+  },
+  "null": {
+   "name": "equal-length random contiguous segments of the same column series"
+  },
+  "verdict": "composition enriched (residue-only JSD p as reported); gap/length component not enriched",
+  "JSD_aa_only": {
+   "region_mean": 0.5276,
+   "background_mean": 0.2875,
+   "p_equal_length_random_segment": 0.0024
+  },
+  "gap_fraction_difference": {
+   "region_mean": 0.0994,
+   "background_mean": 0.0792,
+   "p_equal_length_random_segment": 0.34353
+  },
+  "JSD21": {
+   "region_mean": 0.5026,
+   "background_mean": 0.2782,
+   "p_equal_length_random_segment": 0.0024
+  },
+  "region_cols_with_gapdiff_gt_0.2": 8,
+  "region_cols_total": 35,
+  "provenance": "execution_log.json#P1"
+ }
+]

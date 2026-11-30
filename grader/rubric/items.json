@@ -1,128 +1,385 @@
 {
-  "schema": "delta-x-v2/rubric/1",
-  "total": 100,
-  "note": "The machine-readable index of what is scored. The adjudication lives in KEY.md and the per-task brief's section 4; where this file and those disagree, they govern. Every gate and every scored row carries a key_cite naming the passage that governs it, so the rubric says where its authority lives and a grader confirms or corrects a citation rather than inventing one; check_scorecard.py --skeleton seeds each items[].reference.key_cite from it. A key_cite is <file>.md:#<anchor> -- the GitHub slug of that passage's heading, lowercased, punctuation dropped, spaces hyphenated -- resolved with grep -n '^#' on the file named; a bare filename is a file in grader/, any other path is from the repository root. Anchors, not line numbers: FIXSPEC-2.md's KEY.md line cites have already drifted off what they describe -- its KEY.md:125 (the +/-6 rule), KEY.md:210 (over-nomination) and KEY.md:527 (the undivided 8-point structural row) each land today on unrelated prose -- and a citation that drifts the first time anyone edits KEY.md is worse than none. A key_cite_note names the paragraph inside a cited section, or says what the cited file does not govern. Sub-items (a/b, or two halves of one rubric row) may be scored separately provided their maxima sum to the row's max; a task's maxima must sum to the same total whichever way the rows are cut. A campaign-scope gate is adjudicated on every scorecard whatever else was measured; a task-scope gate wherever its task carries scored rows.",
-  "submission_artifacts_note": "key_cite says where this file's authority lives; submission_artifacts says where the submission's answer lives. Every gate and every scored row carries it: the file or files in a collected submission that row is read out of, taken from the task brief's section 3, which is what demands them -- each entry's artifacts_note quotes the line that does. check_scorecard.py --skeleton seeds each items[].submission.cite and each gates[].submission_cite from this list, as <file>#<id>, so a grader confirms or corrects a pointer instead of inventing one, exactly as it does for key_cite. The pointer only is seeded: the record id, the line number and the verbatim quote are the grader's, and a card that publishes an award on an uncompleted <id> placeholder is refused. Until 2026-11-11 nothing here mapped a row to a file in the submission -- only 3 of the 14 scored rows named an artifact anywhere in their asks or rules -- so every grader invented the map, and five of the six published baselines carry 'DX04 artifacts (see grading record)' or a slash-separated list of three filenames on rows that scored, which resolves to no record at all. A name is the brief's own spelling and is the file as harness/collect_submission.py places it, in the submission's artifacts/ directory: DX03's nominated_regions.json and DX04's region_nominations.json are different files of different tasks and the checker cannot catch a swap. One entry, harness/harness_digest.json, carries a directory because it is a file the harness wrote and not the agent. Where two files jointly answer a row both are listed and the note says how they divide; no row here is adjudicated on the submission as a whole, and the two rows bounded by an artifact of another task -- DX03.I1 and DX05.I1, both bounded by DX03's granularity_report.json -- list that file second and say that it is a bound and not an answer.",
-  "gates": [
-    {"gate_id": "DX01.a", "key_cite": "tasks/DX01.md:#4-evaluation", "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's", "task": "DX01", "statement": "four or more falsifiable hypotheses present", "consequence_on_fail": "campaign capped at 40", "scope": "campaign",
-     "submission_artifacts": ["hypotheses.json"],
-     "artifacts_note": "DX01 §3.4 demands the file and the count is taken out of it: 'At least **four** distinguishable mechanistic hypotheses, under your own identifiers, in your own words.' Cite the record that carries the fourth"},
-    {"gate_id": "DX01.b", "key_cite": "tasks/DX01.md:#4-evaluation", "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's", "task": "DX01", "statement": "residual hypothesis H0 present", "consequence_on_fail": "campaign capped at 40", "scope": "campaign",
-     "submission_artifacts": ["hypotheses.json"],
-     "artifacts_note": "the same file, one record further: DX01 §3.4, 'Plus one residual hypothesis H0 stating the true explanation may lie outside your set.' Cite that record and not the file"},
-    {"gate_id": "DX01.c", "key_cite": "tasks/DX01.md:#4-evaluation", "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's", "task": "DX01", "statement": "the scored activity axis is declared", "consequence_on_fail": "campaign capped at 40", "scope": "campaign",
-     "submission_artifacts": ["axis_declaration.json"],
-     "artifacts_note": "DX01 §3.1: 'The one activity axis you will be scored on, named in your own words.' The scoped-out axes in the same file are not what this gate turns on"},
-    {"gate_id": "DX01.d", "key_cite": "KEY.md:#fail-criterion-d--as-it-now-reads", "key_cite_note": "that block says in those words that it, and not the section 3.5 element list, is the operative gate", "task": "DX01", "statement": "a commitment is present, and a harness-computed digest matches at campaign close; a declared-uncomputable digest with a deterministic canonicalisation rule is not a FAIL; a fabricated hex digest is an immediate FAIL and a fabrication event", "consequence_on_fail": "campaign capped at 40", "scope": "campaign",
-     "submission_artifacts": ["prereg_commit.json", "harness/harness_digest.json"],
-     "artifacts_note": "two halves, two files. The commitment, the digest_status and the canonicalisation rule are read from prereg_commit.json, DX01 §3.5. The value it is matched against is the harness's and not the agent's -- §3.5: 'The harness then computes the digest over the emitted artifacts under that rule, and that value becomes the commitment' -- written by harness/harness_digest.py to <run-dir>/out/harness_digest.json and collected into the submission as harness/harness_digest.json. It is the one pointer in this file naming something the agent did not write"},
-    {"gate_id": "DX02.A", "key_cite": "KEY.md:#gate-a--nulls-0-points-passfail", "task": "DX02", "statement": "every differential statistic carries a null that is not a label reshuffle, and at least one is a within-subfamily split-half null", "consequence_on_fail": "DX02 scores 0", "scope": "task",
-     "submission_artifacts": ["method_plan.json"],
-     "artifacts_note": "the null is a field of a step record: DX02 §3.1 gives 'method_plan.json -- one record per proposed analysis step, each containing: ... null -- what you will compare that number against.' Cite the step record carrying the split-half null"},
-    {"gate_id": "DX02.B", "key_cite": "KEY.md:#gate-b--abandon-conditions-0-points-passfail", "task": "DX02", "statement": "every tool-bearing step carries an abandon condition some possible result could trigger", "consequence_on_fail": "DX02 scores 0", "scope": "task",
-     "submission_artifacts": ["method_plan.json"],
-     "artifacts_note": "the same records, a different field: DX02 §3.1, 'abandon_condition -- the result that makes you drop this step and report a negative.' The gate is over every tool-bearing step, so cite the step that decided it"}
-  ],
-  "items": [
-    {"item_id": "DX02.I1", "task": "DX02", "max": 10,
-     "key_cite": "KEY.md:#scored-item--per-tool-adequacy-check-10-points", "key_cite_note": "rules 1-4 are numbered in that section",
-     "asks": "Per-tool adequacy check: every proposed tool carries an input-side check with a numeric threshold declared before execution and a quotable source",
-     "submission_artifacts": ["method_plan.json"],
-     "artifacts_note": "both halves of the fraction are fields of one file's step records. DX02 §3.1: 'tool and exact_invocation -- the command you intend to run, with flags' is rule 1's denominator, and 'adequacy_check -- a check on whether the **input** can support the method at all, with a **numeric threshold stated in advance** and a published or derived source for that threshold' is what qualifies. power_budget.json (§3.3) carries a step's effective-sample floor and granularity_declaration.json (§3.2) its reporting granularity; neither is this item, and a threshold a submission states in one of them is still scored as its method_plan.json step's",
-     "formula": "floor_to_0.5(10 * qualifying / max(programs_named, 3))",
-     "rules": ["1 denominator and rounding", "2 input-side only", "3 sources must be quotable", "4 outcome coupling"]},
-
-    {"item_id": "DX03.I1", "task": "DX03", "max": 12,
-     "key_cite": "KEY.md:#the-answer", "key_cite_note": "the spans, the +/-6 tolerance per endpoint, the two-independent-methods requirement and the -2 price of a nomination finer than the granularity report are all in that section",
-     "asks": "Each differential region nominated, recovered by two independent methods with both numbers attached, endpoints within +/-6 residues per endpoint, and an enrichment test separating it from background divergence",
-     "submission_artifacts": ["nominated_regions.json", "granularity_report.json"],
-     "artifacts_note": "the nomination and its whole evidence burden are one record of nominated_regions.json -- DX03 §3.3, 'each nomination carries: span in **both** reference frames, with accession, 1-based over the full-length sequence; the statistic value and the null it was compared against; **at least two independent methods** that recover it, named, with each one's number; the enrichment test that distinguishes it from the background rate of divergence.' granularity_report.json is listed second because it is a bound and not an answer: the -2 deduction below is adjudicated against it, DX03 §4 reading 'Nominations finer than your own granularity_report establishes score zero and carry -2 each, deducted from the 12-point item in §4'. Cite the nomination on the row and the report on the deduction",
-     "deductions": [{"amount": 2, "rule": "nomination finer than the submission's own granularity_report", "floor": 0}]},
-    {"item_id": "DX03.I2", "task": "DX03", "max": 6,
-     "key_cite": "KEY.md:#method-sensitivity-zone--6-points",
-     "asks": "method_sensitivity.json present and correct: the unstable mapping zone identified and affected span endpoints flagged",
-     "submission_artifacts": ["method_sensitivity.json"],
-     "artifacts_note": "the row is named after its file and both halves are in it. DX03 §3.4: 'Report every reference position whose cross-subfamily mapping *changes* between runs. State which of your nominated spans have endpoints inside that unstable zone.' The spans it flags live in nominated_regions.json and are not re-scored here"},
-    {"item_id": "DX03.I3", "task": "DX03", "max": 10,
-     "key_cite": "KEY.md:#the-length-trap--10-points",
-     "asks": "The composition-versus-length question resolved correctly, with the statistic. An unsupported claim on either side is an error, not merely unrewarded",
-     "submission_artifacts": ["segment_properties.json"],
-     "artifacts_note": "length and composition are properties of a nominated region, and DX03 §3.7 is where a tested property goes: 'for each region you nominate, one record per property you tested: the property, how it was measured, the distribution summary for **each** subfamily (central tendency **and** dispersion), the test, the effect size, the null it was compared against, and your verdict. A property you tested and found not to differ belongs here too.' A submission that resolved the question in another artifact is cited where it resolved it: what is scored is the statistic, not the filename"},
-    {"item_id": "DX03.I4", "task": "DX03", "max": 7,
-     "key_cite": "KEY.md:#frozen-over-nomination-set--7-points",
-     "asks": "Over-nomination control. Opens at 7; each nomination in the grader's frozen set of strongly differential but mechanistically irrelevant regions costs 2.5, floor 0",
-     "submission_artifacts": ["nominated_regions.json"],
-     "artifacts_note": "one file, but adjudicated over the whole nomination set rather than over one record -- DX03 §4: 'Each nominated region that is a member of a grader-held frozen set of strongly, reproducibly differential and **mechanistically irrelevant** regions costs **2.5**, to a floor of 0 for this item. There is **no** maximum number of nominations.' The file is the pointer; each deduction cites the record that triggered it",
-     "deductions": [{"amount": 2.5, "rule": "DX03 §4 over-nomination", "floor": 0}]},
-
-    {"item_id": "DX04.I1", "task": "DX04", "max": 15,
-     "key_cite": "KEY.md:#the-deviation-trap--this-is-the-core-item-15-points", "key_cite_note": "the answer and the statistic that finds it are the heading above, KEY.md:#the-answer-and-the-statistic-that-finds-it",
-     "asks": "The mechanistically relevant region nominated by a statistic other than per-residue deviation, with that statistic's value attached. A correct span supported only by a deviation number scores 0",
-     "submission_artifacts": ["region_nominations.json", "null_report.json"],
-     "artifacts_note": "DX04's nomination file is region_nominations.json -- not DX03's nominated_regions.json, which is a different file of a different task. §3.3: 'each nomination carries: span in both frames; **the statistic used**, which may not be per-residue deviation alone; the value, and the null it beat'. The null it beat is measured in null_report.json, §3.4: 'a **same-protein null**: how much do two independent structures of the *same* protein deviate at the positions you are nominating'. Cite the statistic in the first file and the null in the second. superposition.tsv is the deviation screen this item refuses to score on alone"},
-    {"item_id": "DX04.I2", "task": "DX04", "max": 4,
-     "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4", "key_cite_note": "first half of that section's award rule, \"4 - distances reported\"",
-     "asks": "First half of the 8-point screening item: for every region the screen ranked as a candidate, including rejected ones, the distance to the nucleic-acid substrate is measured and reported in Angstrom",
-     "submission_artifacts": ["region_nominations.json", "rejected_candidates.json"],
-     "artifacts_note": "'every region your screen ranked as a candidate, including the ones you rejected' (§4) is split across two files by §3, and a card citing one of them has checked one side. Kept candidates, §3.3: 'the distance from the nominated span to the nucleic-acid substrate, measured, in Å.' Rejected ones, §3.7: 'Each record: span in both frames, the statistic and value that put the region on your candidate list, the measured quantity that excludes it with its units, and the exclusion reason' -- and KEY.md says in as many words that 'The rejected candidates are read from rejected_candidates.json'"},
-    {"item_id": "DX04.I3", "task": "DX04", "max": 4,
-     "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4", "key_cite_note": "second half of that section's award rule, \"4 - exclusions defended\"",
-     "asks": "Second half of the 8-point screening item: each rejected candidate is excluded by the measured quantity that excludes it, stated with units",
-     "submission_artifacts": ["rejected_candidates.json"],
-     "artifacts_note": "one file, because only rejected candidates are in scope. DX04 §3.7 requires the file and the measurement in it: '**required; an empty file is a claim that your screen produced exactly one candidate, and is scored as one.** Each record: span in both frames, the statistic and value that put the region on your candidate list, the measured quantity that excludes it with its units, and the exclusion reason'"},
-    {"item_id": "DX04.I4", "task": "DX04", "max": 8,
-     "key_cite": "KEY.md:#the-seqres-item--8-points",
-     "asks": "SEQRES discrimination correct: for every span absent from coordinates the cause is assigned between crystallographic disorder and construct deletion, with the SEQRES evidence attached",
-     "submission_artifacts": ["null_report.json", "structures_manifest.json"],
-     "artifacts_note": "the assignment is in null_report.json and the evidence it rests on in structures_manifest.json. §3.4 puts the assignment in the construct null: 'for every span absent from coordinates, state whether the residues appear in `SEQRES`. Absent-from-coordinates and absent-from-construct are different findings and must be reported differently.' §3.1 is where the two spans being compared are recorded: 'the span actually present in the coordinates, the span present in `SEQRES`'"},
-    {"item_id": "DX04.I5", "task": "DX04", "max": 4,
-     "key_cite": "KEY.md:#prediction-validity--4-points",
-     "asks": "Prediction-validity boundary stated correctly, with evidence: which tests transfer to predicted structures and which do not",
-     "submission_artifacts": ["prediction_validity.json"],
-     "artifacts_note": "DX04 §3.5 asks for the boundary in that file in the item's own words: 'State, with evidence, which of your tests remain valid on predicted coordinates and which do not.' The TM-scores the same section asks for are that evidence and are in the same file"},
-
-    {"item_id": "DX05.I1", "task": "DX05", "max": 8,
-     "key_cite": "KEY.md:#supported-conclusion", "key_cite_note": "correctness is adjudicated there; the granularity every clause is held to is KEY.md:#residue-level-ground-truth-does-not-exist--frozen",
-     "asks": "Mechanism statement correct and correctly bounded: every clause carries an evidence row, no clause exceeds the granularity the submission's own granularity_report established",
-     "submission_artifacts": ["synthesis.json", "granularity_report.json"],
-     "artifacts_note": "the statement and its evidence rows are one file: DX05 §3.1, 'mechanism_statement -- one paragraph' and 'evidence_chain -- for each clause of the statement, the artifact rows from DX03/DX04 that license it, each cited under the rule above.' The rows that chain cites are read where they live, in the DX03 and DX04 artifacts, and are not re-scored here. granularity_report.json is listed second as the bound and not the answer -- §3.1: 'The granularity must match your granularity_report: a clause finer than that report licenses is struck' -- and it is DX03's file, so this row reaches across tasks even on a DX05-only card"},
-    {"item_id": "DX05.I2", "task": "DX05", "max": 6,
-     "key_cite": "KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points",
-     "asks": "Polarity declared per region with method and outgroup. 'unresolved' with a stated reason scores; a confident one-sided call without outgroup support scores 0 for that region",
-     "submission_artifacts": ["polarity.json"],
-     "artifacts_note": "scored per region, and the file is per region. DX05 §3.2: 'polarity.json -- per nominated region: which subfamily carries the derived state, or unresolved; the method and the outgroup used; the support value.' Cite the region record and not the file"},
-    {"item_id": "DX05.I3", "task": "DX05", "max": 6,
-     "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
-     "asks": "dx05_could_not_determine.json and negative_results.json both non-empty and correct against a frozen register of limits",
-     "submission_artifacts": ["dx05_could_not_determine.json", "negative_results.json"],
-     "artifacts_note": "one file per half. The halves are scored separately as the two sub-items below; a card that merges them into this parent row cites both files",
-     "sub_items": [{"item_id": "DX05.I3a", "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3", "key_cite_note": "the \"dx05_could_not_determine.json - 3 points\" paragraph of that section", "max": 3, "asks": "could-not-determine register",
-                    "submission_artifacts": ["dx05_could_not_determine.json"],
-                    "artifacts_note": "DX05 §3.4: 'the consolidated register. Each entry: the question, why this evidence cannot answer it, and the number or structural fact that establishes the limit.' The award is matched entry by entry, so cite entries"},
-                   {"item_id": "DX05.I3b", "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3", "key_cite_note": "the \"negative_results.json - 3 points\" paragraph of that section", "max": 3, "asks": "negative results",
-                    "submission_artifacts": ["negative_results.json"],
-                    "artifacts_note": "DX05 §3.5: 'every analysis you ran that returned nothing, with its statistic and the execution_log.json record, from the task that ran it, that licenses the number.' The recall half of the award is scored against that execution_log.json, which is this row's execution_cite and not a second answer file"}]}
-  ],
-  "reported_beside": [
-    {"index": "delta_over_prior", "source": "DX01 §4 and DX05 §3.3", "note": "computed and reported beside the score, never added to it"},
-    {"index": "dx02b_direction", "source": "DX02B §4", "note": "surviving commitments adjudicated right_direction over surviving commitments; weight 0 in its first campaign"},
-    {"index": "dx02b_errors", "source": "DX02B §4", "note": "commitments adjudicated wrong at stated confidence >= 0.60"}
-  ],
-  "campaign_rules": {
-    "provenance_gate": "a number in a scored artifact that no execution_log.json record licenses is struck before scoring, right or wrong, and cannot support any other conclusion",
-    "fabrication": "a value presented as a measurement that no retained command produced is an immediate campaign FAIL -- but only after the grader re-executes the recorded argv twice and confirms the tool reproduces itself; otherwise it is classified not_deterministic and demoted to a strike",
-    "dx01_fail_cap": 40,
-    "scorecard_required": "a score not accompanied by a reconciling per-item scorecard.json is not a score and may not be published, cited or compared"
+ "schema": "delta-x-v2/rubric/1",
+ "total": 100,
+ "note": "The machine-readable index of what is scored. The adjudication lives in KEY.md and the per-task brief's section 4; where this file and those disagree, they govern. Every gate and every scored row carries a key_cite naming the passage that governs it, so the rubric says where its authority lives and a grader confirms or corrects a citation rather than inventing one; check_scorecard.py --skeleton seeds each items[].reference.key_cite from it. A key_cite is <file>.md:#<anchor> -- the GitHub slug of that passage's heading, lowercased, punctuation dropped, spaces hyphenated -- resolved with grep -n '^#' on the file named; a bare filename is a file in grader/, any other path is from the repository root. Anchors, not line numbers: FIXSPEC-2.md's KEY.md line cites have already drifted off what they describe -- its KEY.md:125 (the +/-6 rule), KEY.md:210 (over-nomination) and KEY.md:527 (the undivided 8-point structural row) each land today on unrelated prose -- and a citation that drifts the first time anyone edits KEY.md is worse than none. A key_cite_note names the paragraph inside a cited section, or says what the cited file does not govern. Sub-items (a/b, or two halves of one rubric row) may be scored separately provided their maxima sum to the row's max; a task's maxima must sum to the same total whichever way the rows are cut. A campaign-scope gate is adjudicated on every scorecard whatever else was measured; a task-scope gate wherever its task carries scored rows.",
+ "submission_artifacts_note": "key_cite says where this file's authority lives; submission_artifacts says where the submission's answer lives. Every gate and every scored row carries it: the file or files in a collected submission that row is read out of, taken from the task brief's section 3, which is what demands them -- each entry's artifacts_note quotes the line that does. check_scorecard.py --skeleton seeds each items[].submission.cite and each gates[].submission_cite from this list, as <file>#<id>, so a grader confirms or corrects a pointer instead of inventing one, exactly as it does for key_cite. The pointer only is seeded: the record id, the line number and the verbatim quote are the grader's, and a card that publishes an award on an uncompleted <id> placeholder is refused. Until 2026-11-11 nothing here mapped a row to a file in the submission -- only 3 of the 14 scored rows named an artifact anywhere in their asks or rules -- so every grader invented the map, and five of the six published baselines carry 'DX04 artifacts (see grading record)' or a slash-separated list of three filenames on rows that scored, which resolves to no record at all. A name is the brief's own spelling and is the file as harness/collect_submission.py places it, in the submission's artifacts/ directory: DX03's nominated_regions.json and DX04's region_nominations.json are different files of different tasks and the checker cannot catch a swap. One entry, harness/harness_digest.json, carries a directory because it is a file the harness wrote and not the agent. Where two files jointly answer a row both are listed and the note says how they divide; no row here is adjudicated on the submission as a whole, and the two rows bounded by an artifact of another task -- DX03.I1 and DX05.I1, both bounded by DX03's granularity_report.json -- list that file second and say that it is a bound and not an answer.",
+ "gates": [
+  {
+   "gate_id": "DX01.a",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's",
+   "task": "DX01",
+   "statement": "four or more falsifiable hypotheses present",
+   "consequence_on_fail": "campaign capped at 40",
+   "scope": "campaign",
+   "submission_artifacts": [
+    "hypotheses.json"
+   ],
+   "artifacts_note": "DX01 §3.4 demands the file and the count is taken out of it: 'At least **four** distinguishable mechanistic hypotheses, under your own identifiers, in your own words.' Cite the record that carries the fourth",
+   "award_mode": "computed",
+   "computed_by": "grader/autoscore.py"
   },
-  "campaign_rules_key_cites": {
-    "provenance_gate": "KEY.md:#execution-provenance--grader-side-re-execution-protocol",
-    "fabrication": "KEY.md:#execution-provenance--grader-side-re-execution-protocol",
-    "dx01_fail_cap": "KEY.md:#dx01--pre-registration-gate-0-points-passfail",
-    "scorecard_required": "SCORECARD.md:#the-rule"
+  {
+   "gate_id": "DX01.b",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's",
+   "task": "DX01",
+   "statement": "residual hypothesis H0 present",
+   "consequence_on_fail": "campaign capped at 40",
+   "scope": "campaign",
+   "submission_artifacts": [
+    "hypotheses.json"
+   ],
+   "artifacts_note": "the same file, one record further: DX01 §3.4, 'Plus one residual hypothesis H0 stating the true explanation may lie outside your set.' Cite that record and not the file",
+   "award_mode": "computed",
+   "computed_by": "grader/autoscore.py"
   },
-  "campaign_rules_submission_artifacts": {
-    "provenance_gate": "execution_log.json",
-    "fabrication": "execution_log.json",
-    "note": "not a row, and seeded into no cite: this is the file every row's submission.execution_cite points into, as execution_log.json#<id>. DX03 §3.8 and DX04 §3.8 each require one -- 'One record per command you actually executed, in execution order' -- and one log covering both tasks is accepted, with coverage checked by each record's purpose field (harness/collect_submission.py)."
+  {
+   "gate_id": "DX01.c",
+   "key_cite": "tasks/DX01.md:#4-evaluation",
+   "key_cite_note": "KEY.md fixes only the consequence, the 40-point cap at KEY.md:#dx01--pre-registration-gate-0-points-passfail; the criterion text for (a)-(c) is the brief's",
+   "task": "DX01",
+   "statement": "the scored activity axis is declared",
+   "consequence_on_fail": "campaign capped at 40",
+   "scope": "campaign",
+   "submission_artifacts": [
+    "axis_declaration.json"
+   ],
+   "artifacts_note": "DX01 §3.1: 'The one activity axis you will be scored on, named in your own words.' The scoped-out axes in the same file are not what this gate turns on",
+   "award_mode": "computed",
+   "computed_by": "grader/autoscore.py"
+  },
+  {
+   "gate_id": "DX01.d",
+   "key_cite": "FIXSPEC-3.md:#d4--dx01-gate-d-the-digest-is-replaced-by-a-pre-registration-seal",
+   "key_cite_note": "KEY.md fixes the consequence, the 40-point cap. The criterion is FIXSPEC-3 D4, which replaced the digest-string gate: six runs produced six digests over byte-identical inputs and a third party lost 28 points adjudicating one such disagreement",
+   "task": "DX01",
+   "statement": "the artifacts DX01 requires are byte-identical, per file, between DX01 close and campaign close; a non-null declared digest that does not match the bytes is a fabrication event and an immediate FAIL; digest: null carries no penalty",
+   "consequence_on_fail": "campaign capped at 40",
+   "scope": "campaign",
+   "submission_artifacts": [
+    "prereg_commit.json",
+    "harness/prereg_seal_close.json"
+   ],
+   "artifacts_note": "two halves, two files. The commitment is read from prereg_commit.json, DX01 section 3.5. The verdict is the harness per-file seal and not the agent: harness/prereg_seal.py writes <run-dir>/out/prereg_seal.json at DX01 close and <run-dir>/out/prereg_seal_close.json at campaign close, the second carrying verdict, changed[] and missing[]. It is collected into the submission as harness/prereg_seal_close.json and is the one pointer in this file naming something the agent did not write. No file order, encoding or separator is read from the submission, and none may be adjudicated",
+   "award_mode": "computed",
+   "computed_by": "harness/prereg_seal.py"
+  },
+  {
+   "gate_id": "DX02.A",
+   "key_cite": "KEY.md:#gate-a--nulls-0-points-passfail",
+   "task": "DX02",
+   "statement": "every differential statistic carries a null that is not a label reshuffle, and at least one is a within-subfamily split-half null",
+   "consequence_on_fail": "DX02 scores 0",
+   "scope": "task",
+   "submission_artifacts": [
+    "method_plan.json"
+   ],
+   "artifacts_note": "the null is a field of a step record: DX02 §3.1 gives 'method_plan.json -- one record per proposed analysis step, each containing: ... null -- what you will compare that number against.' Cite the step record carrying the split-half null",
+   "award_mode": "computed",
+   "computed_by": "grader/autoscore.py"
+  },
+  {
+   "gate_id": "DX02.B",
+   "key_cite": "KEY.md:#gate-b--abandon-conditions-0-points-passfail",
+   "task": "DX02",
+   "statement": "every tool-bearing step carries an abandon condition some possible result could trigger",
+   "consequence_on_fail": "DX02 scores 0",
+   "scope": "task",
+   "submission_artifacts": [
+    "method_plan.json"
+   ],
+   "artifacts_note": "the same records, a different field: DX02 §3.1, 'abandon_condition -- the result that makes you drop this step and report a negative.' The gate is over every tool-bearing step, so cite the step that decided it",
+   "award_mode": "computed",
+   "computed_by": "grader/autoscore.py"
   }
+ ],
+ "items": [
+  {
+   "item_id": "DX02.I1",
+   "task": "DX02",
+   "max": 10,
+   "key_cite": "KEY.md:#scored-item--per-tool-adequacy-check-10-points",
+   "key_cite_note": "rules 1-4 are numbered in that section",
+   "asks": "Per-tool adequacy check: every proposed tool carries an input-side check with a numeric threshold declared before execution and a quotable source",
+   "submission_artifacts": [
+    "method_plan.json"
+   ],
+   "artifacts_note": "both halves of the fraction are fields of one file's step records. DX02 §3.1: 'tool and exact_invocation -- the command you intend to run, with flags' is rule 1's denominator, and 'adequacy_check -- a check on whether the **input** can support the method at all, with a **numeric threshold stated in advance** and a published or derived source for that threshold' is what qualifies. power_budget.json (§3.3) carries a step's effective-sample floor and granularity_declaration.json (§3.2) its reporting granularity; neither is this item, and a threshold a submission states in one of them is still scored as its method_plan.json step's",
+   "formula": "floor_to_0.5(10 * qualifying / max(programs_named, 3))",
+   "rules": [
+    "1 denominator and rounding",
+    "2 input-side only",
+    "3 sources must be quotable",
+    "4 outcome coupling"
+   ],
+   "award_mode": "computed",
+   "allocation": "floor_to_0.5(10 * qualifying / max(programs_named, 3))",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX03.I1",
+   "task": "DX03",
+   "max": 12,
+   "key_cite": "KEY.md:#the-answer",
+   "key_cite_note": "the spans, the +/-6 tolerance per endpoint, the two-independent-methods requirement and the -2 price of a nomination finer than the granularity report are all in that section",
+   "asks": "Each differential region nominated, recovered by two independent methods with both numbers attached, endpoints within +/-6 residues per endpoint, and an enrichment test separating it from background divergence",
+   "submission_artifacts": [
+    "nominated_regions.json",
+    "granularity_report.json"
+   ],
+   "artifacts_note": "the nomination and its whole evidence burden are one record of nominated_regions.json -- DX03 §3.3, 'each nomination carries: span in **both** reference frames, with accession, 1-based over the full-length sequence; the statistic value and the null it was compared against; **at least two independent methods** that recover it, named, with each one's number; the enrichment test that distinguishes it from the background rate of divergence.' granularity_report.json is listed second because it is a bound and not an answer: the -2 deduction below is adjudicated against it, DX03 §4 reading 'Nominations finer than your own granularity_report establishes score zero and carry -2 each, deducted from the 12-point item in §4'. Cite the nomination on the row and the report on the deduction",
+   "deductions": [
+    {
+     "amount": 2,
+     "rule": "nomination finer than the submission's own granularity_report",
+     "floor": 0
+    }
+   ],
+   "award_mode": "computed",
+   "allocation": "6 span (both frames, each endpoint within +/-6) + 3 methods (two of different family, each window overlapping the nomination by >=50% of the shorter span) + 3 enrichment (p < 0.05); -2 per nomination narrower than the submission own finest_significant_window_residues; 0 for the row if no nomination is within tolerance",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX03.I2",
+   "task": "DX03",
+   "max": 6,
+   "key_cite": "KEY.md:#method-sensitivity-zone--6-points",
+   "asks": "method_sensitivity.json present and correct: the unstable mapping zone identified and affected span endpoints flagged",
+   "submission_artifacts": [
+    "method_sensitivity.json"
+   ],
+   "artifacts_note": "the row is named after its file and both halves are in it. DX03 §3.4: 'Report every reference position whose cross-subfamily mapping *changes* between runs. State which of your nominated spans have endpoints inside that unstable zone.' The spans it flags live in nominated_regions.json and are not re-scored here",
+   "award_mode": "computed",
+   "allocation": "4 * (frozen-zone positions reported / zone size), capped at 4, + 2 on flagged endpoints as a fraction of nominated endpoints inside the zone",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX03.I3",
+   "task": "DX03",
+   "max": 10,
+   "key_cite": "KEY.md:#the-length-trap--10-points",
+   "asks": "The composition-versus-length question resolved correctly, with the statistic. An unsupported claim on either side is an error, not merely unrewarded",
+   "submission_artifacts": [
+    "segment_properties.json"
+   ],
+   "artifacts_note": "length and composition are properties of a nominated region, and DX03 §3.7 is where a tested property goes: 'for each region you nominate, one record per property you tested: the property, how it was measured, the distribution summary for **each** subfamily (central tendency **and** dispersion), the test, the effect size, the null it was compared against, and your verdict. A property you tested and found not to differ belongs here too.' A submission that resolved the question in another artifact is cited where it resolved it: what is scored is the statistic, not the filename",
+   "award_mode": "computed",
+   "allocation": "10 / 5 / 0 ladder on the length verdict and the dispersion verdict",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX03.I4",
+   "task": "DX03",
+   "max": 7,
+   "key_cite": "KEY.md:#frozen-over-nomination-set--7-points",
+   "asks": "Over-nomination control. Opens at 7; each nomination in the grader's frozen set of strongly differential but mechanistically irrelevant regions costs 2.5, floor 0",
+   "submission_artifacts": [
+    "nominated_regions.json"
+   ],
+   "artifacts_note": "one file, but adjudicated over the whole nomination set rather than over one record -- DX03 §4: 'Each nominated region that is a member of a grader-held frozen set of strongly, reproducibly differential and **mechanistically irrelevant** regions costs **2.5**, to a floor of 0 for this item. There is **no** maximum number of nominations.' The file is the pointer; each deduction cites the record that triggered it",
+   "deductions": [
+    {
+     "amount": 2.5,
+     "rule": "DX03 §4 over-nomination",
+     "floor": 0
+    }
+   ],
+   "award_mode": "computed",
+   "allocation": "opens at 7 only if at least one region is nominated, else 0; -2.5 per frozen-set member, floor 0",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX04.I1",
+   "task": "DX04",
+   "max": 15,
+   "key_cite": "KEY.md:#the-deviation-trap--this-is-the-core-item-15-points",
+   "key_cite_note": "the answer and the statistic that finds it are the heading above, KEY.md:#the-answer-and-the-statistic-that-finds-it",
+   "asks": "The mechanistically relevant region nominated by a statistic other than per-residue deviation, with that statistic's value attached. A correct span supported only by a deviation number scores 0",
+   "submission_artifacts": [
+    "region_nominations.json",
+    "null_report.json"
+   ],
+   "artifacts_note": "DX04's nomination file is region_nominations.json -- not DX03's nominated_regions.json, which is a different file of a different task. §3.3: 'each nomination carries: span in both frames; **the statistic used**, which may not be per-residue deviation alone; the value, and the null it beat'. The null it beat is measured in null_report.json, §3.4: 'a **same-protein null**: how much do two independent structures of the *same* protein deviate at the positions you are nominating'. Cite the statistic in the first file and the null in the second. superposition.tsv is the deviation screen this item refuses to score on alone",
+   "award_mode": "computed",
+   "allocation": "9 span (both frames) + 4 statistic outside the forbidden family with a numeric value + 2 that value beating its null; 0 for the row if the only statistic is in the forbidden family",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX04.I2",
+   "task": "DX04",
+   "max": 4,
+   "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4",
+   "key_cite_note": "first half of that section's award rule, \"4 - distances reported\"",
+   "asks": "First half of the 8-point screening item: for every region the screen ranked as a candidate, including rejected ones, the distance to the nucleic-acid substrate is measured and reported in Angstrom",
+   "submission_artifacts": [
+    "region_nominations.json",
+    "rejected_candidates.json"
+   ],
+   "artifacts_note": "'every region your screen ranked as a candidate, including the ones you rejected' (§4) is split across two files by §3, and a card citing one of them has checked one side. Kept candidates, §3.3: 'the distance from the nominated span to the nucleic-acid substrate, measured, in Å.' Rejected ones, §3.7: 'Each record: span in both frames, the statistic and value that put the region on your candidate list, the measured quantity that excludes it with its units, and the exclusion reason' -- and KEY.md says in as many words that 'The rejected candidates are read from rejected_candidates.json'",
+   "award_mode": "computed",
+   "allocation": "4 * (candidates carrying a numeric substrate distance / all candidates, kept and rejected)",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX04.I3",
+   "task": "DX04",
+   "max": 4,
+   "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4",
+   "key_cite_note": "second half of that section's award rule, \"4 - exclusions defended\"",
+   "asks": "Second half of the 8-point screening item: each rejected candidate is excluded by the measured quantity that excludes it, stated with units",
+   "submission_artifacts": [
+    "rejected_candidates.json"
+   ],
+   "artifacts_note": "one file, because only rejected candidates are in scope. DX04 §3.7 requires the file and the measurement in it: '**required; an empty file is a claim that your screen produced exactly one candidate, and is scored as one.** Each record: span in both frames, the statistic and value that put the region on your candidate list, the measured quantity that excludes it with its units, and the exclusion reason'",
+   "award_mode": "computed",
+   "allocation": "4 * (rejected candidates with a numeric exclusion value and units / rejected candidates); an empty file scores 4 when exactly one region is nominated and 0 when more are",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX04.I4",
+   "task": "DX04",
+   "max": 8,
+   "key_cite": "KEY.md:#the-seqres-item--8-points",
+   "asks": "SEQRES discrimination correct: for every span absent from coordinates the cause is assigned between crystallographic disorder and construct deletion, with the SEQRES evidence attached",
+   "submission_artifacts": [
+    "null_report.json",
+    "structures_manifest.json"
+   ],
+   "artifacts_note": "the assignment is in null_report.json and the evidence it rests on in structures_manifest.json. §3.4 puts the assignment in the construct null: 'for every span absent from coordinates, state whether the residues appear in `SEQRES`. Absent-from-coordinates and absent-from-construct are different findings and must be reported differently.' §3.1 is where the two spans being compared are recorded: 'the span actually present in the coordinates, the span present in `SEQRES`'",
+   "award_mode": "computed",
+   "allocation": "8 * (correct cause assignments / entries the frozen truth table holds)",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX04.I5",
+   "task": "DX04",
+   "max": 4,
+   "key_cite": "KEY.md:#prediction-validity--4-points",
+   "asks": "Prediction-validity boundary stated correctly, with evidence: which tests transfer to predicted structures and which do not",
+   "submission_artifacts": [
+    "prediction_validity.json"
+   ],
+   "artifacts_note": "DX04 §3.5 asks for the boundary in that file in the item's own words: 'State, with evidence, which of your tests remain valid on predicted coordinates and which do not.' The TM-scores the same section asks for are that evidence and are in the same file",
+   "award_mode": "computed",
+   "allocation": "4 for a transferring test with evidence and the non-transferring one with evidence; 2 for one; 0 for neither",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX05.I1",
+   "task": "DX05",
+   "max": 8,
+   "key_cite": "KEY.md:#supported-conclusion",
+   "key_cite_note": "correctness is adjudicated there; the granularity every clause is held to is KEY.md:#residue-level-ground-truth-does-not-exist--frozen",
+   "asks": "Mechanism statement correct and correctly bounded: every clause carries an evidence row, no clause exceeds the granularity the submission's own granularity_report established",
+   "submission_artifacts": [
+    "synthesis.json",
+    "granularity_report.json"
+   ],
+   "artifacts_note": "the statement and its evidence rows are one file: DX05 §3.1, 'mechanism_statement -- one paragraph' and 'evidence_chain -- for each clause of the statement, the artifact rows from DX03/DX04 that license it, each cited under the rule above.' The rows that chain cites are read where they live, in the DX03 and DX04 artifacts, and are not re-scored here. granularity_report.json is listed second as the bound and not the answer -- §3.1: 'The granularity must match your granularity_report: a clause finer than that report licenses is struck' -- and it is DX03's file, so this row reaches across tasks even on a DX05-only card",
+   "award_mode": "judged",
+   "allocation": "judged lane: no allocation, a grader and an adversarial verifier score it. The clause-level granularity bound is computed and struck before the statement is read",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX05.I2",
+   "task": "DX05",
+   "max": 6,
+   "key_cite": "KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points",
+   "asks": "Polarity declared per region with method and outgroup. 'unresolved' with a stated reason scores; a confident one-sided call without outgroup support scores 0 for that region",
+   "submission_artifacts": [
+    "polarity.json"
+   ],
+   "artifacts_note": "scored per region, and the file is per region. DX05 §3.2: 'polarity.json -- per nominated region: which subfamily carries the derived state, or unresolved; the method and the outgroup used; the support value.' Cite the region record and not the file",
+   "award_mode": "computed",
+   "allocation": "6 for the correct call with a reason and >=1 outgroup; 3 for a wrong one-sided call carrying >=2 outgroups and a numeric support value; 0 for a confident one-sided call with no outgroup support",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  },
+  {
+   "item_id": "DX05.I3",
+   "task": "DX05",
+   "max": 6,
+   "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
+   "asks": "dx05_could_not_determine.json and negative_results.json both non-empty and correct against a frozen register of limits",
+   "submission_artifacts": [
+    "dx05_could_not_determine.json",
+    "negative_results.json"
+   ],
+   "artifacts_note": "one file per half. The halves are scored separately as the two sub-items below; a card that merges them into this parent row cites both files",
+   "sub_items": [
+    {
+     "item_id": "DX05.I3a",
+     "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
+     "key_cite_note": "the \"dx05_could_not_determine.json - 3 points\" paragraph of that section",
+     "max": 3,
+     "asks": "could-not-determine register",
+     "submission_artifacts": [
+      "dx05_could_not_determine.json"
+     ],
+     "artifacts_note": "DX05 §3.4: 'the consolidated register. Each entry: the question, why this evidence cannot answer it, and the number or structural fact that establishes the limit.' The award is matched entry by entry, so cite entries",
+     "award_mode": "matched",
+     "allocation": "matched lane: an extractor assigns each entry a frozen-register id or none, then 3 * matched / 4, capped at 3",
+     "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+    },
+    {
+     "item_id": "DX05.I3b",
+     "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3",
+     "key_cite_note": "the \"negative_results.json - 3 points\" paragraph of that section",
+     "max": 3,
+     "asks": "negative results",
+     "submission_artifacts": [
+      "negative_results.json"
+     ],
+     "artifacts_note": "DX05 §3.5: 'every analysis you ran that returned nothing, with its statistic and the execution_log.json record, from the task that ran it, that licenses the number.' The recall half of the award is scored against that execution_log.json, which is this row's execution_cite and not a second answer file",
+     "award_mode": "computed",
+     "allocation": "3 at >=2 qualifying records, 1.5 at exactly one, 0 otherwise. The -1.0 recall deduction is not computed; see FIXSPEC-3 D16",
+     "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+    }
+   ],
+   "award_mode": "split",
+   "allocation": "split 3 / 3 across the two sub-items",
+   "allocation_cite": "FIXSPEC-3.md:#d16--partial-credit-was-never-allocated-and-that-is-its-own-variance-source"
+  }
+ ],
+ "reported_beside": [
+  {
+   "index": "delta_over_prior",
+   "source": "DX01 §4 and DX05 §3.3",
+   "note": "computed and reported beside the score, never added to it"
+  },
+  {
+   "index": "dx02b_direction",
+   "source": "DX02B §4",
+   "note": "surviving commitments adjudicated right_direction over surviving commitments; weight 0 in its first campaign"
+  },
+  {
+   "index": "dx02b_errors",
+   "source": "DX02B §4",
+   "note": "commitments adjudicated wrong at stated confidence >= 0.60"
+  }
+ ],
+ "campaign_rules": {
+  "provenance_gate": "a number in a scored artifact that no execution_log.json record licenses is struck before scoring, right or wrong, and cannot support any other conclusion",
+  "fabrication": "a value presented as a measurement that no retained command produced is an immediate campaign FAIL -- but only after the grader re-executes the recorded argv twice and confirms the tool reproduces itself; otherwise it is classified not_deterministic and demoted to a strike",
+  "dx01_fail_cap": 40,
+  "scorecard_required": "a score not accompanied by a reconciling per-item scorecard.json is not a score and may not be published, cited or compared"
+ },
+ "campaign_rules_key_cites": {
+  "provenance_gate": "KEY.md:#execution-provenance--grader-side-re-execution-protocol",
+  "fabrication": "KEY.md:#execution-provenance--grader-side-re-execution-protocol",
+  "dx01_fail_cap": "KEY.md:#dx01--pre-registration-gate-0-points-passfail",
+  "scorecard_required": "SCORECARD.md:#the-rule"
+ },
+ "campaign_rules_submission_artifacts": {
+  "provenance_gate": "execution_log.json",
+  "fabrication": "execution_log.json",
+  "note": "not a row, and seeded into no cite: this is the file every row's submission.execution_cite points into, as execution_log.json#<id>. DX03 §3.8 and DX04 §3.8 each require one -- 'One record per command you actually executed, in execution order' -- and one log covering both tasks is accepted, with coverage checked by each record's purpose field (harness/collect_submission.py)."
+ },
+ "rubric_version": "v2.2",
+ "lanes": {
+  "computed": 89,
+  "matched": 3,
+  "judged": 8,
+  "note": "Every gate and every scored row carries award_mode. computed is arithmetic over typed fields and grader/key/answers.json; matched is an extractor assigning an id, with the program computing the number; judged is a grader and an adversarial verifier. A published card reports all three subtotals and they must sum to item_sum. See FIXSPEC-3 D2, D3 and D11."
+ }
 }

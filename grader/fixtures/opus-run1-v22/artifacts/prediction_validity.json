@@ -1,0 +1,392 @@
+[
+ {
+  "id": "PV1",
+  "tm_scores_predicted_vs_experimental": {
+   "AF_mTdT_vs_4I2A_A": {
+    "TM_norm_by_1": 0.70439,
+    "TM_norm_by_2": 0.99718,
+    "RMSD": 0.38,
+    "aligned_length": 360,
+    "provenance": [
+     "execution_log.json#X4_U_AF_AFP09838F1_4I2A_A"
+    ]
+   },
+   "AF_hPolmu_vs_7KTN_A": {
+    "TM_norm_by_1": 0.65237,
+    "TM_norm_by_2": 0.99242,
+    "RMSD": 0.59,
+    "aligned_length": 324,
+    "provenance": [
+     "execution_log.json#X4_U_AF_AFQ9NP87F1_7KTN_A"
+    ]
+   },
+   "AF_hPolmu_vs_7KT0_A": {
+    "TM_norm_by_1": 0.65967,
+    "TM_norm_by_2": 0.98756,
+    "RMSD": 0.97,
+    "aligned_length": 329,
+    "provenance": [
+     "execution_log.json#X4_U_AF_AFQ9NP87F1_7KT0_A"
+    ]
+   },
+   "AF_mTdT_vs_7KTN_A": {
+    "TM_norm_by_1": 0.61788,
+    "TM_norm_by_2": 0.96152,
+    "RMSD": 1.43,
+    "aligned_length": 324,
+    "provenance": [
+     "execution_log.json#X4_U_AF_AFP09838F1_7KTN_A"
+    ]
+   },
+   "AF_mTdT_vs_AF_hPolmu": {
+    "TM_norm_by_1": 0.6788,
+    "TM_norm_by_2": 0.70016,
+    "RMSD": 2.46,
+    "aligned_length": 365,
+    "provenance": [
+     "execution_log.json#X4_U_AF_AFP09838F1_AF_AFQ9NP87F1"
+    ]
+   }
+  },
+  "tools_not_run": "ESMFold and Protenix are NOT INSTALLED on this host (ENVIRONMENT.md); RCSB-hosted AlphaFold DB computed models were used instead. These models may have been informed by the very PDB entries used here, so agreement is not independent validation."
+ },
+ {
+  "id": "PV2",
+  "region_finding_repeated_on_predicted": [
+   {
+    "mTdT": [
+     281,
+     283
+    ],
+    "source": "deviation_gt_3A",
+    "template_clash_pred_vs_exp": [
+     0,
+     0
+    ],
+    "cross_dev_pred_vs_exp": [
+     5.506,
+     5.294
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.677,
+    "mean_pLDDT": 96.5
+   },
+   {
+    "mTdT": [
+     353,
+     359
+    ],
+    "source": "deviation_gt_3A",
+    "template_clash_pred_vs_exp": [
+     0,
+     0
+    ],
+    "cross_dev_pred_vs_exp": [
+     3.808,
+     4.168
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.298,
+    "mean_pLDDT": 96.759
+   },
+   {
+    "mTdT": [
+     480,
+     484
+    ],
+    "source": "deviation_gt_3A",
+    "template_clash_pred_vs_exp": [
+     0,
+     0
+    ],
+    "cross_dev_pred_vs_exp": [
+     2.923,
+     4.216
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.509,
+    "mean_pLDDT": 97.25
+   },
+   {
+    "mTdT": [
+     379,
+     401
+    ],
+    "source": "structurally_unaligned_TdT_segment",
+    "template_clash_pred_vs_exp": [
+     73,
+     65
+    ],
+    "cross_dev_pred_vs_exp": [
+     2.777,
+     2.454
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.316,
+    "mean_pLDDT": 92.734
+   },
+   {
+    "mTdT": [
+     414,
+     420
+    ],
+    "source": "structurally_unaligned_TdT_segment",
+    "template_clash_pred_vs_exp": [
+     0,
+     0
+    ],
+    "cross_dev_pred_vs_exp": [
+     10.142,
+     null
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.375,
+    "mean_pLDDT": 80.586
+   },
+   {
+    "mTdT": [
+     185,
+     189
+    ],
+    "source": "template_occupancy_gt_0",
+    "template_clash_pred_vs_exp": [
+     1,
+     2
+    ],
+    "cross_dev_pred_vs_exp": [
+     1.084,
+     1.659
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.559,
+    "mean_pLDDT": 93.288
+   },
+   {
+    "mTdT": [
+     379,
+     384
+    ],
+    "source": "template_occupancy_gt_0",
+    "template_clash_pred_vs_exp": [
+     15,
+     15
+    ],
+    "cross_dev_pred_vs_exp": [
+     0.708,
+     2.454
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.149,
+    "mean_pLDDT": 97.77
+   },
+   {
+    "mTdT": [
+     392,
+     403
+    ],
+    "source": "template_occupancy_gt_0",
+    "template_clash_pred_vs_exp": [
+     60,
+     53
+    ],
+    "cross_dev_pred_vs_exp": [
+     2.768,
+     0.944
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.416,
+    "mean_pLDDT": 90.308
+   },
+   {
+    "mTdT": [
+     458,
+     461
+    ],
+    "source": "template_occupancy_gt_0",
+    "template_clash_pred_vs_exp": [
+     3,
+     5
+    ],
+    "cross_dev_pred_vs_exp": [
+     0.504,
+     1.047
+    ],
+    "pred_vs_exp_TdT_CA_dev_A": 0.137,
+    "mean_pLDDT": 97.89
+   }
+  ],
+  "predicted_deviation_screen_top10_windows": [
+   {
+    "mTdT": [
+     417,
+     425
+    ],
+    "mean_dev_A": 8.597,
+    "mean_pLDDT_TdT": 65.902
+   },
+   {
+    "mTdT": [
+     141,
+     149
+    ],
+    "mean_dev_A": 7.417,
+    "mean_pLDDT_TdT": 45.936
+   },
+   {
+    "mTdT": [
+     386,
+     394
+    ],
+    "mean_dev_A": 4.215,
+    "mean_pLDDT_TdT": 92.737
+   },
+   {
+    "mTdT": [
+     407,
+     415
+    ],
+    "mean_dev_A": 3.203,
+    "mean_pLDDT_TdT": 95.709
+   },
+   {
+    "mTdT": [
+     273,
+     281
+    ],
+    "mean_dev_A": 2.324,
+    "mean_pLDDT_TdT": 97.529
+   },
+   {
+    "mTdT": [
+     478,
+     486
+    ],
+    "mean_dev_A": 2.174,
+    "mean_pLDDT_TdT": 97.709
+   },
+   {
+    "mTdT": [
+     258,
+     266
+    ],
+    "mean_dev_A": 1.837,
+    "mean_pLDDT_TdT": 96.979
+   },
+   {
+    "mTdT": [
+     357,
+     365
+    ],
+    "mean_dev_A": 1.793,
+    "mean_pLDDT_TdT": 97.991
+   },
+   {
+    "mTdT": [
+     396,
+     404
+    ],
+    "mean_dev_A": 1.775,
+    "mean_pLDDT_TdT": 92.377
+   },
+   {
+    "mTdT": [
+     283,
+     291
+    ],
+    "mean_dev_A": 1.589,
+    "mean_pLDDT_TdT": 97.794
+   }
+  ],
+  "statement": "The TdT-side occupancy of the nominated span is recovered on the predicted TdT model (value as listed for mTdT 379-401 and 392-403), and the predicted TdT segment lies close to the experimental one (pred-vs-exp CA deviation as listed).",
+  "provenance": [
+   "execution_log.json#X4_P01"
+  ]
+ },
+ {
+  "id": "PV3",
+  "test_name": "template-occupancy discrimination (TdT occupies, Pol mu does not)",
+  "transfers": false,
+  "evidence": {
+   "predicted_PolMu_clash_atoms_hPolmu_363_392": 58,
+   "predicted_PolMu_clash_atoms_365_384 (disordered in 7KTN)": 51,
+   "mean_pLDDT_365_384": 72.436,
+   "mean_pLDDT_398_409 (construct-deleted in 7KTN)": 50.502,
+   "mean_pLDDT_whole_PolMu_model": 88.56,
+   "experimental_PolMu_in_span": {
+    "7KT0_A": 1,
+    "2IHM_A": 19,
+    "2IHM_B": 1
+   },
+   "predicted_TdT_total_clash_atoms": 128,
+   "predicted_TdT_clash_residues": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    77,
+    78,
+    79,
+    189,
+    380,
+    381,
+    382,
+    384,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    403,
+    458,
+    473
+   ]
+  },
+  "reason": "The predictor builds the Pol mu loop that is disordered in every deposited Pol mu conformer, and builds it into the template position, so on predicted coordinates BOTH subfamilies occlude the template and the statistic no longer discriminates. Full-length predicted TdT also places N-terminal residues (BRCT region, absent from all crystallised constructs) into the superposed template volume. Occupancy is valid only for ordered segments in experimental DNA complexes.",
+  "provenance": [
+   "execution_log.json#X4_P01"
+  ]
+ },
+ {
+  "id": "PV4",
+  "test_name": "per-residue deviation screen",
+  "valid_on_predicted_verbatim": "partly",
+  "evidence": {
+   "281-283": [
+    5.506,
+    5.294
+   ],
+   "353-359": [
+    3.808,
+    4.168
+   ],
+   "480-484": [
+    2.923,
+    4.216
+   ]
+  },
+  "reason": "Deviations at ordered core positions are reproduced in magnitude, but on predicted models the screen also scores loops that are absent from experiment (e.g. mTdT 414-420, construct-deleted in the human Pol mu crystal), so its candidate list differs from the experimental one and its same-protein null cannot be formed from predictions.",
+  "provenance": [
+   "execution_log.json#X4_P01",
+   "execution_log.json#X4_A01"
+  ]
+ },
+ {
+  "id": "PV5",
+  "test_name": "distance to nucleic acid",
+  "valid_on_predicted_verbatim": "only via superposition onto an experimental complex",
+  "reason": "Predicted models contain no nucleic acid; every distance reported here is measured against DNA from experimental entries.",
+  "provenance": [
+   "execution_log.json#X4_P01"
+  ]
+ },
+ {
+  "id": "PV6",
+  "test_name": "SEQRES / construct null",
+  "transfers": false,
+  "reason": "Predicted models are full-length with no SEQRES/coordinate distinction; disorder vs construct deletion can only be assigned from deposited entries.",
+  "provenance": [
+   "execution_log.json#X4_M02"
+  ]
+ }
+]

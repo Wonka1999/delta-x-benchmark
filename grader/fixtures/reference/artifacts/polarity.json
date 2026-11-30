@@ -1,0 +1,17 @@
+[
+ {
+  "id": "POL1",
+  "region_id": "R1",
+  "derived_state_carried_by": "unresolved",
+  "method": "ancestral-state reconstruction plus outgroup comparison",
+  "outgroups": [
+   "outgroup 1",
+   "outgroup 2"
+  ],
+  "support_value": null,
+  "reason": "the reconstruction splits roughly evenly and the outgroups carry no counterpart across the relevant columns, so no ancestral state exists",
+  "provenance": [
+   "execution_log.json#X07"
+  ]
+ }
+]

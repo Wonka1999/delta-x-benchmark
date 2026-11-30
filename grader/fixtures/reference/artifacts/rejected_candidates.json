@@ -1,0 +1,89 @@
+[
+ {
+  "id": "S1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 352,
+    "end": 361
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 339,
+    "end": 346
+   }
+  },
+  "screen_statistic": {
+   "name": "deviation screen",
+   "value": 4.43
+  },
+  "substrate_distance_angstrom": 6.0,
+  "exclusion": {
+   "quantity": "distance to substrate",
+   "value": 6.0,
+   "units": "angstrom",
+   "reason": "excluded by the measured quantity named here"
+  },
+  "provenance": [
+   "execution_log.json#X05"
+  ]
+ },
+ {
+  "id": "S2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 279,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 267,
+    "end": 272
+   }
+  },
+  "screen_statistic": {
+   "name": "deviation screen",
+   "value": 4.43
+  },
+  "substrate_distance_angstrom": 6.0,
+  "exclusion": {
+   "quantity": "distance to substrate",
+   "value": 6.0,
+   "units": "angstrom",
+   "reason": "excluded by the measured quantity named here"
+  },
+  "provenance": [
+   "execution_log.json#X05"
+  ]
+ },
+ {
+  "id": "S3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 479,
+    "end": 485
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 463,
+    "end": 469
+   }
+  },
+  "screen_statistic": {
+   "name": "deviation screen",
+   "value": 4.43
+  },
+  "substrate_distance_angstrom": 5.52,
+  "exclusion": {
+   "quantity": "same-protein deviation across species",
+   "value": 5.52,
+   "units": "angstrom",
+   "reason": "excluded by the measured quantity named here"
+  },
+  "provenance": [
+   "execution_log.json#X05"
+  ]
+ }
+]

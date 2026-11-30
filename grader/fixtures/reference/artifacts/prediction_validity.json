@@ -1,0 +1,16 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "region_finding",
+  "transfers": true,
+  "evidence": "ESMFold reproduces both crystals at TM 0.979 / 0.989 and recovers all five differential regions from sequence alone",
+  "value": 0.979
+ },
+ {
+  "id": "PVN1",
+  "test_name": "occlusion",
+  "transfers": false,
+  "evidence": "on ESM-predicted coordinates the occlusion test returns a false positive for subfamily B: the predicted loop clashes with the template strand at 0.17-2.11 A. The predictor packs both loops closed.",
+  "value": 0.17
+ }
+]

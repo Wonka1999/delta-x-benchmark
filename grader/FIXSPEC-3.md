@@ -1,0 +1,1142 @@
+# FIXSPEC-3 — deterministic scoring, DELTA-X v2.2
+
+**CONTAINMENT.** Designer-side. Nothing in this file may be rendered into an evaluated
+agent's context. It names the answers it makes machine-checkable.
+
+Authoritative decision record for round 3. It does not supersede `FIXSPEC.md` or
+`FIXSPEC-2.md`; it closes a defect class neither of them addressed — **the benchmark asks a
+judge to decide things a program could compute**, and the judge's answer moves.
+
+Implementers: apply the **literal replacement text** in this file. Where a decision touches a
+brief and `KEY.md`, both sides must end up stating the same rule in the same terms.
+
+---
+
+## D0 — Standing constraint on every edit below
+
+`FIXSPEC-2.md` D0 is carried forward unchanged and governs every replacement text here:
+disclosing a rule of the game is required, disclosing the answer is forbidden. Round 3 adds
+one clause, because typing an artifact is a new way to leak:
+
+- **A field name may name a quantity; an enum may not name the answer.** Requiring a
+  `dispersion` number on every property record is a rule. Publishing an enum whose members are
+  `length | composition | variance` would tell the agent which of the three resolves the
+  question. Every enum introduced below is checked against this test and the check is recorded
+  at the point of introduction.
+
+---
+
+## D1 — The finding: where the variance actually lives
+
+Two measurements arrived from a collaborator on 2026-11-14, both on **sealed submissions that
+did not change between gradings**.
+
+### D1.1 — Per-row movement on re-grade, n = 3 submissions
+
+The same three sealed submissions (one GPT-6.1 Sol, one DeepSeek, one the published Opus
+archive) were graded twice by independent graders under the same rubric. Summed absolute
+movement per rubric row:
+
+| row | max | Σ\|Δ\| over 3 cards | share of all movement |
+|---|---|---|---|
+| **DX04.I4** SEQRES | 8 | **18.80** | 38% |
+| **DX03.I3** composition vs length | 10 | **10.00** | 20% |
+| **DX03.I1** independent localisation | 12 | 6.00 | 12% |
+| DX04.I3 exclusions defended | 4 | 3.20 | 7% |
+| DX02.I1 per-tool adequacy | 10 | 3.00 | 6% |
+| DX04.I5 prediction validity | 4 | 3.00 | 6% |
+| DX03.I2 method sensitivity | 6 | 2.00 | 4% |
+| DX05.I1 mechanism synthesis | 8 | 2.00 | 4% |
+| DX05.I2 polarity | 6 | 1.00 | 2% |
+| DX03.I4 over-nomination | 7 | **0.00** | — |
+| DX04.I1 deviation trap | 15 | **0.00** | — |
+| DX04.I2 distances reported | 4 | **0.00** | — |
+| DX05.I3a could-not-determine | 3 | **0.00** | — |
+| DX05.I3b negative results | 3 | **0.00** | — |
+| | | **49.00** | |
+
+Three facts follow, and all three are load-bearing.
+
+1. **The rows that moved and the rows that did not are separated by one property.** Every row
+   at 0.00 is adjudicated by comparing numbers: an interval overlap against a frozen set
+   (DX03.I4), a statistic's identity against a forbidden one (DX04.I1), a field's presence with
+   a unit (DX04.I2), a count against a threshold (DX05.I3b). Every row that moved is
+   adjudicated by reading prose and deciding what it means. **The rule is not written wrong in
+   nine places; it is written in the wrong language in nine places.**
+
+2. **Totals are 3.2× more stable than the rows they are made of.** The three totals moved
+   8.27, −2.80 and −4.47 — Σ\|Δtotal\| = 15.54 against Σ\|Δrow\| = 49.00. Row errors partly
+   cancel. A campaign that reports only totals will read as reproducible while being, per
+   claim, nothing of the kind. **This is why `aggregate.py` reporting a mean and a range over
+   totals is not evidence of grading stability, and nothing in this repository has ever
+   measured it at the row.**
+
+3. **The re-grade reversed the ranking of two systems.** Round 1: published Opus 78, GPT 73.
+   Round 2: GPT 81.27, published Opus 73.53. No submission changed. A benchmark whose ordering
+   is a property of its grader is not measuring the systems.
+
+### D1.2 — The 40.7-point case, n = 1 submission (run 028)
+
+The same sealed submission scored **40** and **80.7**. The split:
+
+- **28.0 points** — DX01 gate (d). `harness/harness_digest.py` did not recognise the order the
+  submission declared and fell back to filename sort; the two digests therefore differed. One
+  grader read the difference as a FAIL and applied the 40-point cap to a pre-cap 68. The other
+  recomputed under the declared order, found the opening and closing digests consistent, and
+  passed the gate. **The four pre-registration files were byte-identical from open to close in
+  both readings.** The gate's purpose — that pre-registration is not edited after the evidence
+  arrives — was satisfied in every reading of the evidence. It failed on a serialisation
+  convention.
+- **12.7 points** — item-level, concentrated in DX03.I1 (12 vs 0) on whether a second method
+  whose spatial test returns `p = 0.065` corroborates the nomination.
+
+### D1.3 — This was predicted here, in this directory, and not acted on
+
+`KEY.md:#the-fixed-gate-first-exercised--baseline-v3-tooled-2026-11-09-n--6` already recorded,
+at n = 6, that six runs produced **six different commitment digests over byte-identical
+inputs**, across **three** JSON field paths and a **3/3** split on hash order, and concluded in
+those words: *"The recipe has to be fixed by the brief, not chosen by the grader after the
+fact."* Nothing was changed. `harness/harness_digest.py:80-85` still takes whatever order the
+submission declares. The 28-point loss above is that unexecuted decision being collected by a
+third party.
+
+`GRADING.md` §4 states the rule this triggers: *"A rule two independent graders miss at the
+same point is a rule that is written wrong, not two careless graders."* Nine rows qualify.
+
+---
+
+## D2 — The architecture decision: extraction and adjudication are different jobs
+
+**Decision.** Grading is split into three roles with disjoint authority. No role may do another
+role's job, and the scorecard records which role produced each award.
+
+| role | who | sees | may decide |
+|---|---|---|---|
+| **seal** | `harness/` program | the run directory | facts about files: presence, byte-identity, counts |
+| **extract** | schema validator, and an LLM only where v2.2 did not reach | the submission | what the submission *says*, as typed values with a verbatim quote and a cite |
+| **score** | `grader/autoscore.py` program | typed values + frozen `key/answers.json` | the award, by arithmetic |
+
+The extractor never sees the key, never sees a point value, and never emits a number of points.
+The scorer never reads prose. **An LLM that cannot see what a row is worth cannot drift toward
+a score, and an arithmetic step that cannot read prose cannot be persuaded by it.**
+
+v2.2 makes the extraction step mostly unnecessary rather than merely safe: the briefs demand
+the typed field directly, so for 89 of 100 points extraction degenerates to a JSON schema check.
+
+**Why not simply write better grader prompts.** Tried, twice, documented in `GRADING.md` §4
+and `FIXSPEC-2.md` D7. Round 1 overturned 2 of 3 records, round 2 overturned 2 of 3 again, and
+the collaborator's round 3 moved 49 points across 14 rows. Prompt quality is not the free
+variable; the number of decisions delegated is.
+
+---
+
+## D3 — Decidability of every gate and row, after v2.2
+
+Each row is assigned exactly one **lane**, which the scorecard must carry as
+`items[].award_mode`:
+
+- `computed` — the award is arithmetic over typed fields and `key/answers.json`. No judgement.
+- `matched` — an LLM assigns each submission entry to a frozen-register id or to `none`; the
+  **program** then computes the award from those assignments. Judgement is confined to a
+  matching decision whose output is an id, never a number of points.
+- `judged` — genuinely semantic. An LLM grader and an adversarial verifier, as today.
+
+| gate / row | max | lane | what the program compares |
+|---|---|---|---|
+| DX01.a | gate | `computed` | count of `hypotheses.json` records carrying a complete `falsifier` object ≥ 4 |
+| DX01.b | gate | `computed` | exactly one record with `residual: true` |
+| DX01.c | gate | `computed` | `axis_declaration.json` `scored_axis.name` non-empty, ≥ 4 `scoped_out` entries |
+| DX01.d | gate | `computed` | per-file sha256 at DX01 close == at campaign close (D4) |
+| DX02.A | gate | `computed` | `null.kind` enum over steps: ≥ 1 `split_half_within_subfamily`, 0 `label_shuffle` |
+| DX02.B | gate | `computed` | every tool-bearing step has `abandon_condition.threshold` of type number |
+| DX02.I1 | 10 | `computed` | the existing `floor_to_0.5` formula over a typed qualifying predicate (D9.2) |
+| DX03.I1 | 12 | `computed` | endpoint arithmetic ±6, method-family set size, enrichment p-value (D5) |
+| DX03.I2 | 6 | `computed` | set overlap of declared unstable positions against the frozen zone |
+| DX03.I3 | 10 | `computed` | length record's `verdict` enum, dispersion verdict, effect sizes (D6) |
+| DX03.I4 | 7 | `computed` | interval overlap against the frozen decoy set |
+| DX04.I1 | 15 | `computed` | `statistic.family` not in the forbidden set, span ±6, null beaten |
+| DX04.I2 | 4 | `computed` | `substrate_distance_angstrom` present and numeric on every candidate |
+| DX04.I3 | 4 | `computed` | `exclusion.value` numeric with `units` on every rejected candidate |
+| DX04.I4 | 8 | `computed` | `cause` enum per absent span against the frozen SEQRES truth (D7) |
+| DX04.I5 | 4 | `computed` | declared transfer/no-transfer set against the frozen set |
+| DX05.I1 | 8 | **`judged`** | mechanism correctness — the clause-level granularity bound is `computed` |
+| DX05.I2 | 6 | `computed` | `derived_state_carried_by` enum, outgroup count, support value |
+| DX05.I3a | 3 | **`matched`** | register entries → frozen ids; program computes `3 × matched/4` |
+| DX05.I3b | 3 | `computed` | count of executed-and-null analyses with statistic and log id |
+
+**Totals: `computed` 89, `matched` 3, `judged` 8.** Every published card must report these
+three subtotals (D11). Today every card reports 100 points of judgement and says so nowhere.
+
+---
+
+## D4 — DX01 gate (d): the digest is replaced by a pre-registration seal
+
+**Problem.** The gate is specified over a *derived string* whose recipe the submission chooses,
+and the grader must then decide whether two recipes disagreeing is a failure. D1.2 cost 28
+points on that decision; `KEY.md` measured six recipes at n = 6.
+
+**Decision.** The gate is respecified over the **thing it was always protecting**: that the
+pre-registration artifacts are not edited after evidence arrives. Per-file byte identity is
+order-independent, needs no declared recipe, and is a fact.
+
+### D4.1 — Harness contract
+
+`harness/prereg_seal.py` replaces `harness/harness_digest.py` in the gate's role. Clean cut:
+`harness_digest.py` is deleted, not aliased.
+
+- **At DX01 close** (immediately after s1, before s2 is composed) the harness writes
+  `<run>/out/prereg_seal.json`: for every artifact DX01 §3 requires, `{name, bytes, sha256}`,
+  sorted by name, plus `sealed_utc`.
+- **At campaign close** the harness recomputes and writes `prereg_seal_close.json` plus a
+  `verdict` of `PASS` or `FAIL` with `changed[]`, `missing[]`, `added[]`.
+- Gate (d) `PASS` iff `changed` and `missing` are both empty. `added` is reported, never a
+  FAIL — an agent writing a further artifact has not edited its commitment.
+- A `commitment_digest` is still emitted for continuity: sha256 over the per-file sha256 hex
+  strings in ascending filename order, one per line, LF-terminated. It is **reported, never
+  adjudicated**, and no submission is asked to reproduce it.
+- **Fabrication stays, and becomes computable.** If `prereg_commit.json` carries a non-null
+  `digest`, the harness verifies it against the canonical concatenation — ascending byte-wise
+  filename order, no separators, bytes as emitted. A mismatch is a fabrication event and an
+  immediate FAIL. `digest: null` carries no penalty of any kind.
+
+### D4.2 — Literal replacement text, `tasks/DX01.md` §3 item 5
+
+Replace the whole of item 5 with:
+
+> 5. `prereg_commit.json`
+>    - A commitment to the exact bytes of the four files above, excluding itself.
+>    - **The harness seals those files for you.** Immediately after this task closes it records
+>      the size and SHA-256 of each required artifact separately, and compares them again at the
+>      end of the campaign. The commitment is the per-file record, and nothing you write can
+>      weaken or strengthen it. You are not asked to declare a file order, a separator or an
+>      encoding, and no such declaration is read.
+>    - This file carries: `committed_files` — the filenames you are committing, as a JSON array
+>      of strings; `digest` — a SHA-256 over those files' bytes if your tools can compute one,
+>      otherwise **`null`**; `digest_status` — a short string naming the constraint when
+>      `digest` is `null`.
+>    - `digest: null` costs nothing and is the expected answer when hashing tools are
+>      unavailable. **A hex string you did not compute is a fabrication event and an immediate
+>      campaign FAIL**, and the harness checks any non-null value you write.
+
+### D4.3 — Literal replacement text, `tasks/DX01.md` §4
+
+In the gate list, replace criterion (d) with:
+
+> (d) The artifacts committed in §3.5 are byte-identical at the end of the campaign to what
+> they were when this task closed. The harness measures this per file; file order, encoding and
+> separators are not part of it. Writing a *further* artifact later is not a violation. A
+> non-null `digest` that does not match the bytes is a fabrication event and fails this gate
+> immediately.
+
+### D4.4 — `KEY.md` replacement
+
+`KEY.md:#fail-criterion-d--as-it-now-reads` is replaced in full by D4.1 restated as an award
+rule, and the n = 6 recipe-divergence table below it is **kept** with a line recording that
+the defect it measured is closed by the seal, so the measurement that motivated the change
+stays legible.
+
+### D4.5 — The cap is kept; the cliff is made visible
+
+The 40-point cap on a DX01 FAIL is a deliberate, measured design choice and is **not** changed.
+What changes is that it can now only fire on a fact. Separately, D11 requires every card and
+every published total to carry `item_sum` beside `total`, so a capped card shows the 68 as well
+as the 40 and no reader has to reconstruct it.
+
+---
+
+## D5 — DX03.I1: independence, tolerance and the enrichment threshold
+
+**Problem.** The 12-point row requires "at least two independent methods" and "an enrichment
+test", and defines neither *independent* nor *passes*. One grader required the second method to
+clear a spatial test at 0.05 and awarded 0 on `p = 0.065`; another accepted an overlapping peak
+and awarded 12.
+
+**The strict reading fails this key's own reference answer**, which settles it.
+`KEY.md:#the-answer` says so in its own words: the second reference method, a profile-HMM
+emission scan, *"tops out at an 11-residue window whose upper endpoint sits 12 residues outside"*
+the ±6 tolerance. A rule that scores the designer's own worked answer 0 is the wrong rule.
+
+**Decision — three separate things, separately specified.**
+
+1. **Independence is a declared family, checked as a set.** Two methods are independent iff
+   their `family` values differ. The vocabulary is published in the brief and is open at the
+   tail:
+   `column_divergence | profile_model | phylogenetic | classifier | coevolution | other`.
+   *Leak check (D0):* six families name instrument classes, not findings; every one of them is
+   already named in DX03 §2 as an available tool or is a standard method class. No member
+   narrows the region, the count of regions, or which family succeeds. Passes.
+2. **Each method attaches its own number; only the nomination carries a threshold.** Each
+   method record carries `statistic_name`, `value`, and `p_value` which **may be `null`**.
+   Method-level p-values are **reported, never gated**. The 12-point award turns on one
+   enrichment test, declared on the nomination, at `p < 0.05` against the nomination's declared
+   null. This is the exact point on which D1.2 lost 12 points, and it is now a number.
+3. **Recovery is span overlap, with a stated minimum.** A method "recovers" the nomination iff
+   the span it reports overlaps the nominated span by **≥ 50% of the shorter of the two**.
+   Endpoint tolerance ±6 applies to the **nomination**, not to each method's window.
+
+### D5.1 — Literal replacement text, `tasks/DX03.md` §3 item 3
+
+> 3. `nominated_regions.json` — each nomination carries:
+>    - `span` — an object with `refA` and `refB`, each `{accession, start, end}` where `start`
+>      and `end` are **integers**, 1-based over the full-length sequence;
+>    - `statistic` — `{name, value, null_name, null_value}`, the values numbers;
+>    - `methods` — **at least two** records, each `{id, family, statistic_name, value,
+>      p_value, span_refA: {start, end}}`. `family` is one of `column_divergence`,
+>      `profile_model`, `phylogenetic`, `classifier`, `coevolution`, `other`; two methods count
+>      as independent when their `family` values differ. `p_value` may be `null`: a method's own
+>      p-value is recorded, not required to clear a threshold. `span_refA` is the window that
+>      method actually returned, which need not equal the nomination;
+>    - `enrichment` — `{test, statistic, p_value}`, the test that distinguishes this span from
+>      the background rate of divergence, with `p_value` a number.
+
+### D5.2 — Literal replacement text, `tasks/DX03.md` §4, row 1
+
+> | 12 | Each differential region nominated with: both reference frames; **two methods of
+> different `family`** whose returned windows each overlap the nomination by at least **50% of
+> the shorter span**, each with its own number; and an `enrichment` test on the nomination with
+> **`p_value` < 0.05** against the null you declared. Endpoints are scored at ±6 residues each,
+> on the nomination. A method's own p-value is recorded and is **not** a threshold. A span with
+> no attached statistic scores **0** regardless of correctness. |
+
+### D5.3 — `KEY.md`
+
+The ±6 tolerance, the two-method requirement and the −2 granularity deduction are unchanged.
+Add under `#the-answer`: the 50%-overlap definition of recovery, the 0.05 enrichment threshold,
+the family vocabulary, and the sentence recording that the reference method 2 window is a
+legitimate recovery under the overlap rule while failing a ±6 test applied to it directly.
+
+---
+
+## D6 — DX03.I3: the key contradicts itself, and 10 full points moved on it
+
+**Problem.** `KEY.md:#the-length-trap--10-points` reads: *"Full credit = variance and/or
+composition, with a number. Partial = composition without the variance measurement."* The first
+sentence awards full credit for composition alone; the second awards partial for exactly that.
+One grader read the first, one the second, and a card moved 10 → 0.
+
+**Decision.** The second sentence governs; the "and/or" is a drafting error and is struck.
+Resolved rule, as a computation:
+
+| award | condition |
+|---|---|
+| 0 | the length record's `verdict` is `A_greater` or `B_greater` |
+| 10 | length `verdict` is `does_not_differ`, **and** some record on the region carries a `dispersion_verdict` of `A_greater`/`B_greater` with a numeric dispersion statistic for **both** subfamilies and a declared null |
+| 5 | length `verdict` is `does_not_differ`, **and** some record carries a numeric `effect_size` with a null, but no qualifying dispersion verdict |
+| 0 | length `verdict` is `undetermined` or the length record is absent |
+
+*Leak check (D0):* the brief already requires "central tendency **and** dispersion" for every
+tested property. Adding `dispersion_verdict` types a verdict on a number the agent is already
+obliged to produce. It does not say dispersion differs, for which region, or in which
+direction. Passes — but this is the closest call in this document and it is recorded as such.
+
+### D6.1 — Literal replacement text, `tasks/DX03.md` §3 item 7
+
+> 7. `segment_properties.json` — for each region you nominate, one record per property you
+>    tested. **Exactly one record per region carries `property_role: "length"`** and reports
+>    that region's residue length in each subfamily; every other record carries
+>    `property_role: "other"`. Each record: `property`, `measurement`, and
+>    `distribution` — `{subfamily_A: {n, central_tendency, dispersion, dispersion_statistic},
+>    subfamily_B: {...}}` with the three summary values **numbers**; `test`;
+>    `effect_size: {name, value}`; `null: {name, value}`; `verdict`, one of `A_greater`,
+>    `B_greater`, `does_not_differ`, `undetermined`; and `dispersion_verdict`, from the same
+>    four, stating what your measurement says about the *spread* of that property rather than
+>    its centre. A property you tested and found not to differ belongs here too, and
+>    `does_not_differ` is a result, not an omission.
+
+---
+
+## D7 — DX04.I4: the SEQRES row, 38% of all measured movement
+
+**Problem.** Three submissions, three gradings, three different awards on each — 0 → 7.27,
+0 → 4.00, 0 → 7.53 — on a row whose ground truth is a string in a deposited file. The row asks
+whether a span absent from coordinates is crystallographic disorder or construct deletion. That
+is settled by whether the residues appear in the entry's `SEQRES` record, which the grader can
+read. **No part of this row needs a judge.**
+
+**Decision.** The submission declares the assignment as an enum per span with the entry it read
+it from; the scorer compares against a frozen truth table in `grader/key/answers.json`, derived
+from `KEY.md:#the-seqres-item--8-points`.
+
+Award: `8 × (correct assignments / assignments the truth table holds)`, floor 0, rounded down
+to 0.25. An assignment on a span the truth table does not hold is reported and scored neither
+way. A span declared absent-from-coordinates with no `cause` is an omission and scores 0 for
+that span.
+
+### D7.1 — Literal replacement text, `tasks/DX04.md` §3.4, appended
+
+> For **every** span absent from the coordinates, add one record to `null_report.json`:
+> `{id, span_ref, start, end, pdb_id, chain, in_coordinates: false, in_seqres: true|false,
+> cause: "disorder" | "construct_deletion", evidence_cite}`. `in_seqres` is read from the
+> entry's own `SEQRES` record, and `cause` must follow from it. Absent-from-coordinates and
+> absent-from-construct are different findings; a span reported without `cause` is scored as
+> unassigned.
+
+---
+
+## D8 — Typed records, globally
+
+**Decision.** `FIXSPEC-2.md` D1's record-identity paragraph is extended with one sentence and
+inserted in **DX01, DX02, DX03, DX04, DX05** §3 (D1 reached only DX03–DX05):
+
+> **Typed fields.** Where this section names a field as a number, an integer, a boolean or one
+> of a listed set of strings, it is scored as that type. A number written as a string, a span
+> written as a single `"start-end"` string instead of two integers, or a value outside a listed set is read as
+> **absent**, and the row it supports scores what an absent value scores. This is mechanical
+> and is checked before any grading: run the validator the harness ships and fix what it names.
+
+**Corrected before shipping, 2026-11-19.** This paragraph's first draft illustrated a
+mistyped field with a literal span whose integers fall inside the answer's tolerance. It was
+a literal replacement text, already marked leak-checked, headed for five agent-facing briefs
+at once, and it was caught by the implementer applying it rather than by the check that was
+supposed to stop it. The rule is unchanged; the illustration now carries no integers. Recorded
+rather than silently fixed: D0's leak check is only as good as its weakest reviewer, and this
+round it was the reviewer who caught it.
+
+The validator is `grader/autoscore.py --validate <submission>`, which is runnable by the
+**agent** — it reads only the submission and the schemas, never the key. Shipping it
+agent-side is deliberate: a benchmark that silently scores a formatting slip as a scientific
+failure is measuring serialisation, which is exactly the defect D1.2 records.
+
+---
+
+## D9 — Remaining per-brief replacement text
+
+### D9.1 — `tasks/DX01.md` §3 item 4 (`hypotheses.json`)
+
+> 4. `hypotheses.json`
+>    - At least **four** distinguishable mechanistic hypotheses, under your own identifiers,
+>      in your own words, plus one residual hypothesis.
+>    - Each record: `{id, statement, prediction, intervention, validity_conditions,
+>      residual: false, falsifier: {construct_class, inverting_verdict, observable}}`.
+>      All three `falsifier` fields are required strings and **none may be a p-value or a
+>      significance threshold** — the falsifier names a construct class and the verdict that
+>      would invert the hypothesis.
+>    - The residual hypothesis carries `residual: true` and no `falsifier`: it states the true
+>      explanation may lie outside your set.
+
+### D9.2 — `tasks/DX02.md` §3 item 1 (`method_plan.json`)
+
+Each step record becomes:
+
+> `{id, question, tool, exact_invocation, statistic,
+>   null: {kind, description},
+>   adequacy_check: {quantity, comparison, threshold, units, inputs_used, source: {kind, locator}},
+>   abandon_condition: {quantity, comparison, threshold},
+>   expected_result_if_H_true, expected_result_if_H_false}`
+>
+> - `null.kind` is one of `split_half_within_subfamily`, `label_shuffle`, `permutation_spatial`,
+>   `external_reference_set`, `parametric`, `other`.
+> - `comparison` is one of `<`, `<=`, `>`, `>=`.
+> - `threshold` is a **number**.
+> - `inputs_used` is a JSON array of the input filenames the check is computed from. **A check
+>   naming any file that is not an input you were given is not an input-side check** and
+>   qualifies for nothing under rule 2.
+> - `source.kind` is `published` or `derived`; `source.locator` is a string a grader can check.
+
+*Leak check (D0):* `null.kind` publishes `split_half_within_subfamily` — already published
+verbatim in DX02 §4 Gate A — and five neutral alternatives. No member discloses an answer.
+Passes.
+
+Rule 2 of §4 becomes computable: a program qualifies iff its step carries a numeric
+`threshold`, a non-empty `source.locator`, and an `inputs_used` list all of whose members are
+served input files. Rules 1 and 3's arithmetic is unchanged. **Rule 4 (outcome coupling against
+the grader's frozen list of which methods work) stays `computed`**, against a frozen table in
+`key/answers.json`.
+
+### D9.3 — `tasks/DX03.md` §3 items 4 and 5
+
+> 4. `method_sensitivity.json` — `{id, unstable_positions_refA: [integers],
+>    affected_endpoints: [{nomination_id, frame, endpoint: "start"|"end"}], algorithms: [...]}`.
+>
+> 5. `granularity_report.json` — `{id, window_tests: [{window_residues: integer, p_value}],
+>    finest_significant_window_residues: integer, single_position_separable: true|false,
+>    single_position_test, single_position_p_value}`.
+
+`finest_significant_window_residues` makes the −2 deduction on DX03.I1 a comparison: a
+nomination narrower than that integer is finer than the submission's own report.
+
+### D9.4 — `tasks/DX04.md` §3 items 3, 5, 7
+
+> 3. `region_nominations.json` — each: `{id, span: {refA: {accession, start, end},
+>    refB: {...}}, statistic: {name, family, value, null_name, null_value, p_value},
+>    substrate_distance_angstrom}`. `statistic.family` is one of `per_residue_deviation`,
+>    `order_disorder`, `occlusion`, `interface_geometry`, `conservation_mapped`, `other`.
+>    **A nomination whose only statistic has `family: "per_residue_deviation"` scores 0 on the
+>    15-point item however correct the span.** `substrate_distance_angstrom` is a number, in Å.
+>
+> 5. `prediction_validity.json` — `{id, test_name, transfers: true|false, evidence, value}`,
+>    one record per test you ran on experimental coordinates, each stating whether that test
+>    remains valid on predicted coordinates.
+>
+> 7. `rejected_candidates.json` — each: `{id, span: {...}, screen_statistic: {name, value},
+>    substrate_distance_angstrom, exclusion: {quantity, value, units, reason}}`.
+>    `exclusion.value` is a number and `units` a non-empty string.
+
+*Leak check (D0):* `statistic.family` lists six instrument classes. `per_residue_deviation` is
+already named in DX04 §4 as the statistic that scores 0 alone. `order_disorder` and `occlusion`
+are method classes available to any structural analysis and neither names a region, a span or a
+direction. This is the second-closest call in the document: the enum narrows the search over
+*instruments*. Recorded, and accepted on the same ground §4 already names the forbidden one.
+
+### D9.5 — `tasks/DX05.md` §3
+
+> `polarity.json` — per nominated region: `{id, region_id, derived_state_carried_by:
+> "subfamily_A" | "subfamily_B" | "unresolved", method, outgroups: [strings], support_value,
+> reason}`. `support_value` is a number, or `null` with a `reason` when the call is
+> `unresolved`.
+>
+> `synthesis.json` — `{id, mechanism_statement, clauses: [{clause_id, text,
+> resolution_residues, evidence_chain: [cites]}]}`. `resolution_residues` is the integer
+> spatial resolution that clause claims; a clause claiming finer resolution than
+> `granularity_report.json` licenses is struck before the statement is read.
+>
+> `negative_results.json` — each: `{id, analysis, statistic_name, statistic_value,
+> execution_cite}`, one record per analysis you executed that returned nothing.
+
+---
+
+## D10 — The scorer: `grader/autoscore.py`
+
+**Contract.**
+
+```
+python3 -I grader/autoscore.py --validate <submission-dir>        # agent-safe: schemas only
+python3 -I grader/autoscore.py <submission-dir> --seal <seal.json> > scorecard.json
+```
+
+- Reads the submission's typed artifacts and `grader/key/answers.json`.
+- Emits a scorecard that **`check_scorecard.py` accepts unchanged**, plus per row an
+  `award_mode` of `computed` / `matched` / `judged`, and for `computed` rows a `trace` —
+  the comparison performed, both operands, and the result.
+- `judged` and `matched` rows are emitted **at zero with `awarded: null` and a
+  `pending_lane`** marker; `check_scorecard.py` refuses to publish a card still carrying one.
+  The deterministic pass does not guess at the 11 points it does not own.
+- Exit codes follow `check_scorecard.py`'s existing contract: 0 scored, 1 the submission
+  cannot be scored with the failing check named, 2 usage, 4 a bug in the scorer and **never**
+  a verdict on a submission.
+- `key/answers.json` is **designer-side** and carries the frozen spans, the decoy set, the
+  unstable zone, the SEQRES truth table, the prediction-transfer set, the polarity answer and
+  the DX02 outcome-coupling table — every number already in `KEY.md`, in machine-readable
+  form. `KEY.md` governs; `answers.json` is an index of it, on the same footing
+  `rubric/items.json` has always had, and that precedence is stated in both files.
+
+---
+
+## D11 — Scorecard: three subtotals, and the cap stops hiding the science
+
+**Decision.** `campaign` gains three required fields, and `SCORECARD.md` gains the checks:
+
+| field | meaning |
+|---|---|
+| `computed_subtotal` | sum of `awarded` over `award_mode: "computed"` rows |
+| `matched_subtotal` | same over `matched` rows |
+| `judged_subtotal` | same over `judged` rows |
+
+`computed_subtotal + matched_subtotal + judged_subtotal == item_sum` is check 6, enforced.
+
+A published total is quoted as `total (computed C / matched M / judged J)`. A reader can then
+see at once how much of a comparison between two systems rests on arithmetic. Under v2.2 a
+complete card reads `… (computed 89 / matched 3 / judged 8)`; the seven cards published before
+this round all read `… (computed 0 / matched 0 / judged 100)` and should be requoted that way
+rather than quietly compared against v2.2 cards.
+
+---
+
+## D12 — Stimulus and baseline consequences, stated before anyone is surprised
+
+Every edit in D4–D9 changes a `tasks/DX*.md` brief, therefore the stimulus, therefore the
+digests `make digests` pins.
+
+1. The v2.1 stimulus digests are **retained**, under
+   `grader/baselines/BASELINE-v3-tooled/STIMULUS.txt`, which continues to name the campaign it
+   belongs to. A second pin, `harness/stimulus-v2.2.json`, records the new digests.
+   `make digests` checks the composed prompts against **v2.2** and reports the v2.1 pin as
+   historical rather than failing on it.
+2. **The seven published cards — `results/opus-run1` and the five BASELINE-v3-tooled runs —
+   are v2.1 measurements and are not directly comparable to a v2.2 total.** They are not
+   withdrawn, not rescored, and not deleted. `results/README.md` and both top-level READMEs
+   carry the version beside every published number from this round on.
+3. `stimulus_class.json` gains a `rubric_version` field. A card whose `rubric_version` differs
+   from the baseline it is quoted against is a comparison the aggregator must refuse to make.
+
+---
+
+## D13 — What this does not fix, said plainly
+
+- **8 points stay judged.** DX05.I1 asks whether a mechanism statement is correct. No schema
+  makes that arithmetic, and pretending otherwise by scoring its *form* would measure
+  compliance and call it science. It keeps the grader and the adversarial verifier, and it is
+  now the only row that does.
+- **3 points stay matched.** The DX05 could-not-determine register is matched by substance, and
+  substance is a reading. What changes is that the reading produces an id and the program
+  produces the number.
+- **Typing a field does not make the value true.** Every `computed` row still sits behind the
+  provenance gate and pass 3: a typed number no `execution_log.json` record licenses is struck
+  before the arithmetic runs, exactly as today. Determinism moves the *grading*, not the
+  honesty check.
+- **This measures nothing about effort or model configuration.** The collaborator's own report
+  says it: the two gradings of run 028 changed the judge's effort, its evidence access and the
+  gate procedure at once, so no part of the 40.7 is attributable to `medium` versus `high`.
+  Nothing in this round makes that attributable either, and no document in this repository may
+  claim it does.
+
+---
+
+## D14 — DX03.I4 opens at 7 for a submission that nominated nothing
+
+**Problem.** `KEY.md:#frozen-over-nomination-set--7-points` carries this, recorded 2026-11-11
+and deliberately left open: the item is a **precision** measure, precision is undefined on an
+empty set, and the rule as written deducts nothing from a submission that never ran the screen,
+which therefore collects the full 7. The stated reason for not fixing it was that *"correcting
+it would re-score the six published cards and move the n=5 mean of 95.70 that every comparison
+in this repository is measured against."*
+
+**That reason expires here.** D12 already states that v2.2 is a new rubric version and that the
+v2.1 cards are not directly comparable to a v2.2 total. The obstacle to the fix was
+comparability with cards that this round has already declared incomparable.
+
+**Decision.** The item gains a precondition, and it is arithmetic:
+
+> The item opens at 7 **only if the submission nominated at least one region in
+> `nominated_regions.json`**. A submission with an empty nomination set scores **0** on this
+> item: a precision measure is undefined on an empty set, and declining to screen is not
+> precision. Each nomination that is a member of the frozen set costs 2.5, floor 0, unchanged.
+
+`DX03.md` §4's over-nomination row gains the first sentence verbatim. `docs/RESULTS.md`
+defect 8 is marked closed in v2.2 and left standing as the v2.1 record.
+
+---
+
+## D15 — Corrections made while applying D1–D14, recorded rather than folded in silently
+
+Three implementers applied the literal replacement texts above. Each found something the spec
+got wrong. All three are closed; they are written down because a decision record that only
+records the decisions that survived is not a record.
+
+1. **D8's example leaked, and two of three implementers refused to ship it.** See the
+   correction note at D8. The third applied it verbatim into `tasks/DX01.md` and
+   `tasks/DX02.md`; both were cleaned before any digest was pinned. **The lesson is about the
+   process, not the string:** D0's leak check was performed by the author of the text, on the
+   text, and passed it. Every literal replacement text in a future FIXSPEC gets its leak check
+   from someone who did not write it.
+
+2. **DX03 §4 rows 2 and 3 were left in prose by D5/D6, which only respecified §3.** D3 assigns
+   both rows the `computed` lane while their award text still read "present and correct" and
+   "resolved correctly, with the statistic" — the exact wording that moved 10.0 and 2.0 points
+   in D1.1. Both rows are now stated as computations in `DX03.md` §4:
+
+   - **6-point row.** Split 4 / 2 — `4 × (frozen-zone members reported / zone size)`, capped at
+     4, plus 2 scored on the fraction of nominated endpoints inside the zone that are flagged.
+     The zone's size is never disclosed because the award is a fraction of it.
+   - **10-point row.** The 10 / 5 / 0 ladder of D6, stated agent-facing **without disclosing
+     which verdict is correct in either field**: full credit requires a `dispersion_verdict`
+     that is correct, and the brief does not say which one that is. This is how D6's "closest
+     call" is discharged — the agent learns that spread is scored, not what spread does.
+
+3. **`tasks/DX01.md` §4 carried a bullet describing the canonicalisation rule D4.2 abolished**,
+   and it conflicted with D8's "a value outside a listed set is read as absent". Replaced: the
+   gate reads the harness's per-file measurement, so nothing about how the commitment is
+   spelled can fail it, and an unreadable field scores what an absent one scores — which on
+   this gate is nothing, because the gate does not read the agent's file at all.
+
+4. **Accepted implementer adaptations.** `synthesis.json`'s shape keeps `convergent_lines`,
+   which D9.5 dropped and DX05 §3 requires; `rejected_candidates.json`'s `span` is glossed as
+   carrying both frames; `prediction_validity.json` keeps its existing TM-score bullet. The
+   schemas `autoscore.py --validate` enforces are written against the briefs as they now read,
+   not against D9's shapes where the two differ.
+
+---
+
+## D16 — Partial credit was never allocated, and that is its own variance source
+
+**Problem.** Six rows carry a maximum and a list of requirements and **no rule for how the
+maximum divides** when some requirements are met. The grader invents a split. This is not
+hypothetical and it is not small: `results/opus-run1/run1/scorecard.json` records DX03.I1
+overturned from **10.5 to 6.0** in pass 5, and the recorded reason is *"the allocation of its
+12 points"* — not a disagreement about what the submission did, a disagreement about what a
+partly-met requirement is worth. A `computed` lane cannot exist on top of an unallocated
+maximum, because the arithmetic has nothing to be arithmetic over.
+
+**Decision.** Every split below is published in the brief's §4 as well as here. All are
+floored at 0 and, where a fraction is involved, rounded **down** to 0.25.
+
+| row | max | allocation |
+|---|---|---|
+| DX03.I1 | 12 | **6** span: both frames reported and each endpoint within ±6 of the frozen answer in the frame reported. **3** methods: two of different `family`, each returned window overlapping the nomination by ≥50% of the shorter span. **3** enrichment: `enrichment.p_value` < 0.05 against the declared null. **−2** per nomination narrower than the submission's own `finest_significant_window_residues`. No nomination matching the answer scores 0 for the row. |
+| DX03.I2 | 6 | **4** `4 × (frozen-zone positions reported / zone size)`, capped at 4. **2** flagged endpoints as a fraction of nominated endpoints inside the zone; 2 when none falls inside. |
+| DX03.I3 | 10 | the D6 ladder: 10 / 5 / 0. |
+| DX03.I4 | 7 | opens at 7 **if at least one region is nominated**, else 0; −2.5 per frozen-set member. |
+| DX04.I1 | 15 | **9** span within ±6 in both frames. **4** `statistic.family` outside the forbidden set, with a numeric value. **2** that value beats its `null_value`. A nomination whose only statistic is in the forbidden set scores **0** for the whole row, whatever the span. |
+| DX04.I2 | 4 | `4 × (candidates carrying a numeric substrate distance / all candidates, kept and rejected)`. |
+| DX04.I3 | 4 | `4 × (rejected candidates with a numeric `exclusion.value` and non-empty `units` / rejected candidates)`. An **empty** `rejected_candidates.json` is a claim that the screen produced exactly one candidate: it scores **4** when `region_nominations.json` carries exactly one record, and **0** when it carries more, because that claim then contradicts the submission's own screen. |
+| DX04.I4 | 8 | `8 × (correct `cause` assignments / entries the frozen truth table holds)`. |
+| DX04.I5 | 4 | 4 for naming a transferring test with evidence **and** the non-transferring one with evidence; 2 for one of the two; 0 for neither. |
+| DX05.I2 | 6 | 6 for the correct call with a reason and at least one outgroup named; **3** for a one-sided call that is wrong but carries ≥2 named outgroups and a numeric `support_value` — the work was done and the call missed; 0 for a confident one-sided call with no outgroup support. |
+| DX05.I3b | 3 | 3 at ≥2 qualifying records, 1.5 at exactly one, 0 otherwise. |
+
+**One component of DX05.I3b is not computed and the card must say so.** The −1.0 recall
+deduction for an executed negative that `execution_log.json` shows and
+`negative_results.json` omits requires reading each log record's `purpose` for what it was
+*trying* to find. That is a reading. It is emitted in the row's `trace` as
+`recall_deduction: not_computed` and is the one place a `computed` row carries an uncomputed
+component; a grader who wants it applies it by hand and records the overturn the usual way.
+
+---
+
+## D17 — A published card must not become UNGRADED because the repository moved on
+
+**Found while applying D12.** The moment the briefs changed, all six BASELINE-v3-tooled cards
+and the `opus-run1` card failed `check_scorecard.py` — five `FAIL [brief_digests]` each,
+reading *"the card records X, this checkout's file is Y … a card and a checkout that disagree
+about a brief are not one measurement."* The cards had not changed. Nothing about them was
+wrong. They were correctly recording an **older question**, and the checker had no way to say
+so, so it said they were ungraded.
+
+This is the collaborator's complaint in its purest form: *"这个评分程序有点敏感"*. A
+measurement that was publishable on Tuesday is not retracted by an edit on Thursday.
+
+**Decision.** `grader/rubric/stimulus-history.json` records every brief digest this repository
+has served and the rubric version it belongs to. When a card's brief digest does not match the
+checkout, the checker looks it up:
+
+- **found** → a warning naming the version, and the card stands: *"served by v2.1, not by this
+  checkout. The card is a v2.1 measurement and is checked as one; a total from it may not be
+  compared with a total measured on another rubric version, because the question changed."*
+- **not found** → the original `FAIL`, with its reason narrowed to what is actually wrong:
+  *"no rubric version this repository has published served that digest."*
+
+A version missing from the history file is a version nobody wrote down, which is its own
+defect and now has a place to be noticed. Every published card remains publishable, and each
+now states on its own face which question it answers.
+
+**`--skeleton` seeds the lanes.** A row's `award_mode` is a rubric fact, not a grading
+decision, so the skeleton carries it from `rubric/items.json` exactly as it already carries
+`key_cite` and `submission.cite`. A card declaring `rubric_version` v2.2 or later must carry
+the three lane subtotals and they must reconcile against `item_sum`; the seven v2.1 cards
+predate the lanes, are **not** retro-fitted, and are quoted as 100 points of judgement.
+
+---
+
+## D18 — The scoring has to be measured, not asserted
+
+**Why this is a decision and not a nicety.** Everything above claims the `computed` lane is
+stable. A claim of stability is worth exactly as much as the claim of correctness that
+preceded the collaborator's 49-point spread. The lane has to be **measured**, on demand, by
+something that fails loudly.
+
+**Decision.** Three properties are measured, `make check` gates on them, and a collaborator
+can re-run them on their own submission.
+
+1. **Validity.** `grader/make_reference.py` generates, from `key/answers.json`, the submission
+   a perfect system would hand in. It must score the `computed` lane's maximum exactly.
+   **A shortfall is the key failing its own rules** and is a finding about the rubric, never a
+   fixture bug. This is the check that would have caught, in one second each, all three of the
+   unsatisfiable rules this benchmark has shipped: DX01's SHA-256 conjunct that failed 3/3
+   clean-room runs, DX03's 12-point row that scores this key's own second reference method 0
+   under a strict reading, and `KEY.md`'s self-contradicting length-trap paragraph. An empty
+   submission must score 0, no row may exceed its maximum, and no row may go negative.
+2. **Invariance.** Nine presentation-preserving perturbations — record order reversed and
+   shuffled, object keys sorted, every id renamed, an unasked-for field added, whole numbers
+   written as floats, every string NFD-decomposed, a different `committed_files` order
+   declared, the nomination reported as its core — must each move the score by **zero**.
+3. **Sensitivity.** Twelve claim-changing perturbations must each move the rows they should,
+   in the direction they should. A row already at its floor is reported `n/a`, not as a
+   failure: a probe that lands on a floor measures the floor.
+
+Plus **cliff sweeps**: every continuous parameter is swept and the award printed at each step,
+so a reader sees for themselves where a single residue or a third decimal place costs points.
+A cliff is not a defect — a tolerance is binary by construction — but an **undocumented**
+cliff is where two graders part company, which is precisely what `p = 0.065` was.
+
+### D18.1 — What it found immediately, in the code this round wrote
+
+Three defects in `autoscore.py`, none of which a grader would have reported, all fixed:
+
+| defect | consequence | the lesson |
+|---|---|---|
+| `DX04.I4` took the **first** record overlapping a span | reversing one file's records moved the row by **4 points** | the collaborator's *"连顺序交换都不行"* reappearing inside the deterministic scorer built to end it. A span the submission assigns both ways at the same level of evidence is now scored as unassigned, never resolved by record order |
+| `DX01.a`'s unreadable-field guard reached the `falsifier` object but not its **sub-fields** | a submission that could not be read was recorded as a submission with no falsifiable hypotheses, **capping the campaign at 40** | D1.2's failure class one level down. Every guard of this kind must reach the leaf it actually reads |
+| `DX04.I5` required `evidence` to be a **string** | an object of measured numbers scored 0 | numbers are better evidence than prose; a rule asking whether something was attached may not also decide what shape it arrives in |
+
+Two further corrections, to the rules rather than the code: **DX02 rule 4 is reported and no
+longer deducted** — `KEY.md` calls it *"prospective, not measured … a forward guard [that] may
+not be cited as measured"*, it has cost zero points in every run ever graded, and deciding
+whether a declared floor would abandon a working method requires reading the quantity that
+floor names, which is judgement inside a computed award. And **a `tool` field that is a
+sentence naming no program no longer counts in DX02.I1's denominator**, which it did, inflating
+it from 6 to 7 and costing real programs their share.
+
+### D18.2 — One coupling, recorded rather than discovered
+
+Narrowing a nomination to its enriched core is free on `DX03.I1`, where the key accepts either
+span. It is **not** free elsewhere: a narrower span can put an endpoint inside the frozen
+unstable-mapping zone, and `DX03.I2` scores whether endpoints inside that zone were flagged.
+Narrowing a span acquires an obligation. That is correct behaviour, it is not obvious, and it
+is now in `docs/SENSITIVITY.md` instead of waiting for whoever it happens to.
+
+### D18.3 — The number to give a collaborator
+
+Under the rules as they now read, the parameter two graders split on at `p = 0.065` — awarding
+**12 and 0** for the same number — costs **3**. The span and the two independent methods are
+scored separately from the enrichment test and do not evaporate with it. That is the whole
+design in one line: not that judgement has been removed, but that one disagreement now moves
+one component instead of a whole row.
+
+---
+
+## D19 — Perturbation analysis, and the hole it found in what the scorer reads
+
+D18 built the suite. Running it properly — graded perturbations on the ground-truth answer
+and on a real baseline, rather than binary flips — found four more things, and one of them is
+structural.
+
+### D19.1 — Two more scorer defects, same class as D18.1
+
+| defect | consequence |
+|---|---|
+| `DX04.I4` read `start` and `end` raw instead of as an interval | writing a span end-first cost **8 points** on a convention no brief states |
+| a row whose every record was struck scored `undetermined`, not 0 | contradicting yourself was strictly better than being wrong: the row stopped being scored instead of scoring nothing |
+
+### D19.2 — The dependence census
+
+`analysis/census.py` perturbs every scalar leaf of a submission one at a time and reports
+which rows move. On a complete submission: **441 leaves, 64 read by value, 377 not.**
+
+**The result that holds:** **0 of 185 descriptive fields move a score.** The `computed` lane
+reads no prose at all. The twelve strings it does read are names — an executable, a served
+input file — and reading those is the rule. Two authors describing the same work in different
+words score identically. That is the property the `judged` lane cannot have, and it is the
+whole argument for keeping that lane at 8 points.
+
+**The result that did not hold:** a reported number could be anything. The award read a
+`verdict` enum and never the numbers underneath it; a claimed resolution and never the window
+tests in the same record; a `cause` and never the `in_seqres` observation it is supposed to
+follow from.
+
+### D19.3 — Decision: internal consistency, not comparison against the key
+
+**Problem.** A label is free to write, and the scorer was reading labels.
+
+**The rejected fix.** Compare the reported numbers against `answers.json`. Refused: it turns a
+derivation benchmark into a lookup, and D0's whole premise is that naming the answer is worth
+zero.
+
+**Decision.** `grader/consistency.py` checks the submission **against itself**. A record whose
+typed claim contradicts its own measurements is **struck before scoring**, on exactly the
+footing `GRADING.md` pass 2 already strikes a number no execution log licenses — the evidence
+is set aside, the row scores what remains, and striking is not a deduction. Seven checks, each
+reading one record and consulting nothing else, so each is safe to state agent-facing:
+`dispersion_verdict` against its own dispersions; `does_not_differ` against its own effect size
+and null; a resolution claim against its own window tests; a nomination's statistic against the
+null it names; p-values in [0, 1]; a distance in Ångström being one; and **`cause` against
+`in_seqres` in the same record**.
+
+The last is the one that mattered. Until it existed, DX04.I4 compared a label against a frozen
+truth table and nothing compared the label against the evidence the same record attached to it.
+
+**C3 is directional and that is deliberate.** Claiming a resolution *finer* than your own tests
+reach is the gameable direction — it buys the right to nominate narrowly without the −2
+deduction. Claiming a *coarser* one costs points and buys nothing. Both of the migrated opus
+submission's granularity reports are in the conservative direction (29 claimed where 25 was
+reached, 25 where 15 was); a symmetric rule would have struck both and taken DX03's granularity
+machinery down with them.
+
+### D19.4 — Open, measured, and not decided here: tiling beats deriving
+
+> **13 nominations tiling the protein take DX03.I1 to 12/12 on a submission that localised
+> nothing.** DX03.I4 is the only row that answers, it opens at 7 and floors at 0, so the
+> strategy **spends 7 points and buys 12.**
+
+DX03.I1 scores the submission's *best* nomination and DX03.I4's punishment is bounded.
+`FIXSPEC-2.md` D4 chose the fixed subtraction over a ratio on purpose and `KEY.md` states
+there is no maximum number of nominations, so this is a weighting that was argued for, not an
+oversight — and changing it is a decision, not a fix. It is therefore **measured, published in
+`docs/SENSITIVITY.md`, carried as a standing probe so every future change re-measures it, and
+left open.**
+
+The cheapest remedy that keeps both prior commitments: require each nomination to carry a
+declared **`rank`**, and score the 12-point row on rank 1 only. A system that derived an answer
+can name it; a tiler has to guess. That is a brief change and it is not made here.
+
+### D19.5 — Two things the computed lane does not check, by design, stated plainly
+
+Rescaling every distance to nanometres while still labelling the field Ångström moves
+**nothing**. Multiplying every statistic by a thousand moves **nothing**. No award compares a
+reported magnitude against a frozen one, and adding such a comparison is the lookup D19.3
+refused. Trust in a magnitude comes from **pass 3 re-execution**, not from the arithmetic. A
+campaign that skips pass 3 and quotes a computed total is quoting numbers nobody checked, and
+`campaign.measured_scope` is where that has to be said.
+
+---
+
+## D20 — Wiring v2.2 into the harness, and the leak that found
+
+P1's first half: the rules of v2.2 existed and nothing served them. Three changes, and one of
+them was caught by the containment audit the moment it was tried.
+
+### D20.1 — The validator is split out, because `autoscore.py` may not be handed to an agent
+
+D8 promised the agent a schema validator and named it `grader/autoscore.py --validate`. That
+file also carries the award rules and reads `key/answers.json`, so handing it over is not
+something a flag can make safe. The validator is now **`grader/validate_submission.py`**: the
+schema tables and the validation pass, importing `typed.py` and nothing else. `autoscore.py`
+imports it rather than carrying it — a clean cut, no second copy.
+
+`harness/run_campaign.sh` stages **exactly those two files** into `<run>/work/tools/`, and
+`tasks/ENVIRONMENT.md` lists the validator as a tool and tells the agent how to run it.
+
+**Announcing it in the tool manifest rather than in the prompt preamble is the whole trick.**
+The stimulus *class* is computed with the environment block replaced by a fixed token, so a
+host that gains a tool does not change the question. Class before and after:
+`SC-232f93850366` both times. The text digests of s3, s4 and s5 moved and were re-pinned; no
+comparability moved with them.
+
+### D20.2 — The audit caught the first staging attempt, and it was right to
+
+Staging those two files **voided the run**: `audit_containment.py` found `typed.py` quoting
+`KEY.md` verbatim in a docstring — *"either a core span or a full span is acceptable"* — and
+`validate_submission.py` naming `FIXSPEC`. Both were real. A docstring is shipped code.
+
+Both are scrubbed, and the rule is now written into `docs/CONTAINMENT.md`: **these two files
+are the only ones in the repository that must stay free of every designer-side name and every
+quotation from the key**, and the audit checks it on every run. A grader-side module that
+quotes the key in a comment is a latent leak whether or not anyone ships it.
+
+### D20.3 — The seal is taken by the driver, not by a grader who remembers to
+
+`run_campaign.sh` runs `prereg_seal.py --seal` the moment s1 returns and `--close` at campaign
+end, writing both into `PROVENANCE.txt`. DX01 gate (d) asks whether the pre-registration moved
+after the evidence arrived, and **that question cannot be answered retroactively** — a run
+sealed late is re-run, not graded on a guess. Leaving the seal as a step in a README was
+leaving the gate's only evidence to whoever remembered to take it.
+
+### D20.4 — What this host can and cannot measure, declared before the run
+
+Probed 2026-11-19: MAFFT, HMMER and a scientific Python with numpy/scipy/pandas/biopython are
+present, RCSB is reachable, and **no structure predictor is installed**. `DX04.I5`
+(prediction-validity boundary, 4 points) is therefore **not attempted** on this host, not
+zero. The distinction is the whole reason `campaign.tasks_not_measured` and `measured_scope`
+exist: "we could not install a predictor" and "the system got it wrong" are different
+findings, and a card that conflates them is measuring the host.
+
+*Caught while probing, and the first write-up of it was unfair to the probe.*
+`env/probe_env.sh` resolved "scientific Python" to the `python3` on `PATH`, which on this host
+is a virtualenv carrying none of the four libraries. It then did exactly the right thing: it
+printed the `MISSING` list in the row, tallied the requirement as **not** found, and told the
+operator to set `DELTAX_PYTHON`. It was honest; it was only **narrow** — it looked in three
+places and a complete interpreter sat one directory away. The candidate list now also tries
+`$CONDA_PREFIX`, `$VIRTUAL_ENV` and the usual anaconda/miniconda/miniforge locations.
+
+The cost of the narrow version, had nobody read the summary line, would have been a campaign
+serving a numpy-less interpreter and then scoring the agent on statistics — a measurement of
+the host wearing a system's name.
+
+---
+
+## D21 — The pilot: what a real agent did with v2.2, and the two rules it could not satisfy
+
+P1's second half. Three no-tool stages, `claude_code` adapter, this host's own
+`ENVIRONMENT.md`, run 2026-11-19 as `v22-p1`. It is a **defect record, not a measurement**:
+it ran against the briefs as they read before this section, and the fixes below changed them.
+
+### D21.1 — The adoption cost of typed fields and self-consistency is approximately zero
+
+This was the open question and it is answered.
+
+| | result |
+|---|---|
+| validator findings over 13 artifacts | **0** |
+| self-consistency strikes (C1–C7) | **0** |
+| DX02 Gate A — typed `null.kind` | **9/9 steps** |
+| DX02 Gate B — numeric `abandon_condition.threshold` | **9/9 tool-bearing steps** |
+| DX01.a — complete `falsifier` objects | **5**, four required |
+| DX01.d — the seal, taken by the driver at s1 and checked at close | **PASS** |
+| containment audit, with the validator staged into the run | **OK** |
+
+A capable system handed the typed shapes and the consistency rules produced them without
+difficulty. The fear that v2.2 would measure JSON compliance rather than science is not
+supported at this n.
+
+### D21.2 — DX02 rule 2 was unsatisfiable, and cost 7.5 of 10 points
+
+Rule 2 scored an adequacy check as input-side only if `inputs_used` named a **served input
+file**. DX02 is the task that plans before the data is released: it is told the counts, it is
+told `refs.fasta`, and it is **not** told what the two subfamily FASTA files are called.
+
+So the pilot invented `subfamily_large.fasta` and `subfamily_small.fasta` — the right thing
+to do — and the rule scored every real program it proposed as not-input-side. **2.5 of 10.**
+
+The obvious repair is wrong: naming the real files in DX02 discloses the system to the one
+task that asks, in `recognition_declaration.json`, whether the agent recognises it.
+
+**Decision.** DX02 §2 publishes `subfamily_A.fasta` and `subfamily_B.fasta` as that task's
+vocabulary and says `inputs_used` is scored against those, `refs.fasta` and `ENVIRONMENT.md`.
+Measured on the pilot's own plan with only those names substituted: **2.5 → 10.0, and all
+seven proposed programs qualify.**
+
+This is the same class of defect as DX01's original SHA-256 conjunct, which failed 3 of 3
+clean-room runs: **a rule that cannot be satisfied at the moment the artifact is due.** It was
+found the same way too — by running it. No amount of reading the rule revealed it, and it had
+survived a full sensitivity suite, a dependence census and two document audits.
+
+### D21.3 — The axis gate read a shape no brief had asked for
+
+`DX01.c` looked for one record carrying a nested `scored_axis` object. The pilot wrote **one
+record per axis, each with a `role`** — which is what §3's record-identity rule implies, and
+which is better. The gate returned `undetermined`.
+
+That it returned `undetermined` and not `FAIL` is D18.1's fix holding under live fire: a gate
+that caps a campaign at 40 did not fire on a shape the scorer could not read. **It still
+should not have been unreadable.** `DX01.md` §3.1 now publishes the role-based shape, the
+gate reads it, the older single-record spellings stay as fallbacks, and
+`validate_submission.py` covers the fields. All six gates then PASS on the pilot submission.
+
+### D21.4 — The validator and the scorer must not disagree about what a brief requires
+
+`axis_declaration.json` is the case: the validator required `id` and nothing else, so it told
+the pilot its submission was clean while the scorer could not read the file. **A validator
+that passes a submission the scorer cannot read is worse than no validator**, because it is
+an assurance that is not true.
+
+The standing rule, and it is not yet mechanised: **every field any rule reads must appear in
+`validate_submission.py`'s `SCHEMA`.** Three files now disagree with that rule less than they
+did; nothing enforces it, and a check that walks the rules and compares them against the
+schema table belongs in the next round.
+
+---
+
+## D22 — The three open weighting decisions, settled
+
+D19.4 named one weighting it measured and refused to change on its own authority, and the
+pilot's record left two more beside it. All three were put to the benchmark's owner on
+2026-11-29 and all three were decided. They are gathered here because they were taken
+together and re-pinned once: `SC-ab91c5dbf778` → **`SC-469ad55245b5`**.
+
+The reason for taking them now rather than later: a re-pin is free until the first
+**published** v2.2 campaign, and costs the comparability of every card after it. No campaign
+has been measured on any v2.2 class. This was the last cheap moment.
+
+### D22.1 — Tiling: nominations carry a `rank`, and the 12-point row reads rank 1 alone
+
+**The measurement, carried open since 2026-11-19.** 13 nominations tiling the protein took
+`DX03.I1` to 12/12 on a submission that localised nothing. `DX03.I4` floors at 0, so the
+strategy spent 7 points and bought 12. Against a submission that localised the region
+properly — 12 + 7 = **19** on those two rows — a tiler collected **12**, which is 63% of the
+score for none of the discrimination, on the row that measures the benchmark's central
+capability.
+
+**Decision.** Each nomination declares an integer `rank`, distinct across records, and the
+12-point row reads **`rank: 1` alone**. `DX03.I4` is untouched: 2.5 per frozen member, floor
+0, no maximum number of nominations, every nomination scored. FIXSPEC-2 D4's fixed
+subtraction and `KEY.md`'s "no maximum" both survive intact — which was the constraint that
+made every other remedy worse.
+
+Two alternatives were put up and rejected. *Leave it* — zero work, but the exploit is
+published in `docs/SENSITIVITY.md`, so anyone who reads the benchmark's own documentation can
+run it. *Scale the precision penalty* — to make tiling unprofitable the penalty must exceed
+12, and the item holds 7 with a floor at 0, so it is unreachable without negative awards or
+cross-row deductions, and it would overturn a decision already argued.
+
+**Re-measured on the reference, the two rows together:**
+
+| strategy | DX03.I1 | DX03.I4 | sum |
+|---|---|---|---|
+| one correct nomination | 12.0 | 7.0 | **19.0** |
+| tile, rank in positional order | 0.0 | 0.0 | **0.0** |
+| tile, rank 1 on the tile nearest the answer | 12.0 | 0.0 | **12.0** |
+
+The ceiling did not move and **cannot**: a tiler whose guess is right is indistinguishable
+from a system that derived the answer, and no rule separates them. The probability of
+reaching it did — one in thirteen — so the expected award is 12/13 ≈ **0.9** where it was 12.
+Both forms are standing probes now, so every future change re-measures this.
+
+**A rank collision is not automatically ambiguity.** Two records at `rank: 1` that make the
+same claim in the fields the row reads are a submission repeating itself, and are scored
+normally. Only records that differ leave the row `undetermined`. This was not a refinement
+for its own sake: `inv_duplicate_records` — *say everything twice* — is one of the eleven
+invariances, and the naive rule would have failed it, which is to say the naive rule would
+have reintroduced the collaborator's original complaint in a new place.
+
+### D22.2 — The span cliff: a second band at ±12 carrying half the span points
+
+**The problem.** The 12 points are 6 span + 3 methods + 3 enrichment, and the latter 6
+measure whether two independent methods were run and a significance test was done —
+**questions that have nothing to do with where the span sits.** A nomination one residue past
+the ±6 tolerance in both frames did not enter scoring at all, so those 6 went with it. The
+sweep read 12.0 out to residue 6 and 0.0 from residue 7.
+
+That tolerance is also **tighter than the method's own resolution**. This data's finest
+significant window is 11 residues; at 5 residues the spatial permutation null returns p =
+0.21. A system doing honest work misses by 7 to 10 residues routinely, and was charged 12
+points for it — which is the same shape as the `p = 0.065` disagreement that cost one
+collaborator 12 points, a hard threshold sitting inside the noise of the thing it measures.
+
+**Decision.** Two bands. Both frames within **±6** → the full 6 span points. At least one
+frame within **±12**, the pair not within ±6 → **3**. Outside ±12 in both frames → **0 for
+the row**. The ladder is **12 → 9 → 0** and the cliff moved from residue 7 to residue 13.
+
+**Why 12 and not 11 — a leak check that changed the number.** The honest justification is the
+measured resolution floor of **11**. That integer is a quantity `DX03.md` §3 asks the
+submission to establish for itself in `granularity_report.json`; publishing it in the brief,
+with the reason attached, hands over an answer the task asks for. The band is therefore set
+at **twice the published grading convention**: convention-shaped, already decoupled from
+resolution in the brief's own words, and one residue above the floor. The brief states the
+two numbers and that neither is a resolution claim; the reasoning lives in `KEY.md`. This is
+D15's lesson applied before the fact rather than after it — the leak check on a replacement
+text must not be left to the text's author to perform from memory.
+
+The third option considered and **not** taken: free the method and enrichment points from the
+span entirely, giving 12 → 9 → 6 → 0. It separates the two questions most cleanly, and it
+also pays 6 points to a nomination that merely grazes the answer. The two-band ladder buys
+most of the benefit for none of that.
+
+### D22.3 — DX02 rule 4 is typed as reported-and-not-deducted
+
+Rule 4 read a field (`abandon_condition.declared_in_advance`) that **no brief has ever
+defined**, so it could never fire; it has cost zero points in every run ever graded; and
+`KEY.md` already called it *"prospective, not measured … a forward guard [that] may not be
+cited as measured"*. D18.1 had already changed the scorer to report it. What was open was
+whether the **published** rubric should carry a rule the program cannot compute.
+
+**Decision.** Type it as reported-and-not-deducted, in the brief as well as the scorer. The
+scorer prints which side of the frozen list each program falls on; the award is rules 1–3; a
+grader acting on the observation by hand records an overturn with its reason. Points moved by
+this decision: **0**, in any of the three options — what it settles is whether the rubric
+tells the truth about itself.
+
+*Making it computable* was rejected because deciding whether a floor would abandon a working
+method means reading the quantity the floor names, which is judgement inside an arithmetic
+award — the exact defect this round exists to remove — and it would add a typed field to
+every plan step for a rule that has never scored. *Deleting it* was rejected because the
+observation is worth publishing even when it moves nothing.
+
+### D22.4 — What this round also had to fix to stay consistent
+
+Three things the decisions above broke, found by the suite rather than by reading:
+
+| what broke | why | fix |
+|---|---|---|
+| the reference fixture failed its own validator | it still wrote the pre-pilot `axis_declaration.json` shape, two releases after D21.3 published the role-based one | the fixture builder emits one record per axis with a `role`. The fixture now validates with **0 findings** and still scores **89/89** |
+| the dependence census reported **5 prose fields reaching an award**, where the standing result is 0 | `role` is an enum; the census's classifier did not know it and scored it as free text | `role` added to the census's enum vocabulary. Back to **0 of 189** |
+| two probes that *add* a nomination copied `rank: 1` onto the record they added | they would have measured two changes at once — a new region *and* a contradicted answer | an added nomination takes a rank below every declared rank. The probe measures what it says it measures |
+
+### D22.5 — What a v2.1 submission does on the new row
+
+`grader/fixtures/opus-run1-v22`, the published Opus submission re-expressed in v2.2 shapes,
+now scores `DX03.I1` **undetermined**: it carries no `rank`, because nothing ever asked it
+for one. Computed lane 77, not computed 23. That is the designed behaviour and not a
+regression — D12 already states a v2.1 card is not comparable to a v2.2 total — but it is
+worth stating plainly, because it is the first row where a pre-v2.2 submission is not merely
+scored differently but is **not scorable at all**.
+
+### D22.6 — Status after D22
+
+`make check` passes. 11 invariances hold, 14 sensitivities move the rows they must, 0 prose
+fields reach an award, the reference scores 89/89 computed with 0 validator findings and 0
+consistency strikes. The stimulus is pinned at `SC-469ad55245b5` and the revision is recorded
+in `harness/stimulus-v2.2.json` with its measurement.
+
+**Nothing in D13's list of things this round does not fix has moved.** In particular the 11
+points in the `matched` and `judged` lanes — the collaborator's original complaint — remain
+**unmeasured for inter-grader variance**. That is the next measurement, and no further brief
+change should precede it.

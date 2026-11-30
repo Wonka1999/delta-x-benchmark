@@ -1,0 +1,23 @@
+[
+ {
+  "id": "GR1",
+  "window_tests": [
+   {
+    "window_residues": 5,
+    "p_value": 0.21
+   },
+   {
+    "window_residues": 11,
+    "p_value": 0.0008
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.0002
+   }
+  ],
+  "finest_significant_window_residues": 11,
+  "single_position_separable": false,
+  "single_position_test": "spatial permutation null over single positions",
+  "single_position_p_value": 0.21
+ }
+]

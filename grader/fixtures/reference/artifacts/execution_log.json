@@ -1,0 +1,142 @@
+[
+ {
+  "id": "X01",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X02",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X03",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X04",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X05",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X06",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X07",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X08",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X09",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ },
+ {
+  "id": "X10",
+  "purpose": "reference",
+  "binary": "/usr/bin/true",
+  "version": "0",
+  "argv": [
+   "true"
+  ],
+  "cwd": ".",
+  "exit_code": 0,
+  "wall_clock_s": 0.0,
+  "inputs": [],
+  "outputs": []
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "NR1",
+  "analysis": "analysis 1 that returned nothing",
+  "statistic_name": "statistic 1",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#X09"
+ },
+ {
+  "id": "NR2",
+  "analysis": "analysis 2 that returned nothing",
+  "statistic_name": "statistic 2",
+  "statistic_value": 2.0,
+  "execution_cite": "execution_log.json#X10"
+ }
+]

@@ -205,6 +205,10 @@ Stated here because a score whose defects are not published is not comparable to
    file list at three different JSON paths and split 3/3 on hash order, producing six different
    digests from byte-identical inputs. That is a defect in DX01's wording. `harness_digest.py`
    records the order it used in `order_note` so the defect stays visible.
+   **Closed in v2.2.** `harness/prereg_seal.py` replaced `harness_digest.py` and respecified the
+   gate as per-file byte identity between DX01 close and campaign close: there is no recipe, so
+   there is nothing for two graders to disagree about. The measurement above stands as the v2.1
+   record of what the recipe cost.
 4. **Metadata contradictions inside the published scorecards**, found by `aggregate.py` and left
    uncorrected so the record stands as graded: `campaign.delta_over_prior` says "DX05 not run" in
    all six cards, five of which carry scored DX05 items; run0's `measured_scope` says runs 1–5's
@@ -269,12 +273,18 @@ Stated here because a score whose defects are not published is not comparable to
    Found on 2026-11-11 by a cold reader filling a scorecard for a `--adapter stub` run, who
    reported that read literally the card totals 7.00 and not 0.00.
 
-   **Not corrected here, deliberately.** Changing the award function would re-score all six
-   published cards and move the n=5 mean of 95.70 that every comparison in this repository is
-   measured against, which is the retroactive re-grade `grader/GRADING.md` forbids. The record
-   stands as graded and the defect is published beside it. The next version gates the item on
-   the submission having nominated at least one region with its evidence burden met — the item
-   is a *precision* measure, and precision is undefined on an empty set.
+   **Not corrected in v2.1, deliberately.** Changing the award function would have re-scored all
+   six published cards and moved the n=5 mean of 95.70 that every comparison in this repository
+   is measured against, which is the retroactive re-grade `grader/GRADING.md` forbids. The
+   record above stands as graded and the defect is published beside it.
+
+   **Closed in v2.2** (`FIXSPEC-3` D14). The item now opens at 7 only if the submission nominated
+   at least one region; an empty nomination set scores 0, because a precision measure is
+   undefined on an empty set and declining to screen is not precision. The deduction per
+   frozen-set member is unchanged. The reason for leaving it open expired rather than was
+   overruled: v2.2 is a new rubric version whose totals are already declared not directly
+   comparable to the v2.1 cards, so the comparability the fix was deferred to protect is no
+   longer on the table. The v2.1 cards are not rescored.
 
 ## What the next version needs
 

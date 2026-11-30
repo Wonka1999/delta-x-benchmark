@@ -1,0 +1,20 @@
+[
+ {
+  "id": "SY1",
+  "mechanism_statement": "a region-level mechanism statement bounded by the granularity the evidence supports",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "text": "clause one",
+    "resolution_residues": 11,
+    "evidence_chain": [
+     "nominated_regions.json#R1"
+    ]
+   }
+  ],
+  "convergent_lines": [
+   "sequence",
+   "structure"
+  ]
+ }
+]

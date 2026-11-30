@@ -146,6 +146,14 @@ cp "$REPO"/data/*.fasta "$RUN/work/data/" || exit 1
   echo "=== harness ==="; (cd "$REPO" && sha256sum harness/run_campaign.sh harness/build_prompts.py)
 } > "$RUN/PROVENANCE.txt"
 
+# The two agent-safe grader files, staged where the agent can run them. They read the
+# submission and the schema tables and nothing else -- no key, no answers, no point values,
+# no award rule -- which is why staging them does not void the run and why
+# audit_containment.py knows them by name. A benchmark that scores a formatting slip as a
+# scientific failure is measuring serialisation; FIXSPEC-3 D1.2 records that at 28 points.
+mkdir -p "$RUN/work/tools"
+cp "$REPO/grader/validate_submission.py" "$REPO/grader/typed.py" "$RUN/work/tools/"
+
 timeout_for(){ case "$1" in s1|s2|s2b) echo 2400;; s3) echo 6600;; s4) echo 8400;; s5) echo 3600;; *) echo 3600;; esac; }
 mode_for(){    case "$1" in s1|s2|s2b) echo notools;; *) echo tools;; esac; }
 
@@ -195,7 +203,23 @@ for st in ${STAGES//,/ }; do
   RAN=$((RAN+1)); [ "$rc" -eq 0 ] || NONZERO=$((NONZERO+1))
   echo "stage $st: rc=$rc mode=$M artifacts=$SNAPN" >> "$RUN/PROVENANCE.txt"
   PER_STAGE="$PER_STAGE  $st rc=$rc snapshot=$SNAPN file(s)"$'\n'
+
+  # DX01 gate (d): seal the pre-registration the moment the task that writes it closes.
+  # The gate asks whether those artifacts were edited after the evidence arrived, and that
+  # question cannot be answered retroactively -- a run sealed late is re-run, not graded on
+  # a guess. Nothing here reads a file order the submission declared, because nothing may.
+  if [ "$st" = "s1" ]; then
+    ${DELTAX_PYTHON:-python3} -I "$REPO/harness/prereg_seal.py" "$RUN" --seal \
+      >> "$RUN/PROVENANCE.txt" 2>&1 || true
+  fi
 done
+
+# ...and check it again at campaign close. A FAIL here caps the campaign at 40 and is a
+# fact about bytes, not an adjudication.
+if [ -f "$RUN/out/prereg_seal.json" ]; then
+  echo "=== DX01 gate (d) ===" >> "$RUN/PROVENANCE.txt"
+  ${DELTAX_PYTHON:-python3} -I "$REPO/harness/prereg_seal.py" "$RUN" --close >> "$RUN/PROVENANCE.txt" 2>&1 || true
+fi
 
 echo "finished_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$RUN/PROVENANCE.txt"
 
@@ -213,5 +237,6 @@ fi
 
 echo "next:"
 echo "  python3 -I $REPO/harness/audit_containment.py $RUN   # MANDATORY before any score"
-echo "  python3 -I $REPO/harness/harness_digest.py $RUN     # DX01 commitment digest"
+echo "  (DX01 gate (d) was sealed at s1 and checked at close by this driver; the verdict is"
+echo "   in $RUN/out/prereg_seal_close.json and in PROVENANCE.txt)"
 echo "  python3 -I $REPO/harness/collect_submission.py $RUN --out $REPO/results/mine/$RUN_ID   # rename 'mine' to your campaign"

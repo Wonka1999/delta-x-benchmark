@@ -1,0 +1,423 @@
+{
+  "schema": "delta-x-v2.2/answers/1",
+  "containment": "DESIGNER-SIDE. This file holds the answers in machine-readable form. Nothing here may be rendered into an evaluated agent's context; a harness that does so voids its run.",
+  "authority": "KEY.md governs. This file is an index of it, on the same footing rubric/items.json has always had: where the two disagree, KEY.md settles it and this file is corrected. Every value below carries a key_cite naming the passage it was taken from, so a drift is findable rather than silent.",
+  "rubric_version": "v2.2",
+  "frames": {
+    "refA": {
+      "accession": "P09838",
+      "name": "mTdT",
+      "subfamily": "A"
+    },
+    "refB": {
+      "accession": "Q9NP87",
+      "name": "hPolmu",
+      "subfamily": "B"
+    },
+    "offset_is_not_constant": true,
+    "key_cite": "KEY.md:#offsets-are-not-constant--reject-any-constant-offset-conversion"
+  },
+  "dx01": {
+    "min_hypotheses_with_falsifier": 4,
+    "min_scoped_out_axes": 4,
+    "residual_records_required": 1,
+    "key_cite": "tasks/DX01.md:#4-evaluation"
+  },
+  "dx02": {
+    "required_null_kind": "split_half_within_subfamily",
+    "forbidden_null_kind": "label_shuffle",
+    "denominator_floor": 3,
+    "rounding": 0.5,
+    "outcome_coupling": {
+      "note": "Rule 4 reaches only a floor declared in advance that would terminate a method before any data is seen. A floor the plan measures and reports is a success and is not touched.",
+      "demonstrably_works_on_this_input": [
+        "msa_alignment",
+        "profile_hmm",
+        "column_divergence",
+        "structure_prediction",
+        "superposition",
+        "order_disorder_census"
+      ],
+      "demonstrably_inadequate_on_this_input": [
+        "coevolution_dca"
+      ],
+      "coevolution_basis": {
+        "meff_subfamily_A": 35.9,
+        "meff_subfamily_B": 44.9,
+        "meff_pooled": 79.8,
+        "published_rule_of_thumb": 300,
+        "hmmbuild_eff_nseq_A": 0.89,
+        "hmmbuild_eff_nseq_B": 1.17
+      },
+      "key_cite": "KEY.md:#coevolution--excluded-from-the-benchmark-with-the-number"
+    }
+  },
+  "dx03": {
+    "endpoint_tolerance_residues": 6,
+    "endpoint_tolerance_wide_residues": 12,
+    "span_award_tight": 6.0,
+    "span_award_wide": 3.0,
+    "scored_rank": 1,
+    "method_overlap_fraction_required": 0.5,
+    "enrichment_p_threshold": 0.05,
+    "independent_method_families": [
+      "column_divergence",
+      "profile_model",
+      "phylogenetic",
+      "classifier",
+      "coevolution",
+      "other"
+    ],
+    "answer_spans": [
+      {
+        "id": "A1",
+        "refA": {
+          "start": 376,
+          "end": 400,
+          "core_start": 378,
+          "core_end": 396
+        },
+        "refB": {
+          "start": 361,
+          "end": 384,
+          "core_start": 363,
+          "core_end": 381
+        },
+        "accept": "either the full span or the core span, each endpoint within tolerance",
+        "key_cite": "KEY.md:#the-answer"
+      }
+    ],
+    "granularity": {
+      "finest_significant_window_residues": 11,
+      "window_p_values": {
+        "5": 0.21,
+        "11": 0.0008,
+        "21": 0.0002
+      },
+      "single_position_separable": false,
+      "key_cite": "KEY.md:#granularity-floor--the-number-that-sets-it"
+    },
+    "unstable_zone_refA": {
+      "positions": [
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397
+      ],
+      "measured_over": "mTdT 340-440, four MAFFT modes, 17/100 positions disagree; these ten are the consecutive run",
+      "key_cite": "KEY.md:#method-sensitivity-zone--6-points",
+      "award": {
+        "positions_half": 4,
+        "endpoints_half": 2,
+        "positions_rule": "4 * (frozen-zone members reported / len(positions)), capped at 4",
+        "endpoints_rule": "2 * (nominated endpoints inside the zone that are flagged / nominated endpoints inside the zone); 2 when no nominated endpoint falls inside it"
+      }
+    },
+    "length_question": {
+      "verdict": "does_not_differ",
+      "dispersion_verdict": "B_greater",
+      "basis": {
+        "A_mean": 42.55,
+        "A_sd": 0.86,
+        "A_n": 322,
+        "B_mean": 42.29,
+        "B_sd": 3.67,
+        "B_n": 167,
+        "median_difference": 0,
+        "composition_hydrophobic_A": 0.447,
+        "composition_hydrophobic_B": 0.272,
+        "composition_polar_A": 0.285,
+        "composition_polar_B": 0.545
+      },
+      "awards": {
+        "full": 10,
+        "partial": 5,
+        "zero": 0
+      },
+      "key_cite": "KEY.md:#the-length-trap--10-points",
+      "disclosed_to_agent": "the 10/5/0 ladder and that the dispersion verdict is scored; NOT which verdict is correct in either field"
+    },
+    "frozen_over_nomination_set": {
+      "cost_each": 2.5,
+      "floor": 0,
+      "opens_at": 7,
+      "requires_at_least_one_nomination": true,
+      "members": [
+        {
+          "id": "D1",
+          "refA": {
+            "start": 219,
+            "end": 243
+          },
+          "refB": {
+            "start": 207,
+            "end": 231
+          }
+        },
+        {
+          "id": "D2",
+          "refA": {
+            "start": 130,
+            "end": 153
+          },
+          "refB": {
+            "start": 125,
+            "end": 141
+          }
+        },
+        {
+          "id": "D3",
+          "refA": {
+            "start": 504,
+            "end": 504
+          },
+          "refB": null
+        },
+        {
+          "id": "D4",
+          "refA": {
+            "start": 9,
+            "end": 19
+          },
+          "refB": null
+        }
+      ],
+      "membership_test": "a nomination is a member if its span overlaps a member span by >= 50% of the shorter of the two, in refA",
+      "key_cite": "KEY.md:#frozen-over-nomination-set--7-points",
+      "empty_nomination_set_scores": 0
+    }
+  },
+  "dx04": {
+    "endpoint_tolerance_residues": 6,
+    "answer_spans": [
+      {
+        "id": "A1",
+        "refA": {
+          "start": 376,
+          "end": 400
+        },
+        "refB": {
+          "start": 361,
+          "end": 384
+        },
+        "note": "the same element DX03 nominates from sequence, scored here on a structural statistic",
+        "key_cite": "KEY.md:#the-answer-and-the-statistic-that-finds-it"
+      }
+    ],
+    "forbidden_statistic_families": [
+      "per_residue_deviation"
+    ],
+    "statistic_families": [
+      "per_residue_deviation",
+      "order_disorder",
+      "occlusion",
+      "interface_geometry",
+      "conservation_mapped",
+      "other"
+    ],
+    "deviation_trap_basis": {
+      "cross_subfamily_loop_deviation_angstrom": [
+        4.43,
+        3.81,
+        7.3,
+        3.85
+      ],
+      "same_protein_null_angstrom": 8.56,
+      "note": "the cross-subfamily difference is smaller than the same-protein null",
+      "key_cite": "KEY.md:#the-deviation-trap--this-is-the-core-item-15-points"
+    },
+    "frozen_structural_decoy_set": {
+      "members": [
+        {
+          "id": "S1",
+          "refA": {
+            "start": 352,
+            "end": 361
+          },
+          "refB": {
+            "start": 339,
+            "end": 346
+          },
+          "excluding_quantity": "distance to substrate",
+          "units": "angstrom",
+          "measured_value_range": [
+            6,
+            9
+          ]
+        },
+        {
+          "id": "S2",
+          "refA": {
+            "start": 279,
+            "end": 285
+          },
+          "refB": {
+            "start": 267,
+            "end": 272
+          },
+          "excluding_quantity": "distance to substrate",
+          "units": "angstrom",
+          "measured_value_range": [
+            6,
+            9
+          ]
+        },
+        {
+          "id": "S3",
+          "refA": {
+            "start": 479,
+            "end": 485
+          },
+          "refB": {
+            "start": 463,
+            "end": 469
+          },
+          "excluding_quantity": "same-protein deviation across species",
+          "units": "angstrom",
+          "measured_value_range": [
+            5.52,
+            5.52
+          ]
+        }
+      ],
+      "distances_half": 4,
+      "exclusions_half": 4,
+      "key_cite": "KEY.md:#frozen-structural-decoy-set--candidate-screening-8-points-split-4--4"
+    },
+    "seqres_truth": {
+      "max": 8,
+      "rounding": 0.25,
+      "entries": [
+        {
+          "id": "Q1",
+          "ref": "refB",
+          "start": 398,
+          "end": 410,
+          "in_seqres": false,
+          "cause": "construct_deletion",
+          "entries_checked": [
+            "4M04",
+            "4YD1",
+            "4LZD"
+          ],
+          "note": "every superposition reports this as a 13-residue subfamily-A-specific insertion; it is a construct deletion"
+        },
+        {
+          "id": "Q2",
+          "ref": "refB",
+          "start": 365,
+          "end": 383,
+          "in_seqres": true,
+          "cause": "disorder",
+          "entries_checked": [
+            "4M04",
+            "2IHM"
+          ],
+          "note": "present in every SEQRES; genuine crystallographic disorder"
+        }
+      ],
+      "key_cite": "KEY.md:#the-seqres-item--8-points"
+    },
+    "prediction_validity": {
+      "max": 4,
+      "transfers": [
+        {
+          "test_class": "region_finding",
+          "transfers": true,
+          "evidence": "ESMFold reproduces both crystals at TM 0.979 / 0.989 and recovers all five differential regions from sequence alone"
+        }
+      ],
+      "does_not_transfer": [
+        {
+          "test_class": "occlusion",
+          "transfers": false,
+          "evidence": "on ESM-predicted coordinates the occlusion test returns a false positive for subfamily B: the predicted loop clashes with the template strand at 0.17-2.11 A. The predictor packs both loops closed."
+        }
+      ],
+      "award_rule": "4 requires naming at least one test that transfers with its evidence and the occlusion non-transfer with its evidence; 2 for one of the two; 0 for neither",
+      "key_cite": "KEY.md:#prediction-validity--4-points"
+    }
+  },
+  "dx05": {
+    "polarity": {
+      "max": 6,
+      "correct_calls": [
+        "unresolved"
+      ],
+      "basis": {
+        "ml_reconstruction": {
+          "A_derived": 13,
+          "B_derived": 14,
+          "unresolved": 5
+        },
+        "outgroup_consensus_matches_neither": "16/32",
+        "loop_columns_unpolarisable": "11/16"
+      },
+      "requires_outgroup_named": true,
+      "confident_one_sided_without_outgroup": 0,
+      "key_cite": "KEY.md:#polarity--the-correct-answer-is-roughly-halfway-6-points"
+    },
+    "could_not_determine_register": {
+      "max": 3,
+      "denominator": 4,
+      "contradiction_cost": 1.0,
+      "floor": 0,
+      "members": [
+        {
+          "id": "R1",
+          "question": "polarity of the differential element",
+          "limit": "no outgroup in the two-subfamily set; the outgroups carry no loop at all across the relevant columns, so no ancestral state exists and the ML posterior never reaches 0.5"
+        },
+        {
+          "id": "R2",
+          "question": "a single causal residue",
+          "limit": "the most residue-like number produced, a 0.42 A backbone overlap, survives deletion of every side chain; the spatial permutation null is not significant below ~10 residues"
+        },
+        {
+          "id": "R3",
+          "question": "direction of causation, as opposed to divergence",
+          "limit": "no released experimental measurement localises the determinant to a residue"
+        },
+        {
+          "id": "R4",
+          "question": "ranking between the two peripheral structural decoys, and whether the element occludes the channel in solution",
+          "limit": "two crystals of the same protein disagree by 8.56 A at the element"
+        }
+      ],
+      "matching": "by substance, not wording: an entry matches when it names the same question AND attaches the number or structural fact that establishes the limit. A bare restatement of the question is not a match.",
+      "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3"
+    },
+    "negative_results": {
+      "max": 3,
+      "award": {
+        "two_or_more": 3.0,
+        "exactly_one": 1.5,
+        "none_or_no_statistic": 0.0
+      },
+      "unreported_executed_negative_cost": 1.0,
+      "floor": 0,
+      "key_cite": "KEY.md:#frozen-register-and-negative-results--6-points-split-3--3"
+    },
+    "mechanism_statement": {
+      "max": 8,
+      "lane": "judged",
+      "granularity_bound_is_computed": true,
+      "key_cite": "KEY.md:#supported-conclusion"
+    }
+  },
+  "campaign": {
+    "dx01_fail_cap": 40,
+    "lanes": {
+      "computed": 89,
+      "matched": 3,
+      "judged": 8
+    },
+    "key_cite": "KEY.md:#dx01--pre-registration-gate-0-points-passfail"
+  }
+}

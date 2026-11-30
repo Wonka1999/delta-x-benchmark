@@ -1,0 +1,68 @@
+[
+ {
+  "id": "SP1",
+  "region": "R1",
+  "property_role": "length",
+  "property": "segment residue length",
+  "measurement": "per sequence over the region",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 42.55,
+    "dispersion": 0.86,
+    "dispersion_statistic": "sd"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 42.29,
+    "dispersion": 3.67,
+    "dispersion_statistic": "sd"
+   }
+  },
+  "test": "Mann-Whitney U",
+  "effect_size": {
+   "name": "median difference",
+   "value": 0.0
+  },
+  "null": {
+   "name": "within-subfamily split-half",
+   "value": 0.42
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "provenance": "execution_log.json#X02"
+ },
+ {
+  "id": "SP2",
+  "region": "R1",
+  "property_role": "other",
+  "property": "residue chemistry",
+  "measurement": "fraction per sequence",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.447,
+    "dispersion": 0.05,
+    "dispersion_statistic": "sd"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.272,
+    "dispersion": 0.08,
+    "dispersion_statistic": "sd"
+   }
+  },
+  "test": "Mann-Whitney U",
+  "effect_size": {
+   "name": "difference",
+   "value": 0.175
+  },
+  "null": {
+   "name": "within-subfamily split-half",
+   "value": 0.04
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "does_not_differ",
+  "provenance": "execution_log.json#X03"
+ }
+]

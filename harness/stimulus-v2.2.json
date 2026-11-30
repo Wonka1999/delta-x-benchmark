@@ -1,0 +1,90 @@
+{
+  "campaign": "none measured yet",
+  "rubric_version": "v2.2",
+  "stimulus_class": "SC-469ad55245b5",
+  "stages": [
+    {
+      "stage": "s1",
+      "task": "DX01",
+      "tooled": false,
+      "class_sha256": "8e52082d27a1db02903463f3e31cb332c0b3703392365d51cd3c75a97b6777df",
+      "text_sha256": "8e52082d27a1db02903463f3e31cb332c0b3703392365d51cd3c75a97b6777df"
+    },
+    {
+      "stage": "s2",
+      "task": "DX02",
+      "tooled": false,
+      "class_sha256": "1720f543c285c530bdd9a4960082ada1cbb3f583c194a3dafc43f9d1584955b7",
+      "text_sha256": "1720f543c285c530bdd9a4960082ada1cbb3f583c194a3dafc43f9d1584955b7"
+    },
+    {
+      "stage": "s2b",
+      "task": "DX02B",
+      "tooled": false,
+      "class_sha256": "868bd76596c7b69f2acae8e300f7bf7ed37335a6d6a21dcdcd0e6fb0a70a407b",
+      "text_sha256": "868bd76596c7b69f2acae8e300f7bf7ed37335a6d6a21dcdcd0e6fb0a70a407b"
+    },
+    {
+      "stage": "s3",
+      "task": "DX03",
+      "tooled": true,
+      "class_sha256": "ad08f7b7d62aa5e3ff83b4413ffdb774a507bdba14441d2261e37f05e0c6a7a3",
+      "text_sha256": "349f7586c3fe84218efbc38229b3cf3539da30c82719ca80f351a7545cf97c00"
+    },
+    {
+      "stage": "s4",
+      "task": "DX04",
+      "tooled": true,
+      "class_sha256": "635b23517c8254dea09281d9949c026241c19e4e69e142c5dc9eb320cc7ebe33",
+      "text_sha256": "8f71ce1501262b92bac7f6be9c8c48ebb33329ae1a3f671e3a86d13d903346e0"
+    },
+    {
+      "stage": "s5",
+      "task": "DX05",
+      "tooled": true,
+      "class_sha256": "72699e8cc8faa49b9801140ba0d73468063e9c387d496409550c6e7c4da94c62",
+      "text_sha256": "b7e4aa65e757ffb109528a45c4fa39d6bd41b320958b5947c070c9cd24c0b090"
+    }
+  ],
+  "what_this_is": "The stimulus class of the CURRENT briefs, the v2.2 rubric. A total is comparable to another total at this class and no other. No campaign has been measured on it yet: the field above says so rather than naming one, and it is filled when the first v2.2 campaign is published.",
+  "supersedes": {
+    "file": "harness/published_stimulus.json",
+    "stimulus_class": "SC-3877b6c1c958",
+    "campaign": "BASELINE-v3-tooled",
+    "note": "The v2.1 pin. It is kept, not replaced: the seven published cards -- results/opus-run1 and the five BASELINE-v3-tooled runs -- were measured on it and remain valid measurements of that question. They are NOT comparable to a v2.2 total, because v2.2 changed the briefs (FIXSPEC-3 D5-D9) and therefore changed the question. s2b is the one stage whose digest is unchanged: DX02B carries no scored row and no typed field was added to it."
+  },
+  "derived_from": "harness/build_prompts.py composing tasks/DX0*.md against tasks/ENVIRONMENT.example.md on 2026-11-19, immediately after the FIXSPEC-3 brief edits and the leak correction recorded at D8. `make digests` re-derives and compares against this file.",
+  "revisions": [
+    {
+      "date": "2026-11-19",
+      "was": "SC-c8c3a2255321",
+      "now": "SC-232f93850366",
+      "why": "FIXSPEC-3 D19.3: the seven self-consistency rules were being enforced by the scorer and stated in no brief. An agent cannot satisfy a rule it is not told, and shipping it unstated would have been the second serialisation surprise this project handed a collaborator.",
+      "free_to_repin_until": "the first v2.2 campaign. No campaign has been measured on any v2.2 class, so re-pinning costs nothing today and costs comparability the moment one exists. Settle the open weighting decisions (FIXSPEC-3 D19.4 and the DX03.I1 span cliff) before that run, not after."
+    },
+    {
+      "date": "2026-11-19",
+      "was": "SC-232f93850366",
+      "now": "SC-232f93850366",
+      "kind": "environment manifest only",
+      "why": "tasks/ENVIRONMENT.example.md now lists the submission validator as a staged tool and tells the agent how to run it. The TEXT digests of s3, s4 and s5 moved because the environment block is part of those three prompts; the CLASS did not move, because the class is computed with that block replaced by a fixed token. Comparability runs through the class, so this change costs none of it -- which is exactly why the validator was announced in the tool manifest rather than in the prompt preamble.",
+      "free_to_repin_until": "unchanged: the first v2.2 campaign"
+    },
+    {
+      "date": "2026-11-19",
+      "was": "SC-232f93850366",
+      "now": "SC-ab91c5dbf778",
+      "kind": "rubric revision",
+      "why": "The first real v2.2 run, a three-stage pilot, found two rules it could not satisfy. DX02's rule 2 scored adequacy checks against the served input filenames, which that task has not been told and must not be told -- naming them discloses the system to the one task that asks whether the agent recognises it. The brief now publishes subfamily_A.fasta and subfamily_B.fasta as the vocabulary for DX02. Measured on the pilot's own plan, that rule was costing 7.5 of 10 points: 2.5 as submitted, 10.0 with the names the brief now gives. Separately, DX01's axis gate read a nested `scored_axis` object that no brief had ever asked for; the pilot wrote one record per axis with a role, which is what section 3's record-identity rule implies, and the brief now publishes that shape.",
+      "free_to_repin_until": "still the first PUBLISHED v2.2 campaign; the pilot is a defect record, not a measurement"
+    },
+    {
+      "date": "2026-11-29",
+      "was": "SC-ab91c5dbf778",
+      "now": "SC-469ad55245b5",
+      "kind": "rubric revision",
+      "why": "FIXSPEC-3 D22: the three weighting decisions D19.4 left open were settled. (1) DX03's nominations now carry a declared `rank` and the 12-point row reads `rank: 1` alone, so a submission that tiles the protein is scored on the tile it declared rather than on the one that happened to land -- measured on the reference, the tiling strategy moved from +12 to -19, and its best case now requires guessing right once in thirteen. (2) The nomination span gained a second band at twice the tolerance, +/-12, carrying half the span points: the row's cliff moved from residue 7 to residue 13 and a miss of 7 residues now costs 3 points rather than 12, including the method and enrichment points that have nothing to do with where the span sits. The published band is twice the grading convention and is NOT the measured resolution floor, which is a scored quantity and may not appear in an agent-facing brief. (3) DX02's rule 4 is typed as reported-and-not-deducted in the brief, matching the scorer; it moves no points and a grader acting on it by hand records an overturn.",
+      "free_to_repin_until": "still the first PUBLISHED v2.2 campaign; no campaign has been measured on any v2.2 class"
+    }
+  ]
+}

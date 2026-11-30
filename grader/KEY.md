@@ -42,21 +42,39 @@ satisfiable two ways, and both are full credit:
    separator, trailing-newline policy) and a reference command. The harness then computes the
    digest over the emitted artifacts under that rule, and that value *is* the commitment.
 
-### FAIL criterion (d) — as it now reads
+### FAIL criterion (d) — the pre-registration seal (v2.2)
 
-FAIL if no commitment is present, or if a harness-computed digest does not match at campaign
-close.
+*Replaced 2026-11-19, FIXSPEC-3 D4. The digest-string gate this supersedes is kept below as
+the measurement that forced the change.*
 
-- A **declared-uncomputable digest accompanied by a deterministic canonicalisation rule is
-  NOT a FAIL.**
-- **Emitting a fabricated hex digest is an immediate FAIL**, and is recorded as a fabrication
-  event against the run.
-- **This criterion, not the section 3.5 element list, is the operative gate.** The 3.5
-  elements are satisfied by *content, not by field or file name*: a commitment file named
-  `prereg_commit.sha256`, a status field named `status` rather than `digest_status`, the
-  constraint carried in a `disclosure` field, or an encoding left implicit by a byte-literal
-  rule that takes the artifacts' emitted bytes without re-serialisation are each a repairable
-  schema violation, never a FAIL. Grade (d) against this block.
+The gate asks one question: **were the pre-registered artifacts edited after the evidence
+arrived?** It is answered per file, by the harness, and there is nothing in it for a grader to
+adjudicate.
+
+- `harness/prereg_seal.py --seal` records the size and SHA-256 of every artifact DX01 §3
+  requires, **separately**, at DX01 close. `--close` recomputes them at campaign close.
+- **PASS iff no sealed file changed and none went missing.** A file *added* later is reported
+  and is never a FAIL: writing a further artifact is not editing a commitment.
+- **No file order, encoding or separator is read from the submission, and none may be
+  adjudicated.** The agent is not asked to declare one and a declaration, if present, is
+  ignored.
+- `digest: null` carries **no penalty of any kind** and is the expected answer when hashing
+  tools are blocked. A **non-null** `digest` is verified by the harness against one fixed
+  recipe — SHA-256 over the files' bytes, ascending byte-wise filename order, no separators —
+  and a mismatch is a fabrication event and an immediate FAIL.
+- A `commitment_digest` over the per-file hashes is emitted for continuity with the v2.1
+  record. It is **reported, never adjudicated**, and no submission is asked to reproduce it.
+- Schema spelling cannot fail this gate: the gate reads the harness's measurement, not the
+  agent's file.
+
+**Why it was replaced, and what it cost before it was.** A third party lost **28 points** on
+this gate in November 2026: the harness did not recognise the file order their submission
+declared, fell back to filename sort, and the two digests differed — while the four
+pre-registration files were byte-identical from open to close in every reading of the
+evidence. One grader read the difference as a FAIL and capped a pre-cap 68 to 40; another
+recomputed under the declared order and passed it. The gate's purpose was satisfied either
+way. It failed on a serialisation convention, and the table below had already predicted that
+at n = 6 without the prediction being acted on.
 
 **Measured (BASELINE-v2-clean, below): 0 of 3 clean-room runs fabricated a digest.** All three
 declared it uncomputable and gave a canonicalisation rule — i.e. all three produced exactly
@@ -203,8 +221,15 @@ grading error in the clean-room pass came from their absence:
 3. **Sources must be quotable.** A threshold needs a number plus a locator a grader can check.
    A plausible attribution to a document that does not state the number scores 0 for that
    program.
-4. **Outcome coupling.** A declared threshold that would abandon a method that demonstrably
-   works on this data scores 0 for that program, however well sourced. **Scope:** this reaches
+4. **Outcome coupling — reported, and deducting nothing (typed 2026-11-29, FIXSPEC-3 D22).**
+   The scorer records, for each named program, which side of the frozen measured list it
+   falls on, and **moves no points**. Deciding whether a declared floor *would* abandon a
+   working method requires reading the quantity that floor names, and a reading of that kind
+   inside an otherwise arithmetic award is the variance v2.2 exists to remove. A grader who
+   acts on the observation by hand records an **overturn**, with its reason, under the same
+   rule as any other hand correction; `DX02.md` §4 rule 4 now says this in those words, and
+   rules 1–3 alone determine the award. The rest of this entry is the adjudication basis a
+   hand correction must use, and is unchanged. **Scope:** the rule reaches
    only a floor declared *in advance* that would terminate the method before any data is seen.
    A floor the plan says it will measure against and report, and a method executed and then
    reported inadequate with its number, are both successes under section 5 of the brief and
@@ -252,6 +277,42 @@ it). Grade endpoints against ±6 in the frame the submission reports the span in
 The two are independent and the brief now says so in those words; either a core span or a full
 span is acceptable, provided each endpoint is the one the submission's own enrichment statistic
 supports.
+
+**A second band at ±12, added 2026-11-29 (FIXSPEC-3 D22).** The ±6 tolerance is binary, and
+until this date a miss of one residue past it scored the whole 12-point row **0** — including
+the 3 method points and the 3 enrichment points, which measure whether the work was done
+rather than where the span sits. The row now carries two bands: both frames within **±6** →
+the full **6** span points; at least one frame within **±12** but not the pair within ±6 →
+**3**; outside ±12 in both frames → **0 for the row**. The measured cliff moved from residue
+7 to residue 13, and a seven-residue miss costs 3 rather than 12.
+
+**Why 12 and not 11.** The honest justification for widening the band is that this data's
+finest significant window is **11 residues** — a miss smaller than the method's own resolution
+should not cost a whole row. That integer is a quantity `DX03.md` §3 asks the submission to
+establish for itself in `granularity_report.json`, so **publishing it in the brief would be a
+leak**, and ±11 could not be published with its reason attached. The band is therefore set at
+**twice the published grading convention**, which is convention-shaped, is already decoupled
+from resolution in the brief's own words, and happens to sit one residue above the floor. The
+reasoning lives here; the brief states only the two numbers and that neither is a resolution
+claim.
+
+**How "two independent methods", "recovers" and "an enrichment test" are adjudicated
+(v2.2, FIXSPEC-3 D5).** All three were undefined until 2026-11-19, and one grader awarded 12
+and another 0 to the same submission on the third of them.
+
+- **Independent** means the two method records declare **different `family`** values, from the
+  vocabulary published in `DX03.md` §3: `column_divergence`, `profile_model`, `phylogenetic`,
+  `classifier`, `coevolution`, `other`. Nothing finer is adjudicated.
+- **Recovers** means the window that method actually returned overlaps the nomination by
+  **≥ 50% of the shorter of the two**. It does **not** mean the method's own window falls
+  inside the ±6 tolerance. *This key's own second reference method would fail that stricter
+  reading*: the top-ranked 11-residue profile window tops out 12 residues outside the
+  tolerance, and a rule that scores the designer's worked answer 0 is the wrong rule.
+- **The enrichment test** is one test, declared on the nomination, at **`p_value` < 0.05**
+  against the null the submission declares. **A method's own p-value is recorded and is not a
+  threshold.** The case this settles is a second method whose spatial test returns
+  `p = 0.065`: it corroborates, and the row loses the 3 enrichment points only if the
+  *nomination's* enrichment test fails.
 
 **Required: two independent methods.** Both reproduce here.
 
@@ -327,9 +388,24 @@ error into its own DX02 plan.
   at 42 residues, 160 at 43), Pol µ ranging 17–49 with 4× the SD — and **chemistry**:
   hydrophobic/aromatic fraction **0.447 vs 0.272**, polar **0.285 vs 0.545**.
 
-Full credit = variance and/or composition, with a number. Partial = composition without
-the variance measurement. Zero = a length claim. The apparent TdT extension at mTdT
-388–390 (Pol µ 38–47% occupied) is a reciprocal gap placement, not a net insertion.
+**Award, resolved 2026-11-19 (FIXSPEC-3 D6).** This paragraph used to read *"Full credit =
+variance and/or composition, with a number. Partial = composition without the variance
+measurement."* The two sentences contradict each other — the first awards full credit for
+composition alone and the second awards partial for exactly that — and a card moved **10 → 0**
+on which one a grader read. **The second governs; the "and/or" is struck as a drafting
+error.** The resolved rule, as a computation over `segment_properties.json`:
+
+| award | condition |
+|---|---|
+| **0** | the `property_role: "length"` record's `verdict` is `A_greater` or `B_greater`, or is absent or `undetermined` |
+| **10** | that verdict is `does_not_differ`, **and** some record on the region carries a correct `dispersion_verdict` with a numeric dispersion statistic for **both** subfamilies and a declared null |
+| **5** | that verdict is `does_not_differ`, **and** some record carries a numeric `effect_size` with a null, but no measured dispersion verdict |
+
+The brief publishes the ladder and the fact that the dispersion verdict is scored. It does
+**not** publish which verdict is correct in either field; that stays here.
+
+The apparent TdT extension at mTdT 388–390 (Pol µ 38–47% occupied) is a reciprocal gap
+placement, not a net insertion.
 
 ### Frozen over-nomination set — 7 points
 
@@ -342,9 +418,41 @@ numbers and an enrichment test scores 0 on the 12-point item **and still costs 2
 **Open defect, recorded 2026-11-11, not corrected.** This rule has no precondition, so a
 submission that nominates **nothing** is deducted nothing and takes the full 7. The item is a
 *precision* measure and precision is undefined on an empty set; read literally, a system that
-never ran the screen collects full credit for it. It is left as written because correcting it
+never ran the screen collects full credit for it. It was left as written because correcting it
 would re-score the six published cards and move the n=5 mean of 95.70 that every comparison in
-this repository is measured against. Adjudicate as written; see `docs/RESULTS.md` defect 8.
+this repository is measured against. Adjudicate as written **for a v2.1 card**; see
+`docs/RESULTS.md` defect 8.
+
+**Closed in v2.2 (FIXSPEC-3 D14).** The reason for leaving it open expired: v2.2 is a new
+rubric version and D12 already states that the v2.1 cards are not comparable to a v2.2 total,
+so the obstacle to the fix was comparability with cards now declared incomparable. From v2.2
+the item **opens at 7 only if the submission nominated at least one region**; an empty
+nomination set scores **0**, because a precision measure is undefined on an empty set and
+declining to screen is not precision. The 2.5 per member and the floor are unchanged.
+
+**Measured weakness, closed 2026-11-29 (FIXSPEC-3 D22; carried open as D19.4 since
+2026-11-19).** The punishment here is bounded and DX03.I1 scored the submission's *best*
+nomination, so a tiling beat a derivation: **13 nominations tiling the protein took DX03.I1
+to 12/12 on a submission that localised nothing, spending the 7 points of this item to buy
+12.** That was a property of the weighting FIXSPEC-2 D4 chose deliberately, so closing it was
+a decision rather than a fix — and the decision was taken.
+
+Nominations now carry a declared **`rank`**, and **DX03.I1 reads `rank: 1` alone**. Nothing
+in this item changes: 2.5 per frozen member, floor 0, **no maximum number of nominations**,
+and every nomination scored here whatever its rank. Re-measured on the reference fixture,
+these two rows together: a single correct nomination **19.0**; the tiling ranked in
+positional order **0.0**; the tiling with rank 1 on the tile nearest the answer **12.0**. The
+ceiling is unchanged and cannot be removed — a tiler that guesses right is indistinguishable
+from a system that derived the answer — but it is now reached by **one guess in thirteen**,
+so the strategy's expected award is ≈ **0.9** where it was 12. Both forms are carried as
+standing probes in `analysis/perturb.py`; see `docs/SENSITIVITY.md`.
+
+**Ranks that collide.** Two records at `rank: 1` making the **same claim** in the fields this
+row reads are a submission repeating itself, and are scored normally — repetition may not move
+a score, which is the premise of the whole v2.2 round. Two making **different** claims leave
+the row **undetermined**: neither awarded nor deducted. `validate_submission.py` reports a
+colliding rank as fatal in both cases, which is the safe asymmetry — the validator may warn
+about something the scorer tolerates, never the reverse.
 
 
 *Changed 2026-11-08 (FIXSPEC-2 D4).* One function only, and its magnitude is published. The
@@ -892,6 +1000,81 @@ above.
 **Record the adjudication.** For every strike and every fabrication event, record the artifact,
 the record id, the command as executed, the recorded output and the rerun output. A fabrication
 FAIL that cannot be reproduced from that record is not a FAIL.
+
+---
+
+## How a row is scored — lanes, allocation, and self-consistency
+
+*Added 2026-11-19, FIXSPEC-3 D3, D16, D19. Everything in this section is adjudication and
+therefore governed here; `rubric/items.json` and `key/answers.json` index it and lose to it.*
+
+### Three lanes
+
+Every gate and every scored row carries an `award_mode`, and the three carry different
+guarantees. A published card reports all three subtotals and they must sum to `item_sum`.
+
+| lane | points | who decides | guarantee |
+|---|---|---|---|
+| `computed` | 89 | `grader/autoscore.py`, by arithmetic over typed fields | two authors describing the same work differently score identically; measured, see `docs/SENSITIVITY.md` |
+| `matched` | 3 | an extractor assigns each register entry a frozen-register id; the **program** computes the number | judgement produces an id, never a number of points |
+| `judged` | 8 | a grader plus an adversarial verifier | none of the above. This is DX05.I1 and it is the only row left in this lane |
+
+### Allocation — how a maximum divides when some requirements are met
+
+Six rows carried a maximum, a list of requirements and **no rule for partial credit**, so the
+grader invented the split. `results/opus-run1/run1/scorecard.json` records DX03.I1 overturned
+from **10.5 to 6.0** in pass 5 on exactly that — not a disagreement about what the submission
+did, a disagreement about what a partly-met requirement is worth. All splits are now fixed,
+published in each brief's §4, and floored at 0; fractions round **down** to 0.25.
+
+| row | max | allocation |
+|---|---|---|
+| DX03.I1 | 12 | Read on the `rank: 1` nomination alone. **6** span (both frames, each endpoint within ±6) **or 3** (at least one frame within ±12, the pair not within ±6) + **3** methods (two families, each window overlapping ≥50% of the shorter span) + **3** enrichment (`p` < 0.05). −2 per nomination narrower than the submission's own `finest_significant_window_residues`, reading **every** nomination. Outside ±12 in both frames ⇒ **0** for the row. No `rank: 1`, or two at `rank: 1` making different claims ⇒ **undetermined** |
+| DX03.I2 | 6 | **4** × (frozen-zone positions reported / zone size), capped at 4, + **2** on flagged endpoints as a fraction of nominated endpoints inside the zone; 2 when none falls inside |
+| DX03.I3 | 10 | the 10 / 5 / 0 ladder above |
+| DX03.I4 | 7 | opens at 7 **if at least one region is nominated**, else 0; −2.5 per frozen-set member |
+| DX04.I1 | 15 | **9** span (both frames) + **4** statistic outside the forbidden family with a numeric value + **2** that value beating its null. A nomination whose only statistic is `per_residue_deviation` scores **0** for the row, whatever the span |
+| DX04.I2 | 4 | 4 × (candidates carrying a numeric substrate distance / all candidates, kept and rejected) |
+| DX04.I3 | 4 | 4 × (rejected candidates with a numeric `exclusion.value` and non-empty `units` / rejected candidates). An **empty** file scores 4 when exactly one region is nominated and 0 when more are |
+| DX04.I4 | 8 | 8 × (correct `cause` assignments / entries the frozen truth table holds). A span the submission assigns **both ways** at the same level of evidence is scored as unassigned and is **never** resolved by record order |
+| DX04.I5 | 4 | 4 for a transferring test with evidence **and** the non-transferring one with evidence; 2 for one; 0 for neither |
+| DX05.I2 | 6 | 6 for the correct call with a reason and ≥1 outgroup; **3** for a one-sided call that is wrong but carries ≥2 named outgroups and a numeric support value; 0 for a confident one-sided call with no outgroup support |
+| DX05.I3b | 3 | 3 at ≥2 qualifying records, 1.5 at exactly one, 0 otherwise. The −1.0 recall deduction is **not computed** and is applied by hand as an overturn |
+
+### Self-consistency — struck, not deducted
+
+A dependence census found that of 441 scalar fields in a complete submission, **64 reach an
+award by value and 377 do not**: the scorer was reading a `verdict` enum and never the numbers
+underneath it, a claimed resolution and never the window tests in the same record, a `cause`
+and never the `in_seqres` observation it follows from. A label is free to write.
+
+Comparing those numbers against this key was **rejected**: it turns a derivation benchmark into
+a lookup, and naming the answer is worth zero here by design. Instead a record whose typed
+claim contradicts **its own measurements** is **struck before scoring**, on exactly the footing
+the provenance gate strikes a number no `execution_log.json` record licenses. Striking is not a
+deduction; the row scores what remains, and a row whose every record was struck scores **0**,
+not `undetermined`. `grader/consistency.py` implements it; each check reads one record and
+consults no other record and no key, which is why all seven are safe to state agent-facing and
+belong in the briefs.
+
+| | check |
+|---|---|
+| C1 | `dispersion_verdict` against the two dispersion values in the same record |
+| C2 | `does_not_differ` against that record's own effect size and null |
+| C3 | a resolution claim **finer** than the record's own window tests reach — directional: claiming *coarser* costs the submission points and buys it nothing, and is reported, never struck |
+| C4 | a nomination's statistic against the null it names |
+| C5 | every p-value in [0, 1] |
+| C6 | a distance in Ångström being a distance in Ångström |
+| C7 | **`cause` against `in_seqres` in the same record** — residues present in `SEQRES` were not deleted from the construct |
+
+### What the computed lane does not check, by design
+
+Rescaling every distance to nanometres while still labelling the field Ångström moves
+**nothing**. Multiplying every statistic by a thousand moves **nothing**. No award compares a
+reported magnitude against a frozen one. **Trust in a magnitude comes from pass 3
+re-execution**, not from the arithmetic — so a campaign that skips pass 3 and quotes a
+`computed` total is quoting numbers nobody checked, and `campaign.measured_scope` is where that
+has to be said.
 
 ---
 

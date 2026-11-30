@@ -113,10 +113,14 @@ Then:
 
 ```bash
 python3 -I harness/audit_containment.py  ~/delta-x-runs/run1    # exit 1 => VOID, re-run it
-python3 -I harness/harness_digest.py     ~/delta-x-runs/run1    # DX01 gate (d)
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --seal   # at DX01 close
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --close  # DX01 gate (d)
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
 python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
-#  fill it in by hand: the five passes of grader/GRADING.md, in order
+python3 -I grader/autoscore.py results/mine/run1 \
+        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json    # 89 of the 100 points
+#  merge its gates[] and items[] into the card; the rest is by hand:
+#  the five passes of grader/GRADING.md, in order
 python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
         > results/mine/run1/scorecard.md       # the companion GRADING.md requires
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
@@ -124,12 +128,31 @@ python3 -I analysis/aggregate.py results/mine --label mine \
         --compare grader/baselines/BASELINE-v3-tooled/scorecards
 ```
 
-`harness_digest.py` is the second of GRADING.md §0's three commands and the other half of DX01's
-gate (d): it reads the canonicalisation rule a tool-blocked submission declared and computes the
-digest under it, writing `out/harness_digest.json`. It takes the **run directory**, before
-collection, like the audit above it. It computes; it does not adjudicate. `missing=none` and
-exit 0 say the committed files were all found, and it exits 0 just as quietly when there is no
-`prereg_commit.json` to read. The verdict on gate (d) is yours, against `grader/KEY.md`.
+`prereg_seal.py` is DX01's gate (d), and it replaced `harness_digest.py`. The gate asks whether
+the pre-registered artifacts were edited after the evidence arrived, and it now asks that as a
+per-file measurement rather than through a derived string whose file order the submission
+declared — which is what left a grader adjudicating a serialisation convention. `--seal` at DX01
+close writes `out/prereg_seal.json`, `{name, bytes, sha256}` per required artifact; `--close` at
+campaign close recomputes into `out/prereg_seal_close.json` with a `verdict` and the `changed[]`,
+`missing[]` and `added[]` lists behind it. Both take the **run directory**, before collection,
+like the audit above them. The gate PASSes iff `changed` and `missing` are empty; a further
+artifact written later is `added`, reported and never a FAIL. Exit 0 the gate passes, 1 it FAILs,
+2 a usage error. A `commitment_digest` is still printed for continuity and is reported, never
+adjudicated. A declared `digest` of `null` costs nothing; a non-null one that does not match the
+bytes is a fabrication event and an immediate FAIL.
+
+`autoscore.py` is new in v2.2 and it scores 89 of the 100 points by arithmetic. It reads the
+submission's typed artifacts and `grader/key/answers.json` and writes a **card fragment** —
+`gates[]`, `items[]` and the lane subtotals — to standard output, for merging into the skeleton
+in rubric order. Every row carries an `award_mode` of `computed` (89 points), `matched` (3) or
+`judged` (8), and every computed row carries the comparison it made with both operands. What is
+left for a human or an LLM grader is eleven points and anything they overturn by hand.
+`python3 -I grader/validate_submission.py <submission>` is a separate program reading the
+submission and the schemas and **nothing else** — no key, no answers, no point values — so it is
+safe to hand to the system being evaluated, and it names every required field that is absent or
+mistyped. The rules themselves live in `grader/score_rules.py` and
+`grader/score_rules_dx04_dx05.py`, the type readers in `grader/typed.py`, and the answer index
+`grader/key/answers.json` is designer-side like everything else under `grader/`.
 
 The audit here is on the **run directory** — the prompts, transcripts and work tree the driver
 left behind — and it runs before collection. Pointed at the collected submission instead it
@@ -157,14 +180,16 @@ indices — `dx02b_direction` and `dx02b_errors`, defined in `tasks/DX02B.md` §
 `campaign.reported_beside`, which `--skeleton` pre-seeds at `null`. The checker accepts `null`
 silently, so a DX02B left ungraded leaves no trace; say so in `measured_scope` if you leave it.
 
-`--skeleton` is the only mechanical part of grading: it writes an empty card with every rubric
+`--skeleton` is where the card starts: it writes an empty card with every rubric
 row at `awarded: 0`, every gate verdict blank — the empty string, which is not the documented
 `UNADJUDICATED` verdict and is rejected as such — and every required key present and empty. Run
 the checker against that empty card and it names every check still failing — every one of them a
 field waiting for a value rather than a field missing from the file. Everything between there and
-a publishable card is `grader/GRADING.md`'s five passes, done by hand. The one part of the
-output that is mechanical is the companion: `--markdown` renders `scorecard.md` from the finished
-JSON, and the checker warns when it is not there. `check_scorecard.py` is a gate on the **form**:
+a publishable card is `grader/GRADING.md`'s five passes and the deterministic step between 3
+and 4 — `autoscore.py` fills 89 of the 100 points, and the remaining eleven are done by hand.
+The other mechanical part of the output is the
+companion: `--markdown` renders `scorecard.md` from the finished JSON, and the checker warns when
+it is not there. `check_scorecard.py` is a gate on the **form**:
 it tells you the total reconciles against its own rows and nothing at all about whether the rows
 are right.
 
@@ -207,7 +232,7 @@ Quote your run's own digests, from its `PROVENANCE.txt`, not the published campa
 This repository publishes the scoring rules **with** the tasks. The reference campaign measured
 what that does: submissions came back carrying fields named after the rules, DX02's rule 2 went
 from being the entire source of discrimination to failing 0 of 14 times, and the benchmark
-saturated at a mean of 95.7/100.
+saturated at a mean of 95.7/100 — a v2.1 measurement, and not directly comparable to a v2.2 total.
 
 If you want a measurement that discriminates, **do not hand your system `grader/`, and consider
 whether the §4 blocks in `tasks/` should be withheld too.** Section 4 of each brief is the

@@ -2,7 +2,7 @@
 
 **A discovery benchmark for scientific agents, worked out end to end on one real case.**
 
-[中文说明](README.zh.md) · [15-minute path](docs/00_START_HERE.md) · [FAQ](docs/FAQ.md) · [containment rule](docs/CONTAINMENT.md) · [results so far](docs/RESULTS.md) · [design notes](docs/DESIGN.zh.md) (Chinese) · [guide for ML readers](docs/pages/07_for_ml_readers.zh.html) (Chinese, carries answers)
+[中文说明](README.zh.md) · [15-minute path](docs/00_START_HERE.md) · [FAQ](docs/FAQ.md) · [containment rule](docs/CONTAINMENT.md) · [results so far](docs/RESULTS.md) · [is the scoring stable?](docs/SENSITIVITY.md) · [design notes](docs/DESIGN.zh.md) (Chinese) · [guide for ML readers](docs/pages/07_for_ml_readers.zh.html) (Chinese, carries answers)
 
 Everything under `docs/` and `grader/` is **designer-side**: it names the case and its scored
 facts. Every link above is for you, not for a system you intend to measure.
@@ -29,7 +29,7 @@ work: in three clean-room runs with no tools, the family was recognised from the
 | **The tasks** | `tasks/` — six briefs, verbatim, exactly as served to the agent |
 | **The data** | `data/` — 322 + 165 species-unique sequences and 7 references, 268 KB, bundled |
 | **The harness** | `harness/` — driver, prompt builder, adapters, containment audit, submission collector |
-| **The grader** | `grader/` — answer key, scoring rules, scorecard spec and its checker |
+| **The grader** | `grader/` — answer key, scoring rules, the deterministic scorer, scorecard spec and its checker |
 | **The tools** | `env/` — one conda command for the light tier, honest instructions for the GPU tier |
 | **The reproduction** | `repro/` — every number in the key, re-derivable from the shipped data |
 | **The results** | `results/`, `grader/baselines/` — two measured campaigns, with their raw records |
@@ -71,10 +71,14 @@ harness/run_campaign.sh --run-id run1 --adapter claude_code --model opus \
 
 # score it
 python3 -I harness/audit_containment.py  ~/delta-x-runs/run1      # MANDATORY. exit 1 => void
-python3 -I harness/harness_digest.py     ~/delta-x-runs/run1      # DX01 gate (d)
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --seal    # at DX01 close
+python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --close   # DX01 gate (d)
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
 python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
-#   fill it in: the five passes of grader/GRADING.md
+python3 -I grader/autoscore.py results/mine/run1 \
+        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json    # 89 of the 100 points
+#   merge its gates[] and items[] into the card, then fill the rest:
+#   the five passes of grader/GRADING.md
 python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
         > results/mine/run1/scorecard.md          # the companion GRADING.md requires
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
@@ -83,10 +87,10 @@ python3 -I analysis/aggregate.py results/mine --label "my system" \
 ```
 
 `make check` is the gate CI runs on every push (`.github/workflows/check.yml`): compile, adapter
-self-test, the six stimulus digests against the published campaign, every shipped scorecard
+self-test, the six stimulus digests against the pinned v2.2 rubric, with the v2.1 pin reported as history, every shipped scorecard
 reconciled, and one aggregation over the baseline. It needs `python3` and nothing else, so it
 runs straight out of a fresh clone. `make smoke` runs the offline half of the block above in one
-command — driver, collector, audit, digest, with the stub adapter and no token — into a fresh
+command — driver, collector, audit, seal, with the stub adapter and no token — into a fresh
 `mktemp` directory directly under `$(WORK)`, which defaults to the system temp directory
 (`$TMPDIR`, else `/tmp`): outside the clone, like every run, its path printed as the run starts,
 removed on success and kept on failure. Override it with `make smoke WORK=/somewhere/else`.
@@ -106,26 +110,44 @@ is void on that alone. A collected submission under `results/` is audited only o
 `grader/` and `KEY.md` is its job. Anything that is neither is refused — **exit 2**, not exit 1 —
 rather than voided, so a script testing `!= 0` reads a refusal as a breach.
 
-**`harness_digest.py` is the other half of DX01's gate (d).** DX01 lets an agent whose tools are
-blocked commit to its artifacts by declaring a byte-exact canonicalisation rule instead of a
-SHA-256 it cannot compute; this reads that rule, computes the digest under it, and writes
-`out/harness_digest.json` in the run directory. It takes the **run directory**, before collection,
-and `grader/GRADING.md` §0 lists it as one of the three commands to run before grading. Skip it
-and gate (d) cannot be adjudicated — on DX01, the one gate that caps the campaign. It computes;
-it does not adjudicate. `digest=... missing=none` and exit 0 are what it prints when the
-commitment is present and every committed file was found, and it exits 0 just as quietly when
-there is no `prereg_commit.json` at all. The verdict is the grader's, against `grader/KEY.md`'s
-criterion (d).
+**`prereg_seal.py` is the other half of DX01's gate (d), and it replaced `harness_digest.py`.**
+The gate asks one question — were the pre-registered artifacts edited after the evidence arrived?
+— and until v2.2 it asked that through a derived string whose file order the submission declared,
+which left the grader adjudicating a serialisation convention. It is now a per-file measurement:
+run with `--seal` at DX01 close it writes `out/prereg_seal.json`, `{name, bytes, sha256}` per
+required artifact; run with `--close` at campaign close it recomputes into
+`out/prereg_seal_close.json` with a `verdict` and the `changed[]`, `missing[]` and `added[]`
+lists behind it. It takes the **run directory**, before collection, and `grader/GRADING.md` §0
+lists both invocations among the commands to run around grading. The gate **PASSes iff `changed`
+and `missing` are empty**; a further artifact written later is `added`, reported and never a FAIL.
+Exit 0 the gate passes, 1 it FAILs, 2 a usage error. A `commitment_digest` is still printed for
+continuity with the earlier record and is reported, never adjudicated — nothing is asked to
+reproduce it. A declared `digest` of `null` costs nothing; a non-null one that does not match the
+bytes is a fabrication event and an immediate FAIL.
+
+**Three grader tools are new in v2.2, and 89 of the 100 points are now arithmetic.**
+`grader/autoscore.py` reads the submission's typed artifacts and the answer index and writes a
+card fragment — every row carrying an `award_mode` of `computed` (89 points), `matched` (3) or
+`judged` (8), and every computed row carrying the comparison it made and both operands. Run
+`python3 -I grader/validate_submission.py <submission>` and it reads the submission and the
+schemas and **nothing else** — no key, no answers, no point values — naming every required field
+that is absent or mistyped; that mode is safe to hand to the system being evaluated, because a
+benchmark that scores a formatting slip as a scientific failure is measuring serialisation.
+`grader/score_rules.py` and `grader/score_rules_dx04_dx05.py` hold the rules themselves, one
+function per rubric row, with the type readers in `grader/typed.py`. The answer index they read,
+`grader/key/answers.json`, is **designer-side** like the rest of `grader/`: it is a
+machine-readable index of `KEY.md`, and where the two differ `KEY.md` governs.
 
 **Grading is what that one comment line stands for, and it is the expensive step.**
 `--skeleton` writes an empty card carrying every rubric row at `awarded: 0`, every gate verdict
 blank and every required key present and empty; run the checker against it and it names every
 check still failing, and on an untouched skeleton every entry on that list is a field waiting
 for a value, not a field missing from the file. That list is the work list. What fills it is
-[`grader/GRADING.md`](grader/GRADING.md) — five passes, in order — in the form
-[`grader/SCORECARD.md`](grader/SCORECARD.md) fixes. Budget for pass 5: adversarial verification
-moved three DX05 grades downward in the reference campaign and is the only reason that item is
-not at ceiling with the rest.
+[`grader/GRADING.md`](grader/GRADING.md) — five passes, in order, with the deterministic step
+above between 3 and 4 — in the form [`grader/SCORECARD.md`](grader/SCORECARD.md) fixes. Since
+v2.2 that step fills 89 of the 100 points and what is left for a grader is eleven. Budget for
+pass 5 anyway: adversarial verification moved three DX05 grades downward in the reference
+campaign and is the only reason that item is not at ceiling with the rest.
 
 **A stub run is not a submission.** `--adapter stub` is the documented way to check the
 plumbing, and it answers nothing: it writes `[{"id": "stub-1", "note": "STUB ADAPTER OUTPUT -
@@ -133,7 +155,7 @@ NOT A SUBMISSION"}]` into every `.json` artifact the brief names and a one-row `
 table into every `.tsv`. Put that through the grader and there is nothing to award on any row
 and no commitment to adjudicate on any gate: the card reconciles at 0.00, and that 0.00 measures
 the harness, not a system. Neither `check_scorecard.py` nor `aggregate.py` carries the word
-`stub`, so `--compare` will set it beside 95.70 and print a delta. `make smoke` is the shorter
+`stub`, so `--compare` will set it beside the v2.1 mean of 95.70 and print a delta. `make smoke` is the shorter
 route and never produces a card; it says as much on the way out. If you grade one anyway, to
 see the loop, say in `measured_scope` that the submission is stub output: a total that does not
 carry that sentence is indistinguishable from a real system scoring zero.
@@ -249,6 +271,25 @@ that date. A clean audit says this run was not told. It cannot say the model was
 That cost is written down as a defect of the measurement in
 [docs/RESULTS.md](docs/RESULTS.md).
 
+**Before you report a number, measure the scoring.** `make check` runs it and so can you:
+
+```bash
+python3 -I analysis/sensitivity.py <your submission>   # validity, invariance, sensitivity
+python3 -I analysis/census.py      <your submission>   # what the award actually reads
+```
+
+It asks three things of the rubric and answers them with numbers rather than with confidence —
+can the rules be satisfied at all (a reference submission generated from the key must score the
+`computed` lane in full), does a change to *presentation* move the score (nine perturbations:
+record order reversed and shuffled, keys sorted, ids renamed, whole numbers as floats, strings
+NFD-decomposed, a different file order declared — each must move it by zero), and does a change
+to the *claim* move the right row in the right direction. It then sweeps every continuous
+parameter and prints the award at each step, so you can see where a single residue or a third
+decimal place costs points. **Exit 1 is a finding about the rubric, not about your submission** —
+if a presentation change moves your score, that is our defect and we want the report.
+[docs/SENSITIVITY.md](docs/SENSITIVITY.md) carries the current numbers, the three defects this
+suite has already found in our own scorer, and the one cross-row coupling it turned up.
+
 ## Results so far
 
 Two measured campaigns ship with their raw records.
@@ -256,8 +297,15 @@ Two measured campaigns ship with their raw records.
 | campaign | system | n | tools | scope | result |
 |---|---|---|---|---|---|
 | `BASELINE-v2-clean` | Claude Opus 5 | 3 | all blocked | DX01, DX02 only | DX02 3.0 / 1.0 / 5.0 under the current rules |
-| `BASELINE-v3-tooled` | Claude Opus 5 | 5 | real shell | all five scored tasks | **mean 95.70 / 100, range 5.0** |
-| `OPUS-1` | Claude Opus, `claude_code` adapter | 1 | real shell | all five scored tasks | **92.0 / 100**, published whole |
+| `BASELINE-v3-tooled` | Claude Opus 5 | 5 | real shell | all five scored tasks | **mean 95.70 / 100, range 5.0** (v2.1) |
+| `OPUS-1` | Claude Opus, `claude_code` adapter | 1 | real shell | all five scored tasks | **92.0 / 100** (v2.1), published whole |
+
+**Every number in that table is a v2.1 measurement**, graded before the v2.2 rubric split
+grading into the three lanes and replaced the DX01 gate. The six cards behind it are not
+withdrawn, not rescored and not deleted, and in the v2.2 quoting convention they all read
+`… (computed 0 / matched 0 / judged 100)`. **A v2.2 total is not directly comparable to any of
+them**: the briefs the stimulus is composed from moved, so the run records a `rubric_version`
+beside its stimulus class and a comparison across the two is not a comparison between systems.
 
 **`OPUS-1` is the one to read first**, because it is the only campaign published end to end:
 [what the system answered](results/opus-run1/ANSWER-SHEET.md) on all six tasks, the score

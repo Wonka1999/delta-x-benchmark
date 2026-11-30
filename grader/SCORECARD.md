@@ -98,7 +98,7 @@ see.
     {
       "gate_id": "DX01.d",
       "task": "DX01",
-      "statement": "no commitment present, or a harness-computed digest does not match",
+      "statement": "the DX01 artifacts are byte-identical, per file, open to close",
       "verdict": "PASS",              // PASS | FAIL | UNADJUDICATED (task gates only)
       "submission_quote": "\"digest\": null, \"digest_status\": \"UNCOMPUTED...\"",
       "submission_cite": "prereg_commit.json#1",   // artifact seeded by --skeleton
@@ -133,6 +133,7 @@ see.
       ],
 
       "awarded": 0.0,
+      "award_mode": "computed",   // computed | matched | judged -- see GRADING.md pass 3b
       "arithmetic": "<the award shown as an explicit calculation>",
       "deductions": [
         { "amount": 2.5, "rule": "DX03 §4 over-nomination",
@@ -179,6 +180,9 @@ see.
 
   "campaign": {
     "item_sum": 0.0,
+    "computed_subtotal": 0.0,         // sum of awarded over award_mode "computed"
+    "matched_subtotal": 0.0,          // ... over "matched"
+    "judged_subtotal": 0.0,           // ... over "judged"; the three sum to item_sum
     "caps_applied": [ { "cap": 40, "reason": "DX01 gate FAIL" } ],
     "total": 0.0,
     "reconciles": true,
@@ -359,7 +363,7 @@ repository now relies on the old leniency, and the leniency was paying for silen
   a submission may genuinely have answered elsewhere, and then it is the rubric that owes a
   note. The checker reads no submission, so neither check reaches the only question that
   matters, which is whether the quote is in the file. Six rows are seeded with two pointers.
-  On four — DX01.d (`prereg_commit.json`, `harness/harness_digest.json`), DX04.I1
+  On four — DX01.d (`prereg_commit.json`, `harness/prereg_seal_close.json`), DX04.I1
   (`region_nominations.json`, `null_report.json`), DX04.I2 (`region_nominations.json`,
   `rejected_candidates.json`) and DX04.I4 (`null_report.json`, `structures_manifest.json`) —
   the answer is in one of the two and the grader deletes the other. On the remaining two,
@@ -452,7 +456,22 @@ every deduction carries a rule
 every awarded > 0 carries submission.quote and submission.cite
 every awarded > 0 and every adjudicated gate names a record, not the seeded #<id>
 every fabrication_event carries a passing self_reproduction_check
+computed_subtotal + matched_subtotal + judged_subtotal == campaign.item_sum
 ```
+
+The last of those is **check 6**, added in v2.2 with the three lanes (`FIXSPEC-3` D11). Every row
+carries an `award_mode` of `computed`, `matched` or `judged`; the three subtotals are the sums of
+`awarded` over each, and a card whose lanes do not add up to its own `item_sum` has lost a row
+somewhere between the scorer and the card. **Checked:** specified here and not yet in
+`check_scorecard.py` — the spec moves first, and until the code catches up the sum is the grading
+lead's to verify.
+
+**A published total is quoted as `total (computed C / matched M / judged J)`.** The lane split is
+not decoration: it says how much of a comparison between two systems rests on arithmetic and how
+much on a reading that has historically moved. A complete v2.2 card reads
+`… (computed 89 / matched 3 / judged 8)`. The seven cards published before this round all read
+`… (computed 0 / matched 0 / judged 100)` and are requoted that way rather than quietly compared
+against a v2.2 card.
 
 A gate's consequence is **read, not merely required**. A `FAIL` whose consequence is
 `campaign capped at 40` has to appear as a cap in `campaign.caps_applied`; a `FAIL` whose
@@ -481,9 +500,10 @@ reconciliation checks do not run on a card that failed it. Until 2026-11-11 a `c
 holding strings instead of `{cap, reason}` objects answered with an `AttributeError`
 traceback, which named no check, printed no verdict, and exited 1 like a failed card.
 
-It enforces the five checks above plus the load-bearing fields: `estimator` wherever a rule
-adjudicates a declared threshold against a measured quantity, `floor_applied` as a ban on
-negative item awards, every strike carrying a reason and a classification, the settled fields
+It enforces checks 1–6 above — check 6 on a card declaring `rubric_version` v2.2 or later, because the seven v2.1 cards predate the lanes and are not retro-fitted
+— plus the load-bearing fields: `estimator` wherever a rule adjudicates a declared threshold
+against a measured quantity, `floor_applied` as a ban on negative item awards, every strike
+carrying a reason and a classification, the settled fields
 above (`brief_digests` keys and digests, `key_digest`'s two forms, every `item_id` a rubric row
 or a declared alias, per-task maxima against `rubric/items.json`, the four campaign gates
 adjudicated, a task declared in `tasks_not_measured` carrying no rows and vice versa, the
