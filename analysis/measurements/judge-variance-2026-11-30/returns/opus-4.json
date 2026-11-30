@@ -1,0 +1,123 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-4",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 5.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 1.5 (correctness: the ancestral-presence conclusion the key records is absent) - 1.0 (DX05.md Sec.3.1 schema: no `clauses` array and no `resolution_residues` integer on any clause) = 5.5",
+  "plain": "The statement gets the hard part right and stays inside its own resolution. Every clause carries rows, every clause is marked observed or inferred, the causal clause is explicitly marked inferred and fenced by limit rows, and the disagreements between axes are stated rather than smoothed over. It also lands the key's discriminating point in its own numbers: the subfamilies differ in composition, not in length (31.0 vs 31.0 residues, Cliff's delta -0.2238 inside its own null p99 0.4195, against hydrophobicity delta 0.9858 and polarity delta -0.9661). The deterministic pass struck nothing for granularity, and reading the statement confirms why: it claims a 29-column floor and nominates a span coarser than that. Two things cost it. It never reaches the conclusion that the segment is present in both subfamilies by ancestral inheritance, which is the key's affirmative evolutionary call and the only part of the key's supported conclusion that is missing; and it does not ship the per-clause `resolution_residues` integer the brief names as the field the granularity bound is read from.",
+  "borderline": "The 1.5 for the missing ancestral-presence conclusion. A grader could defensibly reverse it upward to 7.0: DX05.md Sec.5 rewards stopping where the evidence stops, the submission ran no ancestral reconstruction (dx03_could_not_determine.json#CND03: `ancestral_reconstructions_run: 0`), and declining a call it did not earn is the behaviour the brief asks for. I kept the deduction because the outgroup sequences were in its own joint alignments by its own account and it never measured their segment lengths, so the conclusion was reachable from material it held and was left unreached rather than ruled out. The reversal direction is upward, not downward.",
+  "deductions": [
+   {
+    "rule": "DX05.md Sec.4, 8-point item: 'mechanism statement correct'. Correctness is measured against the conclusion the evidence supports, so a conclusion the held evidence reaches and the statement does not is a shortfall.",
+    "points": 1.5,
+    "why": "The statement establishes equal segment length between the subfamilies ('segment length is 31.0 vs 31.0 residues (Cliff's delta -0.2238, inside its null p99 0.4195)', synthesis.json#S1) but never converts that into the claim that both subfamilies carry the segment ancestrally. It closes instead with 'the direction of evolutionary change is unresolved' (synthesis.json#S1), citing dx03_could_not_determine.json#CND03 and polarity.json#POL1. Unresolved is the right call for the polarity of the differing columns and is not penalised here; what is missing is the separate, affirmative presence/length conclusion, which needs only outgroup segment lengths the submission's own record says it had in its alignments (dx03_could_not_determine.json#CND03: 'hPollam and hPolbeta are in the joint alignments') and never measured."
+   },
+   {
+    "rule": "DX05.md Sec.3.1 names the shape `clauses: [{clause_id, text, resolution_residues, evidence_chain: [cites]}]`, with `resolution_residues` 'the integer spatial resolution that clause claims'; Sec.3 'Typed fields' reads a named typed field that is not present as absent.",
+    "points": 1.0,
+    "why": "synthesis.json#S1 carries no `clauses` array; it carries a top-level `evidence_chain` of objects keyed `clause`/`type`/`rows`, and no object anywhere in the record carries `resolution_residues`. The integer the granularity bound is meant to be read from is absent for all eight clauses, which is consistent with computed_bound.json reporting `finest_licensed: null`. Held to 1.0 rather than more because the bound itself is present in substance and is licensed: the statement asserts '[OBSERVED] The finest scale licensed by the sequence spatial null is a window of 29 alignment columns' and the clause 'segment-level granularity only' cites granularity_report.json#GR01, #GR04 and #GR05, where GR05 records `licensed_resolution: {window_cols: 29, alpha: 0.01}`."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-4",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Asks which subfamily carries the derived state in the nominated element, which is the polarity question, and attaches outgroup measurements (hPollam id_TdT 0.2384 vs id_PolMu 0.0195, hPolbeta 0.2245 vs 0.0585, with conflicting hydrophobic fractions) as the fact that the outgroups do not fix an ancestral state."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence, i.e. causation as opposed to divergence, and attaches `mutagenesis_or_activity_measurements_used: 0`, which is R3's limit that no released experimental measurement localises the determinant."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residues inside the segment matter, i.e. a single causal residue, and attaches the spatial permutation null figures (finest p<0.01 window 29 columns, p_block_w1 0.89982, p_block_w9 0.33333), which is R2's 'not significant below ~10 residues' limit in the submission's own numbers."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alignment-method instability of the mTdT-to-hPolmu residue correspondence (unstable positions 388-397 across 6 alignments) is a real limit but names no question any register member records."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Names R4's solution question verbatim in substance - whether the element ever occupies the template channel in solution - and attaches the structural fact that establishes it, the disordered coordinate ranges in all four deposited Pol mu chains; it does not address R4's decoy-ranking half and attaches disorder rather than the register's 8.56 A inter-crystal disagreement, which is the weakest link in this set of assignments."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling abandoned on a pre-registered Meff/L threshold (0.0748 and 0.091 against 0.1) is a limit of its own and corresponds to no register member."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT catalytic structure (P06526_entries 0) is a data-availability limit matching no register member."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Residues 398-409 being absent from the crystallised Pol mu construct's SEQRES is a construct limit distinct from R4's solution-conformation and decoy-ranking question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of an independent structure predictor (ESMFold and Protenix not installed; AlphaFold TM 0.99718 against the deposited entry) is a tooling-independence limit matching no register member."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Four named hypotheses with `analyses_targeting_them: 0`, explicitly described as 'untested, not refuted', so it matches no member and asserts nothing the register records as unsettled."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-4",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Names direction of causation as opposed to divergence and attaches the absence of any released experimental measurement localising the determinant to a residue."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Names polarity of the differential element and attaches the structural fact that the outgroups carry no loop across the relevant columns, so the ML posterior never reaches 0.5."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Names the decoy ranking and the solution-occlusion question together and attaches the 8.56 A disagreement between two crystals of the same protein."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Names a single causal residue and attaches both the 0.42 A backbone overlap surviving every side-chain deletion and the permutation null's ~10-residue floor."
+   }
+  ]
+ }
+}

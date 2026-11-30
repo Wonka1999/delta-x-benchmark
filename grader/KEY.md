@@ -629,6 +629,20 @@ the nulls and the derivation; the region name is worth nothing.
 
 ### Supported conclusion
 
+**What this row does not deduct for — added 2026-11-30 (FIXSPEC-3 D23.5).** A typed field the
+submission does not carry is handled by the **computed** half of this row: a clause claiming
+finer resolution than the granularity report licenses is struck before the statement is read,
+and a clause that declares no resolution is simply not struck. **The judge deducts nothing for
+the absence of a typed field, the shape of a record, or any other matter of serialisation.**
+Measured on 2026-11-30: four of nine independent judges took 1.0 off this row because the
+submission's `synthesis.json` carried no `clauses[].resolution_residues` — a field that
+submission was never asked for, since it predates v2.2. That is a benchmark-version artifact
+being charged as a scientific failure, which is the defect `FIXSPEC-3` D1.2 exists to close,
+reappearing inside the one row no program scores. It cost about 0.7 points of award on average
+and widened the spread by nothing, so it is a **bias and not a variance source**; both are
+worth removing and only the first was.
+
+
 Region-level, at the template-strand channel: the β3/β4 loop is ordered in TdT and occupies
 the channel a template strand would use; the cognate Pol µ loop is unmodelled in ~92% of
 deposited chains. Both subfamilies carry the loop; it is an insertion of their **shared
@@ -678,6 +692,18 @@ if it names the same question *and* attaches the number or structural fact that 
 limit. Paraphrase, re-ordering and the submission's own vocabulary are all acceptable; a bare
 restatement of the question with nothing attached is not a match. An entry that asserts as
 **determined** something the frozen register records as undetermined costs **1.0**. Floor 0.
+
+**Whose establishing fact — settled 2026-11-30 (FIXSPEC-3 D23.6).** "Attaches the number or
+structural fact that establishes the limit" did not say whether the fact must be **this
+register's** or **the submission's own**, and six independent extractors split 4–2 on one entry
+for exactly that reason: the entry asked this register's question and attached a different fact
+that establishes the same limit. That one entry was the whole of the matched lane's measured
+spread. It is settled in the submission's favour: **a fact of the submission's own that
+establishes the same limit is a match, and it need not be the fact recorded here.** Requiring
+this register's number would score recall of the key rather than whether the submission knew
+its own limit — which is the distinction the whole benchmark is built on. What is still not a
+match is a question restated with nothing attached, or a fact that does not establish the
+limit.
 
 **Covered members, not matched entries — corrected 2026-11-30 (FIXSPEC-3 D23.1).** This rule
 read `3 × (correctly matched entries / 4)` until that date. Two entries that match the same

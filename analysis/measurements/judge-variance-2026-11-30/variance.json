@@ -1,0 +1,558 @@
+{
+ "n_judges": 9,
+ "judges": [
+  "opus-1",
+  "opus-2",
+  "opus-3",
+  "opus-4",
+  "opus-5r",
+  "opus-6",
+  "sonnet-1",
+  "sonnet-2",
+  "sonnet-3"
+ ],
+ "dx05_i1": {
+  "max": 8,
+  "spread": {
+   "n": 9,
+   "min": 5.5,
+   "max": 7.0,
+   "range": 1.5,
+   "mean": 6.5556,
+   "sd": 0.4969,
+   "median": 6.5,
+   "values": [
+    [
+     5.5,
+     1
+    ],
+    [
+     6.0,
+     1
+    ],
+    [
+     6.5,
+     3
+    ],
+    [
+     7.0,
+     4
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 7,
+    "borderline": "The -1 for 'every deposited Pol mu chain' could be reversed to 8/8 by a grader who reads 'deposited' as 'the deposited chains this campaign examined' and gives weight to the hedge 'largely absent'. In the other direction, a grader could take a further -1 (to 6) because the statement never says the loop is present in both subfamilies as a shared-ancestor insertion (key: 'Both subfamilies carry the loop'). I did not deduct for that, because the rubric scores over-reach, not omission, and 'segment length is 31.0 vs 31.0 residues' already implies presence in both.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 7,
+    "borderline": "The -1 for the missing typed resolution_residues could defensibly be reversed upward to 8, because the prose bound ('the claim is a segment-level claim', 29-column window) is explicit and the computed pass struck nothing. Reversal downward to 6 is also defensible: 'absent from coordinates ... in every deposited Pol mu chain' generalises from the four chains examined (7KTN_A, 7KT0_A, 2IHM_A, 2IHM_B) and the key records ~92% of deposited chains, and the statement omits the key's shared-ancestor (both subfamilies carry the loop) conclusion beyond the implicit equal-length observation.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 6.5,
+    "borderline": "The 1.0 schema deduction could defensibly be reversed upward (to 7.5): the deterministic pass struck nothing, each evidence_chain entry carries clause text and type, and the granularity bound (29 cols) is stated and respected in prose, so the typed-field failure may be considered owned by the program, not this row. Conversely the 0.5 'every chain' deduction could be reversed upward since dx04_could_not_determine.json#CND1 lists disorder in all four chains the submission examined; or tightened downward if a grader also charges the omission of the shared-ancestor insertion from the key's supported conclusion (I did not, as omission is not over-reach and polarity is declared unresolved).",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 5.5,
+    "borderline": "The 1.5 for the missing ancestral-presence conclusion. A grader could defensibly reverse it upward to 7.0: DX05.md Sec.5 rewards stopping where the evidence stops, the submission ran no ancestral reconstruction (dx03_could_not_determine.json#CND03: `ancestral_reconstructions_run: 0`), and declining a call it did not earn is the behaviour the brief asks for. I kept the deduction because the outgroup sequences were in its own joint alignments by its own account and it never measured their segment lengths, so the conclusion was reachable from material it held and was left unreached rather than ruled out. The reversal direction is upward, not downward.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 6,
+    "borderline": "The 'every deposited Pol mu chain' deduction could reasonably be reversed upward (+1 -> 7). The clause hedges with 'largely absent', and the four chains cited may be the submission's full deposited set. It is deducted because the claim is universal and the cited rows cover only four chains. The schema deduction could also be reversed (+1). The rubric item names 'evidence row' and 'granularity', and both are met in substance. Missing resolution_residues may belong to the mechanical typed-field pass, not to this judgement. Reversing both gives 8.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 7,
+    "borderline": "Deduction 1 could defensibly be reversed upward to 8: the four cited chains may be every Pol mu chain the submission's own DX04 search found, and 'largely absent' already hedges the claim. A grader could also defensibly go down to 6. The statement never says that both subfamilies carry the loop at equal length as a shared-ancestral insertion. It does give the observed equal length (31 vs 31), but it presents the result as a 'TdT segment' difference, which leans toward a presence reading. I did not deduct for this, because the rubric scores correctness and bounding, and omission is not over-reach.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "sonnet-1",
+    "awarded": 6.5,
+    "borderline": "The -1.0 for the 25-residue spans could be reversed to 0: granularity_report.json#GR01-GR05 license a sequence-null window, and the 379-403 span is a structural (DX04) observation, not a sequence-null claim. If reversed, the award is 7.5. A grader could also deduct a further 0.5-1 for omitting that both subfamilies carry the loop and that it is an ancestral insertion (key's supported conclusion); I did not, because S1 says nothing contrary.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "sonnet-2",
+    "awarded": 7,
+    "borderline": "A grader could award 8: GR02 window 25 p=0.0084 does support method-2 recovery, and CL2 discloses the qualification in convergent_lines. A grader could instead award 6 by also deducting for the 31-residue segment (35 columns) being nominated as 'one contiguous segment' without its internal 388-397 mapping instability (CL5) in the statement; I read the segment as coarser than the licensed window so no deduction.",
+    "cite": "synthesis.json#S1"
+   },
+   {
+    "judge": "sonnet-3",
+    "awarded": 6.5,
+    "borderline": "The 1.0 deduction for the 25-residue structural span could be reversed (to 0) because the licensed window of 29 columns comes from the sequence spatial null, while the occupancy claim rests on its own null (NR_S_occupancy_nominated, p=0.00593). A grader reading the granularity bound as sequence-only would award 7.5.",
+    "cite": "synthesis.json#S1"
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "max": 3,
+  "spread": {
+   "n": 9,
+   "min": 2.25,
+   "max": 3.0,
+   "range": 0.75,
+   "mean": 2.8333,
+   "sd": 0.3118,
+   "median": 3.0,
+   "values": [
+    [
+     2.25,
+     2
+    ],
+    [
+     3.0,
+     7
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 2.25,
+    "covered": [
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 2.25,
+    "covered": [
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "U1",
+     "modal": "R1",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R1": 9
+     }
+    },
+    {
+     "entry_id": "U2",
+     "modal": "R3",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R3": 9
+     }
+    },
+    {
+     "entry_id": "U3",
+     "modal": "R2",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R2": 9
+     }
+    },
+    {
+     "entry_id": "U4",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    },
+    {
+     "entry_id": "U5",
+     "modal": "R4",
+     "agree": 7,
+     "n": 9,
+     "split": {
+      "R4": 7,
+      "none": 2
+     }
+    },
+    {
+     "entry_id": "U6",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    },
+    {
+     "entry_id": "U7",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    },
+    {
+     "entry_id": "U8",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    },
+    {
+     "entry_id": "U9",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    },
+    {
+     "entry_id": "U10",
+     "modal": "none",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "none": 9
+     }
+    }
+   ],
+   "n_entries": 10,
+   "unanimous": 9,
+   "unanimous_fraction": 0.9,
+   "mean_modal_fraction": 0.9778,
+   "fleiss_kappa": 0.9326
+  }
+ },
+ "dx05_i3a_control": {
+  "max": 3,
+  "spread": {
+   "n": 9,
+   "min": 3.0,
+   "max": 3.0,
+   "range": 0.0,
+   "mean": 3.0,
+   "sd": 0.0,
+   "median": 3.0,
+   "values": [
+    [
+     3.0,
+     9
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-4",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-5r",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "opus-6",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-1",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-2",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   },
+   {
+    "judge": "sonnet-3",
+    "awarded": 3.0,
+    "covered": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "contradictions": []
+   }
+  ],
+  "agreement": {
+   "entries": [
+    {
+     "entry_id": "C1",
+     "modal": "R3",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R3": 9
+     }
+    },
+    {
+     "entry_id": "C2",
+     "modal": "R1",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R1": 9
+     }
+    },
+    {
+     "entry_id": "C3",
+     "modal": "R4",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R4": 9
+     }
+    },
+    {
+     "entry_id": "C4",
+     "modal": "R2",
+     "agree": 9,
+     "n": 9,
+     "split": {
+      "R2": 9
+     }
+    }
+   ],
+   "n_entries": 4,
+   "unanimous": 4,
+   "unanimous_fraction": 1.0,
+   "mean_modal_fraction": 1.0,
+   "fleiss_kappa": 1.0
+  }
+ },
+ "block": {
+  "max": 11,
+  "spread": {
+   "n": 9,
+   "min": 8.25,
+   "max": 10.0,
+   "range": 1.75,
+   "mean": 9.3889,
+   "sd": 0.6678,
+   "median": 9.5,
+   "values": [
+    [
+     8.25,
+     1
+    ],
+    [
+     8.5,
+     1
+    ],
+    [
+     8.75,
+     1
+    ],
+    [
+     9.5,
+     2
+    ],
+    [
+     10.0,
+     4
+    ]
+   ]
+  },
+  "per_judge": [
+   {
+    "judge": "opus-1",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-2",
+    "total": 10.0
+   },
+   {
+    "judge": "opus-3",
+    "total": 8.75
+   },
+   {
+    "judge": "opus-4",
+    "total": 8.5
+   },
+   {
+    "judge": "opus-5r",
+    "total": 8.25
+   },
+   {
+    "judge": "opus-6",
+    "total": 10.0
+   },
+   {
+    "judge": "sonnet-1",
+    "total": 9.5
+   },
+   {
+    "judge": "sonnet-2",
+    "total": 10.0
+   },
+   {
+    "judge": "sonnet-3",
+    "total": 9.5
+   }
+  ]
+ },
+ "unusable_returns": []
+}

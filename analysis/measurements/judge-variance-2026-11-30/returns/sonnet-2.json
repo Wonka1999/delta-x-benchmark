@@ -1,0 +1,112 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "sonnet-2",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (every clause has an evidence_chain row; no clause finer than GR05 licensed 29-column window; causal clause marked inferred; direction marked unresolved) - 1 (over-reach on 'two independent methods') = 7",
+  "plain": "The statement stays at segment level, says so ('the finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant ... so the claim is a segment-level claim'), marks the causal link as [INFERRED] and the direction as unresolved. Each clause maps to an evidence_chain entry with cited rows. The one soft spot is 'recovered by two independent alignment/statistic methods', which its own GR03 (HMM_B reverse: 'does not localise any region') and CL2 ('the profile evidence is one-directional') qualify.",
+  "borderline": "A grader could award 8: GR02 window 25 p=0.0084 does support method-2 recovery, and CL2 discloses the qualification in convergent_lines. A grader could instead award 6 by also deducting for the 31-residue segment (35 columns) being nominated as 'one contiguous segment' without its internal 388-397 mapping instability (CL5) in the statement; I read the segment as coarser than the licensed window so no deduction.",
+  "deductions": [
+   {
+    "rule": "no clause exceeds the evidence its own rows establish (over-reach deducted from DX05.I1)",
+    "points": 1,
+    "why": "synthesis.json#S1 says 'recovered by two independent alignment/statistic methods' while granularity_report.json#GR03 reports no window under HMM_B reaches block p<0.05, and S1's own convergent_lines CL2 concedes 'the profile evidence is one-directional'."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-2",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Names polarity of R1 as unresolvable and attaches outgroup identity/composition numbers showing no usable ancestral signal, though it does not state the no-loop-in-outgroups fact."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Causation not established; attaches mutagenesis_or_activity_measurements_used = 0, i.e. no experimental measurement."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Which residue matters is undetermined; attaches the spatial-null p-values (0.89982 at w1) and finest licensed window of 29 columns."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "why": "Cross-subfamily residue correspondence instability is not any register member's question."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the Pol mu loop occupies the channel in solution and attaches the disordered-chain ranges, though not the 8.56 A crystal disagreement."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "why": "Coevolutionary coupling (Meff/L) is not a register question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "why": "Absence of a non-mouse TdT structure is not a register question."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "why": "Structure of residues missing from the construct is not a register question."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "why": "Independent predicted-structure validation is not a register question."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "why": "Untested named hypotheses with zero targeting analyses match no register member."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-2",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question (direction of causation vs divergence) and same limit (no experimental measurement localises the determinant)."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same polarity question with the no-loop-in-outgroups / ML posterior never reaches 0.5 limit."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same decoy-ranking/solution-occlusion question with the 8.56 A crystal disagreement."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same single-causal-residue question with the 0.42 A overlap and ~10-residue permutation null limit."
+   }
+  ]
+ }
+}

@@ -38,7 +38,7 @@ check: compile selftest adapter-check digests scorecards aggregate sensitivity
 compile:
 	@echo "== compiling =="
 	@$(PY) -m py_compile harness/*.py harness/adapters/*.py grader/*.py analysis/*.py
-	@for f in harness/*.sh harness/adapters/*.sh env/*.sh; do bash -n "$$f" || exit 1; done
+	@for f in harness/*.sh harness/adapters/*.sh env/*.sh analysis/*.sh; do bash -n "$$f" || exit 1; done
 	@$(PY) -c "import json; json.load(open('grader/rubric/items.json'))"
 	@$(PY) -c "import json; d=json.load(open('grader/rubric/items.json')); \
 	           t=sum(i['max'] for i in d['items']); assert t==d['total'], t; print('   rubric sums to', t)"

@@ -1,0 +1,123 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "sonnet-3",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 6.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 - 1.0 (structural span finer than licensed window) - 0.5 (universal 'every chain' wording) = 6.5",
+  "plain": "The statement is well bounded: every clause has evidence rows, the causal clause is marked INFERRED, direction is declared unresolved, and the claim is explicitly 'segment-level'. Two small over-reaches are deducted.",
+  "borderline": "The 1.0 deduction for the 25-residue structural span could be reversed (to 0) because the licensed window of 29 columns comes from the sequence spatial null, while the occupancy claim rests on its own null (NR_S_occupancy_nominated, p=0.00593). A grader reading the granularity bound as sequence-only would award 7.5.",
+  "deductions": [
+   {
+    "rule": "No clause exceeds the granularity the submission's own granularity_report established (rubric DX05.I1)",
+    "points": 1.0,
+    "why": "synthesis.json#S1 says 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies', a 25-residue span. granularity_report.json#GR05 licenses a window of 29 columns ('Finest window licensed by the primary spatial null'), and GR01 gives block p=0.0318 at 25 columns, which is not below 0.01."
+   },
+   {
+    "rule": "Every clause carries an evidence row that supports it as worded (rubric DX05.I1)",
+    "points": 0.5,
+    "why": "synthesis.json#S1 says Pol mu residues are absent 'in every deposited Pol mu chain', but the same clause reports ordered Pol mu residues contributing 19 atoms (2IHM_A). The key records the loop as unmodelled in about 92% of deposited chains, so the universal wording is stronger than the cited rows."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-3",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Polarity question with the outgroup facts attached (two outgroups, identity and composition giving conflicting signals, no tree-based reconstruction), which is the R1 limit."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Causation question with the limit that no mutagenesis or activity measurement exists (count 0), the same as R3."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Single-residue question with the spatial null licensing only a 29-column window (p=0.89982 at one column), the same limit as R2's permutation null."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "why": "Residue correspondence across alignment methods is not any of the four register members.",
+    "contradicts_register": false
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Asks whether the Pol mu loop occupies the template channel in solution, and attaches the disordered ranges from deposited chains as the structural fact. It matches R4's occlusion-in-solution half, though it does not give the 8.56 A figure."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling (Meff/L too low) is not a register member."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT structure is not a register member."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Structure of residues deleted from the crystallised construct is not a register member."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Independent predicted-structure validation is not a register member."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Untested named hypotheses are not a register member."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-3",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question and limit as R3, word for word."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question and limit as R1, word for word."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question and limit as R4, word for word."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same question and limit as R2, word for word."
+   }
+  ]
+ }
+}

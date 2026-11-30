@@ -1,0 +1,123 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "sonnet-1",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 6.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8.0 start (computed_bound strikes no clause; every clause in S1 carries rows) - 1.0 (finer-than-licensed structural/method-2 spans named) - 0.5 (two-methods clause omits the failed reverse HMM) = 6.5",
+  "plain": "S1 is bounded: it declares a segment-level claim, labels observed vs inferred, calls direction unresolved, and calls the difference compositional rather than length-based. Two small over-reaches remain.",
+  "borderline": "The -1.0 for the 25-residue spans could be reversed to 0: granularity_report.json#GR01-GR05 license a sequence-null window, and the 379-403 span is a structural (DX04) observation, not a sequence-null claim. If reversed, the award is 7.5. A grader could also deduct a further 0.5-1 for omitting that both subfamilies carry the loop and that it is an ancestral insertion (key's supported conclusion); I did not, because S1 says nothing contrary.",
+  "deductions": [
+   {
+    "rule": "No clause exceeds the granularity the submission's own granularity_report established (brief section 4, 8-pt item)",
+    "points": -1.0,
+    "why": "S1 states 'no window narrower than that [29 columns], and no single residue, is significant', yet it also asserts 'the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies' and CL1 lists 'method 2: 382-406'. Those are 25-residue spans, finer than the 29-column window licensed in granularity_report.json#GR05; GR01 shows window 25 reaches only p<0.05 (0.03179)."
+   },
+   {
+    "rule": "Every clause carries an evidence row and states where evidence disagrees (brief section 3.1, convergent_lines / bounded)",
+    "points": -0.5,
+    "why": "The mechanism_statement says the segment was 'recovered by two independent alignment/statistic methods', but granularity_report.json#GR03 shows the reverse-direction HMM_B statistic localises nothing (no window p<0.05). This disagreement appears only in convergent_lines#CL2, not in the clause it qualifies."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-1",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (which subfamily carries the derived state / polarity); attaches outgroup identity and hydrophobicity figures showing the outgroups give no usable ancestral signal."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence (causation vs divergence) and attaches the fact that zero mutagenesis or activity measurements exist."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residue(s) matter and attaches the spatial-null numbers (single-column p 0.90, 9-column p 0.33, finest significant window 29) showing no sub-segment resolution."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Alignment-dependence of the TdT-to-Pol mu residue mapping is not any of the four frozen limits."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question as R4 (whether the element occupies/occludes the channel in solution), with disorder ranges in every deposited Pol mu chain attached; the establishing fact differs from R4's 8.56 A crystal disagreement, so this is a lenient match."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling blocked by low Meff/L is not a frozen register member."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Absence of a non-mouse TdT structure is not a frozen register member."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Missing coordinates for residues deleted from the crystallised construct is not a frozen register member."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of independent predicted-structure validation is not a frozen register member."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Untested hypotheses with zero targeting analyses do not match any frozen limit, and the entry correctly says they are untested, not refuted."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "sonnet-1",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question (direction of causation vs divergence) with the same limit: no released experimental measurement localises the determinant."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (polarity of the differential element) with the outgroup-carries-no-loop / ML posterior never reaching 0.5 limit."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question (ranking of the two decoys / occlusion in solution) with the 8.56 A two-crystal disagreement attached."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same question (single causal residue) with the 0.42 A backbone overlap and the ~10-residue spatial-null limit attached."
+   }
+  ]
+ }
+}

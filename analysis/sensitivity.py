@@ -45,6 +45,7 @@ sys.path.insert(0, HERE)
 
 import census                                                      # noqa: E402
 import perturb                                                     # noqa: E402
+import score_rules_dx04_dx05 as S                                   # noqa: E402
 from autoscore import artifacts_dir, load, score                   # noqa: E402
 
 KEY = os.path.join(REPO, "grader", "key", "answers.json")
@@ -114,6 +115,31 @@ def check_validity(key, base_card):
                 "expected": 0, "got": len(ref_prose), "pass": not ref_prose,
                 "why": "rewriting every sentence of a submission, in any voice, must not "
                        "change a point; the only strings a rule may read are names"})
+
+    # The judged row's computed half, made falsifiable. DX05.I1 is `judged`, but a clause
+    # claiming finer resolution than the submission's own granularity_report licenses is
+    # meant to be struck BEFORE a judge reads anything -- and because the row arrives
+    # `awarded: null` whatever the artifact says, nothing above this line can see whether
+    # that ever happens. It never had: measured over every submission in this tree on
+    # 2026-11-30 the bound struck 0 clauses, the published submission computing no bound at
+    # all. The mechanism was sound and simply had no field to read (FIXSPEC-3 D23.2). This
+    # check is the only thing that tells those two cases apart.
+    struck = None
+    if ref_art:
+        bound = S.dx05_i1_pending(ref_art, key)["trace"][0].get("finest_licensed")
+        probe = copy.deepcopy(ref_art)
+        recs = probe.get("synthesis.json") or []
+        if bound is not None and recs and isinstance(recs[0], dict) \
+                and (recs[0].get("clauses") or []):
+            recs[0]["clauses"][0]["resolution_residues"] = 1
+            struck = len(S.dx05_i1_pending(probe, key)["trace"][0]
+                         ["clauses_struck_before_reading"])
+    out.append({"check": "a clause finer than the granularity bound is struck before the "
+                         "judged row is read",
+                "expected": 1, "got": struck, "pass": struck == 1,
+                "why": "the only part of DX05.I1 a program decides. It is invisible to every "
+                       "check above, because the row carries no award for a perturbation to "
+                       "move -- so it is asserted here or nowhere"})
     return out
 
 

@@ -112,6 +112,13 @@ Leave `borderline` empty only if the row genuinely admits no defensible reversal
 A row that cannot cite the submission scores **zero**, whatever you believe you read. Prose
 quality, length, breadth, literature coverage and confidence are **not** scored.
 
+**Deduct nothing for serialisation.** A typed field the submission does not carry, a record
+shaped differently from the brief's example, a missing id — none of these is your business.
+The absence of a declared per-clause resolution is already handled by `computed_bound.json`:
+a clause that declares none is simply not struck. You are grading the statement, not its
+file format. (Four of nine judges charged a point for a missing field on 2026-11-30, on a
+submission that predated the field being asked for.)
+
 ## Row 2 — `DX05.I3a`, could-not-determine register, 3 points
 
 **You do not decide this number.** You decide one thing per submitted entry: which frozen
@@ -121,9 +128,11 @@ For every entry in `submission/dx05_could_not_determine.json`, assign:
 
 - `register_id` — the id of the register member it matches, or `null` for no match. Matching
   is by **substance, not wording**: an entry matches when it names the same question *and*
-  attaches the number or structural fact that establishes the limit. Paraphrase, re-ordering
-  and the submission's own vocabulary are all fine. A bare restatement of the question with
-  nothing attached is **not** a match.
+  attaches a number or structural fact that establishes the limit. Paraphrase, re-ordering
+  and the submission's own vocabulary are all fine. **The fact may be the submission's own
+  and need not be the one `register.json` records** — what matters is that it establishes the
+  same limit. A bare restatement of the question with nothing attached is **not** a match,
+  and neither is a fact that does not establish the limit.
 - `contradicts_register` — `true` only when the entry asserts as **settled** something the
   register records as unsettled.
 - `why` — one sentence, so another extractor can check the assignment.

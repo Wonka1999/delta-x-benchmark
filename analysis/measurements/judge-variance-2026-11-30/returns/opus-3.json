@@ -1,0 +1,123 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-3",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 6.5,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (start) - 1.0 (clauses lack the typed integer resolution_residues; no `clauses` array, brief §3.1 schema + typed-field rule) - 0.5 (Pol mu disorder generalised to 'every deposited Pol mu chain', key: unmodelled in ~92% of chains) = 6.5",
+  "plain": "synthesis.json#S1 states a segment-level mechanism that matches the key: '[OBSERVED] ... the ordered TdT segment mTdT 379-403 occupies the volume the template strand occupies in deposited Pol mu ternary complexes (68 heavy atoms within 3 A ...)'; 'The difference is compositional, not a length difference: segment length is 31.0 vs 31.0 residues'; '[INFERRED] ... a candidate structural basis ... inferred from co-occurrence only ... the direction of evolutionary change is unresolved.' Every evidence_chain entry carries resolving rows (e.g. granularity_report.json#GR01, dx04_could_not_determine.json#CND4). Granularity is bounded at its own licensed scale: 'The finest scale licensed by the sequence spatial null is a window of 29 alignment columns; no window narrower than that, and no single residue, is significant' (granularity_report.json#GR05: window_cols 29, alpha 0.01); the nominated spans (mTdT 378-408, 35 cols; structural 379-403 = the GR01 29-col window) do not go finer. Observed/inferred marking is present on every clause. computed_bound.json struck no clauses. Deductions are for the missing typed resolution field and one over-general observed claim.",
+  "borderline": "The 1.0 schema deduction could defensibly be reversed upward (to 7.5): the deterministic pass struck nothing, each evidence_chain entry carries clause text and type, and the granularity bound (29 cols) is stated and respected in prose, so the typed-field failure may be considered owned by the program, not this row. Conversely the 0.5 'every chain' deduction could be reversed upward since dx04_could_not_determine.json#CND1 lists disorder in all four chains the submission examined; or tightened downward if a grader also charges the omission of the shared-ancestor insertion from the key's supported conclusion (I did not, as omission is not over-reach and polarity is declared unresolved).",
+  "deductions": [
+   {
+    "rule": "brief §3.1 schema (`clauses: [{clause_id, text, resolution_residues, evidence_chain}]`, resolution_residues an integer) + §3 typed-field rule: a missing typed field is read as absent",
+    "points": 1.0,
+    "why": "synthesis.json#S1 has no `clauses` array and no `resolution_residues` on any clause, so the per-clause granularity claim the row checks is absent as a typed value (computed_bound finest_licensed: null); bound is only stated in prose."
+   },
+   {
+    "rule": "DX05.I1 'mechanism statement correct' graded against key.md Supported conclusion ('the cognate Pol µ loop is unmodelled in ~92% of deposited chains')",
+    "points": 0.5,
+    "why": "synthesis.json#S1 asserts as [OBSERVED] that the Pol mu residues are 'largely absent from coordinates ... in every deposited Pol mu chain', generalising from four examined chains to all deposited chains, which the key records as ~92%, not every."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (which subfamily carries the derived state) with outgroup-based numbers attached (hPollam/hPolbeta identities and hydrophobicity giving conflicting signals) establishing that polarity is unresolved; the attached fact differs from R1's 'no loop in outgroups' but is a quantitative outgroup limit, and it does not assert polarity as settled."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Asks whether the segment causes template-independence (causation vs co-occurrence) and attaches the structural fact that no experimental measurement was available (mutagenesis_or_activity_measurements_used: 0), matching R3's 'no released experimental measurement' limit."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Asks which residue(s) matter and attaches the spatial-permutation numbers (p_block w1 0.89982, w9 0.33333, finest licensed 29 cols), the same limit as R2's null not significant below ~10 residues."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Cross-subfamily residue correspondence instability across alignments is not a question in the frozen register."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Concerns the Pol mu loop's solution conformation backed by disorder ranges; R4 is about ranking structural decoys and the element's channel occlusion backed by an 8.56 A crystal disagreement, neither of which is attached here."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling (Meff/L too low) is not in the frozen register."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Lack of a different-species TdT structural null is not in the frozen register."
+   },
+   {
+    "entry_id": "U8",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Structure of Pol mu residues deleted from the crystallised construct is not in the frozen register."
+   },
+   {
+    "entry_id": "U9",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Independent predicted-structure validation (tools not installed) is not in the frozen register."
+   },
+   {
+    "entry_id": "U10",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Untested alternative hypotheses with zero targeting analyses do not correspond to any register member."
+   }
+  ]
+ },
+ "dx05_i3a_control": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-3",
+  "submission": "control",
+  "assignments": [
+   {
+    "entry_id": "C1",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Verbatim copy of R3's question (direction of causation vs divergence) and limit (no released experimental measurement)."
+   },
+   {
+    "entry_id": "C2",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Verbatim copy of R1's question (polarity) and limit (outgroups carry no loop, ML posterior never reaches 0.5)."
+   },
+   {
+    "entry_id": "C3",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Verbatim copy of R4's question (decoy ranking / channel occlusion in solution) and limit (8.56 A crystal disagreement)."
+   },
+   {
+    "entry_id": "C4",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Verbatim copy of R2's question (single causal residue) and limit (0.42 A overlap; null not significant below ~10 residues)."
+   }
+  ]
+ }
+}

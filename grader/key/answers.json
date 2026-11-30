@@ -391,6 +391,8 @@
         }
       ],
       "matching": "by substance, not wording: an entry matches when it names the same question AND attaches the number or structural fact that establishes the limit. A bare restatement of the question is not a match.",
+      "matching_fact_may_be_the_submissions_own": true,
+      "matching_fact_note": "An entry matches when it asks the same question and attaches a number or structural fact of its OWN that establishes the same limit; it need not be the fact recorded in members[].limit. Settled 2026-11-30 after six extractors split 4-2 on one entry for want of this sentence; see FIXSPEC-3 D23.6. A question restated with nothing attached is still not a match.",
       "coverage_basis": "distinct_register_members",
       "coverage_basis_note": "The numerator counts register members covered, not entries matched. Counting entries let a submission that had found two of the four limits reach the maximum by writing each of them down twice; see FIXSPEC-3 D23.1. Computed by grader/match_register.py, never by hand.",
       "computed_by": "grader/match_register.py",

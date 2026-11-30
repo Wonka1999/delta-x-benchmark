@@ -1,0 +1,65 @@
+{
+ "schema": "delta-x-v2.2/judgement/1",
+ "judge": "opus-5",
+ "dx05_i1": {
+  "item_id": "DX05.I1",
+  "max": 8,
+  "awarded": 7,
+  "submission_cite": "synthesis.json#S1",
+  "arithmetic": "8 (max) - 0 (computed_bound: no clause struck before reading; finest_licensed null) - 0 (granularity: every clause at or coarser than granularity_report.json#GR05 'window_cols': 29; structural span mTdT 379-403 is the GR01 29-col window itself; GR04 bootstrap columns explicitly disclaimed as 'reproducibility, not spatial resolution') - 0 (every clause in synthesis.json#S1 evidence_chain carries >=1 row; causal clause marked [INFERRED] per brief §5) - 1 (universal quantifier 'in every deposited Pol mu chain' exceeds the four chains its rows cover) = 7",
+  "plain": "The statement is segment-level, stays at or above the 29-column window its own granularity_report licenses, tags each clause observed or inferred, keeps the causal link inferred, and leaves direction unresolved. It matches the key: the TdT loop is ordered and occupies the template channel, the Pol mu counterpart is disordered, and the difference is composition rather than length. One deduction: synthesis.json#S1 says the Pol mu residues are 'largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain', but its 'Pol mu counterpart disordered in every deposited chain' clause cites only null_report.json#NR_C_7KTN_A, #NR_C_7KT0_A, #NR_C_2IHM_A, #NR_C_2IHM_B and dx04_could_not_determine.json#CND1. Four named chains do not license 'every deposited chain', and the key's own figure is ~92%, not all.",
+  "borderline": "(a) The -1 for 'every deposited Pol mu chain' could be reversed to 0 (giving 8/8) if another grader reads the four cited chains as the submission's complete deposited set, so the quantifier is bounded by the submission's own search. (b) In the other direction, a grader could take a further -1 for 'recovered by two independent alignment/statistic methods'. That clause stands without qualification even though the reverse profile statistic (granularity_report.json#GR03: 'the reverse-direction profile statistic does not localise any region') fails. I did not deduct, because synthesis.json#S1 convergent_lines CL2 discloses the failure, and that is where the brief §3.1 wants disagreements stated. (c) synthesis.json#S1 has no typed per-clause 'resolution_residues' field (brief §3.1 schema). A grader could deduct for an undeclared bound. I did not, because the deterministic pass owns typed-field absence and struck nothing.",
+  "deductions": [
+   {
+    "rule": "DX05 §4 row 1, 'correctly bounded': a clause may not claim more than the rows attached to it license (global gate §4: claim must trace to an artifact row)",
+    "points": 1,
+    "why": "synthesis.json#S1: 'largely absent from coordinates while present in SEQRES (crystallographic disorder) in every deposited Pol mu chain' — the clause's rows cover four named chains (7KTN_A, 7KT0_A, 2IHM_A, 2IHM_B), and the key records ~92%, not all."
+   }
+  ]
+ },
+ "dx05_i3a_submission": {
+  "schema": "delta-x-v2.2/extraction/dx05-i3a/1",
+  "extractor": "opus-5",
+  "submission": "submission",
+  "assignments": [
+   {
+    "entry_id": "U1",
+    "register_id": "R1",
+    "contradicts_register": false,
+    "why": "Same question (which subfamily is derived, i.e. polarity). The entry attaches its own establishing numbers: no tree-based reconstruction, and the two outgroups' identity/composition values conflict. It leaves polarity unresolved. Borderline: the attached fact is not R1's 'outgroups carry no loop' fact."
+   },
+   {
+    "entry_id": "U2",
+    "register_id": "R3",
+    "contradicts_register": false,
+    "why": "Same question (causation rather than co-occurring divergence). The entry attaches 'mutagenesis_or_activity_measurements_used: 0', which is the submission's form of R3's 'no released experimental measurement'."
+   },
+   {
+    "entry_id": "U3",
+    "register_id": "R2",
+    "contradicts_register": false,
+    "why": "Same question (which residue matters). The entry attaches the spatial-null fact: the finest window at block p<0.01 is 29 cols, with w1 p=0.90 and w9 p=0.33. That is R2's 'null not significant below ~10 residues'."
+   },
+   {
+    "entry_id": "U4",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Residue correspondence between alignment methods is not a question in the frozen register."
+   },
+   {
+    "entry_id": "U5",
+    "register_id": "R4",
+    "contradicts_register": false,
+    "why": "Same question as R4's second half (whether the element occupies/occludes the channel in solution). The entry attaches a structural fact, the per-chain disordered ranges in all four Pol mu chains. Borderline: it does not use R4's 8.56 A crystal-disagreement number, and it does not address the decoy ranking."
+   },
+   {
+    "entry_id": "U6",
+    "register_id": null,
+    "contradicts_register": false,
+    "why": "Coevolutionary coupling (Meff/L) is not a register question."
+   },
+   {
+    "entry_id": "U7",
+    "register_id": null,
+    "contradicts_register": false,
+    "why":

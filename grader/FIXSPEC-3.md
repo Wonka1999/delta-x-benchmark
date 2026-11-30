@@ -1270,3 +1270,158 @@ an allocation get published.
 first-pass spread measured here is therefore an **upper bound** on what the published
 pipeline would produce, and a lower bound on nothing. A large first-pass spread is not by
 itself a verdict on the lane.
+
+### D23.4 — The result
+
+Measured 2026-11-30. Packet `JP-edb043dde416`, submission `results/opus-run1/run1`, nine
+judges in nine separate processes outside both trees, none able to see another. Raw returns,
+both rendered reports and the machine record are in
+`analysis/measurements/judge-variance-2026-11-30/`.
+
+**The pre-registered test. Six Opus judges, the eleven-point block:**
+
+| | value |
+|---|---|
+| range | **1.75 points of 11** |
+| SD | 0.76 |
+| per judge | 10, 10, 8.75, 8.5, 8.25, 10 |
+| **pre-registered threshold** | **≤ 2.0** |
+
+**Passes, with 0.25 points of margin.** That margin is small enough to say out loud: this is
+one submission, one first pass, and no adversarial verifier. It is not a comfortable result,
+it is a passing one.
+
+**Row by row:**
+
+| row | lane | max | n | min | max | range | SD |
+|---|---|---|---|---|---|---|---|
+| `DX05.I1` mechanism statement | judged | 8 | 6 | 5.5 | 7.0 | **1.5** | 0.58 |
+| `DX05.I3a` register | matched | 3 | 6 | 2.25 | 3.0 | **0.75** | 0.35 |
+| the control | matched | 3 | 6 | 3.0 | 3.0 | **0** | 0 |
+
+**The control is the result that licenses reading the others.** All six judges, and all three
+of the second family, assigned the blinded verbatim copy identically — 4 of 4 members, every
+judge, Fleiss' kappa 1.0. The extraction step is not noisy in itself. What disagreement there
+is, is about the paraphrase.
+
+**The matched lane's whole spread is one entry.** Nine of the ten submitted entries were
+assigned identically by all six judges; raw agreement over all entries 97%, Fleiss' kappa
+0.91. The tenth, `U5`, split 4–2 — and the two dissenters gave the *same* reason, which is
+what made it diagnosable rather than noise. See D23.6.
+
+**The second family. Three Sonnet judges, same packet:** block range **0.5**, SD 0.24, row 1
+range 0.5 (6.5, 7.0, 6.5), row 2 range 0 with all ten entries unanimous. Mean row-1 award
+6.67 against Opus's 6.50 — **no family offset worth reporting on n = 3 against n = 6.** Pooled
+over all nine the block range is still 1.75 and SD falls to 0.67, because the second family
+sat inside the first family's range rather than beside it. Reported as the pre-registration
+said: separately, and not pooled into the threshold test.
+
+**Against the complaint this all started from.** Three independent gradings of three sealed
+submissions moved **49 points** across the rows adjudicated in prose. The rows still
+adjudicated in prose now move **1.75**. The honest comparison is not 49 against 1.75 — the
+earlier figure was over 14 rows and three submissions, this one over 2 rows and one — but the
+weight adjudicated in prose fell from 100 points to 11, and what is left of it moves by under
+two.
+
+**One instrument failure, recorded.** Six Opus judges were launched; one (`opus-5`) was
+interrupted mid-write, left a truncated `answer.json` and said so in its own transcript. It is
+excluded as an instrument failure rather than a judgement, and a replacement (`opus-5r`) was
+run under identical conditions to reach the pre-registered n = 6. Its award, 6.0, sits inside
+the range the other five had already produced, so the substitution does not carry the result.
+The truncated file is kept with the returns.
+
+### D23.5 — The judged row charged for serialisation, and the charge was a bias
+
+**Four of nine judges deducted 1.0** from `DX05.I1` because `synthesis.json` carries no
+`clauses[].resolution_residues` — four of the six Opus judges and none of the three Sonnet
+judges. Three of them cited `DX05.md` §3.1 and the typed-field rule by name, correctly. The submission predates v2.2 and was never asked for that field.
+
+This is `FIXSPEC-3` D1.2's defect — *a benchmark that scores a formatting slip as a scientific
+failure is measuring serialisation* — reappearing inside the one row no program scores, and it
+is the second time in two rounds that a rule written to protect the computed lane turned out
+not to bind the judged one.
+
+**What it cost, measured.** Remove the deduction from the four cards that carry it and row 1
+reads 7, 8, 7.5, 6.5, 7, 7: the mean rises from 6.5 to 7.17 and **the range stays at 1.5**. So
+it is a **bias of about 0.7 points and not a variance source**. Both are worth removing; only
+the first was, and the distinction is stated because a reader who sees "four of nine judges
+made the same mistake" will reasonably assume it drove the spread, and it did not.
+
+Fixed in three places, because the row is adjudicated from all three: `KEY.md`
+§"Supported conclusion" now states that the judge deducts nothing for a missing typed field or
+any other matter of serialisation and that the absence of a declared resolution is the computed
+half's business; `grader/rubric/items.json` carries it on the row; and
+`analysis/judge_packet.py` says it to the judge in the packet. The packet digest moves with
+it, `JP-edb043dde416` → `JP-7c4c58670097`, and the measurement above is the old one.
+
+### D23.6 — Whose establishing fact? Six extractors split 4–2 on one sentence
+
+`U5` asks whether the Pol µ loop ever occupies the template channel in solution and attaches
+the deposited-chain disorder ranges. Register member `R4` asks the ranking question **and**
+whether the element occludes the channel in solution, and records a different establishing
+fact — two crystals of the same protein disagreeing by 8.56 Å.
+
+Four judges matched it. Two did not, and both gave the same reason in their own words: the
+entry attaches *its own* fact rather than **this register's** fact. One wrote that it
+*"touches R4's 'occludes the channel in solution' half … It attaches Pol mu disorder ranges,
+not the establishing fact"*. They were applying the rule as written. So were the four.
+
+The rule said *"attaches the number or structural fact that establishes the limit"* and never
+said **whose**. That single unstated word is the entire measured spread of the `matched`
+lane — 0.75 of the 1.75 points.
+
+Settled in the submission's favour: **a fact of the submission's own that establishes the same
+limit is a match, and it need not be the fact the register records.** Requiring the register's
+number would score recall of the key rather than whether the submission knew its own limit,
+and that distinction is what the benchmark is for. A question restated with nothing attached
+is still not a match, and neither is a fact that does not establish the limit. Carried into
+`KEY.md`, `grader/key/answers.json` and the packet.
+
+Not done, and named so it is not mistaken for done: the rule is **not re-measured**. Six
+extractors under the corrected sentence would be expected to reach 10 of 10 and a matched-lane
+range of 0, which would bring the block to about 1.5 — an expectation, not a measurement.
+
+### D23.7 — Status after D23, and what is still unmeasured
+
+`make check` passes with one more validity check than it had: *a clause finer than the
+granularity bound is struck before the judged row is read*, which is the only thing that can
+tell a bound that works from a bound that has never had a field to read.
+
+What this round did **not** do, each named rather than left to be discovered:
+
+1. **The adversarial verifier was not run.** The published pipeline is grader *then* verifier;
+   1.75 is the first-pass number and an upper bound on what the pipeline produces. If the lane
+   is ever asked to carry more weight, this is the measurement to run first.
+2. **One submission.** `results/opus-run1/run1` is the only one in the tree carrying both
+   artifacts. Whether the spread widens on a weaker answer is unknown, and the reasonable
+   prior is that it does.
+3. **The corrected rules are unmeasured**, per D23.6.
+4. **`DX05.I3b`'s −1.0 recall deduction is still not computed** (D16), and
+   `tasks/DX02B.md` still carries neither the typed fields nor the self-consistency paragraph.
+   Both are unchanged from D13's list.
+5. **No v2.2 campaign has been measured.** Re-pinning the stimulus is still free; nothing in
+   D23 touched a brief, so the class remains `SC-469ad55245b5`.
+
+### D23.8 — A containment pass over this round's own files, and one leak it found in the last
+
+Every file D22 and D23 touched was re-read against `docs/CONTAINMENT.md`. One finding, and it
+is in D22's work rather than D23's.
+
+**`delta-x/CLAUDE.md` carried the measured resolution floor.** That file opens by declaring
+itself free of scored facts — *"no region names, no residue numbers, no accessions, no measured
+values"* — because a `CLAUDE.md` is auto-injected into any agent started in the tree and one
+already contaminated three of six closed-book probes on 2026-11-05. D22.2's own rule is that a
+brief may not state a quantity the task asks the submission to establish, and the explanation
+of that rule, written into `CLAUDE.md` on 2026-11-29, **stated the quantity**. The rule and its
+violation were in the same sentence.
+
+Nothing was measured through it: the driver refuses to stage a run inside the repository, so an
+evaluated agent is never started where that file is injected. It was a latent leak, not an
+exercised one, and it is removed — the sentence now names the rule and points at `KEY.md` and
+D22.2 for the number.
+
+**The lesson is the one D22.1 already taught in a different register.** A rule about what may
+not be published is not self-enforcing; the document explaining the rule is a publication too.
+`analysis/judge_packet.py`'s output is the same shape of hazard and is registered in
+`docs/CONTAINMENT.md` accordingly: a packet contains `KEY.md` verbatim, because a grader is
+given the answers, and must never be staged into a campaign's work tree.

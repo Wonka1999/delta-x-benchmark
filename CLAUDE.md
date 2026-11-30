@@ -122,9 +122,31 @@ carrying half the span points; DX02 rule 4 is reported and deducts nothing. **No
 been measured on any v2.2 class**, so re-pinning is still free — and stops being free the
 moment one is published. Two standing rules came out of that round and bind future changes.
 A brief may not state a quantity the task asks the submission to establish: the ±12 band is
-twice the published grading convention precisely because the measured resolution floor of 11
-is such a quantity. And an invariance outranks a new rule: the rank rule tolerates duplicate
+twice the published grading convention precisely because the honest justification for it is a
+measured quantity DX03 asks the submission to establish for itself, and a brief that stated it
+would hand over an answer. The number itself is in `KEY.md` and FIXSPEC D22.2 and belongs
+nowhere else — least of all in this file, which named it for one round until D23's containment
+pass caught it. And an invariance outranks a new rule: the rank rule tolerates duplicate
 rank-1 records that make the same claim, because *say everything twice* must not move a score.
+
+**D23, 2026-11-30 — the eleven points a program cannot score, measured.** Nine independent
+judges, each in its own process outside both trees with a byte-identical packet and no sight of
+another, graded the two rows no program scores. **The eleven-point block moved under two points
+across six judges**, against a threshold pre-registered before the data, and a blinded
+verbatim-copy control was unanimous in all nine. `docs/JUDGE-VARIANCE.md` is the write-up,
+`FIXSPEC-3` D23 the decision record, `analysis/measurements/judge-variance-2026-11-30/` the raw
+returns. Quote the numbers from there, not from here.
+
+Three things that bind future changes came out of it. **Eleven of the hundred points are
+outside the reach of every validity check this repository has**, because both rows arrive
+`awarded: null` whatever the artifact says and the suite measures awards — two real defects
+were sitting in that blind spot, so a rule that lands in a `matched` or `judged` row needs a
+property test of its own, not the suite. **A `judged` row deducts nothing for serialisation**:
+four of nine judges charged a point for a typed field the submission predated, which lowered
+the award and widened the spread by nothing. And **a matching rule must say whose evidence counts**:
+"attaches the fact that establishes the limit" never said whether the fact must be the key's,
+six extractors split 4–2 on one entry for want of that word, and that one entry was the whole
+of the matched lane's spread. Settled in the submission's favour.
 
 ## Style
 
