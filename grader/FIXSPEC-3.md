@@ -2141,3 +2141,48 @@ there is. And it is a correction to a rule that was published in D26.5 as though
 general — **the claim "a killed stage is void" was true of the one failure mode it was built
 from and false in the next one**, which is the same over-generalisation this record keeps
 finding in its own work.
+
+### D28.5 — `artifacts/` is not a completion marker, and it is what let two drivers collide
+
+The sequential driver skips a campaign whose directory already exists, so that a truncated
+run can be resumed without re-running what finished. It tested for `campaign-v23/<id>/artifacts`.
+`run_campaign.sh` creates that directory **when the campaign starts**, not when it closes, so
+the test reads "this campaign has been started by someone" and reports "this campaign is done".
+
+That is the mechanism behind the duplicate-driver incident recorded earlier in this round: the
+second driver did not race the first, it *skipped* the campaign the first was in the middle of
+and moved on to the next one, which it then ran concurrently. The two-driver collision was a
+shell quoting mistake; the damage it did was this test.
+
+The same test, copied into the scorer's watcher, scored an in-flight `v23-sonnet-r1` at
+**10.0 / 89** two minutes after it started — a number produced by reading two finished stages
+and ten missing ones. It was discarded, it is not a result, and it is recorded here only
+because a partial campaign scoring without complaint is the shape of defect this round exists
+to catch: the scorer has no way to know that a submission is missing because the run had not
+got there yet.
+
+The marker is `out/prereg_seal_close.json`, which `run_campaign.sh` writes at close. Both the
+watcher and a corrected copy of the driver now test for it. The running driver was left
+untouched — editing a script bash is executing is its own failure mode, and the defect is inert
+for a single driver that visits each id once.
+
+**The open question this leaves.** `autoscore.py` scored a campaign that was four stages short
+and reported `comparable: true`. The void-stage machinery of D28.4 catches a stage that *ran
+and was killed*; nothing yet catches a stage that **never started**. A submission missing
+s3–s5 entirely should be undetermined on every row those stages feed, not zero and not
+comparable. That is not patched here, and until it is, a score is only trustworthy for a
+campaign whose close marker exists.
+
+### D28.6 — First clean campaign under the sequential design
+
+`v23-opus-r1`, 16:33:54–17:28:38 on 2026-12-01, all six stages `completed`, no `api_error` on
+any of them, containment audit clean, close seal present.
+
+**Computed lane 85.0 / 89.** All six gates PASS. The four points lost are the whole of
+`DX04.I4`'s deduction, which is the constant-offset defect already diagnosed on the v2.2
+ranking run: one `off = auth_beg - label_beg` applied to every record, so `in_seqres` comes
+back true for all twenty typed entries and the row's discrimination is impossible to earn.
+The matched and judged rows (`DX05.I3a`, `DX05.I1`, 11 points) are `awarded: null` by design;
+the stability measurement rides on the 89-point computed lane alone.
+
+One run is not a range. Nothing here adjudicates any of D28.1's four predictions.
