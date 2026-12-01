@@ -2261,3 +2261,42 @@ its rows score 0 — correctly, because that is the system's result. A stage who
 about its exit is believed. And `absent` is only visible in a *collected* submission: the
 collector must have been pointed at the campaign, so a campaign directory that was never
 collected at all is still outside this check entirely.
+
+### D28.9 — The void rule was written against one adapter, and three others report differently
+
+D28.4 taught the checker to read `terminal_reason` / `api_error` / `api_error_status`. Those are
+the fields **`adapters/claude_code.sh`** emits, because that is the adapter the failure happened
+on. The package ships three more, and a collaborator running another system runs one of them.
+Reading what they actually write:
+
+| adapter | a terminal API failure looks like | verdict before | verdict now |
+|---|---|---|---|
+| `claude_code.sh` | `terminal_reason: "api_error"` | void | void |
+| `openai_agent.py` | `exit_reason: "api_error"` | **unknown → scored 0** | void |
+| `evoagenda.sh` | `exit_reason` from the wrapper, **`turns: null`** | **"ran" → scored 0** | unknown |
+| `stub.sh` | n/a, always `completed` | ran | ran |
+
+Three changes, all of them reading the adapter's own words instead of inferring:
+
+1. **`exit_reason: "api_error"` is void**, at any turn count. It is the same event
+   `terminal_reason` names, reported in a different field. The field name is not the point.
+2. **`exit_reason: "max_turns"` is `ran`.** The turn budget is a measurement condition the
+   harness sets, exactly as the timeout is, and the system is accountable to it. Without this
+   the D28.8 change would have made every budget-exhausted OpenAI run undetermined — a fix
+   that refuses to score a run that was measured correctly is a new defect, not a safer one.
+3. **`exit_reason: "error"` with no turn count is `unknown`, not `ran`.** "The system was
+   working for N turns and then the stage ended badly" is the entire argument for charging an
+   error to the system. `evoagenda.sh` writes `turns: null` by design; with no N there is no
+   argument, and reading it as a measured failure is guessing against the submission.
+
+The three clean `v23` round-1 campaigns re-score unchanged at 85.00 / 82.00 / 47.25 and
+`make check` passes, so this moves records from the three adapters that have never produced a
+published campaign and nothing else. Self-test 19 → 22 properties.
+
+**The shape of this defect is worth naming, because it is the third time this round.** A rule
+was derived from the single failure mode in front of it — a Claude adapter, a quota, a 1–2 turn
+kill — and written as though it were general. D28.3 caught it at the turn count, D28.5 caught
+it at the completion marker, and this catches it at the field name. The rule each time was
+*correct about the case it was built from*. What was wrong each time was the claim to generality,
+and the only reliable way this record has found to catch that is to go and read what the other
+cases actually emit.

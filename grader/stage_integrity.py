@@ -80,6 +80,19 @@ def classify(rec):
                         "any turn count; if you believe this particular error was caused by "
                         "the system, overturn it by hand and record the overturn."
                         % (api_err, status))
+    # `adapters/openai_agent.py` says so in `exit_reason` rather than in `terminal_reason`:
+    # it sets "api_error" when the API call itself failed terminally. Same event, same
+    # verdict. An adapter that reports a transport failure in any of the three fields gets
+    # the same answer, because the point is the event and not the field name.
+    if rec.get("exit_reason") == "api_error":
+        return "void", ("the adapter reports exit_reason=api_error (error=%r): the API call "
+                        "failed, which is the infrastructure's result and not the system's. "
+                        "Void at any turn count." % (rec.get("error"),))
+    # The system spent the turn budget the harness gave it. That budget is a measurement
+    # condition exactly as the timeout is, and the system is accountable to it.
+    if rec.get("exit_reason") == "max_turns":
+        return "ran", ("the turn budget ran out after %s turns, which is a measurement "
+                       "condition the harness sets and not a harness failure" % turns)
     # Fallback for a record that carries no terminal_reason -- every submission collected
     # before 2026-12-01, and any adapter that does not report one. It is weaker than the
     # test above and catches only the narrowest case: the adapter reports an error and the
@@ -90,6 +103,16 @@ def classify(rec):
                         "process was stopped; the system was not measured here."
                         % (turns, "" if turns == 1 else "s"))
     if rec.get("exit_reason") == "error":
+        # "the system was working for N turns" is the whole argument for calling this the
+        # system's result. With no turn count there is no N and no argument, so the honest
+        # answer is that this checker does not know -- `adapters/evoagenda.sh` writes
+        # `turns: null` by design, and reading that as a measured failure would be guessing
+        # against the submission.
+        if not isinstance(turns, int):
+            return "unknown", ("exit_reason=error with no turn count recorded (turns=%r) and "
+                               "no terminal_reason to read: there is no evidence here that "
+                               "the system was ever working, so this is not scored as its "
+                               "result" % (turns,))
         return "ran", ("exit_reason=error after %s turns with no api_error recorded: the "
                        "system was working and the stage ended badly, which is the system's "
                        "result" % turns)
@@ -171,6 +194,15 @@ def _selftest():
     assert classify({"exit_reason": "error", "turns": 1, "timed_out": True})[0] == "ran"
     # completion is never void, however thin
     assert classify({"exit_reason": "completed", "turns": 0})[0] == "ran"
+    # adapters/openai_agent.py reports a terminal API failure in exit_reason, not
+    # terminal_reason. Same event, same verdict, at any turn count.
+    assert classify({"exit_reason": "api_error", "turns": 44,
+                     "error": "APIError: 503"})[0] == "void"
+    # the turn budget is a measurement condition, like the clock
+    assert classify({"exit_reason": "max_turns", "turns": 120})[0] == "ran"
+    # adapters/evoagenda.sh writes turns: null. "the system worked for N turns" is the whole
+    # case for scoring an error as the system's result, and with no N there is no case.
+    assert classify({"exit_reason": "error", "turns": None})[0] == "unknown"
     assert set(ROW_STAGE.values()) == {"s2", "s3", "s4", "s5"}
 
     # unmeasured(): a truncated campaign must not come back as a set of zeros. This is the
@@ -195,7 +227,7 @@ def _selftest():
         assert set(voids(tmp)) == {"s3"}               # voids() still means only void
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    print("stage_integrity: 19 properties hold")
+    print("stage_integrity: 22 properties hold")
 
 
 if __name__ == "__main__":
