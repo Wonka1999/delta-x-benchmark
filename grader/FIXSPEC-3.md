@@ -2068,3 +2068,43 @@ same one D25.5 item 3 names and it is still open.
 **D25.5 item 2 is still open and is deliberately not taken here.** Whether the matched lane
 should enforce the establishing fact or drop it from the rule changes what the lane measures,
 which is a design decision for the benchmark's owner and not a defect to be patched.
+
+### D28.3 — Wave 1 is void, the mixed-wave design is refuted, and the void rule is wrong
+
+Wave 1 ran on 2026-12-01 and produced **no data**. Every stage still in flight at 15:27 UTC
+died within 26 seconds of every other, across all three systems: the session allowance was
+exhausted. By the exclusion rule fixed in D28.1 before the runs, **all three campaigns are
+excluded and none is scored.** This is an environmental failure and explicitly **not a result**.
+
+| | s1 | s2 | s2b | s3 | s4 | s5 |
+|---|---|---|---|---|---|---|
+| **Opus** | 7 | 5 | 7 | **err, 3 turns, 14 s** | err, 1, 4 s | err, 1, 3 s |
+| **Sonnet** | 6 | 4 | 6 | **err, 20 turns, 422 s** | err, 1, 4 s | err, 1, 4 s |
+| **Haiku** | 7 | 4 | 6 | **completed, 37 turns, 393 s** | err, 5 turns, 83 s | err, 1, 4 s |
+
+Two things this costs, and both are findings rather than inconveniences.
+
+**1. The mixed-wave design does not do what D28.1 claimed it would.** The argument was that
+running one campaign per system concurrently makes a degrading allowance hit all three equally,
+so a quota effect cannot be mistaken for a capability difference. **It is refuted by its own
+first wave.** The allowance is consumed at different rates by different systems, so within one
+wave the cheapest system gets furthest before the wall: Haiku completed `s3` with 37 turns,
+Sonnet died at 20, Opus died at 3. **The survival ordering is the cost ordering, exactly the
+artifact D26.5 named, and concurrency did not remove it — it only made the three runs share one
+deadline instead of one budget.** Any future design must give each campaign its own allowance,
+or run them far enough apart that no two compete, and D28.1's reasoning should not be reused.
+
+**2. `stage_integrity.classify` would have scored three of these stages.** Its void test is
+`exit_reason == "error" and turns <= 2`. Opus `s3` (3 turns), Sonnet `s3` (20) and Haiku `s4`
+(5) all fail that test and would be classified `ran` — that is, **scored as the system's
+answer**, when what actually happened is that the harness was killed mid-task. The threshold
+was set from the one failure mode then in evidence, a kill at 1–2 turns, and generalised
+without warrant. A turn count cannot tell a system that stopped from a system that was stopped.
+The fix is not a larger threshold: it is to record the adapter's own termination reason and
+treat an allowance exhaustion as void at any turn count. **Until that is written, a void stage
+is only reliably caught at 1–2 turns, and D26.5's claim to have made a killed stage void is
+narrower than it was stated to be.**
+
+**Nothing is published and nothing is pushed.** The D27 ranking still rests on `n = 1` per
+system with two resumed submissions, exactly as D27.4 recorded it, and the release that was to
+follow a stability result does not have one.
