@@ -30,6 +30,7 @@ It survives only as a fallback for records that carry no `terminal_reason`.
 """
 import json
 import os
+import shutil
 
 # Which stage writes the artifacts each row is defined on. A row is only as trustworthy as the
 # stage that produced its evidence.
@@ -105,10 +106,37 @@ def voids(subdir):
     return out
 
 
-def unknowns(subdir):
-    return {s: w for s, w in ((st, classify(_record(subdir, st))[1])
-                              for st in sorted(set(ROW_STAGE.values())))
-            if classify(_record(subdir, s))[0] == "unknown"}
+def unmeasured(subdir):
+    """-> {stage: {"kind": ..., "why": ...}} for every stage that produced no answer.
+
+    Three kinds, and a card that merges them misreports a different thing each time:
+
+      * `void`       -- the stage ran and the infrastructure killed it (D26.5, D28.4).
+      * `absent`     -- there is no harness record at all. Either the campaign was truncated
+                        before this stage, or the stage was never in the run's declared scope
+                        (`--stages`). This check cannot tell those apart and does not try: in
+                        both the system was not measured here, and which one it was belongs in
+                        the card's `measured_scope` prose, written by whoever ran it.
+      * `unreadable` -- a record exists and this checker does not recognise how it ended.
+
+    All three make every row defined on the stage undetermined and deny the campaign a total.
+    None of them is a zero.
+
+    Until 2026-12-01 only `void` was consumed. A campaign whose later stages never started
+    therefore scored 0 on every row they feed and reported `comparable: true` -- a truncated
+    run was indistinguishable from a system that answered nothing, which is the same confusion
+    between an infrastructure artifact and a scientific result that this module exists to
+    refuse. The absent branch was written here from the start and never read (FIXSPEC-3 D28.5).
+    """
+    out = {}
+    for stage in sorted(set(ROW_STAGE.values())):
+        rec = _record(subdir, stage)
+        state, why = classify(rec)
+        if state == "void":
+            out[stage] = {"kind": "void", "why": why}
+        elif state == "unknown":
+            out[stage] = {"kind": "absent" if rec is None else "unreadable", "why": why}
+    return out
 
 
 def _selftest():
@@ -144,7 +172,30 @@ def _selftest():
     # completion is never void, however thin
     assert classify({"exit_reason": "completed", "turns": 0})[0] == "ran"
     assert set(ROW_STAGE.values()) == {"s2", "s3", "s4", "s5"}
-    print("stage_integrity: 14 properties hold")
+
+    # unmeasured(): a truncated campaign must not come back as a set of zeros. This is the
+    # defect D28.5 names -- a submission carrying s2 alone scored 0 on nine rows and called
+    # itself comparable, because only the void branch was ever read.
+    import tempfile as _tf
+    tmp = _tf.mkdtemp(prefix="stage-integrity-selftest-")
+    try:
+        os.makedirs(os.path.join(tmp, "harness"))
+        with open(os.path.join(tmp, "harness", "s2.json"), "w") as fh:
+            json.dump({"exit_reason": "completed", "turns": 4}, fh)
+        with open(os.path.join(tmp, "harness", "s3.json"), "w") as fh:
+            json.dump({"exit_reason": "error", "turns": 7, "terminal_reason": "api_error",
+                       "api_error": "usage_limit_reached", "api_error_status": 429}, fh)
+        with open(os.path.join(tmp, "harness", "s4.json"), "w") as fh:
+            json.dump({"exit_reason": "banana", "turns": 7}, fh)
+        um = unmeasured(tmp)
+        assert "s2" not in um, um                      # completed: measured
+        assert um["s3"]["kind"] == "void", um          # ran and was killed
+        assert um["s4"]["kind"] == "unreadable", um    # a record this checker cannot read
+        assert um["s5"]["kind"] == "absent", um        # never attempted at all
+        assert set(voids(tmp)) == {"s3"}               # voids() still means only void
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("stage_integrity: 19 properties hold")
 
 
 if __name__ == "__main__":

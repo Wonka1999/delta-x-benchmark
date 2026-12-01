@@ -2222,3 +2222,42 @@ together are 25 points and Haiku scored 0 on both in round 1 — two rows that a
 executes or does not, with no partial credit in between. A system near the threshold of being
 able to run those stages at all would swing by exactly this much between runs. That is a
 hypothesis about where to look, not a finding.
+
+### D28.8 — A stage that never started is undetermined, not zero
+
+D28.5 named this and left it open. It is closed now, and it is closed before collaborators run
+other systems through this package, because it is the defect most likely to bite them: a long
+campaign truncated by a quota, a timeout or a crash is the ordinary case for anyone running a
+dozen agents, and until today such a campaign produced a low score that looked like a result.
+
+`stage_integrity` gains `unmeasured()`, which reports three kinds where the old `voids()`
+reported one:
+
+| kind | what happened | was it caught before? |
+|---|---|---|
+| `void` | the stage ran and the infrastructure killed it | yes, D26.5 / D28.4 |
+| `absent` | there is no harness record at all — truncated, or never in `--stages` scope | **no** |
+| `unreadable` | a record exists and the checker does not recognise how it ended | **no** |
+
+All three make every row defined on the stage `undetermined` and set `comparable: false`.
+`voids()` is unchanged and still means only `void`; the card keeps `void_stages` with that
+narrow meaning and gains `unmeasured_stages` carrying all three with their kind.
+
+**The `absent` kind deliberately does not try to tell truncation from scope.** A run scoped
+with `--stages s1,s2` and a run killed before `s3` leave the same evidence, and the one thing
+that is true of both is that the system was not measured there. Which it was belongs in the
+card's `measured_scope`, written by whoever ran it. A deliberate partial run still has no total
+— `docs/FAQ.md` already said a partial score is comparable only to another run of the same
+scope, and this makes the scorer say it too.
+
+Measured on the one truncated campaign this round produced, the duplicate driver's aborted
+`v23-sonnet-r1`: **before, a score; after, `comparable: false`, four stages `absent`, all 14
+rows undetermined, 100 points not computed.** The three clean `v23` round-1 campaigns re-score
+unchanged at 85.00 / 82.00 / 47.25, so the fix moves truncated campaigns and nothing else. The
+self-test goes from 14 properties to 19.
+
+**What this still does not catch.** A stage that ran, completed and wrote nothing is `ran`, and
+its rows score 0 — correctly, because that is the system's result. A stage whose adapter lies
+about its exit is believed. And `absent` is only visible in a *collected* submission: the
+collector must have been pointed at the campaign, so a campaign directory that was never
+collected at all is still outside this check entirely.

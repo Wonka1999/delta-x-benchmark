@@ -106,18 +106,23 @@ def score(art, key, seal, subdir=None):
     # See grader/stage_integrity.py and FIXSPEC-3 D26.5 -- the run that forced this ranked the
     # strongest of three models last because it was the most expensive and lost the most
     # stages to a quota.
-    void = stage_integrity.voids(subdir) if subdir else {}
+    # A stage that never started is the same mistake one step earlier, and it went unread
+    # until D28.5: `voids()` alone caught a stage that ran and was killed, so a campaign
+    # truncated before s3 scored 0 on nine rows and called itself comparable.
+    unmeasured = stage_integrity.unmeasured(subdir) if subdir else {}
     for it in items:
         st_id = stage_integrity.ROW_STAGE.get(it["item_id"])
-        if st_id in void:
+        if st_id in unmeasured:
+            kind, why = unmeasured[st_id]["kind"], unmeasured[st_id]["why"]
             it["awarded"] = None
-            it["award_mode_before_void"] = it["award_mode"]
-            it["undetermined"] = ("stage %s is void: %s" % (st_id, void[st_id]))
+            it["award_mode_before_undetermined"] = it["award_mode"]
+            it["undetermined"] = ("stage %s was not measured (%s): %s" % (st_id, kind, why))
             it["trace"] = list(it.get("trace") or []) + [{
                 "check": "stage integrity",
                 "stage": st_id,
-                "result": "void, not zero -- this row was not measured and must not be "
-                          "reported as a failure of the system"}]
+                "kind": kind,
+                "result": "%s, not zero -- this row was not measured and must not be "
+                          "reported as a failure of the system" % kind}]
 
     lanes = {"computed": 0.0, "matched": 0.0, "judged": 0.0}
     undetermined, max_undetermined = [], 0.0
@@ -151,15 +156,20 @@ def score(art, key, seal, subdir=None):
         "campaign_fields": {"computed_subtotal": round(lanes["computed"], 4),
                             "matched_subtotal": round(lanes["matched"], 4),
                             "judged_subtotal": round(lanes["judged"], 4)},
-        "void_stages": void,
-        "comparable": not void,
+        "void_stages": {k: v["why"] for k, v in unmeasured.items() if v["kind"] == "void"},
+        "unmeasured_stages": unmeasured,
+        "comparable": not unmeasured,
         "comparable_note": (
-            "false when any stage is void. A campaign missing a stage has no total: its "
-            "computed_item_sum is the sum of the rows that ran and is NOT a score out of 100, "
-            "must not be ranked against another campaign, and must not be published as one."
-            if void else
-            "no stage is void; every row either scored or is undetermined on its own lane's "
-            "terms."),
+            "false when any stage produced no answer -- killed mid-run (void), never attempted "
+            "(absent), or ended in a way this checker cannot read (unreadable). A campaign "
+            "missing a stage has no total: its computed_item_sum is the sum of the rows that "
+            "ran, is NOT a score out of 100, must not be ranked against another campaign, and "
+            "must not be published as one. An `absent` stage may be perfectly deliberate -- a "
+            "run scoped with --stages -- and it still denies a total; say which it was in the "
+            "card's measured_scope."
+            if unmeasured else
+            "every stage produced an answer; every row either scored or is undetermined on "
+            "its own lane's terms."),
         "computed_item_sum": round(sum(lanes.values()), 4),
         "points_scored_deterministically": round(scored_max, 4),
         "points_not_computed": round(max_undetermined, 4),
