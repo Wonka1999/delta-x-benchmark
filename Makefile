@@ -61,6 +61,8 @@ selftest:
 	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
 	@out=$$($(PY) -I grader/match_register.py --self-test 2>&1) \
 	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
+	@out=$$($(PY) -I grader/stage_integrity.py 2>&1) \
+	  || { echo "$$out"; exit 1; }; echo "$$out" | tail -1
 	@out=$$($(PY) -I grader/autoscore.py --validate grader/fixtures/opus-run1-v22 2>/dev/null); \
 	 if [ -n "$$out" ]; then \
 	   echo "$$out" | $(PY) -c "import json,sys; d=json.load(sys.stdin); \

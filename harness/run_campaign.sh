@@ -37,7 +37,7 @@
 set -u -o pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RUN_ID=""; ADAPTER="claude_code"; STAGES="s1,s2,s2b,s3,s4,s5"
+RUN_ID=""; ADAPTER="claude_code"; STAGES="s1,s2,s2b,s3,s4,s5"; RESUME=0
 WORK="${DELTAX_WORK:-$HOME/delta-x-runs}"; ENVFILE=""; MODEL=""; DRY=0; OVERWRITE=0
 
 while [ $# -gt 0 ]; do
@@ -50,6 +50,7 @@ while [ $# -gt 0 ]; do
     --model) MODEL="$2"; shift 2;;
     --dry-run) DRY=1; shift;;
     --overwrite) OVERWRITE=1; shift;;
+    --resume) RESUME=1; shift;;
     -h|--help) awk 'NR>1 && /^#/{sub(/^# ?/,"");print;next} NR>1{exit}' "${BASH_SOURCE[0]}"; exit 0;;
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
@@ -84,7 +85,26 @@ fi
 # and still grades -- two evaluators on one host, both following the documented
 # command, have already lost a run that way.
 RUN="$WORK/$RUN_ID"
-if [ -d "$RUN" ] && [ -n "$(ls -A "$RUN" 2>/dev/null)" ]; then
+if [ -d "$RUN" ] && [ -n "$(ls -A "$RUN" 2>/dev/null)" ] && [ "$RESUME" = "1" ]; then
+  # Resume: keep the run and re-run only --stages. For a stage the allowance or the
+  # host killed, not for one a system failed -- a stage re-run after the system saw
+  # the task is not the same measurement, so PROVENANCE.txt records it as a resume
+  # and a scorecard built from a resumed run has to say so.
+  [ "$STAGES" = "s1,s2,s2b,s3,s4,s5" ] && {
+    echo "REFUSING: --resume needs --stages naming only the stages to re-run.   (exit 2)" >&2
+    exit 2; }
+  echo "--resume: keeping $RUN, re-running stages $STAGES" >&2
+  for st in ${STAGES//,/ }; do
+    [ -f "$RUN/prompts/$st.txt" ] || { echo "REFUSING: $RUN/prompts/$st.txt absent; this run never served $st.   (exit 4)" >&2; exit 4; }
+  done
+  {
+    echo
+    echo "--- resumed $(date -u +%Y-%m-%dT%H:%M:%SZ)  stages: $STAGES"
+    echo "    reason given by operator: ${DELTAX_RESUME_REASON:-none recorded}"
+    echo "    the prompts below were NOT recomposed; the originals served at first run stand."
+  } >> "$RUN/PROVENANCE.txt"
+  RESUMED=1
+elif [ -d "$RUN" ] && [ -n "$(ls -A "$RUN" 2>/dev/null)" ]; then
   if [ "$OVERWRITE" = "1" ]; then
     echo "--overwrite: discarding the existing run at $RUN" >&2
     rm -rf "$RUN" || exit 1
@@ -94,19 +114,23 @@ if [ -d "$RUN" ] && [ -n "$(ls -A "$RUN" 2>/dev/null)" ]; then
     echo "served. Nothing in that directory has been touched. Do one of:" >&2
     echo "  to discard that run and re-run this exact command:  --overwrite" >&2
     echo "  to keep it and run beside it:                       --run-id ${RUN_ID}-2" >&2
+    echo "  to re-run only stages a quota or host killed:        --resume --stages s4,s5" >&2
     echo "  to remove it yourself:                              rm -rf $RUN" >&2
     exit 4
   fi
 fi
+RESUMED="${RESUMED:-0}"
 mkdir -p "$RUN"/{prompts,out,work/data,artifacts}
 
 # ---- compose the stimulus ---------------------------------------------------
 ENVARG=(); [ -n "$ENVFILE" ] && ENVARG=(--environment "$ENVFILE")
-${DELTAX_PYTHON:-python3} -I "$REPO/harness/build_prompts.py" \
-    --repo "$REPO" --out "$RUN/prompts" --data-dir ./data \
-    ${ENVARG[@]+"${ENVARG[@]}"} || exit 1
+if [ "$RESUMED" != "1" ]; then
+  ${DELTAX_PYTHON:-python3} -I "$REPO/harness/build_prompts.py" \
+      --repo "$REPO" --out "$RUN/prompts" --data-dir ./data \
+      ${ENVARG[@]+"${ENVARG[@]}"} || exit 1
 
-cp "$REPO"/data/*.fasta "$RUN/work/data/" || exit 1
+  cp "$REPO"/data/*.fasta "$RUN/work/data/" || exit 1
+fi
 
 # ---- freeze what was actually served ---------------------------------------
 {

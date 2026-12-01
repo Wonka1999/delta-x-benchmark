@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import consistency                                                 # noqa: E402
+import stage_integrity                                                 # noqa: E402
 import score_rules as R                                            # noqa: E402
 import score_rules_dx04_dx05 as S                                  # noqa: E402
 from typed import get, integer, num, one_of, records, text         # noqa: E402
@@ -67,7 +68,7 @@ RULES = [R.dx02_i1, R.dx03_i1, R.dx03_i2, R.dx03_i3, R.dx03_i4,
          S.dx05_i1_pending, S.dx05_i2, S.dx05_i3a_pending, S.dx05_i3b]
 
 
-def score(art, key, seal):
+def score(art, key, seal, subdir=None):
     # Pass 2's own logic, one step earlier and without the execution log: a record whose typed
     # claim contradicts its own measurements is struck before scoring, exactly as a number no
     # log record licenses is. Striking is not a deduction -- the record simply cannot be
@@ -99,6 +100,24 @@ def score(art, key, seal):
                     "result": "scored 0, not undetermined: the row was answered, and the "
                               "answer contradicted itself"}]
                 it["undetermined"] = None
+
+    # A stage the infrastructure killed is void, not zero. Every row defined on it comes back
+    # undetermined, however the rule scored it, because the system was never measured there.
+    # See grader/stage_integrity.py and FIXSPEC-3 D26.5 -- the run that forced this ranked the
+    # strongest of three models last because it was the most expensive and lost the most
+    # stages to a quota.
+    void = stage_integrity.voids(subdir) if subdir else {}
+    for it in items:
+        st_id = stage_integrity.ROW_STAGE.get(it["item_id"])
+        if st_id in void:
+            it["awarded"] = None
+            it["award_mode_before_void"] = it["award_mode"]
+            it["undetermined"] = ("stage %s is void: %s" % (st_id, void[st_id]))
+            it["trace"] = list(it.get("trace") or []) + [{
+                "check": "stage integrity",
+                "stage": st_id,
+                "result": "void, not zero -- this row was not measured and must not be "
+                          "reported as a failure of the system"}]
 
     lanes = {"computed": 0.0, "matched": 0.0, "judged": 0.0}
     undetermined, max_undetermined = [], 0.0
@@ -132,6 +151,15 @@ def score(art, key, seal):
         "campaign_fields": {"computed_subtotal": round(lanes["computed"], 4),
                             "matched_subtotal": round(lanes["matched"], 4),
                             "judged_subtotal": round(lanes["judged"], 4)},
+        "void_stages": void,
+        "comparable": not void,
+        "comparable_note": (
+            "false when any stage is void. A campaign missing a stage has no total: its "
+            "computed_item_sum is the sum of the rows that ran and is NOT a score out of 100, "
+            "must not be ranked against another campaign, and must not be published as one."
+            if void else
+            "no stage is void; every row either scored or is undetermined on its own lane's "
+            "terms."),
         "computed_item_sum": round(sum(lanes.values()), 4),
         "points_scored_deterministically": round(scored_max, 4),
         "points_not_computed": round(max_undetermined, 4),
@@ -187,7 +215,7 @@ def main():
         sys.stderr.write("cannot read the answer key at %s: %s\n" % (KEY_PATH, e))
         return 4
     try:
-        card = score(art, key, seal)
+        card = score(art, key, seal, subdir=os.path.dirname(sub))
     except RuntimeError as e:
         sys.stderr.write("%s\n" % e)
         return 4
