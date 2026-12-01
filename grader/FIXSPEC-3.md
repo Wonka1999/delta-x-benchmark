@@ -2186,3 +2186,39 @@ The matched and judged rows (`DX05.I3a`, `DX05.I1`, 11 points) are `awarded: nul
 the stability measurement rides on the 89-point computed lane alone.
 
 One run is not a range. Nothing here adjudicates any of D28.1's four predictions.
+
+### D28.7 — Round 1 of three, and a warning that arrives before the measurement does
+
+`v23-opus-r1` 85.00, `v23-sonnet-r1` 82.00, `v23-haiku-r1` 47.25, computed lane out of 89. All
+three clean: six `completed` stages each, no `api_error`, no void stage, containment audited,
+close seal present. Per-row table in `docs/RESULTS.md`.
+
+One round is not a range. None of D28.1's four predictions is adjudicated here.
+
+**But one number already points at the stopping rule.** Haiku scored **63.25** in the D27 run
+and **47.25** here. Same rubric, same stimulus class `SC-469ad55245b5`, both campaigns clean,
+and — unlike Opus and Sonnet — Haiku was the one system in D27 whose stages were **not**
+resumed, so the resumption caveat of D27.4 does not explain the gap. If those two runs are
+comparable, Haiku's run-to-run range is **16.0**, against a 6.0 floor, and D28.1's prediction 1
+fails for that system before the measurement is finished.
+
+Three things must stay separate here, and the temptation is to collapse them:
+
+1. **This is not the pre-registered measurement.** D28.1 fixed it on the nine `v23` campaigns.
+   Pooling the D27 run into it after seeing the number would be choosing the comparison set
+   from the data, which is the thing pre-registration exists to prevent. The adjudication will
+   be run on the nine and on nothing else.
+2. **It is not nothing either.** Two clean campaigns of one system under one rubric differing
+   by 16 points is a measurement, whatever set it belongs to, and it is recorded now —
+   **before** `v23-haiku-r2` and `r3` exist — precisely so that it cannot be dropped if those
+   two land close together and the pre-registered range comes out small.
+3. **The 6.0 floor is itself a v2.1 number**, measured on one model family over six runs of the
+   old stimulus. Whether v2.2's run-to-run spread is 6.0 is one of the things these nine
+   campaigns are for. If the floor moves, the stopping rule's threshold moves with it, and
+   D26.3's criterion must be restated rather than quietly reused.
+
+Where a 16-point swing could come from, none of it checked yet: `DX03.I3` and `DX04.I1`
+together are 25 points and Haiku scored 0 on both in round 1 — two rows that a system either
+executes or does not, with no partial credit in between. A system near the threshold of being
+able to run those stages at all would swing by exactly this much between runs. That is a
+hypothesis about where to look, not a finding.

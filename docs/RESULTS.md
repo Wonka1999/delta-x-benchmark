@@ -292,3 +292,98 @@ Not re-weighting. Every item is at or near ceiling, so there is no weight to mov
 discriminating item to a non-discriminating one — there are barely any discriminating items.
 The instrument needs **re-cutting**, or the adjudication moved out of the brief. Those are
 different fixes and only one of them can be tested cheaply: withhold section 4 and re-measure.
+
+---
+
+# DELTA-X v2.2 — what has been measured, and what has not
+
+Everything above this line is **v2.1**. A v2.2 total is not comparable to any number above it:
+the briefs changed, the stimulus class moved to `SC-469ad55245b5`, and scoring split into three
+lanes. This section is the v2.2 record, and it is deliberately short, because v2.2 has been run
+far fewer times than v2.1 was.
+
+## The three lanes
+
+A v2.2 card reports three subtotals, never one:
+
+| lane | points | who assigns them |
+|---|---|---|
+| `computed` | 89 | arithmetic over typed fields against `grader/key/answers.json` |
+| `matched` | 3 | an extractor assigns a frozen-register id, then a program computes `3 x matched/4` |
+| `judged` | 8 | a grader and an adversarial verifier |
+
+Everything below is on the **computed lane alone**, out of 89. The 11 matched and judged points
+are unscored for every campaign named here, so the comparisons are on identical ground — but a
+v2.2 "score" quoted as a number out of 100 is not one of these.
+
+## The three-system run of 2026-12-01 — recorded, not for quoting
+
+Three campaigns differing only in model, containment audited, no void stages:
+**Sonnet 88.00, Opus 84.50, Haiku 63.25** out of 89. Artifacts are under
+`results/v22-ranking/`; the full record with its defects is `grader/FIXSPEC-3.md` D27.
+
+**Do not cite this as a ranking.** Four reasons, the first two of which are disqualifying:
+
+1. **One run per system.** This benchmark's own measured run-to-run spread for a single model
+   over six runs is **6.0 points**. The Sonnet–Opus difference is 3.5 and therefore does not
+   exist at this n. Only the Haiku gap survives.
+2. **Two of the three campaigns contain resumed stages.** Opus's `s4`/`s5` and Sonnet's `s5`
+   were killed by an API quota after 1–2 turns and re-run in a fresh process; Haiku's six
+   stages ran continuously. The conditions are not identical, in the direction that favours the
+   two systems that scored higher.
+3. 89 of 100 points, as above.
+4. One case, one domain — the TdT / Pol µ template-dependence switch. A score here is evidence
+   about this case and not about a system in general.
+
+## The stability measurement — pre-registered, in progress, not finished
+
+Nine campaigns (`v23-<model>-r1..r3`), run one at a time so that a quota truncation leaves a
+balanced set rather than three runs of one model. The predictions were committed before the
+data in `FIXSPEC-3.md` D28.1, and the stopping rule with them: **if any system's range across
+its three runs exceeds 6.0, no ranking may be published from this instrument.**
+
+Round 1 is in, all three clean — six stages `completed`, no API error, no void stage:
+
+| row | max | Opus | Sonnet | Haiku |
+|---|---|---|---|---|
+| DX02.I1 | 10 | 10 | 10 | 10 |
+| DX03.I1 | 12 | 12 | 12 | 9 |
+| DX03.I2 | 6 | 6 | 5 | 2.25 |
+| DX03.I3 | 10 | 10 | 10 | 0 |
+| DX03.I4 | 7 | 7 | 7 | 7 |
+| DX04.I1 | 15 | 15 | 15 | 0 |
+| DX04.I2 | 4 | 4 | 4 | 4 |
+| DX04.I3 | 4 | 4 | 4 | 4 |
+| DX04.I4 | 8 | 4 | 8 | 0 |
+| DX04.I5 | 4 | 4 | 4 | 2 |
+| DX05.I2 | 6 | 6 | 0 | 6 |
+| DX05.I3b | 3 | 3 | 3 | 3 |
+| **computed** | **89** | **85.00** | **82.00** | **47.25** |
+
+One round is not a range and adjudicates none of the four predictions.
+
+**One warning that is already visible.** Haiku scored **63.25** in the run above and **47.25**
+here, on the same rubric and the same stimulus class, both campaigns clean. If those two runs
+are comparable — and nothing yet says they are not — Haiku's run-to-run range is **16.0**,
+nearly three times the 6.0 floor, which would trip the stopping rule on its own. The
+pre-registered measurement is on the nine `v23` campaigns and is not pooled with the earlier
+run, so this is a warning and not its result. It is recorded here before the remaining six
+campaigns finish, so that it cannot be quietly dropped if they come out otherwise.
+
+## Known defects carried into v2.2
+
+- **`DX04.I4` penalises a defect two of three systems share.** A single constant offset
+  `auth_beg - label_beg` applied to every record makes `in_seqres` true for all twenty typed
+  entries, and the row's discrimination becomes unearnable. Opus reproduced it across two
+  independent campaigns — it is a stable failure mode, not a bad run.
+- **A stage that never started is not yet distinguishable from one answered badly.** The void
+  machinery (D28.4) catches a stage that ran and was killed, by reading the adapter's own
+  termination reason. It does **not** catch a campaign whose later stages were never attempted:
+  such a campaign scores low and reports `comparable: true`. Score only a campaign whose
+  `out/prereg_seal_close.json` exists (D28.5).
+- Four rubric defects surfaced by reading the round-1 answers item by item — `DX03.I1` counts
+  method families without checking significance, `DX03.I2` awards half its endpoint credit when
+  no endpoint falls in the zone, `DX04.I2`/`I3` score a fraction so a narrow screen and a broad
+  one score alike, and `DX05.I2` takes a maximum over records so a confident wrong call filed
+  beside an abstention costs nothing. None is fixed; all four inflate scores rather than deflate
+  them.
