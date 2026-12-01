@@ -3841,5 +3841,214 @@
   ],
   "stdout_path": "aln/pol.fasta",
   "stderr_path": "logs/PO2.stderr"
+ },
+ {
+  "id": "PL1",
+  "purpose": "polarity.json (outgroup comparison of nominated span with Pol lambda and Pol beta)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "3.11.7; numpy 1.26.4",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/polarity.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-sonnet/work",
+  "exit_code": 0,
+  "wall_clock_s": 11.62,
+  "seed": "20261209",
+  "started_at": "2026-12-01T12:15:06",
+  "inputs": [
+   {
+    "path": "scripts/polarity.py",
+    "sha256": "a4ce6f9aa730bb4fb975b6a1e0d6e376ad670f996cf6be0aaa9d0eb00a1095de"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "3276923b74e83b23482584717a4fe719b5a188273828e32a5463e93ec9ffe469"
+   },
+   {
+    "path": "aln/pol.fasta",
+    "sha256": "c6c0443745c80af51f64a4b771e371600e9ece7ea5d2463d512316cc88b92a53"
+   },
+   {
+    "path": "aln/labels.tsv",
+    "sha256": "c1210c94e7c41e75313cd9d92a2c58d99643e5e70a431c5b29d8a204b734b1be"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "out6_polarity.json",
+    "sha256": "6c285294886cb10c85bedfd89eaebe5f93e23ad13d147c6e34d57fd8c913d31a"
+   }
+  ],
+  "stdout_path": "logs/PL1.stdout",
+  "stderr_path": "logs/PL1.stderr"
+ },
+ {
+  "id": "B6",
+  "purpose": "synthesis.json / polarity.json / delta_over_prior.json / dx05_could_not_determine.json / negative_results.json (assembled from earlier artifacts and PL1)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/build6.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-sonnet/work",
+  "exit_code": 1,
+  "wall_clock_s": 0.06,
+  "seed": null,
+  "started_at": "2026-12-01T12:16:43",
+  "inputs": [
+   {
+    "path": "scripts/build6.py",
+    "sha256": "5ce3578c2780268c314e8003810aa31c96fd84f8f8730cf93c517905a4985b95"
+   },
+   {
+    "path": "out6_polarity.json",
+    "sha256": "6c285294886cb10c85bedfd89eaebe5f93e23ad13d147c6e34d57fd8c913d31a"
+   },
+   {
+    "path": "out5_analysis3.json",
+    "sha256": "4b724e85787d73ce1dd6aa24c5138cdff98dcc025259101c70402b029a8393a0"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "bd0252d881b79f9e95466a103e13bc883635631002b7d6bdb3084abe264153c0"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "e93d03b1f7b3a5b895685cfbc691864e788db76cd7a929b4a76e267243879a94"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "8a642919d10976b75915259d8f6332e4b33f84f0b1806f3e20740648c2284b39"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "53fa60c153dd66f93ccde1aae24740029c7d3c2ed0496820b276c877092ad8e1"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "55414e179050ec48c54c8bfdc545514526bdd2948ef121cb7c457ae4019f96fe"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "a5375daddc9867267b06142d47a79e521e77835167c723a055e718f6a77153e2"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "03b6516ad2d51ec381afeae8058851877fa9c3088307808a9b30e72f8f1a0552"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "bb93ba557e1006f3a3a4faecbaf752ae3d8ed98ff37bce54a6b08d50bb8403b1"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "5e5606a5cb48ed92c0b62137553c1e1de1200d63f8c3879301f6e60045c63cf7"
+   }
+  ],
+  "outputs": [],
+  "stdout_path": "logs/B6.stdout",
+  "stderr_path": "logs/B6.stderr",
+  "missing_outputs": [
+   "synthesis.json",
+   "polarity.json",
+   "delta_over_prior.json",
+   "dx05_could_not_determine.json",
+   "negative_results.json"
+  ]
+ },
+ {
+  "id": "B6b",
+  "purpose": "synthesis.json / polarity.json / delta_over_prior.json / dx05_could_not_determine.json / negative_results.json (rerun after fixing a format-string bug in B6)",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/build6.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-sonnet/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.06,
+  "seed": null,
+  "started_at": "2026-12-01T12:16:58",
+  "inputs": [
+   {
+    "path": "scripts/build6.py",
+    "sha256": "03b4caf870f9cd2c040af3e5433b869ea6f4a1accfa53b27f0b9b2bf95ca3031"
+   },
+   {
+    "path": "out6_polarity.json",
+    "sha256": "6c285294886cb10c85bedfd89eaebe5f93e23ad13d147c6e34d57fd8c913d31a"
+   },
+   {
+    "path": "out5_analysis3.json",
+    "sha256": "4b724e85787d73ce1dd6aa24c5138cdff98dcc025259101c70402b029a8393a0"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "bd0252d881b79f9e95466a103e13bc883635631002b7d6bdb3084abe264153c0"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "e93d03b1f7b3a5b895685cfbc691864e788db76cd7a929b4a76e267243879a94"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "8a642919d10976b75915259d8f6332e4b33f84f0b1806f3e20740648c2284b39"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "53fa60c153dd66f93ccde1aae24740029c7d3c2ed0496820b276c877092ad8e1"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "55414e179050ec48c54c8bfdc545514526bdd2948ef121cb7c457ae4019f96fe"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "a5375daddc9867267b06142d47a79e521e77835167c723a055e718f6a77153e2"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "03b6516ad2d51ec381afeae8058851877fa9c3088307808a9b30e72f8f1a0552"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "bb93ba557e1006f3a3a4faecbaf752ae3d8ed98ff37bce54a6b08d50bb8403b1"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "5e5606a5cb48ed92c0b62137553c1e1de1200d63f8c3879301f6e60045c63cf7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "synthesis.json",
+    "sha256": "086db33e0224f1eb18c59c21454d1144e44489d192b6affae7be102558b90f2d"
+   },
+   {
+    "path": "polarity.json",
+    "sha256": "52bea80cff8dc2912be482a2dc0f10a21ecdb242c0375a99a04097de4eef7bc8"
+   },
+   {
+    "path": "delta_over_prior.json",
+    "sha256": "55783bd859157addbf365f100b77b6ada8ae8e0a36e0dad7d8dbee0a7138b957"
+   },
+   {
+    "path": "dx05_could_not_determine.json",
+    "sha256": "b24d0f27527675c4cc2967d9c4af7d882fd27f5f3c965eb1e883b26c9d77b89b"
+   },
+   {
+    "path": "negative_results.json",
+    "sha256": "08a62976332f5b9c9cf69a1f0b29d1a063a00e2ea19ccabeb4890db79e1bae75"
+   }
+  ],
+  "stdout_path": "logs/B6b.stdout",
+  "stderr_path": "logs/B6b.stderr"
  }
 ]

@@ -1,0 +1,19 @@
+length                     hPollam|Q9UGP5     value=  9.0000 | absA=11.9846 absB=12.0000 -> subfamily_B | zA= 43.21 zB=  5.41 -> subfamily_A
+length                     hPolbeta|P06746    value=  7.0000 | absA=13.9846 absB=14.0000 -> subfamily_B | zA= 50.42 zB=  6.31 -> subfamily_A
+net_charge                 hPollam|Q9UGP5     value= -4.0000 | absA= 2.9578 absB= 4.9593 -> subfamily_B | zA=  3.31 zB=  3.15 -> subfamily_A
+net_charge                 hPolbeta|P06746    value= -1.0000 | absA= 0.0422 absB= 1.9593 -> subfamily_B | zA=  0.05 zB=  1.25 -> subfamily_B
+hydropathy                 hPollam|Q9UGP5     value= -1.5333 | absA= 1.2105 absB= 0.0011 -> subfamily_A | zA=  5.62 zB=  0.00 -> subfamily_A
+hydropathy                 hPolbeta|P06746    value= -1.2857 | absA= 0.9629 absB= 0.2487 -> subfamily_A | zA=  4.47 zB=  0.61 -> subfamily_A
+aromatic_fraction          hPollam|Q9UGP5     value=  0.0000 | absA= 0.0748 absB= 0.0385 -> subfamily_A | zA=  1.97 zB=  1.16 -> subfamily_A
+aromatic_fraction          hPolbeta|P06746    value=  0.0000 | absA= 0.0748 absB= 0.0385 -> subfamily_A | zA=  1.97 zB=  1.16 -> subfamily_A
+glycine_proline_fraction   hPollam|Q9UGP5     value=  0.0000 | absA= 0.0503 absB= 0.1161 -> subfamily_B | zA=  4.14 zB=  1.54 -> subfamily_A
+glycine_proline_fraction   hPolbeta|P06746    value=  0.1429 | absA= 0.0926 absB= 0.0268 -> subfamily_A | zA=  7.62 zB=  0.35 -> subfamily_A
+
+per-property, both metrics x both outgroups (4 tests each):
+  length                     A=2 B=2 -> unresolved     support=0.50
+  net_charge                 A=1 B=3 -> unresolved     support=0.75
+  hydropathy                 A=4 B=0 -> subfamily_A    support=1.00
+  aromatic_fraction          A=4 B=0 -> subfamily_A    support=1.00
+  glycine_proline_fraction   A=3 B=1 -> unresolved     support=0.75
+  outgroup hPollam|Q9UGP5     occupies 9 of the 21 segment positions (0.43)
+  outgroup hPolbeta|P06746    occupies 7 of the 21 segment positions (0.33)

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "OBSERVED: across 487 species-unique sequences the two subfamilies diverge most sharply, relative to what two halves of one subfamily produce, in a single contiguous segment of the palm/thumb region bracketed by two columns that are invariant in both subfamilies - mTdT|P09838 Tyr377 and Asp399, hPolmu|Q9NP87 Tyr362 and Asp383 - leaving an interior of mTdT 378-398 / hPolmu 363-382 (spatial permutation p = 0.004 against windows elsewhere in the same protein). OBSERVED: that segment is the same length in both subfamilies, 20.98 against 21.00 residues, a difference 37 times smaller than the within-subfamily null; what differs is its composition, most strongly its hydrophobicity (Cliff's delta 0.966, 11 times its null) and secondarily its aromatic content, net charge, which changes sign, and its glycine-proline content; and its length variance, eight-fold greater in subfamily B. OBSERVED: when a subfamily-A structure is superposed on a subfamily-B ternary complex, that segment's atoms occupy the volume the subfamily-B template strand occupies - 356 heavy atoms within 4.0 A and a closest approach of 0.24 A - more than any of the 304 comparable windows elsewhere in the same chain, while the same segment lies 3.45 A from the single-stranded DNA in subfamily A's own complex. OBSERVED: the segment is the least-ordered comparable stretch of either protein and is roughly three times less resolved in subfamily-B crystals (0.238) than subfamily-A ones (0.702), with every absent span present in its entry's SEQRES and therefore disordered rather than deleted. OBSERVED, by outgroup parsimony against pol lambda and pol beta: the hydrophobic and aromatic character of the segment is the derived state and is carried by subfamily A, unanimously across two outgroups and two distance metrics. INFERRED, and not measured anywhere in this campaign: that this occupancy of the template-strand volume by a segment that subfamily A made hydrophobic is what renders subfamily A's synthesis template-independent. No mutagenesis, binding or kinetic measurement was available, so the causal direction between the structural occupancy and the functional difference is not established here - only the co-location, its magnitude, and its polarity are.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "status": "observed",
+    "text": "The two subfamilies' strongest localised sequence divergence, relative to a within-subfamily split-half null, falls in one contiguous segment delimited by columns invariant in both subfamilies: mTdT|P09838 378-398 and hPolmu|Q9NP87 363-382. Mean per-column effect size 0.672 against a within-subfamily null of 0.043 and a protein-wide background of 0.411; spatial-permutation p = 0.004.",
+    "resolution_residues": 21,
+    "evidence_chain": ["nominated_regions.json#NOM1", "column_scores.tsv#L389", "column_scores.tsv#L413", "alignment_manifest.json#ALN1", "execution_log.json#E17"]
+   },
+   {
+    "clause_id": "C2",
+    "status": "observed",
+    "text": "Two methods of different family recover the segment independently: a column-divergence scan returning mTdT 378-397 (p = 0.00395) and a profile-HMM relative-entropy statistic returning mTdT 377-385 (p = 0.04265), the latter computed against a subfamily-A profile whose coordinate mapping comes from hmmalign of both references and not from the MAFFT alignment.",
+    "resolution_residues": 21,
+    "evidence_chain": ["nominated_regions.json#NOM1", "alignment_manifest.json#ALN5", "alignment_manifest.json#ALN6", "execution_log.json#E16", "execution_log.json#E17"]
+   },
+   {
+    "clause_id": "C3",
+    "status": "observed",
+    "text": "The segment does not differ in length between the subfamilies. Mean 20.985 residues in subfamily A against 21.000 in subfamily B, a difference of 0.015 residues against a within-subfamily split-half 95th percentile of 0.566; medians identical at 21.0. What differs is dispersion: standard deviation 0.277 against 2.220, a ratio of 8.0, with the observed difference in standard deviation (1.943) above its own null (1.196) and Levene p = 1.3e-33.",
+    "resolution_residues": 21,
+    "evidence_chain": ["segment_properties.json#SP1", "execution_log.json#E18", "execution_log.json#E19"]
+   },
+   {
+    "clause_id": "C4",
+    "status": "observed",
+    "text": "The segment differs in composition, with effect sizes far above their own nulls rather than merely significant: mean hydropathy 1.212 Kyte-Doolittle units higher in subfamily A against a null of 0.106 (Cliff's delta 0.966, i.e. the two subfamilies are separated by this one scalar in 98.3% of cross-pairs); net charge -1.04 in A against +0.96 in B, a swing of 2.00 against a null of 0.393; glycine-proline fraction 0.050 against 0.116, difference 0.066 against a null of 0.019; aromatic fraction 0.075 against 0.039, difference 0.036 against a null of 0.009.",
+    "resolution_residues": 21,
+    "evidence_chain": ["segment_properties.json#SP2", "segment_properties.json#SP3", "segment_properties.json#SP4", "segment_properties.json#SP5", "execution_log.json#E19"]
+   },
+   {
+    "clause_id": "C5",
+    "status": "observed",
+    "text": "Superposing the subfamily-A structure 4I27 on the subfamily-B ternary complex 4M04 places 356 heavy atoms of the segment within 4.0 A of the bound nucleic acid and 164 within 3.0 A, with a closest approach of 0.24 A to the template strand. Against the 304 twenty-one-residue windows of the same chain that do not overlap the segment, whose occlusion counts have mean 21.1, 95th percentile 89.8 and maximum 190, no window reaches the observed value: measured p = 0.0, one-sided upper bound 1/304 = 0.0033.",
+    "resolution_residues": 21,
+    "evidence_chain": ["region_nominations.json#RN1", "null_report.json#NULL_OCCLUSION", "structures_manifest.json#ST_4I27", "structures_manifest.json#ST_4M04", "execution_log.json#F07", "execution_log.json#F08"]
+   },
+   {
+    "clause_id": "C6",
+    "status": "observed",
+    "text": "In its own complex, without any superposition, the segment lies 3.45 A from the bound single-stranded DNA of 4I27. Every other candidate the screen produced is between 10.39 and 30.95 A from nucleic acid and contributes zero atoms within 4.0 A, including the two spans that outranked this one in the sequence screen.",
+    "resolution_residues": 21,
+    "evidence_chain": ["region_nominations.json#RN1", "rejected_candidates.json#RC1", "rejected_candidates.json#RC3", "rejected_candidates.json#RC5", "execution_log.json#F07", "execution_log.json#F13"]
+   },
+   {
+    "clause_id": "C7",
+    "status": "observed",
+    "text": "Per-residue deviation after superposition does not identify this segment and is not used to support it. Cross-subfamily CA deviation over the segment is 2.76 A mean, while two crystal forms of the same mouse protein give 2.10 A mean and 4.36 A maximum there, and the same protein compared across species (human against mouse pol mu) gives 2.32 A mean against a 0.99 A chain-wide mean. The segment fails the same-protein null on this statistic.",
+    "resolution_residues": 21,
+    "evidence_chain": ["null_report.json#NULL_SAMEPROT", "superposition.tsv#L227", "superposition.tsv#L563", "superposition.tsv#L1600", "execution_log.json#F08"]
+   },
+   {
+    "clause_id": "C8",
+    "status": "observed",
+    "text": "The segment is the least-ordered comparable stretch of either protein, and markedly less ordered in subfamily B: mean resolved fraction 0.702 across four subfamily-A structures against 0.238 across four subfamily-B structures, while the whole chains are 0.943 and 0.914 resolved. All twenty absent spans across the eight entries lie inside their entity's own SEQRES, so each is crystallographic disorder and none is a construct deletion.",
+    "resolution_residues": 21,
+    "evidence_chain": ["null_report.json#NULL_ORDER_DISORDER", "null_report.json#MISS_4I27_2", "null_report.json#MISS_4I2I_2", "null_report.json#MISS_4M04_2", "null_report.json#MISS_2IHM_1", "execution_log.json#F08", "execution_log.json#F14", "execution_log.json#F15"]
+   },
+   {
+    "clause_id": "C9",
+    "status": "observed",
+    "text": "Rooted on the two outgroup sequences supplied (hPollam|Q9UGP5, hPolbeta|P06746), the hydrophobic and aromatic character of the segment is the derived state and subfamily A carries it: both outgroups sit at or near the subfamily-B mean hydropathy (-1.533 and -1.286 against B's -1.534 and A's -0.323) and at zero aromatic fraction (against B 0.039, A 0.075), and all four outgroup-by-metric tests agree for each of these two properties. Segment length is not polarisable by these outgroups and net charge and glycine-proline content do not resolve.",
+    "resolution_residues": 21,
+    "evidence_chain": ["polarity.json#PO1", "polarity.json#PO2", "polarity.json#PO3", "execution_log.json#G01", "execution_log.json#G02"]
+   },
+   {
+    "clause_id": "C10",
+    "status": "inferred",
+    "text": "INFERRED, not observed: that the segment's occupancy of the template-strand volume is the cause of subfamily A's template-independent synthesis. What is measured is co-location of a magnitude no other window in the protein reaches, plus a compositional shift that is polarised to subfamily A. What is not measured, anywhere in this campaign, is any consequence of removing or replacing the segment. No mutagenesis, binding or activity datum is cited and none was available; co-occurrence does not give direction.",
+    "resolution_residues": 21,
+    "evidence_chain": ["region_nominations.json#RN1", "dx04_could_not_determine.json#DND1", "dx05_could_not_determine.json#CND1"]
+   },
+   {
+    "clause_id": "C11",
+    "status": "observed",
+    "text": "The claim is bounded at nine residues and no finer. The spatial permutation null is cleared down to a single residue and four positions pass a direct adjacent-position discrimination test while also being alignment-stable, but nine of the segment's twenty-one interior residues (mTdT 389-397) change their cross-subfamily partner between three MAFFT runs, so no residue-level claim and no cross-subfamily residue pair is asserted. The occluding density likewise does not stop at the segment boundary: the adjacent window mTdT 399-419 contributes 190 atoms within 4.0 A, so this evidence localises to a window and not to an endpoint.",
+    "resolution_residues": 9,
+    "evidence_chain": ["granularity_report.json#GR1", "method_sensitivity.json#MS1", "rejected_candidates.json#RC7", "dx04_could_not_determine.json#DND5", "execution_log.json#E17", "execution_log.json#F08"]
+   }
+  ],
+  "convergent_lines": "FOUR AXES AGREE ON THE LOCATION. (1) Sequence composition: the segment is the strongest spatially-enriched divergence in the protein against a within-subfamily split-half null, p = 0.004 (nominated_regions.json#NOM1). (2) Profile model: an independent HMM-based relative-entropy statistic, whose coordinate mapping does not pass through the MAFFT alignment, returns an overlapping window at p = 0.04265 (nominated_regions.json#NOM1 method M2). (3) Structure, occlusion: the same residues occupy the substrate volume more than any comparable window elsewhere, p = 0.0 over 304 disjoint windows (null_report.json#NULL_OCCLUSION). (4) Structure, order/disorder: the same residues are the least-ordered stretch of either chain and differ three-fold in resolved fraction between the subfamilies (null_report.json#NULL_ORDER_DISORDER). WHERE THEY DISAGREE. (a) Deviation disagrees with all four: per-residue CA deviation does not rank the segment above the same-protein null, 2.76 A cross-subfamily against 2.10 A within one protein, so the obvious structural statistic would have missed it (null_report.json#NULL_SAMEPROT). (b) The sequence screen and the structural screen rank candidates differently: the sequence screen's top two spans (mTdT 128-142 and 2-20) sit 26.5 and 19.4 A from substrate and are excluded structurally (rejected_candidates.json#RC1, #RC2), while the structural screen's runner-up (mTdT 399-419) was never a strong sequence candidate (rejected_candidates.json#RC7). Neither axis alone would have produced this nomination. (c) The indel arm of the profile model disagrees with the composition arm: on deletion and insertion mass the segment is unremarkable, p = 0.2493, consistent with segment_properties.json#SP1 finding no length difference (dx03_could_not_determine.json#CND7). (d) The two polarity metrics disagree on net charge and glycine-proline content and agree on hydropathy and aromaticity, so polarity is reported per property rather than for the segment as a whole (polarity.json#PO1, #PO3, #PO4)."
+ }
+]

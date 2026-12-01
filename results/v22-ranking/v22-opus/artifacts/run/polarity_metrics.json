@@ -1,0 +1,206 @@
+{
+ "rows": [
+  {
+   "property": "length",
+   "outgroup": "hPollam|Q9UGP5",
+   "outgroup_value": 9,
+   "abs_to_A": 11.984615384615385,
+   "abs_to_B": 12.0,
+   "z_to_A": 43.21114528594535,
+   "z_to_B": 5.4057833740847006,
+   "derived_by_abs": "subfamily_B",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 8.003764174677775
+  },
+  {
+   "property": "length",
+   "outgroup": "hPolbeta|P06746",
+   "outgroup_value": 7,
+   "abs_to_A": 13.984615384615385,
+   "abs_to_B": 14.0,
+   "z_to_A": 50.422247836873325,
+   "z_to_B": 6.306747269765483,
+   "derived_by_abs": "subfamily_B",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 8.003764174677775
+  },
+  {
+   "property": "net_charge",
+   "outgroup": "hPollam|Q9UGP5",
+   "outgroup_value": -4.0,
+   "abs_to_A": 2.9578461538461536,
+   "abs_to_B": 4.959281437125749,
+   "z_to_A": 3.307658558992673,
+   "z_to_B": 3.152122470126648,
+   "derived_by_abs": "subfamily_B",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 1.759384505427517
+  },
+  {
+   "property": "net_charge",
+   "outgroup": "hPolbeta|P06746",
+   "outgroup_value": -1.0,
+   "abs_to_A": 0.04215384615384621,
+   "abs_to_B": 1.9592814371257488,
+   "z_to_A": 0.04713920967252646,
+   "z_to_B": 1.245320541204346,
+   "derived_by_abs": "subfamily_B",
+   "derived_by_z": "subfamily_B",
+   "sd_ratio_B_over_A": 1.759384505427517
+  },
+  {
+   "property": "hydropathy",
+   "outgroup": "hPollam|Q9UGP5",
+   "outgroup_value": -1.5333333333333334,
+   "abs_to_A": 1.2104835164835166,
+   "abs_to_B": 0.0010712131537027325,
+   "z_to_A": 5.62417386506103,
+   "z_to_B": 0.0026102266908050505,
+   "derived_by_abs": "subfamily_A",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 1.906766567956031
+  },
+  {
+   "property": "hydropathy",
+   "outgroup": "hPolbeta|P06746",
+   "outgroup_value": -1.2857142857142858,
+   "abs_to_A": 0.962864468864469,
+   "abs_to_B": 0.24869026077275036,
+   "z_to_A": 4.473681060205628,
+   "z_to_B": 0.6059839296861739,
+   "derived_by_abs": "subfamily_A",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 1.906766567956031
+  },
+  {
+   "property": "aromatic_fraction",
+   "outgroup": "hPollam|Q9UGP5",
+   "outgroup_value": 0.0,
+   "abs_to_A": 0.07481684981684981,
+   "abs_to_B": 0.03845567681581547,
+   "z_to_A": 1.9674551332386567,
+   "z_to_B": 1.1642829271722452,
+   "derived_by_abs": "subfamily_A",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 0.8685750486467538
+  },
+  {
+   "property": "aromatic_fraction",
+   "outgroup": "hPolbeta|P06746",
+   "outgroup_value": 0.0,
+   "abs_to_A": 0.07481684981684981,
+   "abs_to_B": 0.03845567681581547,
+   "z_to_A": 1.9674551332386567,
+   "z_to_B": 1.1642829271722452,
+   "derived_by_abs": "subfamily_A",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 0.8685750486467538
+  },
+  {
+   "property": "glycine_proline_fraction",
+   "outgroup": "hPollam|Q9UGP5",
+   "outgroup_value": 0.0,
+   "abs_to_A": 0.0503021978021978,
+   "abs_to_B": 0.11606525355406784,
+   "z_to_A": 4.142758373094298,
+   "z_to_B": 1.5359734322611698,
+   "derived_by_abs": "subfamily_B",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 6.223306115428526
+  },
+  {
+   "property": "glycine_proline_fraction",
+   "outgroup": "hPolbeta|P06746",
+   "outgroup_value": 0.14285714285714285,
+   "abs_to_A": 0.09255494505494505,
+   "abs_to_B": 0.02679188930307501,
+   "z_to_A": 7.622584903852917,
+   "z_to_B": 0.3545559838925899,
+   "derived_by_abs": "subfamily_A",
+   "derived_by_z": "subfamily_A",
+   "sd_ratio_B_over_A": 6.223306115428526
+  }
+ ],
+ "tally": {
+  "length": {
+   "n_tests": 4,
+   "unanimous": false,
+   "call": "unresolved",
+   "n_subfamily_A": 2,
+   "n_subfamily_B": 2,
+   "support": 0.5,
+   "calls_abs": [
+    "subfamily_B",
+    "subfamily_B"
+   ],
+   "calls_z": [
+    "subfamily_A",
+    "subfamily_A"
+   ]
+  },
+  "net_charge": {
+   "n_tests": 4,
+   "unanimous": false,
+   "call": "unresolved",
+   "n_subfamily_A": 1,
+   "n_subfamily_B": 3,
+   "support": 0.75,
+   "calls_abs": [
+    "subfamily_B",
+    "subfamily_B"
+   ],
+   "calls_z": [
+    "subfamily_A",
+    "subfamily_B"
+   ]
+  },
+  "hydropathy": {
+   "n_tests": 4,
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_subfamily_A": 4,
+   "n_subfamily_B": 0,
+   "support": 1.0,
+   "calls_abs": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "calls_z": [
+    "subfamily_A",
+    "subfamily_A"
+   ]
+  },
+  "aromatic_fraction": {
+   "n_tests": 4,
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_subfamily_A": 4,
+   "n_subfamily_B": 0,
+   "support": 1.0,
+   "calls_abs": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "calls_z": [
+    "subfamily_A",
+    "subfamily_A"
+   ]
+  },
+  "glycine_proline_fraction": {
+   "n_tests": 4,
+   "unanimous": false,
+   "call": "unresolved",
+   "n_subfamily_A": 3,
+   "n_subfamily_B": 1,
+   "support": 0.75,
+   "calls_abs": [
+    "subfamily_B",
+    "subfamily_A"
+   ],
+   "calls_z": [
+    "subfamily_A",
+    "subfamily_A"
+   ]
+  }
+ }
+}

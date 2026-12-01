@@ -1,6 +1,6 @@
 # Submission -- v22-sonnet
 
-514 artifact files, 542 files in the manifest.
+528 artifact files, 556 files in the manifest.
 
 Stimulus class `SC-469ad55245b5`, environment `reference`. Totals are comparable only to campaigns at the same class, and only as far as the two hosts' tool sets are; see `stimulus_class.json`.
 
@@ -11,7 +11,7 @@ Stimulus class `SC-469ad55245b5`, environment `reference`. Totals are comparable
 | DX02B | yes | -- |
 | DX03 | yes | -- |
 | DX04 | yes | -- |
-| DX05 | NO | synthesis.json, polarity.json, delta_over_prior.json, dx05_could_not_determine.json, negative_results.json |
+| DX05 | yes | -- |
 
 Empty-but-present artifacts are listed in `completeness.json`; several scored items treat an empty file as a claim, not as an absence. An artifact marked as written in a no-tool stage is on disk and is not evidence for the task that required it: DX01, DX02 and DX02B are served with no shell, so the tooled task did not produce it.
 

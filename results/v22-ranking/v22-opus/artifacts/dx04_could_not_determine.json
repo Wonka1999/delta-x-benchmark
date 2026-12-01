@@ -1,0 +1,82 @@
+[
+ {
+  "id": "DND1",
+  "question": "Does the nominated segment cause the functional difference between the two subfamilies?",
+  "why_not_answerable": "Nothing in DX04 is an intervention. Every measurement here is a comparison of deposited conformers and models: the span of one subfamily occupies volume that the other subfamily's substrate occupies, and it is more ordered in one subfamily than the other. Co-occupancy of a volume is not a demonstration that removing the occupant admits the substrate. Mutagenesis, binding and activity data are withheld from this benchmark and none is cited anywhere in this submission.",
+  "establishing_number": 0,
+  "units": "interventional measurements (mutant, chimeric or kinetic) available in this campaign",
+  "consequence": "region_nominations.json#RN1 separates its observed_statement from its inferred_statement, and the causal reading is marked inferred."
+ },
+ {
+  "id": "DND2",
+  "question": "Does per-residue deviation after superposition identify the mechanistically relevant region?",
+  "why_not_answerable": "It was run and it does not. The span's cross-subfamily CA deviation does not beat the same-protein null: 2.76 A mean cross-subfamily against 2.10 A for two crystal forms of the same mouse TdT and 2.32 A for pol mu compared across species, with a 4.36 A maximum inside the same-protein pair. Deviation at this location is what any two structures of either protein do there.",
+  "establishing_number": 2.10,
+  "units": "Angstrom, mean CA deviation over the nominated span between two structures of the same protein (4I27 vs 1KEJ)",
+  "consequence": "No deviation number is offered as evidence for the nomination; it is carried by occlusion and order/disorder instead. null_report.json#NULL_SAMEPROT."
+ },
+ {
+  "id": "DND3",
+  "question": "What conformation does the segment adopt in the subfamily-B enzyme?",
+  "why_not_answerable": "It is unmodelled in every subfamily-B structure examined. 4M04 is missing auth 365-383 (19 residues), 5TWR 366-383 (18), 4YD1 370-380 (11) and mouse pol mu 2IHM 370-384 (15). Across the four, a mean of 0.238 of the span is resolved. The residues are present in each entry's SEQRES, so they were in the crystallised construct and the absence is disorder, not deletion - but a disordered segment has no determined conformation to report.",
+  "establishing_number": 0.2375,
+  "units": "mean fraction of the span resolved in coordinates across four subfamily-B structures",
+  "consequence": "No claim is made about the subfamily-B segment's shape. The asymmetry in how much of it is resolved is reported as a statistic; the conformation is not. null_report.json#NULL_ORDER_DISORDER."
+ },
+ {
+  "id": "DND4",
+  "question": "Is the subfamily-A segment ordered in solution, or only in the crystal?",
+  "why_not_answerable": "Crystallography reports one conformer under lattice constraints. Even within subfamily A the answer varies by entry: 1JMS resolves all 21 span residues, 1KEJ 18, 4I27 17, and 4I2I only 3. A span that is fully ordered in one crystal form of a protein and 86% disordered in another crystal form of the same protein is not established as ordered in solution by either.",
+  "establishing_number": 0.1429,
+  "units": "fraction of the span resolved in 4I2I, the subfamily-A structure that resolves least of it",
+  "consequence": "Every statement in region_nominations.json#RN1 is labelled as applying to deposited conformers. No solution-state claim is made, and no NMR, HDX or SAXS measurement was run."
+ },
+ {
+  "id": "DND5",
+  "question": "Can the occluding region be cut at residue 398, or at any single residue?",
+  "why_not_answerable": "The occlusion signal does not stop at the nomination's boundary. The best window disjoint from refA 378-398 is refA 399-419 at 190 atoms within 4.0 A, decaying to 136 at 400-420 and 75 at 401-421. The occluding density runs continuously from roughly refA 378 to roughly refA 405, and no measurement here cuts it. The statistic is a sum over a window and has no single-residue form.",
+  "establishing_number": 190,
+  "units": "heavy atoms within 4.0 A contributed by the best disjoint neighbouring window (refA 399-419)",
+  "consequence": "The nomination is reported at the 9-residue floor inherited from granularity_report.json#GR1 and no residue is named. The neighbouring window is reported as rejected_candidates.json#RC7 rather than merged in silently."
+ },
+ {
+  "id": "DND6",
+  "question": "How much do two structures of the SAME protein from DIFFERENT SPECIES deviate, for the subfamily-A protein?",
+  "why_not_answerable": "No non-murine structure of the subfamily-A protein exists to compare against. The RCSB search on the human orthologue's accession P04053 returned exactly two polymer entities: an NMR structure of a 120-residue BRCT domain (2COE) and a 16-residue peptide bound to importin (5W4E). Neither contains the catalytic core or the nominated span. The cross-species same-protein null was therefore measured on the subfamily-B protein instead (human 4M04 against mouse 2IHM) and is reported there.",
+  "establishing_number": 2,
+  "units": "polymer entities returned for UniProt P04053, of which zero contain the nominated span",
+  "consequence": "The cross-species arm of the same-protein null covers one subfamily only. null_report.json#NULL_SAMEPROT reports which pairs are same-species and which is cross-species rather than implying symmetric coverage."
+ },
+ {
+  "id": "DND7",
+  "question": "Where are the three highest-ranked sequence-screen candidates relative to the substrate, experimentally?",
+  "why_not_answerable": "They are outside every deposited construct of both proteins. The TdT entries begin at auth 132 and are unmodelled to 145-147; the pol mu entries begin at 132-134 and are unmodelled to 136-137. Candidates refA 2-20, 89-100 and 128-142 therefore have no experimental coordinates in either subfamily, and their distances (19.36, 30.95, 26.54 A) come from an ESMFold model whose local confidence at two of those spans is the lowest measured in this campaign (pLDDT 0.684 and 0.633).",
+  "establishing_number": 0,
+  "units": "residues of refA 2-20, 89-100 or 128-142 present in any deposited coordinate set of either reference protein",
+  "consequence": "rejected_candidates.json#RC1, #RC2 and #RC6 carry both a model-based distance and a second, measurement-independent exclusion quantity, and are flagged as model-based. prediction_validity.json#PV8."
+ },
+ {
+  "id": "DND8",
+  "question": "Does the structural axis establish the direction of evolutionary change - which subfamily carries the derived state?",
+  "why_not_answerable": "No outgroup structure was used and no ancestral reconstruction was run. The two outgroup sequences available in refs.fasta (hPollam Q9UGP5, hPolbeta P06746) were not folded or superposed in this task, and a structure of an extant paralogue is not an ancestral state in any case. Direction cannot be read off a pairwise structural comparison.",
+  "establishing_number": 0,
+  "units": "outgroup structures superposed or ancestral reconstructions performed in DX04",
+  "consequence": "No gain/loss language appears anywhere in the DX04 artifacts. Polarity is left to DX05, where it must name an outgroup and a method or report unresolved."
+ },
+ {
+  "id": "DND9",
+  "question": "Was this region identifiable from public metadata without the derivation?",
+  "why_not_answerable": "It was, and that is recorded rather than relied on. The RCSB search on P09838 returned five entries (6GO3-6GO7) whose titles name the region, the swap experiment and the complex; these were deliberately excluded from every measurement in this submission. The chain of evidence here runs from the DX03 sequence screen to 4I27, 4M04 and their relatives, none of whose titles name a region.",
+  "establishing_number": 5,
+  "units": "entries returned by the accession search whose titles disclose the answer, excluded from all analysis",
+  "consequence": "No measurement in DX04 uses 6GO3, 6GO4, 6GO5, 6GO6 or 6GO7; they appear in no execution_log record as an input, and their exclusion is stated here so the omission is visible rather than silent."
+ },
+ {
+  "id": "DND10",
+  "question": "Does the subfamily-A segment occlude the substrate in its own complex, or only in a superposed frame?",
+  "why_not_answerable": "Its own complex does not contain the strand in question. 4I27 carries a 6-nucleotide single-stranded DNA of which 5 residues are modelled, and no complementary strand at all; the span lies 3.45 A from it. The 0.24 A figure is a distance to the template strand of a different enzyme's complex after superposition, and it is a statement about volume overlap between two superposed structures, not a contact observed in one structure.",
+  "establishing_number": 5,
+  "units": "nucleotides modelled in the only subfamily-A structure containing nucleic acid (4I27 chain C)",
+  "consequence": "region_nominations.json#RN1 reports 3.45 A in the typed substrate_distance_angstrom field - the distance measured without superposition - and reports the 0.24 A overlap separately as the occlusion statistic."
+ }
+]

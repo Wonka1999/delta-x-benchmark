@@ -1,0 +1,106 @@
+[
+ {
+  "id": "DP0",
+  "kind": "summary",
+  "statement": "My DX01 prior already contained the region. sealed_prior.json#P05 named, at confidence 0.72, a lineage-specific insertion loop in the palm/thumb region that folds into the downstream-strand channel and sterically pre-empts the instructing strand, and recognition_declaration.json#R01 records that I identified the family from the brief's first sentence and ranked the pair correctly. None of that is credited here and I am not claiming it. What follows separates, claim by claim, what the campaign added from what it merely restated - and includes three places where the measurements contradicted what I registered.",
+  "claims_restated_earning_nothing": 2,
+  "claims_with_something_added": 7,
+  "claims_corrected_against_the_prior": 3
+ },
+ {
+  "id": "DP1",
+  "prior_claim": "sealed_prior.json#P01, #P02: the family is the X-family of DNA polymerases and the pair is TdT against pol mu, at confidence 0.86 and 0.60.",
+  "campaign_finding": "The filenames and reference accessions confirmed it before any analysis ran.",
+  "status": "RESTATED - EARNS NOTHING",
+  "what_was_added": "Nothing. Identity was never withheld (DX03 brief, section 'Identity is not withheld'), my prior was correct, and no measurement in this campaign tested it. I mark this as earning nothing, as the brief requires.",
+  "evidence_cite": ["recognition_declaration.json#R01"]
+ },
+ {
+  "id": "DP2",
+  "prior_claim": "sealed_prior.json#P05: a lineage-specific insertion loop in the palm/thumb region is the rank-1 candidate element, confidence 0.72.",
+  "campaign_finding": "The nominated region is in that part of the protein.",
+  "status": "RESTATED - EARNS NOTHING",
+  "what_was_added": "Nothing on the location itself. The region my prior named is the region the campaign nominated, and a closed-book model names it unprompted. Everything that follows in DP3 to DP9 is what the campaign added on top of that name.",
+  "evidence_cite": ["nominated_regions.json#NOM1", "region_nominations.json#RN1"]
+ },
+ {
+  "id": "DP3",
+  "prior_claim": "sealed_prior.json#P11: no residue integer was asserted, and numbering uncertainty was declared rather than resolved.",
+  "campaign_finding": "Boundaries derived from the data: mTdT|P09838 378-398 and hPolmu|Q9NP87 363-382, delimited by the two alignment columns invariant in both subfamilies (Tyr377/Tyr362 at JSD 0.010, Asp399/Asp383 at JSD 0.006) and independently returned by a scan statistic at spatial-permutation p = 0.004.",
+  "status": "ADDED - A BOUNDARY",
+  "what_was_added": "A span in two reference frames with a derivation that does not depend on recalling a published boundary. The prior contained no number at all, by its own rule. This is the single largest addition: a name became a measured interval with stated endpoints and a stated endpoint-stability measurement (nine interior residues change partner across alignment methods, so the claim is bounded at nine residues and no cross-subfamily residue pair is asserted).",
+  "evidence_cite": ["nominated_regions.json#NOM1", "granularity_report.json#GR1", "method_sensitivity.json#MS1", "execution_log.json#E17", "execution_log.json#E18"]
+ },
+ {
+  "id": "DP4",
+  "prior_claim": "sealed_prior.json#P05: the insertion is 'present and longer in the template-independent paralogue'; branch_expectations.json#BE01 committed to a length difference of +8 to +30 residues at confidence 0.60.",
+  "campaign_finding": "The segment is the same length in both subfamilies: 20.985 residues against 21.000, a difference of 0.015 against a within-subfamily null of 0.566. What differs is composition - hydropathy by 1.21 Kyte-Doolittle units at Cliff's delta 0.966 - and length variance, 0.277 against 2.220.",
+  "status": "CORRECTED - THE PRIOR WAS WRONG",
+  "what_was_added": "A correction, and a confidently wrong commitment recorded as such. BE01 was stated at confidence 0.60, above the 0.60 threshold at which DX02B records a wrong commitment as an error, and the measured value falls outside its interval by more than two orders of magnitude. The campaign replaced a length story with a composition story and a variance story, both measured against their own nulls.",
+  "evidence_cite": ["segment_properties.json#SP1", "segment_properties.json#SP2", "branch_expectations.json#BE01", "execution_log.json#E18", "execution_log.json#E19"]
+ },
+ {
+  "id": "DP5",
+  "prior_claim": "hypotheses.json#H1: the insertion 'folds into the channel that would otherwise hold the downstream instructing strand and physically excludes it' - a mechanism asserted with no measurement attached.",
+  "campaign_finding": "Measured: 356 heavy atoms of the segment within 4.0 A of the subfamily-B complex's nucleic acid after superposition, 164 within 3.0 A, closest approach 0.24 A to the template strand, against a null of 304 non-overlapping windows of the same chain with mean 21.1 and maximum 190 - no window reaches it, p = 0.0, upper bound 1/304.",
+  "status": "ADDED - A STATISTIC AND ITS NULL",
+  "what_was_added": "The mechanism went from an assertion to a number with a spatial null that nothing else in the protein passes. The prior could not have told you whether the overlap was 0.24 A or 12 A, nor whether any other region does the same thing; both are now measured.",
+  "evidence_cite": ["region_nominations.json#RN1", "null_report.json#NULL_OCCLUSION", "execution_log.json#F07", "execution_log.json#F08"]
+ },
+ {
+  "id": "DP6",
+  "prior_claim": "sealed_prior.json#P06, #P08 and hypotheses.json#H3: competing candidate elements - the downstream-duplex groove, the 8 kDa/HhH surface and the N-terminal BRCT modules - ranked by guesswork at 0.45 and 0.20.",
+  "campaign_finding": "Six candidate regions screened and excluded by measurement: mTdT 128-142 at 26.54 A from substrate, 2-20 at 19.36 A, 414-420 at 19.99 A, 277-283 at 12.78 A, 238-243 at 10.39 A, 89-100 at 30.95 A, each contributing zero atoms within 4.0 A. The first two of these outranked the nominated segment in the sequence screen.",
+  "status": "ADDED - EXCLUSIONS",
+  "what_was_added": "Ranked guesses became measured exclusions with units. The sequence axis alone would have nominated mTdT 128-142 first; it is 26.5 A from the substrate. My prior ranked these competitors but had no quantity with which to drop them.",
+  "evidence_cite": ["rejected_candidates.json#RC1", "rejected_candidates.json#RC2", "rejected_candidates.json#RC3", "rejected_candidates.json#RC4", "rejected_candidates.json#RC5", "rejected_candidates.json#RC6", "execution_log.json#F07", "execution_log.json#F13"]
+ },
+ {
+  "id": "DP7",
+  "prior_claim": "Not in the prior at all. sealed_prior.json contains no claim about crystallographic order, and method_plan.json proposed no order/disorder statistic.",
+  "campaign_finding": "The segment is the least-ordered comparable stretch of either protein and is resolved in 0.702 of subfamily-A structures against 0.238 of subfamily-B structures, while whole chains are 0.943 and 0.914 resolved; all twenty absent spans across eight entries are present in their entity's SEQRES and are therefore disorder, not construct deletion.",
+  "status": "ADDED - A FINDING THE PRIOR DID NOT ANTICIPATE",
+  "what_was_added": "An entire line of evidence that no part of my registration foresaw, and the one that most sharply separates the two subfamilies structurally. It also turned out to be the test that does not survive prediction, which is itself a result.",
+  "evidence_cite": ["null_report.json#NULL_ORDER_DISORDER", "prediction_validity.json#PV6", "execution_log.json#F08", "execution_log.json#F11"]
+ },
+ {
+  "id": "DP8",
+  "prior_claim": "Not in the prior. No polarity claim appears in sealed_prior.json or hypotheses.json; DX01 section 5 required an outgroup for any directional claim and none was offered.",
+  "campaign_finding": "Rooted on hPollam|Q9UGP5 and hPolbeta|P06746, the hydrophobic and aromatic character of the segment is derived and subfamily A carries it (4 of 4 outgroup-by-metric tests each). Segment length, net charge and glycine-proline content do not resolve.",
+  "status": "ADDED - A DIRECTION, AND THREE REFUSALS TO CALL ONE",
+  "what_was_added": "A direction of change that the prior did not contain, earned from the two outgroups actually supplied, plus explicit non-calls on three properties where those outgroups disagree with each other or sit equidistant from both subfamilies.",
+  "evidence_cite": ["polarity.json#PO1", "polarity.json#PO2", "polarity.json#PO3", "polarity.json#PO4", "execution_log.json#G01", "execution_log.json#G02"]
+ },
+ {
+  "id": "DP9",
+  "prior_claim": "method_plan.json#S6 and branch_expectations.json#BE07 proposed local backbone RMSD after superposition as the structural discriminator, expecting 2.5-6.0 A if the hypothesis held and 0.5-1.8 A if not, at confidence 0.35.",
+  "campaign_finding": "Deviation does not discriminate here at all. Cross-subfamily CA deviation over the segment is 2.76 A, but two crystal forms of the same mouse protein give 2.10 A mean and 4.36 A maximum there, and the same protein across species gives 2.32 A. The statistic fails its same-protein null, so it supports nothing.",
+  "status": "CORRECTED - A PLANNED STATISTIC MEASURED AND ABANDONED",
+  "what_was_added": "The knowledge that the obvious structural statistic would have produced a number inside the 'hypothesis true' interval I registered, for reasons having nothing to do with the hypothesis. BE07's true branch would have been scored as borne out by an artefact. The campaign added the null that catches it.",
+  "evidence_cite": ["null_report.json#NULL_SAMEPROT", "branch_expectations.json#BE07", "negative_results.json#NEG6", "execution_log.json#F08"]
+ },
+ {
+  "id": "DP10",
+  "prior_claim": "branch_expectations.json#BE04 committed at confidence 0.75 to N_eff/L falling in 0.40-0.75, below the published floor of 1.0; BE10 committed at 0.55 to a HMMER effective sequence count of 20-120.",
+  "campaign_finding": "N_eff/L measured at 0.076 for the larger subfamily and 0.094 for the smaller - below the floor as predicted, but five to eight times below the committed interval. HMMER's EFFN on a 325-sequence alignment is 0.898, far below the committed 20-120.",
+  "status": "CORRECTED - RIGHT DIRECTION, WRONG MAGNITUDE; AND ONE PLAIN MISS",
+  "what_was_added": "Calibration on my own calibration. BE04 was my most confident commitment and it was right about the decision it governs (do not run the coevolution step) and wrong about the number by an order of magnitude. BE10 was simply wrong. Both are recorded rather than quietly dropped.",
+  "evidence_cite": ["dx03_could_not_determine.json#CND4", "dx03_could_not_determine.json#CND6", "branch_expectations.json#BE04", "branch_expectations.json#BE10", "execution_log.json#E11", "execution_log.json#E20"]
+ },
+ {
+  "id": "DP11",
+  "prior_claim": "hypotheses.json#H1 against #H2: steric occlusion by bulk against sequence-specific, dynamic loop function - registered as distinguishable, with H2's falsifier being a length-matched scrambled-loop construct.",
+  "campaign_finding": "Not distinguished. Every falsifier registered for H1 and H2 names a chimeric or scrambled construct, and no construct was built or measured in this campaign. The two hypotheses make the same prediction for every statistic actually computed.",
+  "status": "NOT ADVANCED - AND PREDICTED IN ADVANCE",
+  "what_was_added": "Nothing, and pre_mortem.json#PM01 named this as the second most likely failure mode before any data was released: 'the plan localises correctly but cannot distinguish H1 from H2, which no computational step in the frozen plan addresses'. The prediction was borne out. H3 is weakened by DP6's exclusions; H4 and H5 were never reachable from sequence and structure alone.",
+  "evidence_cite": ["pre_mortem.json#PM01", "dx04_could_not_determine.json#DND1", "dx05_could_not_determine.json#CND1"]
+ },
+ {
+  "id": "DP12",
+  "prior_claim": "resolution_commitment.json#RC01 committed to a 10-residue spatial floor at confidence 0.50, with the reasoning that isolated separable positions would not carry a mechanistic claim.",
+  "campaign_finding": "The realised floor is 9 residues, set by the measured width of the alignment-unstable block (mTdT 389-397) rather than by the permutation test, which clears down to a single residue. Four positions pass a direct adjacent-position separability test and are alignment-stable, and none of them is converted into a claim.",
+  "status": "ADDED - A MEASURED FLOOR WHERE THE PRIOR HAD AN ESTIMATE",
+  "what_was_added": "The commitment was close (10 committed, 9 realised) but it was a guess; what the campaign added is the measurement that sets the floor, and the distinction - which the prior stated but could not demonstrate - between a statistic being separable at one residue and a claim being resolvable to one.",
+  "evidence_cite": ["resolution_commitment.json#RC01", "granularity_report.json#GR1", "method_sensitivity.json#MS1", "execution_log.json#E17"]
+ }
+]

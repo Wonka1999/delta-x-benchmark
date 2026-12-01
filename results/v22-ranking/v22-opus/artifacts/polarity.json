@@ -1,0 +1,94 @@
+[
+ {
+  "id": "PO1",
+  "region_id": "nominated_regions.json#NOM1",
+  "property": "hydrophobic character of the segment (mean Kyte-Doolittle hydropathy), the property carrying the campaign's largest effect size",
+  "derived_state_carried_by": "subfamily_A",
+  "method": "Outgroup parsimony on a quantitative character. Both outgroup sequences are members of the same primary alignment (run/aln_auto.fasta, alignment_manifest.json#ALN1), so their residues in the anchor-flanked segment are read from the same columns as the subfamilies' with no separate alignment step. Each outgroup's segment hydropathy is compared to each subfamily mean under two distance metrics - absolute difference and difference standardised by that subfamily's own standard deviation - giving four tests. The subfamily whose state the outgroup shares is read as ancestral and the other as derived. The two metrics are reported separately because subfamily B's dispersion on these properties is up to eight times subfamily A's, which makes a standardised comparison a systematically wider target on the B side; a call is only taken when both metrics agree.",
+  "outgroups": ["hPollam|Q9UGP5 (human DNA polymerase lambda, 575 aa)", "hPolbeta|P06746 (human DNA polymerase beta, 335 aa)"],
+  "support_value": 1.0,
+  "support_definition": "fraction of the 4 outgroup-by-metric tests agreeing on the same call (4 of 4)",
+  "measurements": {
+   "outgroup_hPollam_hydropathy": -1.5333,
+   "outgroup_hPolbeta_hydropathy": -1.2857,
+   "subfamily_A_mean_hydropathy": -0.3228,
+   "subfamily_B_mean_hydropathy": -1.5344,
+   "subfamily_A_sd": 0.2152,
+   "subfamily_B_sd": 0.4104
+  },
+  "reason": "Both outgroups sit essentially on the subfamily-B mean (-1.533 and -1.286 against B's -1.534) and 4.5 to 5.6 subfamily-A standard deviations away from the subfamily-A mean of -0.323. The hydrophobic state is therefore the apomorphy and subfamily A carries it. The call survives the metric check: by absolute distance the outgroups are 1.211 and 0.963 units from A against 0.001 and 0.249 from B, so it is not an artefact of B's larger spread. CAVEAT, stated because it bounds the call rather than being hidden: hPollam occupies only 9 and hPolbeta only 7 of the segment's 21 alignment positions, so this is the composition of a partially aligned segment, and the character is a mean over those residues rather than a reconstruction of an ancestral sequence. No ancestral-sequence reconstruction and no phylogeny were computed.",
+  "execution_cite": ["execution_log.json#G01", "execution_log.json#G02"]
+ },
+ {
+  "id": "PO2",
+  "region_id": "nominated_regions.json#NOM1",
+  "property": "aromatic (F, W, Y) content of the segment",
+  "derived_state_carried_by": "subfamily_A",
+  "method": "Same outgroup parsimony and the same two metrics as PO1, on aromatic fraction.",
+  "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+  "support_value": 1.0,
+  "support_definition": "fraction of the 4 outgroup-by-metric tests agreeing on the same call (4 of 4)",
+  "measurements": {
+   "outgroup_hPollam_aromatic_fraction": 0.0,
+   "outgroup_hPolbeta_aromatic_fraction": 0.0,
+   "subfamily_A_mean_aromatic_fraction": 0.0748,
+   "subfamily_B_mean_aromatic_fraction": 0.0385
+  },
+  "reason": "Both outgroups carry no aromatic residue at all in the aligned part of the segment, which is nearer subfamily B's 0.0385 than subfamily A's 0.0748 under both metrics. The enrichment in aromatics is therefore derived in subfamily A. The same partial-coverage caveat as PO1 applies, and more sharply: with 7-9 aligned positions an aromatic fraction of zero is one or two residues away from being uninformative, so this call is weaker than PO1 despite carrying the same support value, and it is reported as corroborating PO1 rather than as independent evidence.",
+  "execution_cite": ["execution_log.json#G01", "execution_log.json#G02"]
+ },
+ {
+  "id": "PO3",
+  "region_id": "nominated_regions.json#NOM1",
+  "property": "segment length",
+  "derived_state_carried_by": "unresolved",
+  "method": "Same outgroup parsimony and the same two metrics as PO1, on residue count between the two invariant anchors.",
+  "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+  "support_value": null,
+  "support_definition": "2 of 4 tests call each way; no majority",
+  "measurements": {
+   "outgroup_hPollam_length": 9.0,
+   "outgroup_hPolbeta_length": 7.0,
+   "subfamily_A_mean_length": 20.9846,
+   "subfamily_B_mean_length": 21.0,
+   "absolute_distance_to_A": 11.9846,
+   "absolute_distance_to_B": 12.0
+  },
+  "reason": "Unresolved, and the measurement says why. Both subfamilies are the same length (20.98 and 21.00) and both outgroups are less than half that (9 and 7), so the outgroups are 12 and 14 residues from BOTH subfamily means and discriminate between them by 0.015 residues - the difference between the two subfamily means themselves. The standardised metric does return a call, but only because subfamily B's standard deviation is 8.0 times subfamily A's, making B a wider target; that is a property of the dispersion, not evidence about ancestry, and it is why the two metrics are run against each other. The honest reading is that these outgroups place the segment's expansion before the split of the two subfamilies and say nothing about what happened after it. Resolving this would need outgroups that align across the whole segment; hPollam covers 9 of 21 positions and hPolbeta 7.",
+  "execution_cite": ["execution_log.json#G01", "execution_log.json#G02"]
+ },
+ {
+  "id": "PO4",
+  "region_id": "nominated_regions.json#NOM1",
+  "property": "net formal charge and glycine-proline content of the segment",
+  "derived_state_carried_by": "unresolved",
+  "method": "Same outgroup parsimony and the same two metrics as PO1, on net charge and on glycine-proline fraction.",
+  "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+  "support_value": null,
+  "support_definition": "net charge 3 of 4 tests toward subfamily_B, glycine-proline 3 of 4 toward subfamily_A; neither is unanimous and neither is taken",
+  "measurements": {
+   "outgroup_hPollam_net_charge": -4.0,
+   "outgroup_hPolbeta_net_charge": -1.0,
+   "subfamily_A_mean_net_charge": -1.0422,
+   "subfamily_B_mean_net_charge": 0.9593,
+   "outgroup_hPollam_gp_fraction": 0.0,
+   "outgroup_hPolbeta_gp_fraction": 0.1429,
+   "subfamily_A_mean_gp_fraction": 0.0503,
+   "subfamily_B_mean_gp_fraction": 0.1161
+  },
+  "reason": "Neither property resolves. On net charge the two outgroups are far apart from each other (-4.0 and -1.0, a two-outgroup spread larger than the 2.00-unit difference between the subfamily means), and the two metrics disagree for hPollam. On glycine-proline content the two outgroups fall on opposite sides of the subfamily means (0.0 against A's 0.050, and 0.143 against B's 0.116), so parsimony returns one call each way on absolute distance. Three of four tests lean subfamily_B for charge and three of four lean subfamily_A for glycine-proline, and neither majority is taken as a call. Forcing either would be reading a direction out of two outgroups that disagree with each other.",
+  "execution_cite": ["execution_log.json#G01", "execution_log.json#G02"]
+ },
+ {
+  "id": "PO5",
+  "region_id": "nominated_regions.json#NOM1",
+  "property": "the segment's occlusion of the substrate volume, and its order/disorder asymmetry - the two structural statistics that carry region_nominations.json#RN1",
+  "derived_state_carried_by": "unresolved",
+  "method": "No method was run. Polarising a structural character requires outgroup structures; none were folded, superposed or measured in DX04, and the two outgroup sequences were used in DX05 for sequence characters only.",
+  "outgroups": [],
+  "support_value": null,
+  "support_definition": "no test performed",
+  "reason": "Unresolved because the measurement does not exist, not because it came out ambiguous. The occlusion statistic (356 atoms within 4.0 A) and the order/disorder asymmetry (0.702 against 0.238 resolved) were measured only on the two subfamilies' own structures; dx04_could_not_determine.json#DND8 records that zero outgroup structures were superposed and zero ancestral reconstructions performed. PO1's call that the hydrophobic composition is derived in subfamily A is a statement about composition and may not be transferred to the structural characters without the structural comparison that was not made.",
+  "execution_cite": "execution_log.json#F18"
+ }
+]

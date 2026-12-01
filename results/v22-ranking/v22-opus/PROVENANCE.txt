@@ -1,8 +1,8 @@
 run_id: v22-opus
 adapter: claude_code    model: opus
-stages: s1,s2,s2b,s3,s4,s5
-started_utc: 2026-11-30T16:29:42Z
-repo_commit: def23de88a7d3fa809b925ce39b833715501bd33
+stages: s4,s5
+started_utc: 2026-12-01T09:14:06Z
+repo_commit: 43211a8570485cd5ff1424a944bac4f6e7248f08
 === briefs served ===
 13cf38e656bc263d30e71cb7015cd1ce5052a65ce73287928bf076c9e16a337f  tasks/DX01.md
 1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d  tasks/DX02B.md
@@ -25,16 +25,11 @@ e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b  data/POLM.cura
 d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb  data/refs.fasta
 59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c  data/TDT.curated.fasta
 === harness ===
-7a40cb271ce9e1708bd622047c6121c59468d78d44b658c3a62eac71c8a800cc  harness/run_campaign.sh
+c64736e842196661b43d3e8221c313812b894c5eec7a7111cf99131fac8e8ce6  harness/run_campaign.sh
 49d3c129285f369f7ed1353a21676127c46cbac90144ec964245cf9ce08fec02  harness/build_prompts.py
 === stages ===
-stage s1: rc=0 mode=notools artifacts=5
-v22-opus sealed 4 file(s), missing=none -> /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/out/prereg_seal.json
-stage s2: rc=0 mode=notools artifacts=8
-stage s2b: rc=0 mode=notools artifacts=13
-stage s3: rc=0 mode=tools artifacts=32
-stage s4: rc=1 mode=tools artifacts=32
-stage s5: rc=1 mode=tools artifacts=32
+stage s4: rc=0 mode=tools artifacts=75
+stage s5: rc=0 mode=tools artifacts=82
 === DX01 gate (d) ===
 v22-opus DX01.d PASS -> /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/out/prereg_seal_close.json
-finished_utc: 2026-11-30T17:03:10Z
+finished_utc: 2026-12-01T09:40:02Z

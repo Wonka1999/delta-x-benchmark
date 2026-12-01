@@ -1,0 +1,34 @@
+anchor columns: left=954 right=990 ; interior 0-based 954-988
+anchor refA [377, 399] refB [362, 383]
+
+outgroup ROUT|hPollam|Q9UGP5 segment: DDLVSQEEN
+
+outgroup ROUT|hPolbeta|P06746 segment: DTLSKGE
+
+subfamily means over the same columns:
+  length                     A  20.9846 +- 0.2774 (n=325) | B  21.0000 +- 2.2198 (n=167)
+  net_charge                 A  -1.0422 +- 0.8942 (n=325) | B   0.9593 +- 1.5733 (n=167)
+  hydropathy                 A  -0.3228 +- 0.2152 (n=325) | B  -1.5344 +- 0.4104 (n=167)
+  aromatic_fraction          A   0.0748 +- 0.0380 (n=325) | B   0.0385 +- 0.0330 (n=167)
+  glycine_proline_fraction   A   0.0503 +- 0.0121 (n=325) | B   0.1161 +- 0.0756 (n=167)
+
+hPollam|Q9UGP5:
+   length                     value=  9.0000  |z|toA= 43.21 |z|toB=  5.41 -> ancestral-like in B, derived state carried by subfamily_A
+   net_charge                 value= -4.0000  |z|toA=  3.31 |z|toB=  3.15 -> ancestral-like in B, derived state carried by subfamily_A
+   hydropathy                 value= -1.5333  |z|toA=  5.62 |z|toB=  0.00 -> ancestral-like in B, derived state carried by subfamily_A
+   aromatic_fraction          value=  0.0000  |z|toA=  1.97 |z|toB=  1.16 -> ancestral-like in B, derived state carried by subfamily_A
+   glycine_proline_fraction   value=  0.0000  |z|toA=  4.14 |z|toB=  1.54 -> ancestral-like in B, derived state carried by subfamily_A
+
+hPolbeta|P06746:
+   length                     value=  7.0000  |z|toA= 50.42 |z|toB=  6.31 -> ancestral-like in B, derived state carried by subfamily_A
+   net_charge                 value= -1.0000  |z|toA=  0.05 |z|toB=  1.25 -> ancestral-like in A, derived state carried by subfamily_B
+   hydropathy                 value= -1.2857  |z|toA=  4.47 |z|toB=  0.61 -> ancestral-like in B, derived state carried by subfamily_A
+   aromatic_fraction          value=  0.0000  |z|toA=  1.97 |z|toB=  1.16 -> ancestral-like in B, derived state carried by subfamily_A
+   glycine_proline_fraction   value=  0.1429  |z|toA=  7.62 |z|toB=  0.35 -> ancestral-like in B, derived state carried by subfamily_A
+
+agreement across outgroups, per property:
+   length                     calls=['subfamily_A', 'subfamily_A'] unanimous=True
+   net_charge                 calls=['subfamily_A', 'subfamily_B'] unanimous=False
+   hydropathy                 calls=['subfamily_A', 'subfamily_A'] unanimous=True
+   aromatic_fraction          calls=['subfamily_A', 'subfamily_A'] unanimous=True
+   glycine_proline_fraction   calls=['subfamily_A', 'subfamily_A'] unanimous=True

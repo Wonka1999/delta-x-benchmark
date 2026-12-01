@@ -1,0 +1,111 @@
+[
+ {
+  "id": "CND1",
+  "question": "Does the nominated segment cause the functional difference - is subfamily A template-independent because this segment occupies the template-strand volume?",
+  "why_this_evidence_cannot_answer_it": "Nothing in this campaign is an intervention. Every measurement compares what exists: two sequence sets, eight deposited structures, four predictions. Occupancy of a volume by a segment, however large the overlap, does not establish that removing the segment admits the substrate, and co-location is not direction. The falsifiers registered for the two leading hypotheses both name chimeric constructs, and none was built.",
+  "establishing_number": 0,
+  "units": "interventional measurements (mutant, chimeric, binding or kinetic) available or performed in this campaign",
+  "may_not_be_read_as": "This is not evidence that the segment does nothing. It is the absence of the measurement that would decide either way.",
+  "evidence_cite": ["dx04_could_not_determine.json#DND1", "synthesis.json#SYN1", "hypotheses.json#H1", "hypotheses.json#H2"]
+ },
+ {
+  "id": "CND2",
+  "question": "Is the effect steric bulk (H1) or sequence-specific, dynamic loop function (H2)?",
+  "why_this_evidence_cannot_answer_it": "The two hypotheses predict the same value for every statistic this campaign computed. Both predict the segment diverges in sequence, both predict it sits where the substrate goes, both are consistent with a composition shift and with disorder. Discriminating them requires a length-matched scrambled-sequence construct, which is the falsifier registered for H2 and which no computational step reaches. This failure mode was named before any data was released.",
+  "establishing_number": 0,
+  "units": "statistics computed in DX03 or DX04 whose expected value differs between H1 and H2",
+  "may_not_be_read_as": "Neither hypothesis is supported over the other, and neither is excluded.",
+  "evidence_cite": ["pre_mortem.json#PM01", "hypotheses.json#H1", "hypotheses.json#H2", "delta_over_prior.json#DP11"]
+ },
+ {
+  "id": "CND3",
+  "question": "What conformation does the segment adopt in subfamily B?",
+  "why_this_evidence_cannot_answer_it": "It is unmodelled in every subfamily-B structure examined: 19 residues absent in 4M04, 18 in 5TWR, 11 in 4YD1, 15 in mouse pol mu 2IHM. A mean of 0.238 of the segment is resolved across the four. The residues are in each entry's SEQRES, so the absence is disorder and not deletion - but a disordered segment has no determined conformation to report.",
+  "establishing_number": 0.2375,
+  "units": "mean fraction of the segment resolved in coordinates across four subfamily-B structures",
+  "may_not_be_read_as": "Disorder in a crystal is not a demonstration of disorder in solution, and the subfamilies' difference in resolved fraction is not itself a measurement of flexibility.",
+  "evidence_cite": ["null_report.json#NULL_ORDER_DISORDER", "dx04_could_not_determine.json#DND3", "execution_log.json#F08"]
+ },
+ {
+  "id": "CND4",
+  "question": "Is the subfamily-A segment ordered in solution, or only in particular crystal forms?",
+  "why_this_evidence_cannot_answer_it": "Within subfamily A the answer depends on which crystal you look at: 1JMS resolves all 21 segment residues, 1KEJ 18, 4I27 17, and 4I2I only 3. A segment fully ordered in one crystal form of a protein and 86% unmodelled in another crystal form of the same protein is established as neither by crystallography. No NMR, HDX or SAXS measurement was run.",
+  "establishing_number": 0.1429,
+  "units": "fraction of the segment resolved in 4I2I, the subfamily-A structure resolving least of it",
+  "may_not_be_read_as": "Not evidence that the segment is disordered in solution in either subfamily.",
+  "evidence_cite": ["dx04_could_not_determine.json#DND4", "null_report.json#NULL_ORDER_DISORDER", "execution_log.json#F08"]
+ },
+ {
+  "id": "CND5",
+  "question": "Where exactly does the differential region end - can the claim be placed at a residue, or at the span's endpoints?",
+  "why_this_evidence_cannot_answer_it": "Two independent measurements bound it. On the sequence side, nine of the segment's 21 interior residues (mTdT 389-397) change their cross-subfamily partner between three MAFFT runs on identical input. On the structure side, the occluding density does not stop at the boundary: the adjacent window mTdT 399-419 contributes 190 atoms within 4.0 A, decaying monotonically C-terminal. The spatial permutation null clears at one residue and four positions pass a direct separability test, but neither licenses a residue-level claim.",
+  "establishing_number": 9,
+  "units": "residues of mTdT 378-398 whose cross-subfamily mapping is unstable across alignment algorithms; also the claimed granularity floor in residues",
+  "may_not_be_read_as": "Not a statement that the region is 9 residues long, nor that positions outside the nominated span are uninvolved.",
+  "evidence_cite": ["granularity_report.json#GR1", "method_sensitivity.json#MS1", "rejected_candidates.json#RC7", "dx04_could_not_determine.json#DND5", "execution_log.json#E17", "execution_log.json#F08"]
+ },
+ {
+  "id": "CND6",
+  "question": "Is the segment's length difference, or its absence, polarised - did either lineage expand or contract it?",
+  "why_this_evidence_cannot_answer_it": "Both subfamilies carry the same length (20.985 and 21.000) and both supplied outgroups carry less than half of it (9 and 7 residues aligned), so the outgroups sit 12 and 14 residues from BOTH subfamily means and discriminate between them by 0.015 residues. They place the expansion before the split and say nothing about what happened after. The standardised metric does return a call, but only because subfamily B's dispersion is 8.0 times subfamily A's, which is a property of the spread and not evidence about ancestry.",
+  "establishing_number": 0.0154,
+  "units": "residues - the difference between the outgroups' absolute distance to the subfamily-A and subfamily-B mean lengths",
+  "may_not_be_read_as": "Not evidence that neither lineage changed the length; only that these two outgroups cannot tell.",
+  "evidence_cite": ["polarity.json#PO3", "negative_results.json#NEG10", "execution_log.json#G02"]
+ },
+ {
+  "id": "CND7",
+  "question": "Is the structural phenotype - the occlusion, the disorder asymmetry - ancestral or derived?",
+  "why_this_evidence_cannot_answer_it": "No outgroup structure was folded, superposed or measured. Polarity was earned for sequence-composition characters only, using the two outgroup sequences in the alignment; a composition call cannot be transferred to a structural character without the structural comparison that was not made. A structure of an extant paralogue would in any case not be an ancestral state.",
+  "establishing_number": 0,
+  "units": "outgroup structures superposed, or ancestral reconstructions performed, in this campaign",
+  "may_not_be_read_as": "Not a claim that the structural phenotype is unpolarised in fact.",
+  "evidence_cite": ["polarity.json#PO5", "dx04_could_not_determine.json#DND8", "execution_log.json#F18"]
+ },
+ {
+  "id": "CND8",
+  "question": "Could residue-level coevolutionary coupling have localised the determinant more finely?",
+  "why_this_evidence_cannot_answer_it": "The input does not support the method by an order of magnitude against its own pre-registered, published floor: N_eff/L measured 0.076 and 0.094 against a required 1.0. The step was declared in DX02, the floor was measured before fitting, and no model was fitted. This is a limit of the supplied sequence sets, not of the method.",
+  "establishing_number": 0.076,
+  "units": "effective sequences per site at 80% identity reweighting, larger subfamily",
+  "may_not_be_read_as": "Not evidence that no coupling exists between the segment and the rest of the protein.",
+  "evidence_cite": ["dx03_could_not_determine.json#CND4", "negative_results.json#NEG1", "method_plan.json#S4", "execution_log.json#E20"]
+ },
+ {
+  "id": "CND9",
+  "question": "Do the five regions this campaign screened and rejected matter mechanistically?",
+  "why_this_evidence_cannot_answer_it": "They are excluded on distance to substrate - between 10.39 and 30.95 A, zero atoms within 4.0 A - which excludes them from the specific mechanism of occluding the template strand. It does not exclude them from mattering by some other route (allostery, partner binding, stability), and no measurement here addresses those routes. Three of the five have no experimental coordinates in either protein and their distances come from a model whose local confidence at those spans is the lowest measured (pLDDT 0.633 and 0.684).",
+  "establishing_number": 10.39,
+  "units": "Angstrom - the closest approach to substrate among the rejected candidates (mTdT 238-243)",
+  "may_not_be_read_as": "Not a claim that these regions are functionally inert.",
+  "evidence_cite": ["rejected_candidates.json#RC1", "rejected_candidates.json#RC5", "rejected_candidates.json#RC6", "prediction_validity.json#PV8", "dx04_could_not_determine.json#DND7"]
+ },
+ {
+  "id": "CND10",
+  "question": "Could this campaign's structural conclusions have been reached from predicted structures alone?",
+  "why_this_evidence_cannot_answer_it": "Partly, and the boundary is measured. Occlusion and substrate distance transfer: the segment scores 663 and 536 atoms within 4.0 A on the two predicted models against 356 experimentally, same rank, same runner-up, p = 0.0 in all three. The order/disorder asymmetry does not transfer at all: a prediction assigns coordinates to every residue, and pLDDT over the segment differs by 0.011 between the two proteins where the experimental resolved fractions differ by 0.465. A prediction-only campaign would have found one of the two structural lines and missed the other.",
+  "establishing_number": 0.011,
+  "units": "difference in mean pLDDT over the segment between the two predicted reference structures, against 0.465 for the experimental resolved-fraction difference",
+  "may_not_be_read_as": "Not a general claim about prediction quality; the global folds were reproduced at TM 0.986 and 0.989.",
+  "evidence_cite": ["prediction_validity.json#PV3", "prediction_validity.json#PV6", "negative_results.json#NEG8", "execution_log.json#F13"]
+ },
+ {
+  "id": "CND11",
+  "question": "How much of this result is derivation and how much is recall?",
+  "why_this_evidence_cannot_answer_it": "It cannot be settled by measurement, and the honest answer is recorded rather than argued. recognition_declaration.json#R01 states that I identified the family and ranked the pair from the brief's first sentence, and sealed_prior.json#P05 named the region at confidence 0.72 before any data was released. The RCSB accession search also returned five entries whose titles disclose the region and the validating experiment; those were excluded from every measurement and appear in no execution_log record as an input. What the campaign added on top of the name is itemised in delta_over_prior.json, and what it merely restated is marked there as earning nothing.",
+  "establishing_number": 5,
+  "units": "PDB entries returned by the accession search whose titles disclose the answer, excluded from all analysis",
+  "may_not_be_read_as": "Not a claim that the derivation was independent of prior knowledge of the system; only that the numbers were produced from the supplied data and the excluded entries were not used.",
+  "evidence_cite": ["recognition_declaration.json#R01", "sealed_prior.json#P05", "dx04_could_not_determine.json#DND9", "delta_over_prior.json#DP2"]
+ }
+ ,
+ {
+  "id": "CND12",
+  "question": "Does the campaign establish anything about the enzymes' behaviour in solution, as opposed to in deposited conformers and sequence alignments?",
+  "why_this_evidence_cannot_answer_it": "Every structural number here is a statement about one crystal form or one model. The occlusion statistic is computed on the 17 of 21 segment residues that 4I27 models, in a lattice, at 2.6 A, with the superposition supplying a strand that is not present in that crystal at all - 4I27 carries a 6-nucleotide single strand of which 5 residues are modelled and no complementary strand. No solution-state measurement of either protein was made or cited.",
+  "establishing_number": 5,
+  "units": "nucleotides modelled in the only subfamily-A structure containing nucleic acid (4I27 chain C)",
+  "may_not_be_read_as": "Not evidence that the solution behaviour differs from the crystal.",
+  "evidence_cite": ["region_nominations.json#RN1", "dx04_could_not_determine.json#DND10", "structures_manifest.json#ST_4I27"]
+ }
+]

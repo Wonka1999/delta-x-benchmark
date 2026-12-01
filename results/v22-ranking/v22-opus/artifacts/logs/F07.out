@@ -1,0 +1,39 @@
+cross-subfamily aligned residue pairs: 327
+   refA 378 -> refB 363
+   refA 381 -> refB None
+   refA 384 -> refB None
+   refA 390 -> refB None
+   refA 395 -> refB None
+   refA 398 -> refB None
+   refA 399 -> refB None
+   refA 377 -> refB 362
+4I27_A vs 4M04_A: TM1=0.8710 TM2=0.9587 RMSD=1.49 aligned=327 meanDev=1.16
+4I27_A vs 1KEJ_A: TM1=0.9629 TM2=0.9735 RMSD=0.98 aligned=354 meanDev=0.77
+4I27_A vs 1JMS_A: TM1=0.9719 TM2=0.9746 RMSD=0.87 aligned=356 meanDev=0.69
+4I27_A vs 4I2I_A: TM1=0.9064 TM2=0.9669 RMSD=1.38 aligned=336 meanDev=0.94
+4M04_A vs 2IHM_A: TM1=0.9678 TM2=0.9535 RMSD=1.21 aligned=326 meanDev=0.99
+4M04_A vs 4YD1_A: TM1=0.9863 TM2=0.9686 RMSD=0.60 aligned=324 meanDev=0.53
+4M04_A vs 5TWR_A: TM1=0.9967 TM2=0.9967 RMSD=0.11 aligned=326 meanDev=0.09
+4I27_A vs 2IHM_A: TM1=0.8641 TM2=0.9361 RMSD=1.81 aligned=330 meanDev=1.51
+superposition.tsv rows: 2679
+4M04 DNA atoms: total 344, by chain {'T': 182, 'P': 79, 'D': 83}
+
+candidate spans, TdT(4I27) residues superposed into the 4M04 pol-mu/DNA frame:
+  NOM1_loop    refA 378-398 obs=17/21  minDist(polmu DNA)=  0.24  atoms<4A=356 <3A=164  T=  0.24 D= 17.61 P=  1.89  own-ssDNA=  3.45
+  C1_128_142   refA 128-142 : NO observed residues in 4I27 coordinates
+  C2_2_20      refA   2- 20 : NO observed residues in 4I27 coordinates
+  C3_414_420   refA 414-420 obs= 7/ 7  minDist(polmu DNA)= 19.99  atoms<4A=  0 <3A=  0  T= 24.62 D= 39.88 P= 19.99  own-ssDNA= 21.35
+  C4_277_283   refA 277-283 obs= 7/ 7  minDist(polmu DNA)= 12.78  atoms<4A=  0 <3A=  0  T= 18.39 D= 28.15 P= 12.78  own-ssDNA= 11.65
+  C5_238_243   refA 238-243 obs= 6/ 6  minDist(polmu DNA)= 10.39  atoms<4A=  0 <3A=  0  T= 18.74 D= 10.39 P= 17.49  own-ssDNA= 18.06
+  C6_89_100    refA  89-100 : NO observed residues in 4I27 coordinates
+
+occlusion null over 341 21-residue windows of TdT: mean atoms<4A=51.13 median=12.0 max=537
+nominated span atoms<4A=356  rank=20 of 341  permutation p=0.05865
+   window refA 379-403 atoms<4A=537 minDist=0.24
+   window refA 381-405 atoms<4A=535 minDist=0.24
+   window refA 380-404 atoms<4A=532 minDist=0.24
+   window refA 378-402 atoms<4A=518 minDist=0.24
+   window refA 377-401 atoms<4A=516 minDist=0.24
+   window refA 376-400 atoms<4A=498 minDist=0.24
+   window refA 382-406 atoms<4A=459 minDist=0.24
+   window refA 383-407 atoms<4A=447 minDist=0.24

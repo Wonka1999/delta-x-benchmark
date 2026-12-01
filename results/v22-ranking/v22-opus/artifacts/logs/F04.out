@@ -1,0 +1,44 @@
+=== 4I27
+   ref entity=1 chain=A uniprot=P09838 seq 22-372 -> db 132-482 auth 132-482
+   ref entity=2 chain=A uniprot=P09838 seq 373-400 -> db 503-530 auth 483-510
+   ref entity=3 chain=C uniprot=4I27 seq 1-6 -> db 1-6 auth 1-6
+   chain A (entity 1): seqres=400 observed=361 missing_label_seq_runs=['1-35', '283-286']
+=== 1KEJ
+   ref entity=1 chain=A uniprot=P09838 seq 1-363 -> db 148-510 auth 148-510
+   chain A (entity 1): seqres=363 observed=357 missing_label_seq_runs=['240-242', '274-276']
+=== 1JMS
+   ref entity=1 chain=A uniprot=P09838 seq 1-381 -> db 130-510 auth 130-510
+   chain A (entity 1): seqres=381 observed=360 missing_label_seq_runs=['1-18', '292-294']
+=== 4I2I
+   ref entity=1 chain=A uniprot=P09838 seq 22-372 -> db 132-482 auth 132-482
+   ref entity=2 chain=A uniprot=P09838 seq 373-400 -> db 503-530 auth 483-510
+   chain A (entity 1): seqres=400 observed=338 missing_label_seq_runs=['1-37', '271-289', '310-315']
+=== 4M04
+   ref entity=1 chain=A uniprot=Q9NP87 seq 6-356 -> db 132-494 auth 132-494
+   ref entity=2 chain=T uniprot=4M04 seq 1-9 -> db 1-9 auth 1-9
+   ref entity=3 chain=P uniprot=4M04 seq 1-4 -> db 1-4 auth 1-4
+   ref entity=4 chain=D uniprot=4M04 seq 1-4 -> db 1-4 auth 1-4
+   chain A (entity 1): seqres=356 observed=327 missing_label_seq_runs=['1-10', '239-257']
+=== 4YD1
+   ref entity=1 chain=A uniprot=Q9NP87 seq 6-354 -> db 134-494 auth 134-494
+   ref entity=2 chain=T uniprot=4YD1 seq 1-10 -> db 1-10 auth 1-10
+   ref entity=3 chain=P uniprot=4YD1 seq 1-4 -> db 1-4 auth 1-4
+   ref entity=4 chain=D uniprot=4YD1 seq 1-4 -> db 1-4 auth 1-4
+   chain A (entity 1): seqres=354 observed=334 missing_label_seq_runs=['1-9', '242-252']
+=== 2IHM
+   ref entity=1 chain=A uniprot=Q9JIW4 seq 1-360 -> db 137-496 auth 137-496
+   ref entity=1 chain=B uniprot=Q9JIW4 seq 1-360 -> db 137-496 auth 137-496
+   ref entity=2 chain=T uniprot=2IHM seq 1-11 -> db 1-11 auth 1-11
+   ref entity=3 chain=P uniprot=2IHM seq 1-6 -> db 1-6 auth 1-6
+   ref entity=4 chain=D uniprot=2IHM seq 1-4 -> db 1-4 auth 1-4
+   ref entity=2 chain=U uniprot=2IHM seq 1-11 -> db 1-11 auth 1-11
+   ref entity=3 chain=Q uniprot=2IHM seq 1-6 -> db 1-6 auth 1-6
+   ref entity=4 chain=E uniprot=2IHM seq 1-4 -> db 1-4 auth 1-4
+   chain A (entity 4): seqres=None observed=332 missing_label_seq_runs=[]
+   chain B (entity 4): seqres=None observed=336 missing_label_seq_runs=[]
+=== 5TWR
+   ref entity=1 chain=A uniprot=Q9NP87 seq 6-354 -> db 134-494 auth 134-494
+   ref entity=2 chain=T uniprot=5TWR seq 1-9 -> db 1-9 auth 1-9
+   ref entity=3 chain=P uniprot=5TWR seq 1-4 -> db 1-4 auth 1-4
+   ref entity=4 chain=D uniprot=5TWR seq 1-4 -> db 1-4 auth 1-4
+   chain A (entity 1): seqres=354 observed=327 missing_label_seq_runs=['1-9', '238-255']

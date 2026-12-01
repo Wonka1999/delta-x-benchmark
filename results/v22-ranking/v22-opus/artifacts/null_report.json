@@ -1,0 +1,788 @@
+[
+ {
+  "id": "NULL_SAMEPROT",
+  "kind": "same_protein_null",
+  "question": "How far apart are two independent structures of the SAME protein at the positions being nominated, including a cross-species pair?",
+  "measurement": "TMalign superposition, CA deviation per aligned residue, summarised over the whole aligned chain and over the nominated span refA 378-398 / refB 363-382. Rows are in superposition.tsv.",
+  "pairs": [
+   {
+    "pair": "4I27_A vs 1JMS_A",
+    "relation": "same protein, same species (mouse TdT, P09838), different entry",
+    "tm_score_norm_shorter": 0.97457,
+    "rmsd_angstrom": 0.87,
+    "n_aligned": 356,
+    "mean_dev_whole_chain_angstrom": 0.6869241573033708,
+    "p95_dev_whole_chain_angstrom": 1.422,
+    "n_aligned_in_span": 17,
+    "mean_dev_in_span_angstrom": 1.3617647058823528,
+    "max_dev_in_span_angstrom": 4.725
+   },
+   {
+    "pair": "4I27_A vs 1KEJ_A",
+    "relation": "same protein, same species (mouse TdT), different entry and ligand state",
+    "tm_score_norm_shorter": 0.97351,
+    "rmsd_angstrom": 0.98,
+    "n_aligned": 354,
+    "mean_dev_whole_chain_angstrom": 0.7665932203389829,
+    "p95_dev_whole_chain_angstrom": 1.5853499999999987,
+    "n_aligned_in_span": 15,
+    "mean_dev_in_span_angstrom": 2.1043333333333334,
+    "max_dev_in_span_angstrom": 4.358
+   },
+   {
+    "pair": "4I27_A vs 4I2I_A",
+    "relation": "same protein, same species (mouse TdT), different entry",
+    "tm_score_norm_shorter": 0.96689,
+    "rmsd_angstrom": 1.38,
+    "n_aligned": 336,
+    "mean_dev_whole_chain_angstrom": 0.9377767857142858,
+    "p95_dev_whole_chain_angstrom": 1.83,
+    "n_aligned_in_span": 3,
+    "mean_dev_in_span_angstrom": 0.6046666666666667,
+    "max_dev_in_span_angstrom": 0.755
+   },
+   {
+    "pair": "4M04_A vs 2IHM_A",
+    "relation": "SAME PROTEIN, DIFFERENT SPECIES: human pol mu (Q9NP87) vs mouse pol mu (Q9JIW4)",
+    "tm_score_norm_shorter": 0.95354,
+    "rmsd_angstrom": 1.21,
+    "n_aligned": 326,
+    "mean_dev_whole_chain_angstrom": 0.9853527607361964,
+    "p95_dev_whole_chain_angstrom": 2.1187500000000004,
+    "n_aligned_in_span": 4,
+    "mean_dev_in_span_angstrom": 2.3175,
+    "max_dev_in_span_angstrom": 3.066
+   },
+   {
+    "pair": "4M04_A vs 4YD1_A",
+    "relation": "same protein, same species (human pol mu), different entry",
+    "tm_score_norm_shorter": 0.96863,
+    "rmsd_angstrom": 0.6,
+    "n_aligned": 324,
+    "mean_dev_whole_chain_angstrom": 0.5267561728395062,
+    "p95_dev_whole_chain_angstrom": 1.3911499999999988,
+    "n_aligned_in_span": 4,
+    "mean_dev_in_span_angstrom": 2.5725,
+    "max_dev_in_span_angstrom": 4.411
+   },
+   {
+    "pair": "4M04_A vs 5TWR_A",
+    "relation": "same protein, same species (human pol mu), different entry",
+    "tm_score_norm_shorter": 0.99665,
+    "rmsd_angstrom": 0.11,
+    "n_aligned": 326,
+    "mean_dev_whole_chain_angstrom": 0.09089877300613496,
+    "p95_dev_whole_chain_angstrom": 0.1855,
+    "n_aligned_in_span": 4,
+    "mean_dev_in_span_angstrom": 0.19475,
+    "max_dev_in_span_angstrom": 0.466
+   },
+   {
+    "pair": "4I27_A vs 4M04_A",
+    "relation": "CROSS-SUBFAMILY, the comparison of interest: mouse TdT vs human pol mu",
+    "tm_score_norm_shorter": 0.95867,
+    "rmsd_angstrom": 1.49,
+    "n_aligned": 327,
+    "mean_dev_whole_chain_angstrom": 1.1625045871559632,
+    "p95_dev_whole_chain_angstrom": 2.7163999999999984,
+    "n_aligned_in_span": 4,
+    "mean_dev_in_span_angstrom": 2.75825,
+    "max_dev_in_span_angstrom": 4.566
+   },
+   {
+    "pair": "4I27_A vs 2IHM_A",
+    "relation": "cross-subfamily, mouse TdT vs mouse pol mu (species held constant)",
+    "tm_score_norm_shorter": 0.93607,
+    "rmsd_angstrom": 1.81,
+    "n_aligned": 330,
+    "mean_dev_whole_chain_angstrom": 1.5052969696969696,
+    "p95_dev_whole_chain_angstrom": 2.85665,
+    "n_aligned_in_span": 7,
+    "mean_dev_in_span_angstrom": 1.8375714285714284,
+    "max_dev_in_span_angstrom": 2.652
+   }
+  ],
+  "verdict": "THE NOMINATED SPAN DOES NOT BEAT THE SAME-PROTEIN NULL ON PER-RESIDUE DEVIATION. Cross-subfamily span deviation (4I27 vs 4M04) is 2.76 A mean over the 4 residues that can be paired at all, while two structures of the same mouse TdT (4I27 vs 1KEJ) deviate 2.10 A mean and 4.36 A max over 15 paired residues of the same span, and two structures of pol mu from DIFFERENT SPECIES (4M04 vs 2IHM) deviate 2.32 A mean over the span against a 0.99 A chain-wide mean. Deviation at this span is therefore NOT a cross-subfamily signal: it is what any two structures of either protein do there. This is why region_nominations.json#RN1 is carried by occlusion and by order/disorder and not by deviation, and why no deviation number is offered as evidence for it.",
+  "execution_cite": [
+   "execution_log.json#F06_4I27_A_4M04_A",
+   "execution_log.json#F06_4I27_A_1KEJ_A",
+   "execution_log.json#F06_4I27_A_1JMS_A",
+   "execution_log.json#F06_4I27_A_4I2I_A",
+   "execution_log.json#F06_4M04_A_2IHM_A",
+   "execution_log.json#F06_4M04_A_4YD1_A",
+   "execution_log.json#F06_4M04_A_5TWR_A",
+   "execution_log.json#F06_4I27_A_2IHM_A",
+   "execution_log.json#F07",
+   "execution_log.json#F08"
+  ]
+ },
+ {
+  "id": "NULL_OCCLUSION",
+  "kind": "spatial_null_for_the_nominating_statistic",
+  "question": "Is the occlusion of the pol-mu template-strand volume by the TdT span larger than that of any comparable span elsewhere in the same TdT chain?",
+  "measurement": "4I27 chain A superposed onto 4M04 chain A by TMalign; the rotation applied to every TdT atom; heavy-atom distances to all 344 DNA atoms of 4M04 (chains T, P, D). Statistic: number of TdT atoms within 4.0 A of DNA, summed over the span. Null: all 341 21-residue windows of observed TdT, restricted to the 304 that do not overlap refA 378-398.",
+  "observed_atoms_within_4A": 356,
+  "null_mean_atoms_within_4A": 21.12171052631579,
+  "null_median_atoms_within_4A": 7.0,
+  "null_q95_atoms_within_4A": 89.84999999999997,
+  "null_max_atoms_within_4A": 190,
+  "n_null_windows": 304,
+  "p_value": 0.0,
+  "p_value_note": "0 of 304 disjoint windows reach the observed value, so the measured p is 0.0 and the one-sided upper bound at this null size is 1/304 = 0.0033.",
+  "observed_min_distance_angstrom": 0.24362649347291326,
+  "null_median_min_distance_angstrom": 2.782820003888641,
+  "null_minimum_min_distance_angstrom": 0.34664014698103096,
+  "p_value_min_distance": 0.0,
+  "runner_up_windows": [
+   {
+    "start": 399,
+    "end": 419,
+    "atoms_lt_4": 190,
+    "min_dist": 0.34664014698103096
+   },
+   {
+    "start": 400,
+    "end": 420,
+    "atoms_lt_4": 136,
+    "min_dist": 0.34664014698103096
+   },
+   {
+    "start": 173,
+    "end": 193,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 174,
+    "end": 194,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 175,
+    "end": 195,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 176,
+    "end": 196,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F07",
+   "execution_log.json#F08"
+  ]
+ },
+ {
+  "id": "NULL_ORDER_DISORDER",
+  "kind": "within_chain_null_for_the_disorder_statistic",
+  "question": "Is the span less ordered than the rest of its own chain, and does that differ between the subfamilies?",
+  "measurement": "Fraction of the span resolved in coordinates, per structure, against the fraction of the whole UniProt-mapped construct resolved in the same structure.",
+  "subfamily_A_mean_fraction_span_resolved": 0.7023809523809523,
+  "subfamily_A_mean_fraction_chain_resolved": 0.9431700352312369,
+  "subfamily_B_mean_fraction_span_resolved": 0.23750000000000002,
+  "subfamily_B_mean_fraction_chain_resolved": 0.913518399812784,
+  "n_structures_A": 4,
+  "n_structures_B": 4,
+  "per_structure": {
+   "4I27": {
+    "accession": "P09838",
+    "span": [
+     378,
+     398
+    ],
+    "frac_span_resolved": 0.8095238095238095,
+    "frac_chain_resolved": 0.9525065963060686,
+    "missing_in_span": [
+     393,
+     394,
+     395,
+     396
+    ]
+   },
+   "1KEJ": {
+    "accession": "P09838",
+    "span": [
+     378,
+     398
+    ],
+    "frac_span_resolved": 0.8571428571428571,
+    "frac_chain_resolved": 0.9834710743801653,
+    "missing_in_span": [
+     387,
+     388,
+     389
+    ]
+   },
+   "1JMS": {
+    "accession": "P09838",
+    "span": [
+     378,
+     398
+    ],
+    "frac_span_resolved": 1.0,
+    "frac_chain_resolved": 0.9448818897637795,
+    "missing_in_span": []
+   },
+   "4I2I": {
+    "accession": "P09838",
+    "span": [
+     378,
+     398
+    ],
+    "frac_span_resolved": 0.14285714285714285,
+    "frac_chain_resolved": 0.8918205804749341,
+    "missing_in_span": [
+     381,
+     382,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393,
+     394,
+     395,
+     396,
+     397,
+     398
+    ]
+   },
+   "4M04": {
+    "accession": "Q9NP87",
+    "span": [
+     363,
+     382
+    ],
+    "frac_span_resolved": 0.1,
+    "frac_chain_resolved": 0.9008264462809917,
+    "missing_in_span": [
+     365,
+     366,
+     367,
+     368,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     382
+    ]
+   },
+   "4YD1": {
+    "accession": "Q9NP87",
+    "span": [
+     363,
+     382
+    ],
+    "frac_span_resolved": 0.45,
+    "frac_chain_resolved": 0.925207756232687,
+    "missing_in_span": [
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380
+    ]
+   },
+   "5TWR": {
+    "accession": "Q9NP87",
+    "span": [
+     363,
+     382
+    ],
+    "frac_span_resolved": 0.15,
+    "frac_chain_resolved": 0.9058171745152355,
+    "missing_in_span": [
+     366,
+     367,
+     368,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     382
+    ]
+   },
+   "2IHM": {
+    "accession": "Q9JIW4",
+    "span": [
+     366,
+     385
+    ],
+    "frac_span_resolved": 0.25,
+    "frac_chain_resolved": 0.9222222222222223,
+    "missing_in_span": [
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     382,
+     383,
+     384
+    ]
+   }
+  },
+  "verdict": "In both subfamilies the span is less ordered than its own chain, so disorder there is not by itself a subfamily marker; the subfamilies differ in HOW MUCH. Subfamily A resolves 0.702 of the span against 0.943 of the chain (excess disorder 0.241); subfamily B resolves 0.238 against 0.914 (excess disorder 0.676). The span is the least-ordered comparable segment in both, and roughly three times less ordered in B than in A.",
+  "execution_cite": "execution_log.json#F08"
+ },
+ {
+  "id": "MISS_4I27_1",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 132,
+  "end": 145,
+  "pdb_id": "4I27",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 14,
+  "label_seq_range": [
+   22,
+   35
+  ],
+  "seqres_length_of_entity": 400,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-400; this span occupies label_seq 22-35, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4I27_2",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 393,
+  "end": 396,
+  "pdb_id": "4I27",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 4,
+  "label_seq_range": [
+   283,
+   286
+  ],
+  "seqres_length_of_entity": 400,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-400; this span occupies label_seq 283-286, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_1KEJ_1",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 387,
+  "end": 389,
+  "pdb_id": "1KEJ",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 3,
+  "label_seq_range": [
+   240,
+   242
+  ],
+  "seqres_length_of_entity": 363,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-363; this span occupies label_seq 240-242, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_1KEJ_2",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 421,
+  "end": 423,
+  "pdb_id": "1KEJ",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 3,
+  "label_seq_range": [
+   274,
+   276
+  ],
+  "seqres_length_of_entity": 363,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-363; this span occupies label_seq 274-276, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_1JMS_1",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 130,
+  "end": 147,
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 18,
+  "label_seq_range": [
+   1,
+   18
+  ],
+  "seqres_length_of_entity": 381,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-381; this span occupies label_seq 1-18, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_1JMS_2",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 421,
+  "end": 423,
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 3,
+  "label_seq_range": [
+   292,
+   294
+  ],
+  "seqres_length_of_entity": 381,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-381; this span occupies label_seq 292-294, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4I2I_1",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 132,
+  "end": 147,
+  "pdb_id": "4I2I",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 16,
+  "label_seq_range": [
+   22,
+   37
+  ],
+  "seqres_length_of_entity": 400,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-400; this span occupies label_seq 22-37, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4I2I_2",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 381,
+  "end": 399,
+  "pdb_id": "4I2I",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 19,
+  "label_seq_range": [
+   271,
+   289
+  ],
+  "seqres_length_of_entity": 400,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-400; this span occupies label_seq 271-289, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_4I2I_3",
+  "kind": "construct_null",
+  "span_ref": "refA",
+  "accession": "P09838",
+  "start": 420,
+  "end": 425,
+  "pdb_id": "4I2I",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 6,
+  "label_seq_range": [
+   310,
+   315
+  ],
+  "seqres_length_of_entity": 400,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-400; this span occupies label_seq 310-315, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4M04_1",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 132,
+  "end": 136,
+  "pdb_id": "4M04",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 5,
+  "label_seq_range": [
+   6,
+   10
+  ],
+  "seqres_length_of_entity": 356,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-356; this span occupies label_seq 6-10, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4M04_2",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 365,
+  "end": 383,
+  "pdb_id": "4M04",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 19,
+  "label_seq_range": [
+   239,
+   257
+  ],
+  "seqres_length_of_entity": 356,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-356; this span occupies label_seq 239-257, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_4M04_3",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 398,
+  "end": 409,
+  "pdb_id": "4M04",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 12,
+  "label_seq_range": [
+   272,
+   283
+  ],
+  "seqres_length_of_entity": 356,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-356; this span occupies label_seq 272-283, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4YD1_1",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 134,
+  "end": 137,
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 4,
+  "label_seq_range": [
+   6,
+   9
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 6-9, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_4YD1_2",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 370,
+  "end": 380,
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 11,
+  "label_seq_range": [
+   242,
+   252
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 242-252, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_4YD1_3",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 398,
+  "end": 409,
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 12,
+  "label_seq_range": [
+   270,
+   281
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 270-281, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_5TWR_1",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 134,
+  "end": 137,
+  "pdb_id": "5TWR",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 4,
+  "label_seq_range": [
+   6,
+   9
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 6-9, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_5TWR_2",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 366,
+  "end": 383,
+  "pdb_id": "5TWR",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 18,
+  "label_seq_range": [
+   238,
+   255
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 238-255, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_5TWR_3",
+  "kind": "construct_null",
+  "span_ref": "refB",
+  "accession": "Q9NP87",
+  "start": 398,
+  "end": 409,
+  "pdb_id": "5TWR",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 12,
+  "label_seq_range": [
+   270,
+   281
+  ],
+  "seqres_length_of_entity": 354,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 1 runs 1-354; this span occupies label_seq 270-281, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ },
+ {
+  "id": "MISS_2IHM_1",
+  "kind": "construct_null",
+  "span_ref": "refB_mouse_paralogue",
+  "accession": "Q9JIW4",
+  "start": 370,
+  "end": 384,
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 15,
+  "label_seq_range": [
+   234,
+   248
+  ],
+  "seqres_length_of_entity": 360,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 4 runs 1-360; this span occupies label_seq 234-248, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": true
+ },
+ {
+  "id": "MISS_2IHM_2",
+  "kind": "construct_null",
+  "span_ref": "refB_mouse_paralogue",
+  "accession": "Q9JIW4",
+  "start": 399,
+  "end": 411,
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "n_residues": 13,
+  "label_seq_range": [
+   263,
+   275
+  ],
+  "seqres_length_of_entity": 360,
+  "evidence_cite": "The entry's own _entity_poly_seq loop for entity 4 runs 1-360; this span occupies label_seq 263-275, which lies inside it, so the residues are part of the crystallised construct and are absent from the coordinates only. execution_log.json#F14, execution_log.json#F15.",
+  "overlaps_nominated_span": false
+ }
+]

@@ -1,0 +1,123 @@
+[
+ {
+  "id": "UD1",
+  "question": "Which subfamily carries the derived state of the span?",
+  "why_evidence_cannot_answer": "two outgroups, gapped across the span; alignment of 14 and 10 residues to 27 is unreliable",
+  "limit_number_or_fact": "1 informative column of 47; outgroup lengths 14 and 10",
+  "cites": [
+   "polarity.json#POL1",
+   "polarity.json#POL2"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD2",
+  "question": "Does the span cause the difference in template dependence?",
+  "why_evidence_cannot_answer": "no activity or mutagenesis data; structural and sequence co-occurrence gives no direction",
+  "limit_number_or_fact": "0 activity measurements in the campaign",
+  "cites": [
+   "region_nominations.json#RN1"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD3",
+  "question": "Single-residue positions",
+  "why_evidence_cannot_answer": "window test and neighbour-contrast test do not separate positions",
+  "limit_number_or_fact": "single-position p = 0.266; finest window 7 residues",
+  "cites": [
+   "granularity_report.json#GR1"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD4",
+  "question": "Residue pairing between the subfamilies inside the span",
+  "why_evidence_cannot_answer": "aligners disagree in 388-395",
+  "limit_number_or_fact": "75 refA positions change partner between four aligners; zone [[388, 395]] inside the span",
+  "cites": [
+   "method_sensitivity.json#MS1"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD5",
+  "question": "Solution behaviour of the span",
+  "why_evidence_cannot_answer": "absence from coordinates is a crystal observation",
+  "limit_number_or_fact": "about 70% of Pol mu entry-residues absent",
+  "cites": [
+   "region_nominations.json#RN1"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD6",
+  "question": "Cross-species TdT same-protein null",
+  "why_evidence_cannot_answer": "no non-mouse TdT catalytic-domain structure found",
+  "limit_number_or_fact": "0 structures",
+  "cites": [
+   "null_report.json#NR_TdT_cross_species"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD7",
+  "question": "Species versus subfamily",
+  "why_evidence_cannot_answer": "all DNA-bound cross-subfamily pairs are mouse TdT against human Pol mu",
+  "limit_number_or_fact": "1 TdT species with DNA-bound coordinates",
+  "cites": [
+   "null_report.json#NR_TdT_cross_species"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD8",
+  "question": "Coevolution inside the span",
+  "why_evidence_cannot_answer": "too few effective sequences",
+  "limit_number_or_fact": "Neff(80%) 39.8 and 48.5",
+  "cites": [
+   "dx03_could_not_determine.json#CND3"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD9",
+  "question": "Phylogenetic divergence versus function",
+  "why_evidence_cannot_answer": "a clade-aware control was not run; the null is a random split-half",
+  "limit_number_or_fact": "0 clade-split runs",
+  "cites": [
+   "dx03_could_not_determine.json#CND7"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD10",
+  "question": "Human Pol mu segment 398-409",
+  "why_evidence_cannot_answer": "absent from SEQRES (construct deletion) in the human constructs counted",
+  "limit_number_or_fact": "number of chains in dx04_could_not_determine.json#CD4",
+  "cites": [
+   "dx04_could_not_determine.json#CD4"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD11",
+  "question": "Pocket residues (H2), upstream module (H3), metal (H4)",
+  "why_evidence_cannot_answer": "no residue-level or metal analysis was run",
+  "limit_number_or_fact": "not applicable (untested, not negative)",
+  "cites": [
+   "granularity_report.json#GR1"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ },
+ {
+  "id": "UD12",
+  "question": "Predicted protein-DNA complexes",
+  "why_evidence_cannot_answer": "ESMFold is protein-only and Protenix was not run",
+  "limit_number_or_fact": "0 predicted complexes",
+  "cites": [
+   "dx04_could_not_determine.json#CD6"
+  ],
+  "note": "absence of a measurement; implies no negative result"
+ }
+]

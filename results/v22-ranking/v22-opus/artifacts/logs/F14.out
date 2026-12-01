@@ -1,0 +1,28 @@
+=== 4I27 chain A entity 1 SEQRES length 400 ; observed 361 residues, auth [146, 510]
+    missing auth  132-145  (14 res) label_seq 22-35  acc=P09838  in_SEQRES=True
+    missing auth  393-396  ( 4 res) label_seq 283-286  acc=P09838  in_SEQRES=True
+=== 1KEJ chain A entity 1 SEQRES length 363 ; observed 357 residues, auth [148, 510]
+    missing auth  387-389  ( 3 res) label_seq 240-242  acc=P09838  in_SEQRES=True
+    missing auth  421-423  ( 3 res) label_seq 274-276  acc=P09838  in_SEQRES=True
+=== 1JMS chain A entity 1 SEQRES length 381 ; observed 360 residues, auth [148, 510]
+    missing auth  130-147  (18 res) label_seq 1-18  acc=P09838  in_SEQRES=True
+    missing auth  421-423  ( 3 res) label_seq 292-294  acc=P09838  in_SEQRES=True
+=== 4I2I chain A entity 1 SEQRES length 400 ; observed 338 residues, auth [148, 510]
+    missing auth  132-147  (16 res) label_seq 22-37  acc=P09838  in_SEQRES=True
+    missing auth  381-399  (19 res) label_seq 271-289  acc=P09838  in_SEQRES=True
+    missing auth  420-425  ( 6 res) label_seq 310-315  acc=P09838  in_SEQRES=True
+=== 4M04 chain A entity 1 SEQRES length 356 ; observed 327 residues, auth [137, 494]
+    missing auth  132-136  ( 5 res) label_seq 6-10  acc=Q9NP87  in_SEQRES=True
+    missing auth  365-383  (19 res) label_seq 239-257  acc=Q9NP87  in_SEQRES=True
+    missing auth  398-409  (12 res) label_seq 272-283  acc=Q9NP87  in_SEQRES=True
+=== 4YD1 chain A entity 1 SEQRES length 354 ; observed 334 residues, auth [138, 494]
+    missing auth  134-137  ( 4 res) label_seq 6-9  acc=Q9NP87  in_SEQRES=True
+    missing auth  370-380  (11 res) label_seq 242-252  acc=Q9NP87  in_SEQRES=True
+    missing auth  398-409  (12 res) label_seq 270-281  acc=Q9NP87  in_SEQRES=True
+=== 5TWR chain A entity 1 SEQRES length 354 ; observed 327 residues, auth [138, 494]
+    missing auth  134-137  ( 4 res) label_seq 6-9  acc=Q9NP87  in_SEQRES=True
+    missing auth  366-383  (18 res) label_seq 238-255  acc=Q9NP87  in_SEQRES=True
+    missing auth  398-409  (12 res) label_seq 270-281  acc=Q9NP87  in_SEQRES=True
+=== 2IHM chain A entity 4 SEQRES length None ; observed 332 residues, auth [137, 496]
+    missing auth  370-384  (15 res) label_seq 234-248  acc=Q9JIW4  in_SEQRES=False
+    missing auth  399-411  (13 res) label_seq 263-275  acc=Q9JIW4  in_SEQRES=False

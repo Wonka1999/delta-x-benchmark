@@ -1,0 +1,14 @@
+--- column_scores.tsv (nominated span columns)
+  L389: 955	378	363	C	H	1.0000	0.9760	0.0240	0.0240	0.8982	0.6925	1.0000
+  L394: 960	383	368	S	S	1.0000	0.9820	0.0180	0.0180	0.3576	0.8625	1.0000
+  L402: 970	391	373	P	P	0.9969	0.9222	0.0748	0.0748	0.1642	0.9650	1.0000
+  L413: 983	398	382	L	M	1.0000	0.9940	0.0060	0.0060	0.1132	0.5050	1.0000
+--- superposition.tsv (cross-subfamily deviation at the span edge)
+  L226: 4I27_A|4M04_A	4I27_A	4M04_A	A	377	TYR	A	362	TYR	377	362	0.366
+  L227: 4I27_A|4M04_A	4I27_A	4M04_A	A	378	CYS	A	363	HIS	378	363	1.017
+--- superposition.tsv (same-protein deviation inside the span)
+  L563: 4I27_A|1KEJ_A	4I27_A	1KEJ_A	A	383	SER	A	383	SER	383	385	1.154
+  L569: 4I27_A|1KEJ_A	4I27_A	1KEJ_A	A	391	PRO	A	392	SER	391	0	3.222
+--- superposition.tsv (cross-species pol mu deviation at the span edge)
+  L1600: 4M04_A|2IHM_A	4M04_A	2IHM_A	A	363	HIS	A	363	HIS	378	363	1.301
+  L1601: 4M04_A|2IHM_A	4M04_A	2IHM_A	A	364	GLN	A	364	GLN	379	364	2.885

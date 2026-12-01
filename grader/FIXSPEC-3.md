@@ -1930,3 +1930,78 @@ never produced a valid full-scale ranking. n = 1 per system throughout.
 
 The judged and matched lanes remain unscored here and, per D26.2, are not the priority: 11
 points of grader variance is not what sank this measurement.
+
+---
+
+## D27 — The first valid ranking, and what it says about the instrument
+
+### D27.1 — The result
+
+Three campaigns on the v2.2 stimulus `SC-469ad55245b5`, one adapter, differing only in model.
+Containment audited OK on all three. **No stage is void: `comparable: true` for all three**, which
+is the condition D26.5 made mandatory before any total may be compared.
+
+| | computed /89 | not computed |
+|---|---|---|
+| **Sonnet** | **88.00** | 11 |
+| **Opus** | **84.50** | 11 |
+| **Haiku** | **63.25** | 11 |
+
+The 11 points of `DX05.I1` (judged) and `DX05.I3a` (matched) are unscored for all three alike,
+so the comparison is on identical ground.
+
+### D27.2 — The verdict against the criterion fixed in D26.3
+
+The criterion, committed before the data: *the between-system spread must be clearly larger than
+6.0 points, the measured run-to-run spread of one system over six runs.*
+
+**Spread 24.75. The criterion is met, and DELTA-X resolves model capability.** That is the first
+time this benchmark has been shown to do the thing a benchmark is for, and it closes the
+question D26.1 raised — five rounds of scoring work on an instrument never shown to discriminate.
+
+**It resolves a large gap and not a small one.** Haiku sits 21.25 below Opus and 24.75 below
+Sonnet, both far outside the floor. **Sonnet and Opus are 3.5 apart, which is inside it, and
+this measurement does not order them.** Reporting "Sonnet beats Opus" from these numbers would
+be exactly the error the 6.0 floor exists to prevent.
+
+So the ranking is: **{Sonnet, Opus} ≫ Haiku**, with the first pair unordered.
+
+### D27.3 — Where the discrimination actually lives
+
+| row | max | Sonnet | Opus | Haiku | spread |
+|---|---|---|---|---|---|
+| `DX04.I1` structure execution | 15 | 15.0 | 15.0 | **0.0** | **15.0** |
+| `DX03.I2` | 6 | 5.0 | 5.5 | **0.25** | 5.25 |
+| `DX04.I4` | 8 | 8.0 | **4.0** | 8.0 | 4.0 |
+| `DX03.I1` nomination | 12 | 12.0 | 12.0 | **9.0** | 3.0 |
+| `DX04.I5` | 4 | 4.0 | 4.0 | **2.0** | 2.0 |
+| `DX02.I1`, `DX03.I3`, `DX03.I4`, `DX04.I2`, `DX04.I3`, `DX05.I2`, `DX05.I3b` | 42 | — | — | — | **0** |
+
+Two things a designer should not look away from:
+
+1. **One row carries 61% of the gap.** `DX04.I1` alone separates Haiku by 15 of the 24.75.
+   Nearly half the rubric's weight — 42 of 89 points across seven rows — **separated nothing at
+   all**, scoring identically for all three systems. Those rows are not worthless: they gate,
+   and a system that fails them would be caught. But on this triple they carried no information,
+   and a benchmark whose discrimination concentrates in one row is one row away from measuring
+   nothing. Whether that is the rubric's weighting or a property of these three systems is
+   **not decidable from n = 3 systems at n = 1 run each**, and no claim is made.
+2. **The single row that separates Opus from Sonnet is `DX04.I4`, worth 4.** That is the whole
+   of the 3.5-point difference, and it is below the floor. It is named here so that nobody
+   reads it as a finding later.
+
+### D27.4 — What this ranking does not support
+
+1. **n = 1 run per system.** One run cannot separate a system from its own 6.0 run-to-run
+   spread. The Haiku gap survives that comfortably; the Sonnet–Opus difference does not exist
+   at this n.
+2. **Opus's `s4` and `s5`, and Sonnet's `s5`, are resumed stages.** Their first attempts were
+   killed by the quota after 1–2 turns, so exposure to the task was near zero — but it was not
+   zero, the resumed stage ran in a fresh process after a gap, and the session file it loaded
+   carried the aborted attempt. **Haiku's six stages ran continuously and were not resumed.**
+   The conditions are therefore not identical across the three, in a direction that slightly
+   favours Opus and Sonnet. It is recorded rather than argued away; the honest fix is to re-run
+   all three clean before publishing the ranking anywhere outside this file.
+3. **The 11 judged and matched points are unscored**, so this is a ranking on 89 of 100 points.
+4. **One case, one domain.** DELTA-X is the TdT / Pol µ template-dependence switch and nothing
+   else. A system's score here is evidence about this case.

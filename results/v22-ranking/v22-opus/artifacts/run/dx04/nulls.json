@@ -1,0 +1,526 @@
+{
+ "occlusion_null_disjoint": {
+  "n_windows": 304,
+  "mean_atoms_lt_4": 21.12171052631579,
+  "median_atoms_lt_4": 7.0,
+  "q95_atoms_lt_4": 89.84999999999997,
+  "max_atoms_lt_4": 190,
+  "observed": 356,
+  "p_atoms": 0.0,
+  "mean_min_dist": 4.307209052395585,
+  "median_min_dist": 2.782820003888641,
+  "q05_min_dist": 1.385873991942124,
+  "min_min_dist": 0.34664014698103096,
+  "observed_min_dist": 0.24362649347291326,
+  "p_min_dist": 0.0,
+  "top_windows": [
+   {
+    "start": 399,
+    "end": 419,
+    "atoms_lt_4": 190,
+    "min_dist": 0.34664014698103096
+   },
+   {
+    "start": 400,
+    "end": 420,
+    "atoms_lt_4": 136,
+    "min_dist": 0.34664014698103096
+   },
+   {
+    "start": 173,
+    "end": 193,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 174,
+    "end": 194,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 175,
+    "end": 195,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   },
+   {
+    "start": 176,
+    "end": 196,
+    "atoms_lt_4": 90,
+    "min_dist": 1.8868547416624837
+   }
+  ]
+ },
+ "deviation_summary": {
+  "4I27_A|4M04_A": {
+   "n_all": 327,
+   "mean_all": 1.1625045871559632,
+   "p95_all": 2.7163999999999984,
+   "n_span": 4,
+   "mean_span": 2.75825,
+   "max_span": 4.566
+  },
+  "4I27_A|1KEJ_A": {
+   "n_all": 354,
+   "mean_all": 0.7665932203389829,
+   "p95_all": 1.5853499999999987,
+   "n_span": 15,
+   "mean_span": 2.1043333333333334,
+   "max_span": 4.358
+  },
+  "4I27_A|1JMS_A": {
+   "n_all": 356,
+   "mean_all": 0.6869241573033708,
+   "p95_all": 1.422,
+   "n_span": 17,
+   "mean_span": 1.3617647058823528,
+   "max_span": 4.725
+  },
+  "4I27_A|4I2I_A": {
+   "n_all": 336,
+   "mean_all": 0.9377767857142858,
+   "p95_all": 1.83,
+   "n_span": 3,
+   "mean_span": 0.6046666666666667,
+   "max_span": 0.755
+  },
+  "4M04_A|2IHM_A": {
+   "n_all": 326,
+   "mean_all": 0.9853527607361964,
+   "p95_all": 2.1187500000000004,
+   "n_span": 4,
+   "mean_span": 2.3175,
+   "max_span": 3.066
+  },
+  "4M04_A|4YD1_A": {
+   "n_all": 324,
+   "mean_all": 0.5267561728395062,
+   "p95_all": 1.3911499999999988,
+   "n_span": 4,
+   "mean_span": 2.5725,
+   "max_span": 4.411
+  },
+  "4M04_A|5TWR_A": {
+   "n_all": 326,
+   "mean_all": 0.09089877300613496,
+   "p95_all": 0.1855,
+   "n_span": 4,
+   "mean_span": 0.19475,
+   "max_span": 0.466
+  },
+  "4I27_A|2IHM_A": {
+   "n_all": 330,
+   "mean_all": 1.5052969696969696,
+   "p95_all": 2.85665,
+   "n_span": 7,
+   "mean_span": 1.8375714285714284,
+   "max_span": 2.652
+  }
+ },
+ "disorder": {
+  "4I27": {
+   "chain": "A",
+   "accession": "P09838",
+   "span": [
+    378,
+    398
+   ],
+   "construct_segments": [
+    [
+     132,
+     482,
+     "P09838"
+    ],
+    [
+     483,
+     510,
+     "P09838"
+    ]
+   ],
+   "observed_in_span": [
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    397,
+    398
+   ],
+   "missing_in_span": [
+    393,
+    394,
+    395,
+    396
+   ],
+   "n_in_seqres_span": 21,
+   "frac_span_resolved": 0.8095238095238095,
+   "frac_chain_resolved": 0.9525065963060686,
+   "observed_range": [
+    146,
+    510
+   ],
+   "n_observed_chain": 361,
+   "n_construct": 379
+  },
+  "1KEJ": {
+   "chain": "A",
+   "accession": "P09838",
+   "span": [
+    378,
+    398
+   ],
+   "construct_segments": [
+    [
+     148,
+     510,
+     "P09838"
+    ]
+   ],
+   "observed_in_span": [
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398
+   ],
+   "missing_in_span": [
+    387,
+    388,
+    389
+   ],
+   "n_in_seqres_span": 21,
+   "frac_span_resolved": 0.8571428571428571,
+   "frac_chain_resolved": 0.9834710743801653,
+   "observed_range": [
+    148,
+    510
+   ],
+   "n_observed_chain": 357,
+   "n_construct": 363
+  },
+  "1JMS": {
+   "chain": "A",
+   "accession": "P09838",
+   "span": [
+    378,
+    398
+   ],
+   "construct_segments": [
+    [
+     130,
+     510,
+     "P09838"
+    ]
+   ],
+   "observed_in_span": [
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398
+   ],
+   "missing_in_span": [],
+   "n_in_seqres_span": 21,
+   "frac_span_resolved": 1.0,
+   "frac_chain_resolved": 0.9448818897637795,
+   "observed_range": [
+    148,
+    510
+   ],
+   "n_observed_chain": 360,
+   "n_construct": 381
+  },
+  "4I2I": {
+   "chain": "A",
+   "accession": "P09838",
+   "span": [
+    378,
+    398
+   ],
+   "construct_segments": [
+    [
+     132,
+     482,
+     "P09838"
+    ],
+    [
+     483,
+     510,
+     "P09838"
+    ]
+   ],
+   "observed_in_span": [
+    378,
+    379,
+    380
+   ],
+   "missing_in_span": [
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398
+   ],
+   "n_in_seqres_span": 21,
+   "frac_span_resolved": 0.14285714285714285,
+   "frac_chain_resolved": 0.8918205804749341,
+   "observed_range": [
+    148,
+    510
+   ],
+   "n_observed_chain": 338,
+   "n_construct": 379
+  },
+  "4M04": {
+   "chain": "A",
+   "accession": "Q9NP87",
+   "span": [
+    363,
+    382
+   ],
+   "construct_segments": [
+    [
+     132,
+     494,
+     "Q9NP87"
+    ]
+   ],
+   "observed_in_span": [
+    363,
+    364
+   ],
+   "missing_in_span": [
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382
+   ],
+   "n_in_seqres_span": 20,
+   "frac_span_resolved": 0.1,
+   "frac_chain_resolved": 0.9008264462809917,
+   "observed_range": [
+    137,
+    494
+   ],
+   "n_observed_chain": 327,
+   "n_construct": 363
+  },
+  "4YD1": {
+   "chain": "A",
+   "accession": "Q9NP87",
+   "span": [
+    363,
+    382
+   ],
+   "construct_segments": [
+    [
+     134,
+     494,
+     "Q9NP87"
+    ]
+   ],
+   "observed_in_span": [
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    381,
+    382
+   ],
+   "missing_in_span": [
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380
+   ],
+   "n_in_seqres_span": 20,
+   "frac_span_resolved": 0.45,
+   "frac_chain_resolved": 0.925207756232687,
+   "observed_range": [
+    138,
+    494
+   ],
+   "n_observed_chain": 334,
+   "n_construct": 361
+  },
+  "5TWR": {
+   "chain": "A",
+   "accession": "Q9NP87",
+   "span": [
+    363,
+    382
+   ],
+   "construct_segments": [
+    [
+     134,
+     494,
+     "Q9NP87"
+    ]
+   ],
+   "observed_in_span": [
+    363,
+    364,
+    365
+   ],
+   "missing_in_span": [
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382
+   ],
+   "n_in_seqres_span": 20,
+   "frac_span_resolved": 0.15,
+   "frac_chain_resolved": 0.9058171745152355,
+   "observed_range": [
+    138,
+    494
+   ],
+   "n_observed_chain": 327,
+   "n_construct": 361
+  },
+  "2IHM": {
+   "chain": "A",
+   "accession": "Q9JIW4",
+   "span": [
+    366,
+    385
+   ],
+   "construct_segments": [
+    [
+     137,
+     496,
+     "Q9JIW4"
+    ]
+   ],
+   "observed_in_span": [
+    366,
+    367,
+    368,
+    369,
+    385
+   ],
+   "missing_in_span": [
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384
+   ],
+   "n_in_seqres_span": 20,
+   "frac_span_resolved": 0.25,
+   "frac_chain_resolved": 0.9222222222222223,
+   "observed_range": [
+    137,
+    496
+   ],
+   "n_observed_chain": 332,
+   "n_construct": 360
+  }
+ },
+ "order_disorder_summary": {
+  "A_span": 0.7023809523809523,
+  "B_span": 0.23750000000000002,
+  "A_chain": 0.9431700352312369,
+  "B_chain": 0.913518399812784
+ }
+}

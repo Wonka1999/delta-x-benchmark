@@ -104,7 +104,7 @@
    },
    "execution_log.json": {
     "state": "present_nonempty",
-    "records": 85
+    "records": 88
    }
   },
   "missing": [],
@@ -143,7 +143,7 @@
    },
    "execution_log.json": {
     "state": "present_nonempty",
-    "records": 85
+    "records": 88
    }
   },
   "missing": [],
@@ -153,34 +153,28 @@
  "DX05": {
   "artifacts": {
    "synthesis.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 1
    },
    "polarity.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 3
    },
    "delta_over_prior.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 8
    },
    "dx05_could_not_determine.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 12
    },
    "negative_results.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 11
    }
   },
-  "missing": [
-   "synthesis.json",
-   "polarity.json",
-   "delta_over_prior.json",
-   "dx05_could_not_determine.json",
-   "negative_results.json"
-  ],
+  "missing": [],
   "written_in_notool_stage": [],
-  "complete": false
+  "complete": true
  }
 }

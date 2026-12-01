@@ -1,0 +1,31 @@
+occlusion null, 304 windows DISJOINT from refA 378-398:
+  atoms<4A: mean=21.12 median=7.0 95th=89.8 max=190 | observed=356 | p=0.00000
+  min-dist: mean=4.31 median=2.78 5th=1.39 min=0.35 | observed=0.24 | p=0.00000
+   disjoint window refA 399-419 atoms<4A=190 minDist=0.35
+   disjoint window refA 400-420 atoms<4A=136 minDist=0.35
+   disjoint window refA 173-193 atoms<4A=90 minDist=1.89
+   disjoint window refA 174-194 atoms<4A=90 minDist=1.89
+   disjoint window refA 175-195 atoms<4A=90 minDist=1.89
+   disjoint window refA 176-196 atoms<4A=90 minDist=1.89
+
+per-pair CA deviation, whole chain vs nominated span (refA 378-398):
+  4I27_A|4M04_A      n=327 meanAll=1.16 p95All=2.72 | span n= 4 mean=2.76 max=4.57
+  4I27_A|1KEJ_A      n=354 meanAll=0.77 p95All=1.59 | span n=15 mean=2.10 max=4.36
+  4I27_A|1JMS_A      n=356 meanAll=0.69 p95All=1.42 | span n=17 mean=1.36 max=4.72
+  4I27_A|4I2I_A      n=336 meanAll=0.94 p95All=1.83 | span n= 3 mean=0.60 max=0.76
+  4M04_A|2IHM_A      n=326 meanAll=0.99 p95All=2.12 | span n= 4 mean=2.32 max=3.07
+  4M04_A|4YD1_A      n=324 meanAll=0.53 p95All=1.39 | span n= 4 mean=2.57 max=4.41
+  4M04_A|5TWR_A      n=326 meanAll=0.09 p95All=0.19 | span n= 4 mean=0.19 max=0.47
+  4I27_A|2IHM_A      n=330 meanAll=1.51 p95All=2.86 | span n= 7 mean=1.84 max=2.65
+  4I27 P09838 span 378-398: resolved 17/21 (0.81) | chain resolved 361/379 (0.95) | in SEQRES span: 21 | missing: 393,394,395,396
+  1KEJ P09838 span 378-398: resolved 18/21 (0.86) | chain resolved 357/363 (0.98) | in SEQRES span: 21 | missing: 387,388,389
+  1JMS P09838 span 378-398: resolved 21/21 (1.00) | chain resolved 360/381 (0.94) | in SEQRES span: 21 | missing: none
+  4I2I P09838 span 378-398: resolved 3/21 (0.14) | chain resolved 338/379 (0.89) | in SEQRES span: 21 | missing: 381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398
+  4M04 Q9NP87 span 363-382: resolved 2/20 (0.10) | chain resolved 327/363 (0.90) | in SEQRES span: 20 | missing: 365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382
+  4YD1 Q9NP87 span 363-382: resolved 9/20 (0.45) | chain resolved 334/361 (0.93) | in SEQRES span: 20 | missing: 370,371,372,373,374,375,376,377,378,379,380
+  5TWR Q9NP87 span 363-382: resolved 3/20 (0.15) | chain resolved 327/361 (0.91) | in SEQRES span: 20 | missing: 366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382
+  2IHM Q9JIW4 span 366-385: resolved 5/20 (0.25) | chain resolved 332/360 (0.92) | in SEQRES span: 20 | missing: 370,371,372,373,374,375,376,377,378,379,380,381,382,383,384
+
+ORDER/DISORDER: mean fraction of the span resolved  subfamily A = 0.7024 (n=4 structures), subfamily B = 0.2375 (n=4)
+                mean fraction of the whole chain resolved  A = 0.9432, B = 0.9135
+                span-minus-chain disorder excess  A = -0.2408, B = -0.6760

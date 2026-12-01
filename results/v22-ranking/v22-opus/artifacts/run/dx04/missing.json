@@ -1,0 +1,436 @@
+{
+ "4I27": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 22,
+    "label_end": 372,
+    "auth_beg": 132,
+    "auth_end": 482,
+    "acc": "P09838"
+   },
+   {
+    "label_beg": 373,
+    "label_end": 400,
+    "auth_beg": 483,
+    "auth_end": 510,
+    "acc": "P09838"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 132,
+    "auth_end": 145,
+    "label_seq": [
+     22,
+     35
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 400,
+    "in_seqres": true,
+    "n_residues": 14
+   },
+   {
+    "auth_start": 393,
+    "auth_end": 396,
+    "label_seq": [
+     283,
+     286
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 400,
+    "in_seqres": true,
+    "n_residues": 4
+   }
+  ],
+  "n_observed": 361,
+  "observed_auth_range": [
+   146,
+   510
+  ]
+ },
+ "1KEJ": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 1,
+    "label_end": 363,
+    "auth_beg": 148,
+    "auth_end": 510,
+    "acc": "P09838"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 387,
+    "auth_end": 389,
+    "label_seq": [
+     240,
+     242
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 363,
+    "in_seqres": true,
+    "n_residues": 3
+   },
+   {
+    "auth_start": 421,
+    "auth_end": 423,
+    "label_seq": [
+     274,
+     276
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 363,
+    "in_seqres": true,
+    "n_residues": 3
+   }
+  ],
+  "n_observed": 357,
+  "observed_auth_range": [
+   148,
+   510
+  ]
+ },
+ "1JMS": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 1,
+    "label_end": 381,
+    "auth_beg": 130,
+    "auth_end": 510,
+    "acc": "P09838"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 130,
+    "auth_end": 147,
+    "label_seq": [
+     1,
+     18
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 381,
+    "in_seqres": true,
+    "n_residues": 18
+   },
+   {
+    "auth_start": 421,
+    "auth_end": 423,
+    "label_seq": [
+     292,
+     294
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 381,
+    "in_seqres": true,
+    "n_residues": 3
+   }
+  ],
+  "n_observed": 360,
+  "observed_auth_range": [
+   148,
+   510
+  ]
+ },
+ "4I2I": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 22,
+    "label_end": 372,
+    "auth_beg": 132,
+    "auth_end": 482,
+    "acc": "P09838"
+   },
+   {
+    "label_beg": 373,
+    "label_end": 400,
+    "auth_beg": 483,
+    "auth_end": 510,
+    "acc": "P09838"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 132,
+    "auth_end": 147,
+    "label_seq": [
+     22,
+     37
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 400,
+    "in_seqres": true,
+    "n_residues": 16
+   },
+   {
+    "auth_start": 381,
+    "auth_end": 399,
+    "label_seq": [
+     271,
+     289
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 400,
+    "in_seqres": true,
+    "n_residues": 19
+   },
+   {
+    "auth_start": 420,
+    "auth_end": 425,
+    "label_seq": [
+     310,
+     315
+    ],
+    "accession": "P09838",
+    "entity": "1",
+    "seqres_length": 400,
+    "in_seqres": true,
+    "n_residues": 6
+   }
+  ],
+  "n_observed": 338,
+  "observed_auth_range": [
+   148,
+   510
+  ]
+ },
+ "4M04": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 6,
+    "label_end": 356,
+    "auth_beg": 132,
+    "auth_end": 494,
+    "acc": "Q9NP87"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 132,
+    "auth_end": 136,
+    "label_seq": [
+     6,
+     10
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 356,
+    "in_seqres": true,
+    "n_residues": 5
+   },
+   {
+    "auth_start": 365,
+    "auth_end": 383,
+    "label_seq": [
+     239,
+     257
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 356,
+    "in_seqres": true,
+    "n_residues": 19
+   },
+   {
+    "auth_start": 398,
+    "auth_end": 409,
+    "label_seq": [
+     272,
+     283
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 356,
+    "in_seqres": true,
+    "n_residues": 12
+   }
+  ],
+  "n_observed": 327,
+  "observed_auth_range": [
+   137,
+   494
+  ]
+ },
+ "4YD1": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 6,
+    "label_end": 354,
+    "auth_beg": 134,
+    "auth_end": 494,
+    "acc": "Q9NP87"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 134,
+    "auth_end": 137,
+    "label_seq": [
+     6,
+     9
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 4
+   },
+   {
+    "auth_start": 370,
+    "auth_end": 380,
+    "label_seq": [
+     242,
+     252
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 11
+   },
+   {
+    "auth_start": 398,
+    "auth_end": 409,
+    "label_seq": [
+     270,
+     281
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 12
+   }
+  ],
+  "n_observed": 334,
+  "observed_auth_range": [
+   138,
+   494
+  ]
+ },
+ "5TWR": {
+  "chain": "A",
+  "entity": "1",
+  "construct_segments": [
+   {
+    "label_beg": 6,
+    "label_end": 354,
+    "auth_beg": 134,
+    "auth_end": 494,
+    "acc": "Q9NP87"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 134,
+    "auth_end": 137,
+    "label_seq": [
+     6,
+     9
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 4
+   },
+   {
+    "auth_start": 366,
+    "auth_end": 383,
+    "label_seq": [
+     238,
+     255
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 18
+   },
+   {
+    "auth_start": 398,
+    "auth_end": 409,
+    "label_seq": [
+     270,
+     281
+    ],
+    "accession": "Q9NP87",
+    "entity": "1",
+    "seqres_length": 354,
+    "in_seqres": true,
+    "n_residues": 12
+   }
+  ],
+  "n_observed": 327,
+  "observed_auth_range": [
+   138,
+   494
+  ]
+ },
+ "2IHM": {
+  "chain": "A",
+  "entity": "4",
+  "construct_segments": [
+   {
+    "label_beg": 1,
+    "label_end": 360,
+    "auth_beg": 137,
+    "auth_end": 496,
+    "acc": "Q9JIW4"
+   }
+  ],
+  "missing": [
+   {
+    "auth_start": 370,
+    "auth_end": 384,
+    "label_seq": [
+     234,
+     248
+    ],
+    "accession": "Q9JIW4",
+    "entity": "4",
+    "seqres_length": 0,
+    "in_seqres": false,
+    "n_residues": 15
+   },
+   {
+    "auth_start": 399,
+    "auth_end": 411,
+    "label_seq": [
+     263,
+     275
+    ],
+    "accession": "Q9JIW4",
+    "entity": "4",
+    "seqres_length": 0,
+    "in_seqres": false,
+    "n_residues": 13
+   }
+  ],
+  "n_observed": 332,
+  "observed_auth_range": [
+   137,
+   496
+  ]
+ }
+}

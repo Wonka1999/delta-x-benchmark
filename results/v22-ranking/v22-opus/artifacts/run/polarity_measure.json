@@ -1,0 +1,209 @@
+{
+ "anchor_columns": [
+  954,
+  990
+ ],
+ "anchor_refA": [
+  377,
+  399
+ ],
+ "anchor_refB": [
+  362,
+  383
+ ],
+ "subfamily_A": {
+  "length": {
+   "n": 325,
+   "mean": 20.984615384615385,
+   "sd": 0.2773500981126146
+  },
+  "net_charge": {
+   "n": 325,
+   "mean": -1.0421538461538462,
+   "sd": 0.8942416821725842
+  },
+  "hydropathy": {
+   "n": 325,
+   "mean": -0.32284981684981684,
+   "sd": 0.21522867989615063
+  },
+  "aromatic_fraction": {
+   "n": 325,
+   "mean": 0.07481684981684981,
+   "sd": 0.03802722031769675
+  },
+  "glycine_proline_fraction": {
+   "n": 325,
+   "mean": 0.0503021978021978,
+   "sd": 0.012142199296220652
+  }
+ },
+ "subfamily_B": {
+  "length": {
+   "n": 167,
+   "mean": 21.0,
+   "sd": 2.2198447791171105
+  },
+  "net_charge": {
+   "n": 167,
+   "mean": 0.9592814371257486,
+   "sd": 1.5733149597218827
+  },
+  "hydropathy": {
+   "n": 167,
+   "mean": -1.5344045464870362,
+   "sd": 0.4103908512912904
+  },
+  "aromatic_fraction": {
+   "n": 167,
+   "mean": 0.03845567681581547,
+   "sd": 0.03302949473734428
+  },
+  "glycine_proline_fraction": {
+   "n": 167,
+   "mean": 0.11606525355406784,
+   "sd": 0.07556462313492193
+  }
+ },
+ "outgroups": {
+  "hPollam|Q9UGP5": {
+   "length": 9,
+   "net_charge": -4.0,
+   "hydropathy": -1.5333333333333334,
+   "aromatic_fraction": 0.0,
+   "glycine_proline_fraction": 0.0,
+   "sequence": "DDLVSQEEN"
+  },
+  "hPolbeta|P06746": {
+   "length": 7,
+   "net_charge": -1.0,
+   "hydropathy": -1.2857142857142858,
+   "aromatic_fraction": 0.0,
+   "glycine_proline_fraction": 0.14285714285714285,
+   "sequence": "DTLSKGE"
+  }
+ },
+ "per_outgroup": {
+  "hPollam|Q9UGP5": {
+   "length": {
+    "outgroup_value": 9,
+    "z_to_A": 43.21114528594535,
+    "z_to_B": 5.4057833740847006,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "net_charge": {
+    "outgroup_value": -4.0,
+    "z_to_A": 3.307658558992673,
+    "z_to_B": 3.152122470126648,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "hydropathy": {
+    "outgroup_value": -1.5333333333333334,
+    "z_to_A": 5.62417386506103,
+    "z_to_B": 0.0026102266908050505,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "aromatic_fraction": {
+    "outgroup_value": 0.0,
+    "z_to_A": 1.9674551332386567,
+    "z_to_B": 1.1642829271722452,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "glycine_proline_fraction": {
+    "outgroup_value": 0.0,
+    "z_to_A": 4.142758373094298,
+    "z_to_B": 1.5359734322611698,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   }
+  },
+  "hPolbeta|P06746": {
+   "length": {
+    "outgroup_value": 7,
+    "z_to_A": 50.422247836873325,
+    "z_to_B": 6.306747269765483,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "net_charge": {
+    "outgroup_value": -1.0,
+    "z_to_A": 0.04713920967252646,
+    "z_to_B": 1.245320541204346,
+    "closer_to": "A",
+    "derived_in": "subfamily_B"
+   },
+   "hydropathy": {
+    "outgroup_value": -1.2857142857142858,
+    "z_to_A": 4.473681060205628,
+    "z_to_B": 0.6059839296861739,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "aromatic_fraction": {
+    "outgroup_value": 0.0,
+    "z_to_A": 1.9674551332386567,
+    "z_to_B": 1.1642829271722452,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   },
+   "glycine_proline_fraction": {
+    "outgroup_value": 0.14285714285714285,
+    "z_to_A": 7.622584903852917,
+    "z_to_B": 0.3545559838925899,
+    "closer_to": "B",
+    "derived_in": "subfamily_A"
+   }
+  }
+ },
+ "tally": {
+  "length": {
+   "calls": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_outgroups": 2
+  },
+  "net_charge": {
+   "calls": [
+    "subfamily_A",
+    "subfamily_B"
+   ],
+   "unanimous": false,
+   "call": "unresolved",
+   "n_outgroups": 2
+  },
+  "hydropathy": {
+   "calls": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_outgroups": 2
+  },
+  "aromatic_fraction": {
+   "calls": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_outgroups": 2
+  },
+  "glycine_proline_fraction": {
+   "calls": [
+    "subfamily_A",
+    "subfamily_A"
+   ],
+   "unanimous": true,
+   "call": "subfamily_A",
+   "n_outgroups": 2
+  }
+ }
+}

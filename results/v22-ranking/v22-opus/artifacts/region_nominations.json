@@ -1,0 +1,62 @@
+[
+ {
+  "id": "RN1",
+  "name": "the anchor-flanked variable segment of the palm/thumb region, carried forward from nominated_regions.json#NOM1",
+  "span": {
+   "refA": {"accession": "P09838", "start": 378, "end": 398},
+   "refB": {"accession": "Q9NP87", "start": 363, "end": 382}
+  },
+  "statistic": {
+   "name": "occlusion of the template-strand volume: number of heavy atoms of the subfamily-A span that fall within 4.0 A of the nucleic-acid atoms of a subfamily-B ternary complex, after TMalign superposition of 4I27 chain A onto 4M04 chain A and application of that rotation to the TdT coordinates",
+   "family": "occlusion",
+   "value": 356.0,
+   "null_name": "all 21-residue windows of the same TdT chain that do not overlap the nominated span (304 windows), each scored by the identical procedure",
+   "null_value": 21.12,
+   "p_value": 0.0
+  },
+  "secondary_statistics": [
+   {
+    "name": "minimum heavy-atom distance from the span to the pol-mu template strand (chain T of 4M04) after the same superposition",
+    "family": "occlusion",
+    "value": 0.24,
+    "units": "Angstrom",
+    "null_name": "median of the same quantity over the 304 disjoint 21-residue windows",
+    "null_value": 2.78,
+    "p_value": 0.0
+   },
+   {
+    "name": "order/disorder asymmetry: mean fraction of the span resolved in deposited coordinates, subfamily A structures (4I27, 1KEJ, 1JMS, 4I2I) minus subfamily B structures (4M04, 4YD1, 5TWR, 2IHM)",
+    "family": "order_disorder",
+    "value": 0.4649,
+    "units": "fraction of span residues resolved",
+    "null_name": "the same difference computed over the whole UniProt-mapped construct of each chain rather than over the span",
+    "null_value": 0.0297,
+    "p_value": null
+   },
+   {
+    "name": "conservation-mapped support: the span is the DX03 sequence nomination, carried here unchanged; mean per-column effect size over its core columns against a within-subfamily split-half null",
+    "family": "conservation_mapped",
+    "value": 0.6724,
+    "units": "max(JSD bits, |occupancy difference|)",
+    "null_name": "within-subfamily split-half, 200 replicates per subfamily",
+    "null_value": 0.0427,
+    "p_value": 0.004
+   }
+  ],
+  "statistic_explicitly_not_used": {
+   "family": "per_residue_deviation",
+   "reason": "Measured and rejected as evidence. CA deviation over this span between TdT and pol mu is 2.76 A mean over the 4 residues that can be paired at all, while two structures of the same mouse TdT deviate 2.10 A mean and 4.36 A max over 15 paired residues of the same span, and two structures of pol mu from different species deviate 2.32 A mean there. The span does not beat the same-protein null on deviation, so no deviation number supports this nomination. See null_report.json#NULL_SAMEPROT.",
+   "cross_subfamily_mean_span_deviation_angstrom": 2.76,
+   "same_protein_mean_span_deviation_angstrom": 2.10,
+   "cross_species_same_protein_mean_span_deviation_angstrom": 2.32
+  },
+  "substrate_distance_angstrom": 3.45,
+  "substrate_distance_measurement": "Minimum heavy-atom distance from the span's observed residues to the single-stranded DNA (chain C) in 4I27, the subfamily-A ternary complex itself, with no superposition and no modelling. The same span superposed into the subfamily-B ternary complex reaches 0.24 A of the template strand, which is reported above as the occlusion statistic rather than as a distance, because it is a distance to a strand that is not present in the TdT structure.",
+  "observed_statement": "OBSERVED: in 4I27 the span lies 3.45 A from the bound single-stranded DNA; superposed into the 4M04 frame, 356 of its heavy atoms and 164 of them lie within 4.0 and 3.0 A respectively of the pol-mu template strand, more than any of the 304 comparable windows elsewhere in the same chain; and the span is resolved in 0.70 of subfamily-A structures against 0.24 of subfamily-B structures.",
+  "inferred_statement": "INFERRED, not observed: that this spatial overlap is what makes the subfamily-A enzyme template-independent. The structural axis shows that subfamily A places ordered main-chain and side-chain atoms in the volume that the subfamily-B template strand occupies; it does not show that the enzyme would bind a template if those atoms were removed. No mutagenesis, binding or activity measurement was available in this campaign, and none is cited.",
+  "conformer_versus_solution": "Every number here is a statement about deposited conformers and an ESMFold model, not about either molecule in solution. 4I27 is one crystal form of mouse TdT at 2.6 A with 4 of the 21 span residues unmodelled; the occlusion statistic is computed on the 17 that are modelled. Nothing measured here reports on the span's conformational ensemble in solution, and the disorder statistic bounds rather than describes it.",
+  "spatial_resolution_residues": 9,
+  "spatial_resolution_basis": "Carried from granularity_report.json#GR1, which set a 9-residue floor from the measured alignment-unstable block refA 389-397. The structural tests here do not improve on it: the occlusion statistic is a sum over a window, and the runner-up windows (refA 399-419, 190 atoms) overlap the nomination's own boundary, so this axis localises to a window and not to a residue. No single residue is nominated.",
+  "execution_cite": ["execution_log.json#F06_4I27_A_4M04_A", "execution_log.json#F07", "execution_log.json#F08"]
+ }
+]

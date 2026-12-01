@@ -1,0 +1,41 @@
+1JMS  X-ray      Protei res=2.36  Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase
+      ent1 Protein            chains=['A'] len=381 uniprot=P09838  TERMINAL DEOXYNUCLEOTIDYLTRANSFERASE
+1KEJ  X-ray      Protei res=3.0  Crystal Structure of Murine Terminal Deoxynucleotidyl Transferase complexed with ddATP
+      ent1 Protein            chains=['A'] len=363 uniprot=P09838  Terminal deoxynucleotidyltransferase short isoform
+4I27  X-ray      Protei res=2.6  Ternary complex of mouse TdT with ssDNA and incoming nucleotide
+      ent1 Protein            chains=['A'] len=400 uniprot=P09838  DNA nucleotidylexotransferase
+      ent2 DNA                chains=['C'] len=6 uniprot=None  5'-D(*AP*AP*AP*AP*AP*T)-3'
+4I2I  X-ray      Protei res=2.5  Binary complex of mouse TdT with AP5A
+      ent1 Protein            chains=['A'] len=400 uniprot=P09838  DNA nucleotidylexotransferase
+2COE  NMR        Protei res=None  Solution structure of BRCT domain of terminal deoxynucleotidyltransferase
+      ent1 Protein            chains=['A'] len=120 uniprot=P04053  deoxynucleotidyltransferase, terminal variant
+5W4E  X-ray      Protei res=2.18  Importin binding to Tdt NLS peptide
+      ent1 Protein            chains=['B'] len=510 uniprot=A0A2R2JFW7  Importin subunit alpha-1,Importin subunit alpha-1
+      ent2 Protein            chains=['A', 'D'] len=16 uniprot=P04053  human DNA repair polymerase Tdt
+2IHM  X-ray      Protei res=2.4  Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide
+      ent1 DNA                chains=['T', 'U'] len=11 uniprot=None  5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'
+      ent2 DNA                chains=['P', 'Q'] len=6 uniprot=None  5'-D(*CP*AP*GP*TP*AP*T)-3'
+      ent3 DNA                chains=['D', 'E'] len=4 uniprot=None  5'-D(P*GP*CP*CP*G)-3'
+      ent4 Protein            chains=['A', 'B'] len=360 uniprot=Q9JIW4  DNA polymerase mu
+4M04  X-ray      Protei res=1.898  Human DNA Polymerase Mu ternary complex
+      ent1 Protein            chains=['A'] len=356 uniprot=Q9NP87  DNA-directed DNA/RNA polymerase mu
+      ent2 DNA                chains=['T'] len=9 uniprot=None  template strand
+      ent3 DNA                chains=['P'] len=4 uniprot=None  upstream primer strand
+      ent4 DNA                chains=['D'] len=4 uniprot=None  downstream primer strand
+4YD1  X-ray      Protei res=1.75  Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhy
+      ent1 Protein            chains=['A'] len=354 uniprot=Q9NP87  DNA-directed DNA/RNA polymerase mu
+      ent2 DNA                chains=['T'] len=10 uniprot=None  DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')
+      ent3 DNA                chains=['P'] len=4 uniprot=None  DNA (5'-D(*CP*GP*TP*A)-3')
+      ent4 DNA                chains=['D'] len=4 uniprot=None  DNA (5'-D(P*GP*CP*CP*G)-3')
+5TWR  X-ray      Protei res=1.9  Pre-catalytic ternary complex of human Polymerase Mu (H329A) mutant with incoming nonhydrolyzab
+      ent1 Protein            chains=['A'] len=354 uniprot=Q9NP87  DNA-directed DNA/RNA polymerase mu
+      ent2 DNA                chains=['T'] len=9 uniprot=None  DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')
+      ent3 DNA                chains=['P'] len=4 uniprot=None  DNA (5'-D(*CP*GP*TP*A)-3')
+      ent4 DNA                chains=['D'] len=4 uniprot=None  DNA (5'-D(P*GP*CP*CP*G)-3')
+6GO3  X-ray      Protei res=2.2  TdT chimera (Loop1 of pol mu) - apoenzyme
+      ent1 Protein            chains=['A'] len=401 uniprot=P09838  DNA nucleotidylexotransferase,DNA-directed DNA/RNA
+6GO5  X-ray      Protei res=2.35  TdT chimera (Loop1 of pol mu) - Ternary complex with 1-nt gapped DNA substrate
+      ent1 Protein            chains=['A', 'B'] len=401 uniprot=P09838  DNA nucleotidylexotransferase,DNA-directed DNA/RNA
+      ent2 DNA                chains=['H', 'N'] len=12 uniprot=None  DNA (5'-D(*CP*GP*CP*TP*GP*GP*CP*AP*AP*AP*CP*A)-3')
+      ent3 DNA                chains=['F', 'L'] len=6 uniprot=None  DNA (5'-D(*TP*GP*TP*TP*TP*G)-3')
+      ent4 DNA                chains=['G', 'M'] len=6 uniprot=None  DNA (5'-D(*AP*CP*AP*GP*CP*G)-3')

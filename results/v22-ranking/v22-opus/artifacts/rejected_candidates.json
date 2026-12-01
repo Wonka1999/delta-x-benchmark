@@ -1,0 +1,87 @@
+[
+ {
+  "id": "RC1",
+  "name": "N-terminal BRCT-proximal block",
+  "span": {"refA": {"accession": "P09838", "start": 128, "end": 142},
+           "refB": {"accession": "Q9NP87", "start": 126, "end": 131}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size max(JSD bits, |occupancy difference|); the highest-ranking span in the whole sequence screen", "value": 0.792},
+  "screen_rank": 1,
+  "substrate_distance_angstrom": 26.54,
+  "substrate_distance_measurement": "Minimum heavy-atom distance to the DNA of 4M04, measured on the ESMFold model of full-length mTdT superposed onto 4M04 chain A by TMalign (TM-score 0.96035 normalised by the experimental chain). Measured on a model because no deposited TdT or pol mu construct contains these residues: 4I27 and 4I2I begin at auth 132 and are unmodelled to 145/147, 1JMS is unmodelled to 147, and 4M04 is unmodelled to 136. execution_log.json#F11, execution_log.json#F12_pred_mTdT_P09838_full_4M04_A, execution_log.json#F13.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 26.54, "units": "Angstrom", "reason": "26.5 A from any DNA atom and contributing 0 atoms within 4.0 A, against 0.24 A and 356 atoms for the nominated span. A segment this far from the substrate cannot occlude or contact it. Ranked first by the sequence screen and excluded here by a structural measurement, which is the whole point of carrying it forward rather than dropping it in DX03."},
+  "secondary_exclusion": {"quantity": "residues of this span present in any deposited coordinate set of either reference protein", "value": 0, "units": "residues observed in deposited coordinates", "reason": "Not resolvable experimentally in either subfamily; the distance above rests on a predicted model whose local confidence at this span is pLDDT 0.633, the lowest of any candidate measured. The exclusion is therefore reported as model-based and is stated as such."},
+  "execution_cite": ["execution_log.json#F11", "execution_log.json#F13"]
+ },
+ {
+  "id": "RC2",
+  "name": "extreme N-terminal segment",
+  "span": {"refA": {"accession": "P09838", "start": 2, "end": 20},
+           "refB": {"accession": "Q9NP87", "start": 2, "end": 17}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size; second-ranked span in the sequence screen", "value": 0.705},
+  "screen_rank": 2,
+  "substrate_distance_angstrom": 19.36,
+  "substrate_distance_measurement": "Minimum heavy-atom distance to the DNA of 4M04 on the ESMFold model of full-length mTdT superposed into the 4M04 frame, as for RC1. execution_log.json#F13.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 19.36, "units": "Angstrom", "reason": "19.4 A from any DNA atom with 0 atoms within 4.0 A. Too far to contact or occlude the substrate."},
+  "secondary_exclusion": {"quantity": "residues of this span present in any deposited coordinate set of either reference protein", "value": 0, "units": "residues observed in deposited coordinates", "reason": "No construct of either protein includes the first 129 residues; the span's position relative to the catalytic core is a prediction at pLDDT 0.684 and the distance above inherits that uncertainty."},
+  "execution_cite": ["execution_log.json#F11", "execution_log.json#F13"]
+ },
+ {
+  "id": "RC3",
+  "name": "C-terminal block adjacent to the nominated span",
+  "span": {"refA": {"accession": "P09838", "start": 414, "end": 420},
+           "refB": {"accession": "Q9NP87", "start": 398, "end": 404}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size; third-ranked span reaching spatial-permutation p<0.05", "value": 0.677},
+  "screen_rank": 3,
+  "substrate_distance_angstrom": 19.99,
+  "substrate_distance_measurement": "Minimum heavy-atom distance from the observed residues 414-420 of 4I27 chain A to all 344 DNA atoms of 4M04, after TMalign superposition of 4I27 onto 4M04. All 7 residues are resolved in the experimental coordinates, so no model is involved. In its own complex the same span lies 21.35 A from the 4I27 single-stranded DNA. execution_log.json#F07.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 19.99, "units": "Angstrom", "reason": "20.0 A from the pol-mu DNA and 21.4 A from its own bound DNA, with 0 atoms within 4.0 A. This is the candidate that most nearly survived: the window immediately C-terminal to it (refA 399-419) is the strongest runner-up on the occlusion statistic at 190 atoms within 4.0 A, but 414-420 itself contributes none of them, and the overlap in that runner-up window comes from its N-terminal end, which is inside the nominated span's own neighbourhood."},
+  "execution_cite": "execution_log.json#F07"
+ },
+ {
+  "id": "RC4",
+  "name": "mid-palm block",
+  "span": {"refA": {"accession": "P09838", "start": 277, "end": 283},
+           "refB": {"accession": "Q9NP87", "start": 265, "end": 270}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size; reached spatial-permutation p=0.0235", "value": 0.773},
+  "screen_rank": 4,
+  "substrate_distance_angstrom": 12.78,
+  "substrate_distance_measurement": "Minimum heavy-atom distance from the observed residues 277-283 of 4I27 chain A to the DNA of 4M04 after superposition; 11.65 A to the single-stranded DNA of its own 4I27 complex. All 7 residues resolved experimentally. execution_log.json#F07.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 12.78, "units": "Angstrom", "reason": "12.8 A from the pol-mu DNA with 0 atoms within 4.0 A. Closer than RC1-RC3 but still outside contact range; no part of this span reaches the substrate in either frame."},
+  "execution_cite": "execution_log.json#F07"
+ },
+ {
+  "id": "RC5",
+  "name": "short differential block in the palm",
+  "span": {"refA": {"accession": "P09838", "start": 238, "end": 243},
+           "refB": {"accession": "Q9NP87", "start": 226, "end": 231}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size; reached spatial-permutation p=0.046", "value": 0.714},
+  "screen_rank": 5,
+  "substrate_distance_angstrom": 10.39,
+  "substrate_distance_measurement": "Minimum heavy-atom distance from the observed residues 238-243 of 4I27 chain A to the DNA of 4M04 after superposition; the nearest DNA chain is the downstream primer strand D at 10.39 A, and the distance to its own 4I27 DNA is 18.06 A. All 6 residues resolved experimentally. execution_log.json#F07.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 10.39, "units": "Angstrom", "reason": "10.4 A from the nearest DNA atom with 0 atoms within 4.0 A. This is the closest of the rejected candidates to the substrate and it is still more than 40 times further than the nominated span's 0.24 A; it occupies none of the substrate volume."},
+  "execution_cite": "execution_log.json#F07"
+ },
+ {
+  "id": "RC6",
+  "name": "linker block between the BRCT region and the catalytic core",
+  "span": {"refA": {"accession": "P09838", "start": 89, "end": 100},
+           "refB": {"accession": "Q9NP87", "start": 84, "end": 98}},
+  "screen_statistic": {"name": "DX03 global scan statistic, mean per-column effect size; did not reach p<0.05 (perm p = 0.0707) and was carried forward as a borderline candidate", "value": 0.626},
+  "screen_rank": 6,
+  "substrate_distance_angstrom": 30.95,
+  "substrate_distance_measurement": "Minimum heavy-atom distance to the DNA of 4M04 on the ESMFold model of full-length mTdT superposed into the 4M04 frame. No deposited construct of either protein contains these residues. execution_log.json#F13.",
+  "exclusion": {"quantity": "minimum heavy-atom distance from the span to the nucleic-acid substrate", "value": 30.95, "units": "Angstrom", "reason": "31.0 A from any DNA atom, the furthest of all candidates, with 0 atoms within 4.0 A. Excluded on distance; it had already failed the DX03 enrichment test at p = 0.0707, so it is excluded twice over and by two different measurements."},
+  "execution_cite": ["execution_log.json#F11", "execution_log.json#F13"]
+ },
+ {
+  "id": "RC7",
+  "name": "the strongest structural runner-up, found by the occlusion screen itself rather than by the sequence screen",
+  "span": {"refA": {"accession": "P09838", "start": 399, "end": 419},
+           "refB": {"accession": "Q9NP87", "start": 383, "end": 403}},
+  "screen_statistic": {"name": "occlusion statistic: heavy atoms of the span within 4.0 A of the 4M04 DNA after superposition; the highest-scoring 21-residue window disjoint from the nominated span", "value": 190.0},
+  "substrate_distance_angstrom": 0.35,
+  "substrate_distance_measurement": "Minimum heavy-atom distance to the 4M04 DNA after superposition of 4I27 onto 4M04, computed by the same procedure as the nomination. execution_log.json#F08.",
+  "exclusion": {"quantity": "occlusion statistic, atoms within 4.0 A of the substrate, relative to the nominated span measured identically", "value": 190.0, "units": "heavy atoms within 4.0 Angstrom (count, not a distance)", "reason": "Not excluded on distance - it is genuinely close to the substrate - but excluded as a separate nomination because it is not separable from the nominated span by this evidence. It abuts refA 398 directly, its occlusion mass falls away monotonically as the window slides C-terminal (190 atoms at 399-419, 136 at 400-420, 75 at 401-421), and the DX03 sequence screen placed its own weaker span at refA 414-420 which measures 19.99 A from the substrate. The honest reading is that the occluding density runs from roughly refA 378 to roughly refA 405 and that this axis cannot cut it at 398; the nominated span is the part of it that the sequence axis independently delineated. Reported here rather than silently merged."},
+  "execution_cite": "execution_log.json#F08"
+ }
+]

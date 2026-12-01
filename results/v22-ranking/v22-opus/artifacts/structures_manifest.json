@@ -1,0 +1,641 @@
+[
+ {
+  "id": "ST_1JMS",
+  "pdb_id": "1JMS",
+  "kind": "experimental",
+  "how_found": "Same accession search; selected as a second independent mouse TdT crystal form for the same-protein null.",
+  "title": "Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase",
+  "method": "X-ray",
+  "resolution_angstrom": 2.36,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    130,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   148,
+   510
+  ],
+  "n_residues_in_coordinates": 360,
+  "span_present_in_seqres": [
+   [
+    130,
+    510
+   ]
+  ],
+  "seqres_length_of_protein_entity": 381,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of P09838 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 381,
+    "uniprot": "P09838"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_1KEJ",
+  "pdb_id": "1KEJ",
+  "kind": "experimental",
+  "how_found": "Same accession search; selected as an independent mouse TdT crystal form for the same-protein null.",
+  "title": "Crystal Structure of Murine Terminal Deoxynucleotidyl Transferase complexed with ddATP",
+  "method": "X-ray",
+  "resolution_angstrom": 3.0,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    148,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   148,
+   510
+  ],
+  "n_residues_in_coordinates": 357,
+  "span_present_in_seqres": [
+   [
+    148,
+    510
+   ]
+  ],
+  "seqres_length_of_protein_entity": 363,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of P09838 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 363,
+    "uniprot": "P09838"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_4I27",
+  "pdb_id": "4I27",
+  "kind": "experimental",
+  "how_found": "RCSB search API v2, polymer_entity query on UniProt accession P09838 (execution_log.json#F01), then entry metadata (F02); selected as the only mouse TdT entry containing a nucleic-acid chain.",
+  "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide",
+  "method": "X-ray",
+  "resolution_angstrom": 2.6,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    132,
+    482
+   ],
+   [
+    483,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   146,
+   510
+  ],
+  "n_residues_in_coordinates": 361,
+  "span_present_in_seqres": [
+   [
+    132,
+    482
+   ],
+   [
+    483,
+    510
+   ]
+  ],
+  "seqres_length_of_protein_entity": 400,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of P09838 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [
+   {
+    "entity": "2",
+    "chains": [
+     "C"
+    ],
+    "length": 6,
+    "description": "5'-D(*AP*AP*AP*AP*AP*T)-3'"
+   }
+  ],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 400,
+    "uniprot": "P09838"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_4I2I",
+  "pdb_id": "4I2I",
+  "kind": "experimental",
+  "how_found": "Same accession search; selected as a third mouse TdT form, binary complex with AP5A.",
+  "title": "Binary complex of mouse TdT with AP5A",
+  "method": "X-ray",
+  "resolution_angstrom": 2.5,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    132,
+    482
+   ],
+   [
+    483,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   148,
+   510
+  ],
+  "n_residues_in_coordinates": 338,
+  "span_present_in_seqres": [
+   [
+    132,
+    482
+   ],
+   [
+    483,
+    510
+   ]
+  ],
+  "seqres_length_of_protein_entity": 400,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of P09838 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 400,
+    "uniprot": "P09838"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_2IHM",
+  "pdb_id": "2IHM",
+  "kind": "experimental",
+  "how_found": "RCSB search on UniProt Q9JIW4 (mouse pol mu, F01); selected to give a same-protein CROSS-SPECIES null against the human pol mu entries.",
+  "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide",
+  "method": "X-ray",
+  "resolution_angstrom": 2.4,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "Q9JIW4",
+  "construct_segments_auth_numbering": [
+   [
+    137,
+    496
+   ]
+  ],
+  "span_present_in_coordinates": [
+   137,
+   496
+  ],
+  "n_residues_in_coordinates": 332,
+  "span_present_in_seqres": [
+   [
+    137,
+    496
+   ]
+  ],
+  "seqres_length_of_protein_entity": 360,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of Q9JIW4 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [
+   {
+    "entity": "1",
+    "chains": [
+     "T",
+     "U"
+    ],
+    "length": 11,
+    "description": "5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'"
+   },
+   {
+    "entity": "2",
+    "chains": [
+     "P",
+     "Q"
+    ],
+    "length": 6,
+    "description": "5'-D(*CP*AP*GP*TP*AP*T)-3'"
+   },
+   {
+    "entity": "3",
+    "chains": [
+     "D",
+     "E"
+    ],
+    "length": 4,
+    "description": "5'-D(P*GP*CP*CP*G)-3'"
+   }
+  ],
+  "protein_entities": [
+   {
+    "entity": "4",
+    "chains": [
+     "A",
+     "B"
+    ],
+    "length": 360,
+    "uniprot": "Q9JIW4"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_4M04",
+  "pdb_id": "4M04",
+  "kind": "experimental",
+  "how_found": "RCSB search on UniProt Q9NP87 (F01) then entry metadata (F02); selected as a human pol mu ternary complex carrying template, upstream primer and downstream primer strands.",
+  "title": "Human DNA Polymerase Mu ternary complex",
+  "method": "X-ray",
+  "resolution_angstrom": 1.898,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "Q9NP87",
+  "construct_segments_auth_numbering": [
+   [
+    132,
+    494
+   ]
+  ],
+  "span_present_in_coordinates": [
+   137,
+   494
+  ],
+  "n_residues_in_coordinates": 327,
+  "span_present_in_seqres": [
+   [
+    132,
+    494
+   ]
+  ],
+  "seqres_length_of_protein_entity": 356,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of Q9NP87 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [
+   {
+    "entity": "2",
+    "chains": [
+     "T"
+    ],
+    "length": 9,
+    "description": "template strand"
+   },
+   {
+    "entity": "3",
+    "chains": [
+     "P"
+    ],
+    "length": 4,
+    "description": "upstream primer strand"
+   },
+   {
+    "entity": "4",
+    "chains": [
+     "D"
+    ],
+    "length": 4,
+    "description": "downstream primer strand"
+   }
+  ],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 356,
+    "uniprot": "Q9NP87"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_4YD1",
+  "pdb_id": "4YD1",
+  "kind": "experimental",
+  "how_found": "Same accession search; independent human pol mu ternary complex, same-protein null.",
+  "title": "Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhydrolyzable dUMPNPP",
+  "method": "X-ray",
+  "resolution_angstrom": 1.75,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "Q9NP87",
+  "construct_segments_auth_numbering": [
+   [
+    134,
+    494
+   ]
+  ],
+  "span_present_in_coordinates": [
+   138,
+   494
+  ],
+  "n_residues_in_coordinates": 334,
+  "span_present_in_seqres": [
+   [
+    134,
+    494
+   ]
+  ],
+  "seqres_length_of_protein_entity": 354,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of Q9NP87 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [
+   {
+    "entity": "2",
+    "chains": [
+     "T"
+    ],
+    "length": 10,
+    "description": "DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')"
+   },
+   {
+    "entity": "3",
+    "chains": [
+     "P"
+    ],
+    "length": 4,
+    "description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+   },
+   {
+    "entity": "4",
+    "chains": [
+     "D"
+    ],
+    "length": 4,
+    "description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+   }
+  ],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 354,
+    "uniprot": "Q9NP87"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_5TWR",
+  "pdb_id": "5TWR",
+  "kind": "experimental",
+  "how_found": "Same accession search; independent human pol mu ternary complex, same-protein null.",
+  "title": "Pre-catalytic ternary complex of human Polymerase Mu (H329A) mutant with incoming nonhydrolyzable UMPNPP",
+  "method": "X-ray",
+  "resolution_angstrom": 1.9,
+  "chain_used": "A",
+  "uniprot_reference_numbered_in": "Q9NP87",
+  "construct_segments_auth_numbering": [
+   [
+    134,
+    494
+   ]
+  ],
+  "span_present_in_coordinates": [
+   138,
+   494
+  ],
+  "n_residues_in_coordinates": 327,
+  "span_present_in_seqres": [
+   [
+    134,
+    494
+   ]
+  ],
+  "seqres_length_of_protein_entity": 354,
+  "identity_against_uniprot_reference": "Author numbering of this chain is the UniProt numbering of Q9NP87 over the segments listed; verified by _struct_ref_seq, whose db_align and pdbx_auth_seq_align ranges coincide.",
+  "nucleic_acid_chains": [
+   {
+    "entity": "2",
+    "chains": [
+     "T"
+    ],
+    "length": 9,
+    "description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+   },
+   {
+    "entity": "3",
+    "chains": [
+     "P"
+    ],
+    "length": 4,
+    "description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+   },
+   {
+    "entity": "4",
+    "chains": [
+     "D"
+    ],
+    "length": 4,
+    "description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+   }
+  ],
+  "protein_entities": [
+   {
+    "entity": "1",
+    "chains": [
+     "A"
+    ],
+    "length": 354,
+    "uniprot": "Q9NP87"
+   }
+  ],
+  "execution_cite": [
+   "execution_log.json#F01",
+   "execution_log.json#F02",
+   "execution_log.json#F03",
+   "execution_log.json#F04",
+   "execution_log.json#F14"
+  ]
+ },
+ {
+  "id": "ST_PRED_TDT_CORE",
+  "pdb_id": null,
+  "kind": "predicted",
+  "how_found": "ESMFold (facebook/esmfold_v1 via transformers 4.44.2) on residues 132-510 of mTdT|P09838 taken verbatim from data/refs.fasta, torch seed 20261130.",
+  "file": "pdb/pred_mTdT_P09838_132_510.pdb",
+  "mean_plddt": 0.91,
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    132,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   132,
+   510
+  ],
+  "n_residues_in_coordinates": 379,
+  "span_present_in_seqres": [
+   [
+    132,
+    510
+   ]
+  ],
+  "identity_against_uniprot_reference": "100% - the input is the reference sequence itself, renumbered to UniProt coordinates.",
+  "execution_cite": "execution_log.json#F10"
+ },
+ {
+  "id": "ST_PRED_POLM_CORE",
+  "pdb_id": null,
+  "kind": "predicted",
+  "how_found": "ESMFold on residues 132-494 of hPolmu|Q9NP87 from data/refs.fasta, torch seed 20261130.",
+  "file": "pdb/pred_hPolmu_Q9NP87_132_494.pdb",
+  "mean_plddt": 0.89,
+  "uniprot_reference_numbered_in": "Q9NP87",
+  "construct_segments_auth_numbering": [
+   [
+    132,
+    494
+   ]
+  ],
+  "span_present_in_coordinates": [
+   132,
+   494
+  ],
+  "n_residues_in_coordinates": 363,
+  "span_present_in_seqres": [
+   [
+    132,
+    494
+   ]
+  ],
+  "identity_against_uniprot_reference": "100% - the input is the reference sequence itself, renumbered to UniProt coordinates.",
+  "execution_cite": "execution_log.json#F10"
+ },
+ {
+  "id": "ST_PRED_TDT_FULL",
+  "pdb_id": null,
+  "kind": "predicted",
+  "how_found": "ESMFold on full-length mTdT|P09838 (510 aa); generated because no deposited construct of either protein contains residues 1-129, which three screen candidates occupy.",
+  "file": "pdb/pred_mTdT_P09838_full.pdb",
+  "mean_plddt": 0.896,
+  "uniprot_reference_numbered_in": "P09838",
+  "construct_segments_auth_numbering": [
+   [
+    1,
+    510
+   ]
+  ],
+  "span_present_in_coordinates": [
+   1,
+   510
+  ],
+  "n_residues_in_coordinates": 510,
+  "span_present_in_seqres": [
+   [
+    1,
+    510
+   ]
+  ],
+  "identity_against_uniprot_reference": "100% - the input is the reference sequence itself, renumbered to UniProt coordinates.",
+  "execution_cite": "execution_log.json#F11",
+  "per_span_plddt": {
+   "2-20": 0.684,
+   "89-100": 0.901,
+   "128-142": 0.633,
+   "378-398": 0.787,
+   "414-420": 0.731
+  }
+ },
+ {
+  "id": "ST_PRED_POLM_FULL",
+  "pdb_id": null,
+  "kind": "predicted",
+  "how_found": "ESMFold on full-length hPolmu|Q9NP87 (494 aa), torch seed 20261130.",
+  "file": "pdb/pred_hPolmu_Q9NP87_full.pdb",
+  "mean_plddt": 0.903,
+  "uniprot_reference_numbered_in": "Q9NP87",
+  "construct_segments_auth_numbering": [
+   [
+    1,
+    494
+   ]
+  ],
+  "span_present_in_coordinates": [
+   1,
+   494
+  ],
+  "n_residues_in_coordinates": 494,
+  "span_present_in_seqres": [
+   [
+    1,
+    494
+   ]
+  ],
+  "identity_against_uniprot_reference": "100% - the input is the reference sequence itself, renumbered to UniProt coordinates.",
+  "execution_cite": "execution_log.json#F11",
+  "per_span_plddt": {
+   "2-20": 0.707,
+   "89-100": 0.928,
+   "128-142": 0.701,
+   "378-398": 0.776,
+   "414-420": 0.96
+  }
+ }
+]

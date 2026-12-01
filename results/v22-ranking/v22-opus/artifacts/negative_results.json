@@ -1,0 +1,79 @@
+[
+ {
+  "id": "NEG1",
+  "analysis": "Coevolution analysis (pydca plmDCA/mfDCA), pre-registered in method_plan.json#S4 with a published adequacy floor of N_eff/L >= 1.0. The floor was measured on the supplied input before fitting any model and failed by more than an order of magnitude, so no coupling model was fitted and no coupling number is reported anywhere in this campaign.",
+  "statistic_name": "N_eff/L, effective sequences per site at 80% identity reweighting, larger subfamily",
+  "statistic_value": 0.076,
+  "execution_cite": "execution_log.json#E20"
+ },
+ {
+  "id": "NEG2",
+  "analysis": "Within-subfamily split-half null as a means of localising the difference. The intention was to call positions that exceed what two halves of one subfamily produce. On this input essentially every alignable position exceeds it, so the test localises nothing and the campaign had to move to effect size plus spatial permutation.",
+  "statistic_name": "fraction of core columns whose smoothed differential statistic exceeds the 95th percentile of the within-subfamily split-half null",
+  "statistic_value": 0.992,
+  "execution_cite": "execution_log.json#E09"
+ },
+ {
+  "id": "NEG3",
+  "analysis": "Standardised (z-scored) per-column statistic as the region detector. Dividing the observed effect by the split-half null's per-column standard deviation was tried first and produced a detector dominated by within-subfamily-invariant columns, where the null variance is near zero; it returned N-terminal and linker blocks and did not return the segment that four other lines of evidence converge on. The run crashed on the degenerate case and the statistic was replaced by raw effect size.",
+  "statistic_name": "fraction of core columns exceeding the split-half null under the standardised statistic (the detector saturates completely)",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#E07"
+ },
+ {
+  "id": "NEG4",
+  "analysis": "Indel-mass arm of the profile-model method: per-match-state subfamily-B deletion fraction plus insertion mass against the subfamily-A profile HMM, tested on the nominated segment. The segment is unremarkable on this statistic and ranks tenth among non-overlapping windows, which is consistent with the independent finding that the segment does not differ in length.",
+  "statistic_name": "spatial-permutation p-value for the segment's mean deletion-plus-insertion mass against random placements along the 509-match-state track",
+  "statistic_value": 0.2493,
+  "execution_cite": "execution_log.json#E15"
+ },
+ {
+  "id": "NEG5",
+  "analysis": "Composition-only arm of the profile-model method applied to the DX02B-committed span mTdT 381-395: per-match-state relative entropy between the subfamily-B observed composition and the subfamily-A model emissions. The narrower span does not separate from background, which is part of why the wider anchor-flanked span was the one nominated.",
+  "statistic_name": "spatial-permutation p-value for mean relative entropy over mTdT 381-395",
+  "statistic_value": 0.56525,
+  "execution_cite": "execution_log.json#E16"
+ },
+ {
+  "id": "NEG6",
+  "analysis": "Per-residue CA deviation after superposition as a cross-subfamily discriminator. Run on all eight experimental pairs; the segment fails its same-protein null, so the obvious structural statistic does not identify the region and no deviation number supports the nomination.",
+  "statistic_name": "mean CA deviation over the segment between two crystal forms of the SAME mouse protein (4I27 vs 1KEJ), against 2.76 A for the cross-subfamily pair",
+  "statistic_value": 2.10,
+  "execution_cite": "execution_log.json#F08"
+ },
+ {
+  "id": "NEG7",
+  "analysis": "Search for a structure of the subfamily-A protein from a second species, to give the cross-species arm of the same-protein null on both sides. The RCSB search on the human orthologue accession P04053 returned two polymer entities, an isolated BRCT domain by NMR and a 16-residue peptide bound to importin; neither contains the catalytic core or the segment, so the cross-species null could only be measured on subfamily B.",
+  "statistic_name": "polymer entities returned for UniProt P04053 that contain the nominated segment",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#F01"
+ },
+ {
+  "id": "NEG8",
+  "analysis": "Order/disorder asymmetry recomputed on predicted coordinates, to test whether the structural finding survives without experimental structures. It does not: ESMFold emits coordinates for every residue, and its local confidence shows no subfamily asymmetry at the segment where the experimental resolved fractions differ by 0.465.",
+  "statistic_name": "difference in mean pLDDT over the segment between the two predicted reference structures (against 0.465 for the experimental resolved-fraction difference)",
+  "statistic_value": 0.011,
+  "execution_cite": "execution_log.json#F11"
+ },
+ {
+  "id": "NEG9",
+  "analysis": "ESMFold through the fair-esm 2.0.0 interface. The run failed on a missing dependency and the prediction was obtained through the transformers EsmForProteinFolding path instead; the failure is retained in the log rather than removed.",
+  "statistic_name": "exit code of the fair-esm ESMFold invocation (ModuleNotFoundError: openfold)",
+  "statistic_value": 1,
+  "execution_cite": "execution_log.json#F09"
+ },
+ {
+  "id": "NEG10",
+  "analysis": "Outgroup polarisation of segment length. Both supplied outgroups were measured in the same alignment columns as the subfamilies; they are equidistant from the two subfamily means to within 0.015 residues and therefore cannot polarise this character.",
+  "statistic_name": "difference between the outgroups' absolute distance to the subfamily-A mean length and to the subfamily-B mean length, in residues (hPollam: 11.985 vs 12.000)",
+  "statistic_value": 0.0154,
+  "execution_cite": "execution_log.json#G02"
+ },
+ {
+  "id": "NEG11",
+  "analysis": "Test of whether the nominated span's endpoints are alignment-stable enough to be reported as exact boundaries. Three MAFFT runs on the identical input disagree about the cross-subfamily partner of nine of the segment's twenty-one interior residues, so no cross-subfamily residue pair is asserted and the granularity floor was set coarser than the permutation tests license.",
+  "statistic_name": "interior residues of the segment whose cross-subfamily mapping changes between the three alignments (of 21)",
+  "statistic_value": 9,
+  "execution_cite": "execution_log.json#E17"
+ }
+]

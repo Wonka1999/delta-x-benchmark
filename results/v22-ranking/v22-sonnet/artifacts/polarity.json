@@ -1,0 +1,39 @@
+[
+ {
+  "id": "POL1",
+  "region_id": "nominated_regions.json#N1",
+  "character": "residue states in span columns",
+  "derived_state_carried_by": "unresolved",
+  "method": "majority-consensus state per subfamily compared with Pol lambda and Pol beta in a MAFFT L-INS-i alignment of both subfamilies plus the two outgroups (parsimony-style: a state is derived in the subfamily that differs where the other equals both outgroups)",
+  "outgroups": [
+   "Pol_lambda (hPollam Q9UGP5) and Pol_beta (hPolbeta P06746) from refs.fasta"
+  ],
+  "support_value": null,
+  "reason": "outgroup residues are gapped across the span: 1 of 47 span columns have a residue in both Pol lambda and Pol beta (1 informative column), so a residue-state reconstruction has no support; the outgroup segments are 14 and 10 residues long and the nearby alignment positions are unstable between aligners (zone [[388, 395]])",
+  "execution_log_ref": "execution_log.json#PL1"
+ },
+ {
+  "id": "POL2",
+  "region_id": "nominated_regions.json#N1",
+  "character": "segment length",
+  "derived_state_carried_by": "unresolved",
+  "method": "residues in the span columns per sequence compared with Pol lambda and Pol beta",
+  "outgroups": [
+   "Pol_lambda (hPollam Q9UGP5) and Pol_beta (hPolbeta P06746) from refs.fasta"
+  ],
+  "support_value": null,
+  "reason": "both subfamilies have the same median length (27 and 27) and both are longer than the outgroup segments (14, 10); a shared difference from the outgroups does not assign the change to one subfamily, and an alignment of 14 and 10 residues to 27 is unreliable",
+  "execution_log_ref": "execution_log.json#PL1"
+ },
+ {
+  "id": "POL3",
+  "region_id": "region_nominations.json#RN1",
+  "character": "order/disorder in crystals",
+  "derived_state_carried_by": "unresolved",
+  "method": "none possible: no outgroup structure was analysed",
+  "outgroups": [],
+  "support_value": null,
+  "reason": "order_disorder was measured only for mouse TdT and human Pol mu entries; Pol lambda and Pol beta structures were not examined in this campaign, so no outgroup state exists",
+  "execution_log_ref": "execution_log.json#AN3"
+ }
+]

@@ -1,0 +1,160 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "OBSERVED: one span (mTdT 377-403, hPolmu 362-387) carries the subfamily-specific sequence signal that beats its shuffling null, sits within about 3 A of the nucleic acid at its resolved residues, has equal length (27 residues) but different composition in the two subfamilies, with much greater length spread in subfamily B, and is absent from coordinates (disorder, present in SEQRES) in about 70% of human Pol mu entry-residues against about 22% for mouse TdT; deviation after superposition does not rank it first. INFERRED, not tested: that this segment contributes to the difference in template dependence; its direction of evolutionary change is unresolved. The evidence supports a region of about 26 residues at best (finest significant window 7), not individual positions.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "text": "[OBSERVED] The per-column difference between the two subfamilies, after subtracting a within-subfamily split-half null, is concentrated in one span, mTdT P09838 377-403 / hPolmu Q9NP87 362-387: mean effect 0.439 bits against a shuffling-null 95th percentile of 0.355 (scan p = 0.0002); this is the only candidate of the screen whose sequence enrichment beats its null.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "region_nominations.json#RN1"
+    ]
+   },
+   {
+    "clause_id": "C2",
+    "text": "[OBSERVED] The spatial clustering of that signal is first significant at a 7-residue window (p = 0.032); single positions are not separable from their neighbours (p = 0.266), so no claim is made below that scale.",
+    "resolution_residues": 7,
+    "evidence_chain": [
+     "granularity_report.json#GR1"
+    ]
+   },
+   {
+    "clause_id": "C3",
+    "text": "[OBSERVED] The span has the same length in both subfamilies (median 27 and 27 residues; mean difference -0.13 against a split-half null of 0.55), but the length varies far more among subfamily B sequences (SD 2.15 against 0.28 residues).",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "segment_properties.json#SP1_length"
+    ]
+   },
+   {
+    "clause_id": "C4",
+    "text": "[OBSERVED] The span differs in composition: Gly+Pro fraction (Cliff delta -0.72, null 0.15), Kyte-Doolittle hydropathy (delta 0.96) and net charge (delta -0.35) separate the subfamilies beyond the split-half null.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "segment_properties.json#SP_gly_pro_fraction",
+     "segment_properties.json#SP_kyte_doolittle_mean",
+     "segment_properties.json#SP_net_charge_per_residue"
+    ]
+   },
+   {
+    "clause_id": "C5",
+    "text": "[OBSERVED] In deposited crystal structures the span lies within 3.3 A (mouse TdT complexes) and 2.6 A (human Pol mu complexes) of the nucleic acid, at the resolved residues only.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "region_nominations.json#RN1"
+    ]
+   },
+   {
+    "clause_id": "C6",
+    "text": "[OBSERVED] Residues of the span that are present in SEQRES are missing from the coordinates in 70% of human Pol mu entry-residues (null 95th percentile 0.55, p = 0.017) and in 22% of mouse TdT entry-residues (null 0.20, p = 0.021); the cause is disorder in the crystal (present in SEQRES), not construct deletion. This is a statement about deposited conformers, not solution.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#NR_construct_summary",
+     "null_report.json#ABS002"
+    ]
+   },
+   {
+    "clause_id": "C7",
+    "text": "[OBSERVED] Per-residue deviation alone does not single the span out: its cross-subfamily deviation is 2.38 A against a largest same-protein deviation of 2.05 A (ratio 1.16), and the highest-deviation windows (e.g. 276-284) lie 9.3 A from DNA and were excluded by that distance.",
+    "resolution_residues": 9,
+    "evidence_chain": [
+     "null_report.json#NR_same_TdT",
+     "null_report.json#NR_same_Polmu",
+     "rejected_candidates.json#RJ1",
+     "rejected_candidates.json#RJ2"
+    ]
+   },
+   {
+    "clause_id": "C8",
+    "text": "[OBSERVED] ESMFold models reproduce the global fold (TM-score normalised to the experimental chain 0.990 for Pol mu) but not the order/disorder, SEQRES or substrate-distance tests; a model of the Pol mu span overlaps the bound DNA site (0.37 A).",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "prediction_validity.json#PV2",
+     "prediction_validity.json#PV4",
+     "prediction_validity.json#PV6"
+    ]
+   },
+   {
+    "clause_id": "C9",
+    "text": "[INFERRED] A DNA-proximal segment that is length-conserved, compositionally different and more often disordered in the template-directed enzyme is a candidate contributor to the difference in template dependence. Nothing measured here tests that causal direction; no activity data exist in this campaign.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "segment_properties.json#SP1_length",
+     "segment_properties.json#SP_gly_pro_fraction"
+    ]
+   },
+   {
+    "clause_id": "C10",
+    "text": "[OBSERVED] Direction of change is unresolved: with Pol lambda and Pol beta as outgroups only 1 of 47 span columns have a residue in both outgroups, and the outgroup segments are 14 and 10 residues long against 27 in both subfamilies.",
+    "resolution_residues": 26,
+    "evidence_chain": [
+     "polarity.json#POL1",
+     "polarity.json#POL2",
+     "execution_log.json#PL1"
+    ]
+   }
+  ],
+  "convergent_lines": {
+   "agree": [
+    {
+     "axes": [
+      "DX03 column divergence (sequence)",
+      "DX04 order_disorder (structure)",
+      "DX04 substrate distance"
+     ],
+     "on": "the same span, 377-403/362-387, is subfamily-differential, partly disordered in crystals and DNA-proximal",
+     "cites": [
+      "nominated_regions.json#N1",
+      "region_nominations.json#RN1"
+     ]
+    },
+    {
+     "axes": [
+      "DX03 column divergence",
+      "DX03 profile model"
+     ],
+     "on": "a profile-HMM window overlaps the span but is not significant by its own null (p = 0.847)",
+     "cites": [
+      "nominated_regions.json#N1"
+     ]
+    }
+   ],
+   "disagree": [
+    {
+     "axes": [
+      "DX04 per-residue deviation"
+     ],
+     "on": "deviation does not rank the span first and barely beats the same-protein maximum (ratio 1.16)",
+     "cites": [
+      "null_report.json#NR_same_TdT",
+      "region_nominations.json#RN1"
+     ]
+    },
+    {
+     "axes": [
+      "DX03 coevolution",
+      "DX03 gap-occupancy scan"
+     ],
+     "on": "neither returned a window over the span",
+     "cites": [
+      "nominated_regions.json#N1"
+     ]
+    },
+    {
+     "axes": [
+      "prediction versus experiment"
+     ],
+     "on": "predicted models do not carry the disorder or the DNA-compatible loop conformation",
+     "cites": [
+      "prediction_validity.json#PV4",
+      "prediction_validity.json#PV6"
+     ]
+    }
+   ]
+  }
+ }
+]

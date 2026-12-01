@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v22/v22-opus/work/run/dx04/q09_esmfold.py", line 12, in <module>
+    model = esm.pretrained.esmfold_v1()
+  File "/home/hew/anaconda3/envs/bioflow_esm/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/hew/anaconda3/envs/bioflow_esm/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/hew/anaconda3/envs/bioflow_esm/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+ModuleNotFoundError: No module named 'openfold'

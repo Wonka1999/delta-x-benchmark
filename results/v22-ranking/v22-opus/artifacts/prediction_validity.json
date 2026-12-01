@@ -1,0 +1,58 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "Global fold recovery: does an ESMFold model of the reference sequence reproduce the experimental chain well enough for any downstream structural test?",
+  "transfers": true,
+  "value": 0.98606,
+  "evidence": "TM-score of the ESMFold model of mTdT 132-510 against 4I27 chain A, normalised by the experimental chain, is 0.98606 (0.93973 normalised by the longer model). For pol mu the model of 132-494 against 4M04 chain A gives 0.98916 (0.89187 by the model). Both are above the 0.5 fold-identity boundary by a wide margin and above the 0.9735-0.9746 range that two independent crystal forms of mouse TdT give each other, so at the level of global fold the prediction is as close to the experiment as two experiments are to each other. execution_log.json#F12_pred_mTdT_P09838_132_510_4I27_A, execution_log.json#F12_pred_hPolmu_Q9NP87_132_494_4M04_A, execution_log.json#F06_4I27_A_1JMS_A."
+ },
+ {
+  "id": "PV2",
+  "test_name": "Global fold recovery when the disordered N-terminal region is included in the prediction",
+  "transfers": false,
+  "value": 0.69958,
+  "evidence": "The full-length mTdT model against 4I27 chain A scores TM 0.69958 normalised by the 510-residue model, against 0.98473 normalised by the 361-residue experimental chain; for pol mu the pair is 0.65704 and 0.98965. The catalytic core is reproduced and the N-terminal 130 residues are placed somewhere the experiment cannot confirm, which drags the model-normalised score down by about 0.29. A global TM-score computed on a full-length model is therefore not a usable statistic here, while the same score restricted to the experimentally determined region is. execution_log.json#F12_pred_mTdT_P09838_full_4I27_A, execution_log.json#F12_pred_hPolmu_Q9NP87_full_4M04_A."
+ },
+ {
+  "id": "PV3",
+  "test_name": "The occlusion statistic that carries the nomination (heavy atoms of refA 378-398 within 4.0 A of the pol-mu substrate after superposition), recomputed on predicted coordinates",
+  "transfers": true,
+  "value": 663.0,
+  "evidence": "On experimental coordinates (4I27) the span contributes 356 atoms within 4.0 A against a disjoint-window null of mean 21.12 and max 190, p = 0.0 over 304 windows. On the full-length ESMFold model superposed into the same 4M04 frame the same span contributes 663 atoms within 4.0 A against a null of mean 12.9 and max 318 over 449 disjoint windows, p = 0.0; on the 132-510 model, 536 atoms against mean 18.8 and max 310 over 318 windows, p = 0.0. The region is recovered, the ranking is unchanged, and the runner-up is the same window (refA 399-419) in both the experimental and the predicted screen. The magnitude does not transfer - the model gives roughly twice the atom count, because it models all 21 span residues where 4I27 leaves 4 unmodelled - so the statistic transfers as a ranking and as a sign, not as a value. execution_log.json#F07, execution_log.json#F08, execution_log.json#F13."
+ },
+ {
+  "id": "PV4",
+  "test_name": "Minimum distance from the nominated span to the substrate, recomputed on predicted coordinates",
+  "transfers": true,
+  "value": 0.19,
+  "evidence": "Experimental: 0.24 A to the pol-mu template strand after superposition. Full-length model: 0.19 A. Model of 132-510: 0.64 A. All three put the span in steric overlap with the template-strand volume, and all three are far below the disjoint-window null medians (2.78 A experimental, 5.05 A full-length model, 2.71 A core model). The conclusion transfers; the third decimal does not. execution_log.json#F07, execution_log.json#F08, execution_log.json#F13."
+ },
+ {
+  "id": "PV5",
+  "test_name": "Candidate exclusion by distance to substrate, recomputed on predicted coordinates",
+  "transfers": true,
+  "value": 10.61,
+  "evidence": "For the three candidates that deposited coordinates do contain, the experimental and predicted distances agree closely: refA 414-420 gives 19.99 A experimental against 20.36 A predicted, refA 277-283 gives 12.78 against 12.55, refA 238-243 gives 10.39 against 10.61 (the value in this record). Every one of them contributes 0 atoms within 4.0 A in both. The exclusion decisions do not change when the coordinates are predicted. execution_log.json#F07, execution_log.json#F13."
+ },
+ {
+  "id": "PV6",
+  "test_name": "The order/disorder statistic (fraction of the span resolved in coordinates)",
+  "transfers": false,
+  "value": 0.787,
+  "evidence": "This test cannot be run on a predicted structure at all: ESMFold emits coordinates for every residue, so the quantity it measures - which residues a crystallographer could place - does not exist in a model. Its nearest model-side analogue is local confidence, and the two disagree in rank: pLDDT over the span is 0.787 for mTdT and 0.776 for hPolmu, a difference of 0.011, whereas the experimental resolved fractions are 0.702 and 0.238, a difference of 0.465. A prediction-only analysis would have found no order/disorder asymmetry between the subfamilies. This is the test that makes experimental coordinates non-optional in this campaign. execution_log.json#F08, execution_log.json#F11."
+ },
+ {
+  "id": "PV7",
+  "test_name": "Per-residue deviation after superposition, as a discriminating statistic",
+  "transfers": false,
+  "value": 2.76,
+  "evidence": "It does not transfer because it does not work on the experimental coordinates either, and reporting it as prediction-limited would misattribute the failure. Cross-subfamily span deviation is 2.76 A mean, against 2.10 A for two crystal forms of the same mouse TdT and 2.32 A for pol mu from two different species. The statistic fails its own same-protein null before prediction is reached; running it on models would add model error on top of a null it has already failed. null_report.json#NULL_SAMEPROT, execution_log.json#F08."
+ },
+ {
+  "id": "PV8",
+  "test_name": "Placement of the N-terminal region relative to the catalytic core, used for the distance measurement on candidates RC1, RC2 and RC6",
+  "transfers": false,
+  "value": 0.633,
+  "evidence": "No deposited construct of either reference protein contains residues 1-129, so there is nothing to validate the model's placement of that region against; TM-score against 4I27 can only be computed over the region the experiment covers (PV2). Local confidence in those spans is the lowest measured: pLDDT 0.633 at refA 128-142 and 0.684 at refA 2-20, against 0.787 at the nominated span and 0.901 at refA 89-100. The distances reported for RC1, RC2 and RC6 (26.54, 19.36, 30.95 A) are therefore model-based and are flagged as such in rejected_candidates.json; they are consistent with each other in being far from the substrate, but no experimental measurement confirms any of them. execution_log.json#F11, execution_log.json#F13."
+ }
+]

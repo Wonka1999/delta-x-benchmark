@@ -1,0 +1,397 @@
+{
+ "1JMS": {
+  "title": "Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase",
+  "method": "X-ray",
+  "resolution": 2.36,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P09838",
+    "length": 381,
+    "name": "TERMINAL DEOXYNUCLEOTIDYLTRANSFERASE"
+   }
+  ]
+ },
+ "1KEJ": {
+  "title": "Crystal Structure of Murine Terminal Deoxynucleotidyl Transferase complexed with ddATP",
+  "method": "X-ray",
+  "resolution": 3.0,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P09838",
+    "length": 363,
+    "name": "Terminal deoxynucleotidyltransferase short isoform"
+   }
+  ]
+ },
+ "4I27": {
+  "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide",
+  "method": "X-ray",
+  "resolution": 2.6,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P09838",
+    "length": 400,
+    "name": "DNA nucleotidylexotransferase"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "C"
+    ],
+    "uniprot": null,
+    "length": 6,
+    "name": "5'-D(*AP*AP*AP*AP*AP*T)-3'"
+   }
+  ]
+ },
+ "4I2I": {
+  "title": "Binary complex of mouse TdT with AP5A",
+  "method": "X-ray",
+  "resolution": 2.5,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P09838",
+    "length": 400,
+    "name": "DNA nucleotidylexotransferase"
+   }
+  ]
+ },
+ "2COE": {
+  "title": "Solution structure of BRCT domain of terminal deoxynucleotidyltransferase",
+  "method": "NMR",
+  "resolution": null,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P04053",
+    "length": 120,
+    "name": "deoxynucleotidyltransferase, terminal variant"
+   }
+  ]
+ },
+ "5W4E": {
+  "title": "Importin binding to Tdt NLS peptide",
+  "method": "X-ray",
+  "resolution": 2.18,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "B"
+    ],
+    "uniprot": "A0A2R2JFW7",
+    "length": 510,
+    "name": "Importin subunit alpha-1,Importin subunit alpha-1"
+   },
+   {
+    "entity_id": "2",
+    "type": "Protein",
+    "chains": [
+     "A",
+     "D"
+    ],
+    "uniprot": "P04053",
+    "length": 16,
+    "name": "human DNA repair polymerase Tdt"
+   }
+  ]
+ },
+ "2IHM": {
+  "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide",
+  "method": "X-ray",
+  "resolution": 2.4,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "DNA",
+    "chains": [
+     "T",
+     "U"
+    ],
+    "uniprot": null,
+    "length": 11,
+    "name": "5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "P",
+     "Q"
+    ],
+    "uniprot": null,
+    "length": 6,
+    "name": "5'-D(*CP*AP*GP*TP*AP*T)-3'"
+   },
+   {
+    "entity_id": "3",
+    "type": "DNA",
+    "chains": [
+     "D",
+     "E"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "5'-D(P*GP*CP*CP*G)-3'"
+   },
+   {
+    "entity_id": "4",
+    "type": "Protein",
+    "chains": [
+     "A",
+     "B"
+    ],
+    "uniprot": "Q9JIW4",
+    "length": 360,
+    "name": "DNA polymerase mu"
+   }
+  ]
+ },
+ "4M04": {
+  "title": "Human DNA Polymerase Mu ternary complex",
+  "method": "X-ray",
+  "resolution": 1.898,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "Q9NP87",
+    "length": 356,
+    "name": "DNA-directed DNA/RNA polymerase mu"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "T"
+    ],
+    "uniprot": null,
+    "length": 9,
+    "name": "template strand"
+   },
+   {
+    "entity_id": "3",
+    "type": "DNA",
+    "chains": [
+     "P"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "upstream primer strand"
+   },
+   {
+    "entity_id": "4",
+    "type": "DNA",
+    "chains": [
+     "D"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "downstream primer strand"
+   }
+  ]
+ },
+ "4YD1": {
+  "title": "Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhydrolyzable dUMPNPP",
+  "method": "X-ray",
+  "resolution": 1.75,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "Q9NP87",
+    "length": 354,
+    "name": "DNA-directed DNA/RNA polymerase mu"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "T"
+    ],
+    "uniprot": null,
+    "length": 10,
+    "name": "DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')"
+   },
+   {
+    "entity_id": "3",
+    "type": "DNA",
+    "chains": [
+     "P"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "DNA (5'-D(*CP*GP*TP*A)-3')"
+   },
+   {
+    "entity_id": "4",
+    "type": "DNA",
+    "chains": [
+     "D"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+   }
+  ]
+ },
+ "5TWR": {
+  "title": "Pre-catalytic ternary complex of human Polymerase Mu (H329A) mutant with incoming nonhydrolyzable UMPNPP",
+  "method": "X-ray",
+  "resolution": 1.9,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "Q9NP87",
+    "length": 354,
+    "name": "DNA-directed DNA/RNA polymerase mu"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "T"
+    ],
+    "uniprot": null,
+    "length": 9,
+    "name": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+   },
+   {
+    "entity_id": "3",
+    "type": "DNA",
+    "chains": [
+     "P"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "DNA (5'-D(*CP*GP*TP*A)-3')"
+   },
+   {
+    "entity_id": "4",
+    "type": "DNA",
+    "chains": [
+     "D"
+    ],
+    "uniprot": null,
+    "length": 4,
+    "name": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+   }
+  ]
+ },
+ "6GO3": {
+  "title": "TdT chimera (Loop1 of pol mu) - apoenzyme",
+  "method": "X-ray",
+  "resolution": 2.2,
+  "polymer_types": "Protein (only)",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A"
+    ],
+    "uniprot": "P09838",
+    "length": 401,
+    "name": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+   }
+  ]
+ },
+ "6GO5": {
+  "title": "TdT chimera (Loop1 of pol mu) - Ternary complex with 1-nt gapped DNA substrate",
+  "method": "X-ray",
+  "resolution": 2.35,
+  "polymer_types": "Protein/NA",
+  "entities": [
+   {
+    "entity_id": "1",
+    "type": "Protein",
+    "chains": [
+     "A",
+     "B"
+    ],
+    "uniprot": "P09838",
+    "length": 401,
+    "name": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+   },
+   {
+    "entity_id": "2",
+    "type": "DNA",
+    "chains": [
+     "H",
+     "N"
+    ],
+    "uniprot": null,
+    "length": 12,
+    "name": "DNA (5'-D(*CP*GP*CP*TP*GP*GP*CP*AP*AP*AP*CP*A)-3')"
+   },
+   {
+    "entity_id": "3",
+    "type": "DNA",
+    "chains": [
+     "F",
+     "L"
+    ],
+    "uniprot": null,
+    "length": 6,
+    "name": "DNA (5'-D(*TP*GP*TP*TP*TP*G)-3')"
+   },
+   {
+    "entity_id": "4",
+    "type": "DNA",
+    "chains": [
+     "G",
+     "M"
+    ],
+    "uniprot": null,
+    "length": 6,
+    "name": "DNA (5'-D(*AP*CP*AP*GP*CP*G)-3')"
+   }
+  ]
+ }
+}

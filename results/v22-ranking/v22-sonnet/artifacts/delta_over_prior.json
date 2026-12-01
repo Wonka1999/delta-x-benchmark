@@ -1,0 +1,78 @@
+[
+ {
+  "id": "D1",
+  "prior_claim": "sealed_prior.json#P0 (pair identity: Pol X family; Pol mu versus TdT)",
+  "status": "restated",
+  "added": "nothing: identity is given in the DX03 file names; marked as merely restated"
+ },
+ {
+  "id": "D2",
+  "prior_claim": "sealed_prior.json#P1 / hypotheses.json#H1 (a loop near the primer terminus and templating position is the top determinant)",
+  "status": "added",
+  "added": {
+   "boundary": "mTdT 377-403 / hPolmu 362-387 (finest significant window 7 residues)",
+   "statistic": "sequence effect 0.439 bits vs null 95th percentile 0.355; order_disorder 0.70 (Pol mu) vs null 0.55",
+   "exclusion": "seven other candidate windows excluded by distance or by lack of sequence enrichment",
+   "correction": "the prior said the loop is longer in the template-independent enzyme; measured lengths are equal (median 27 and 27, mean difference -0.13 vs null 0.55) and the difference is in spread and composition"
+  },
+  "cites": [
+   "nominated_regions.json#N1",
+   "region_nominations.json#RN1",
+   "segment_properties.json#SP1_length",
+   "rejected_candidates.json#RJ1"
+  ]
+ },
+ {
+  "id": "D3",
+  "prior_claim": "sealed_prior.json#P1 (the loop is more ordered in the template-independent enzyme)",
+  "status": "added",
+  "added": "observed direction of crystal order is consistent in sign: the span is absent from coordinates in about 70% of Pol mu and 22% of TdT entry-residues; deposited conformers only, no causal link",
+  "cites": [
+   "region_nominations.json#RN1"
+  ]
+ },
+ {
+  "id": "D4",
+  "prior_claim": "sealed_prior.json#P2 / hypotheses.json#H2 (pocket residues differ)",
+  "status": "not_resolved",
+  "added": "nothing at residue level: single positions are not separable (p = 0.266); no pocket-residue claim is supported or refuted",
+  "cites": [
+   "granularity_report.json#GR1"
+  ]
+ },
+ {
+  "id": "D5",
+  "prior_claim": "sealed_prior.json#P3 / hypotheses.json#H3 (upstream-DNA anchoring module differs)",
+  "status": "not_supported",
+  "added": "no window in that module passed the screen; candidate windows elsewhere were excluded (exclusion only, not a refutation)",
+  "cites": [
+   "rejected_candidates.json#RJ4",
+   "rejected_candidates.json#RJ5"
+  ]
+ },
+ {
+  "id": "D6",
+  "prior_claim": "sealed_prior.json#P4 / hypotheses.json#H4 (metal coordination)",
+  "status": "not_tested",
+  "added": "nothing: no analysis addressed metal dependence"
+ },
+ {
+  "id": "D7",
+  "prior_claim": "sealed_prior.json#P5 / hypotheses.json#H5 (distributed contribution)",
+  "status": "added",
+  "added": "at 9-26 residue scale one span is enriched and the other seven candidates are not (p near 1 for those tested against the shuffling null), so the signal is localised at that scale; combinations at residue level were not tested",
+  "cites": [
+   "nominated_regions.json#N1",
+   "rejected_candidates.json#RJ1"
+  ]
+ },
+ {
+  "id": "D8",
+  "prior_claim": "(no prior claim) direction of change",
+  "status": "added",
+  "added": "polarity declared unresolved with the outgroup evidence: 1 informative column of 47",
+  "cites": [
+   "polarity.json#POL1"
+  ]
+ }
+]

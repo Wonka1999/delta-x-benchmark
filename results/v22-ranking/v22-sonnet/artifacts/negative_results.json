@@ -1,0 +1,79 @@
+[
+ {
+  "id": "NG1",
+  "analysis": "Coevolution (mfdca) window over the span",
+  "statistic_name": "best coevolution window p-value (no window below 0.05)",
+  "statistic_value": 0.10537892421515697,
+  "execution_cite": "execution_log.json#N1"
+ },
+ {
+  "id": "NG2",
+  "analysis": "Gap-occupancy scan",
+  "statistic_name": "windows returned above the 95th-percentile null",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#O1"
+ },
+ {
+  "id": "NG3",
+  "analysis": "Profile-HMM window over the span",
+  "statistic_name": "spatial permutation p-value of the window (not significant)",
+  "statistic_value": 0.8468306338732253,
+  "execution_cite": "execution_log.json#N1"
+ },
+ {
+  "id": "NG4",
+  "analysis": "Single-position separability",
+  "statistic_name": "single-position permutation p-value",
+  "statistic_value": 0.26636681659170414,
+  "execution_cite": "execution_log.json#A1"
+ },
+ {
+  "id": "NG5",
+  "analysis": "Deviation screen window 376-384 against same-protein null",
+  "statistic_name": "ratio of cross-subfamily deviation to largest same-protein deviation (below 1)",
+  "statistic_value": 0.8204383548042793,
+  "execution_cite": "execution_log.json#AN3"
+ },
+ {
+  "id": "NG6",
+  "analysis": "Deviation as stand-alone ranking of the span",
+  "statistic_name": "ratio for the nominated span (about 1)",
+  "statistic_value": 1.1592806456101292,
+  "execution_cite": "execution_log.json#AN3"
+ },
+ {
+  "id": "NG7",
+  "analysis": "Highest-deviation window 276-284 as a mechanistic candidate",
+  "statistic_name": "minimum distance to DNA, angstrom (excluded)",
+  "statistic_value": 9.307596359963188,
+  "execution_cite": "execution_log.json#AN3"
+ },
+ {
+  "id": "NG8",
+  "analysis": "Sequence effect against distance to DNA over the catalytic domain",
+  "statistic_name": "Spearman rho (4QZ9, mTdT frame; effect small)",
+  "statistic_value": 0.1551138345126455,
+  "execution_cite": "execution_log.json#AN3"
+ },
+ {
+  "id": "NG9",
+  "analysis": "Outgroup polarity of residue states in the span",
+  "statistic_name": "span columns with a residue in both outgroups",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#PL1"
+ },
+ {
+  "id": "NG10",
+  "analysis": "Cross-species TdT null",
+  "statistic_name": "non-mouse TdT catalytic-domain structures found",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#P5S_P04053"
+ },
+ {
+  "id": "NG11",
+  "analysis": "Native ESMFold (openfold) run",
+  "statistic_name": "exit code of the failed command",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#ESM1"
+ }
+]

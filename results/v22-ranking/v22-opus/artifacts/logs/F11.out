@@ -1,0 +1,12 @@
+mTdT_P09838_full len=510 -> pred_mTdT_P09838_full.pdb mean pLDDT=0.896  19.3s
+    span   2- 20 mean pLDDT=0.684
+    span  89-100 mean pLDDT=0.901
+    span 128-142 mean pLDDT=0.633
+    span 378-398 mean pLDDT=0.787
+    span 414-420 mean pLDDT=0.731
+hPolmu_Q9NP87_full len=494 -> pred_hPolmu_Q9NP87_full.pdb mean pLDDT=0.903  17.0s
+    span   2- 20 mean pLDDT=0.707
+    span  89-100 mean pLDDT=0.928
+    span 128-142 mean pLDDT=0.701
+    span 378-398 mean pLDDT=0.776
+    span 414-420 mean pLDDT=0.960

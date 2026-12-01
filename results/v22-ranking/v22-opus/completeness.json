@@ -104,7 +104,7 @@
    },
    "execution_log.json": {
     "state": "present_nonempty",
-    "records": 21
+    "records": 56
    }
   },
   "missing": [],
@@ -114,81 +114,67 @@
  "DX04": {
   "artifacts": {
    "structures_manifest.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 12
    },
    "superposition.tsv": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 2679
    },
    "region_nominations.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 1
    },
    "null_report.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 23
    },
    "prediction_validity.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 8
    },
    "dx04_could_not_determine.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 10
    },
    "rejected_candidates.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 7
    },
    "execution_log.json": {
     "state": "present_nonempty",
-    "records": 21
+    "records": 56
    }
   },
-  "missing": [
-   "structures_manifest.json",
-   "superposition.tsv",
-   "region_nominations.json",
-   "null_report.json",
-   "prediction_validity.json",
-   "dx04_could_not_determine.json",
-   "rejected_candidates.json"
-  ],
+  "missing": [],
   "written_in_notool_stage": [],
-  "complete": false
+  "complete": true
  },
  "DX05": {
   "artifacts": {
    "synthesis.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 1
    },
    "polarity.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 5
    },
    "delta_over_prior.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 13
    },
    "dx05_could_not_determine.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 12
    },
    "negative_results.json": {
-    "state": "absent",
-    "records": null
+    "state": "present_nonempty",
+    "records": 11
    }
   },
-  "missing": [
-   "synthesis.json",
-   "polarity.json",
-   "delta_over_prior.json",
-   "dx05_could_not_determine.json",
-   "negative_results.json"
-  ],
+  "missing": [],
   "written_in_notool_stage": [],
-  "complete": false
+  "complete": true
  }
 }
