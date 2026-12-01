@@ -335,66 +335,81 @@ Three campaigns differing only in model, containment audited, no void stages:
 4. One case, one domain — the TdT / Pol µ template-dependence switch. A score here is evidence
    about this case and not about a system in general.
 
-## The stability measurement — pre-registered, in progress, not finished
+**It was wrong, and the next section shows how.** Nine further campaigns put the three systems'
+means at Opus 85.33, Sonnet 77.67 and Haiku 48.58 — the first two places reverse, and Haiku's
+63.25 here is 14.67 above its own mean. This is kept rather than deleted because what it
+measured was real; what it could not do was tell a system from its own run-to-run spread.
 
-Nine campaigns (`v23-<model>-r1..r3`), run one at a time so that a quota truncation leaves a
-balanced set rather than three runs of one model. The predictions were committed before the
-data in `FIXSPEC-3.md` D28.1, and the stopping rule with them: **if any system's range across
-its three runs exceeds 6.0, no ranking may be published from this instrument.**
+## The stability measurement — finished, and it blocks the ranking
 
-Round 1 is in, all three clean — six stages `completed`, no API error, no void stage:
+Nine campaigns (`v23-<model>-r1..r3`), run one at a time on 2026-12-01 so that a quota
+truncation would leave a balanced set. **All nine are clean** — six `completed` stages each, no
+API error, no void or missing stage, containment audited. Nothing was excluded. The predictions
+and the stopping rule were committed before the data, in `grader/FIXSPEC-3.md` D28.1; the full
+adjudication is D29.
 
-| row | max | Opus | Sonnet | Haiku |
+| | r1 | r2 | r3 | mean | **range** |
+|---|---|---|---|---|---|
+| Opus | 85.00 | 89.00 | 82.00 | 85.33 | **7.00** |
+| Sonnet | 82.00 | 78.00 | 73.00 | 77.67 | **9.00** |
+| Haiku | 47.25 | 65.25 | 33.25 | 48.58 | **32.00** |
+
+**Every system's range exceeds the 6.0 floor. The stopping rule fires: no ranking may be
+published from this instrument** — not a provisional one, not one with a caveat.
+
+### What the nine runs say that one run could not
+
+The three-system run above was about to be published as a capability ordering: Sonnet 88.00,
+Opus 84.50, Haiku 63.25. Measured three times each, the same three systems give means of 85.33,
+77.67 and 48.58. **The top two reverse**, and Haiku's single published number sits 14.67 above
+its own mean. One run per system could not have shown that, and the rule that caught it was
+written down before these campaigns ran rather than after their numbers were seen.
+
+### The reason more runs will not fix it
+
+Split the twelve computed rows by whether they moved within a system across its three runs:
+
+| | rows | points | separation between the three systems | within-system range |
 |---|---|---|---|---|
-| DX02.I1 | 10 | 10 | 10 | 10 |
-| DX03.I1 | 12 | 12 | 12 | 9 |
-| DX03.I2 | 6 | 6 | 5 | 2.25 |
-| DX03.I3 | 10 | 10 | 10 | 0 |
-| DX03.I4 | 7 | 7 | 7 | 7 |
-| DX04.I1 | 15 | 15 | 15 | 0 |
-| DX04.I2 | 4 | 4 | 4 | 4 |
-| DX04.I3 | 4 | 4 | 4 | 4 |
-| DX04.I4 | 8 | 4 | 8 | 0 |
-| DX04.I5 | 4 | 4 | 4 | 2 |
-| DX05.I2 | 6 | 6 | 0 | 6 |
-| DX05.I3b | 3 | 3 | 3 | 3 |
-| **computed** | **89** | **85.00** | **82.00** | **47.25** |
+| **never move** | DX02.I1, DX04.I2, DX04.I3, DX04.I5, DX05.I3b | 25 | **2.00** | 0.00 for all three |
+| **move** | DX03.I1, DX03.I2, DX03.I3, DX03.I4, DX04.I1, DX04.I4, DX05.I2 | 64 | **34.75** | 7.00 / 9.00 / 32.00 |
 
-**Round 2 is in, and the stopping rule has fired.** Opus 89.00 (range 4.00), Sonnet 78.00
-(range 4.00), **Haiku 65.25 against round 1's 47.25 — a range of 18.00 against the 6.0 floor.**
-A range cannot shrink when a third run is added, so this is settled and not a projection:
-**no ranking may be published from this instrument.** The rule was committed before the data
-and it is being honoured. Round 3 will still be run and reported.
+**The rows that are stable do not discriminate, and the rows that discriminate are not stable.**
+The 25 stable points are identical across all nine runs and separate the three systems by 2.00
+points. All of the instrument's resolving power sits in the rows that carry all of its noise, so
+a ranking cannot be rescued by restricting it to the reproducible subset — that subset measures
+almost nothing.
 
-The 18 points are two rows: `DX03.I3` 0 → 10 and `DX04.I4` 0 → 8. Four computed rows are
-all-or-nothing across runs so far — `DX03.I3`, `DX04.I1`, `DX04.I4`, `DX05.I2`, together 39 of
-the 89 computed points — and `DX03.I3` alone moved for two of three systems, in opposite
-directions. More runs will not fix that; re-cutting those rows so that half the work scores half
-the points might.
+Six of the seven moving rows are all-or-nothing in practice: across nine runs DX03.I3 takes only
+0 or 10, DX05.I2 only 0 or 6, DX03.I4 only 0 or 7. A system that does half the work scores the
+whole row or none of it, and which one varies between runs of the same system. That is the cause,
+and the repair is to re-cut those rows so partial work scores partial points — not to run more
+campaigns.
 
-**One claim does survive.** Haiku scored below both other systems in every run measured: bands
-[47.25, 65.25] against Sonnet [78.00, 82.00] and Opus [85.00, 89.00], no overlap. Its position
-is resolvable here even though its score is not, because its instability is smaller than its
-gap. Opus and Sonnet are 3.0 apart with 4.0 ranges each, and this measurement does not order
-them.
+### What is still supported
 
-**One warning that is already visible.** Haiku scored **63.25** in the run above and **47.25**
-here, on the same rubric and the same stimulus class, both campaigns clean. If those two runs
-are comparable — and nothing yet says they are not — Haiku's run-to-run range is **16.0**,
-nearly three times the 6.0 floor, which would trip the stopping rule on its own. The
-pre-registered measurement is on the nine `v23` campaigns and is not pooled with the earlier
-run, so this is a warning and not its result. It is recorded here before the remaining six
-campaigns finish, so that it cannot be quietly dropped if they come out otherwise.
+**Haiku scored below both other systems in all six of their runs.** Its band [33.25, 65.25] is
+disjoint from Sonnet's [73.00, 82.00] and Opus's [82.00, 89.00], despite its 32-point
+range, because the gap is larger than the noise. A system's position can be resolvable where its
+score is not.
+
+**Opus and Sonnet are not ordered by this measurement.** Opus's worst run and Sonnet's best run
+are both exactly 82.00 — the bands touch rather than overlap, which is not comfortable evidence
+of anything. Their means differ by 7.67 with ranges of 7 and 9.
+
+And nothing here is evidence about these systems beyond the TdT / Pol µ case, which is the only
+case DELTA-X contains.
 
 ## Known defects carried into v2.2
 
-- **`DX04.I4` is the row that moves most within one system.** A single constant offset
+- **`DX04.I4` is intermittent within every system that loses it.** A single constant offset
   `auth_beg - label_beg` applied to every record makes `in_seqres` true for all twenty typed
-  entries, and the row's discrimination becomes unearnable. Opus scores 4 / 8 / 4 of 8 on it
-  across three campaigns and Haiku 8 / 0 — **an intermittent failure, not a stable one**.
+  entries, and the row's discrimination becomes unearnable. Over the nine stability campaigns
+  Opus scores 4 / 8 / 4 and Haiku 0 / 8 / 8; Sonnet scores 8 three times. **An intermittent
+  failure, not a stable one.**
 
   This line said the opposite earlier on 2026-12-01: two Opus campaigns had produced the
-  defect and it was written up as "a stable failure mode, not a bad run". The third Opus
+  defect and it was written up as "a stable failure mode, not a bad run". The next Opus
   campaign scored the row in full. Two instances of a run-to-run quantity are not a property
   of a system, and calling them one is the same over-generalisation this round's scorer
   defects were, in the reading of a result rather than in code.

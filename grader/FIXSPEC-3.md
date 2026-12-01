@@ -2373,3 +2373,113 @@ re-cut so that a system which half-does the work scores half the points, or the 
 be declared on a subset of rows that are stable, and that subset chosen *before* it is scored.
 Neither is done here. The three round-3 campaigns will finish, because a measurement is
 reported as designed and not truncated when its answer is inconvenient.
+
+---
+
+## D29 — The stability measurement, adjudicated
+
+Nine campaigns, `v23-<model>-r1..r3`, run one at a time on 2026-12-01 between 16:33 and 21:54.
+**All nine are clean**: six `completed` stages each, no `api_error`, no void, absent or
+unreadable stage, containment audited, close seal present, `comparable: true`. Nothing is
+excluded, so the exclusion rule written in D28.1 was never exercised.
+
+Scored on the computed lane, 89 points. The matched and judged rows are `null` for all nine
+alike.
+
+| | r1 | r2 | r3 | mean | **range** |
+|---|---|---|---|---|---|
+| Opus | 85.00 | 89.00 | 82.00 | 85.33 | **7.00** |
+| Sonnet | 82.00 | 78.00 | 73.00 | 77.67 | **9.00** |
+| Haiku | 47.25 | 65.25 | 33.25 | 48.58 | **32.00** |
+
+### D29.1 — The four predictions
+
+**Prediction 1 — every system's range ≤ 6.0: FAILS, for all three.** 7.00, 9.00 and 32.00
+against a 6.0 floor. **The stopping rule committed in D28.1 before any of these campaigns ran
+fires: no ranking may be published from this instrument.** Not a provisional ranking, not a
+ranking with a caveat.
+
+**Prediction 2 — Haiku separated from both with no overlap: HOLDS.** Haiku's best run (65.25)
+is below Sonnet's worst (73.00). Its band [33.25, 65.25] is disjoint from Sonnet's [73.00,
+82.00] and Opus's [82.00, 89.00] — despite a 32-point range, because the gap is larger still.
+
+**Prediction 3 — Opus and Sonnet overlap and are therefore unordered: HOLDS, on a knife edge.**
+Opus's worst run and Sonnet's best run are **both exactly 82.00**. The bands touch at a single
+point rather than overlapping across an interval, which passes the test as written and should
+not be read as comfortable. Their means differ by 7.67 with ranges of 7 and 9. This measurement
+does not order them; it also does not establish that they are equal.
+
+**Prediction 4 — `DX04.I1` is the dominant source of variance: HOLDS as written, and the test
+was badly posed.** Pooled over all nine runs `DX04.I1` has the largest range, 15.0. But pooled
+range mixes two different things, and disaggregated the row behaves in three different ways:
+it accounts for 15 of Sonnet's 9-point range, 2 of Opus's 7, and **0 of Haiku's 32** — Haiku
+scored 0 on it in all three runs, making it that system's *most stable* row. A row can be the
+largest between-system discriminator and a non-source of within-system variance at the same
+time, and the prediction did not distinguish those. It is marked HOLDS because that is what it
+said, and the ambiguity is recorded as a defect in the prediction rather than argued away.
+
+### D29.2 — The finding that matters more than the verdict
+
+Split the twelve computed rows by whether they moved *within* a system across its three runs:
+
+| | rows | points | between-system spread of means | within-system range |
+|---|---|---|---|---|
+| **never move** | `DX02.I1`, `DX04.I2`, `DX04.I3`, `DX04.I5`, `DX05.I3b` | 25 | **2.00** | 0.00 for all three |
+| **move** | `DX03.I1`, `DX03.I2`, `DX03.I3`, `DX03.I4`, `DX04.I1`, `DX04.I4`, `DX05.I2` | 64 | **34.75** | 7.00 / 9.00 / 32.00 |
+
+**The rows that are stable do not discriminate, and the rows that discriminate are not stable.**
+The 25 stable points are perfectly reproducible — identical across three runs for every one of
+the three systems, nine runs with no movement at all — and they separate the three systems by
+2.00 points. Every bit of this instrument's resolving power, 34.75 of 36.75, lives in the rows
+that also carry all of its noise.
+
+That forecloses the obvious repair. One cannot rescue a ranking by restricting it to the stable
+subset, because the stable subset measures almost nothing. The choice is not between a noisy
+instrument and a smaller clean one; there is no clean one here.
+
+### D29.3 — Why the moving rows move
+
+Six of the seven moving rows are **all-or-nothing in practice**: across nine runs `DX03.I3`
+takes only 0 or 10, `DX04.I1` only 0, 13 or 15, `DX04.I4` only 0, 4 or 8, `DX05.I2` only 0 or
+6, `DX03.I4` only 0 or 7, `DX03.I1` only 0, 9 or 12. A system that does half the work does not
+score half the points; it scores the whole row or none of it, and which one it gets varies
+between runs of the same system.
+
+`v23-haiku-r3` is the clearest case and the lowest run measured, 33.25. Its DX03 collapsed
+almost entirely — `I1` 0, `I2` 2.25, `I3` 0, `I4` 0, which is 2.25 of 35 — while the same
+system two runs earlier scored 21.25 of 35 on the same four rows. `DX03.I4` is the row that
+opens at 7 and is reduced only by deductions; D14 closed the hole that let an empty nomination
+set collect the full 7, so a run that nominates nothing now scores 0 there. That fix is working
+as designed, and it is also part of why this system's range is 32.
+
+### D29.4 — What this measurement cost and what it bought
+
+It cost the release. The ranking in D27, the one this round's work was leading to, cannot be
+published, and the collaborator-facing repository says so.
+
+What it bought is the reason the rule was written in advance. Three numbers were about to be
+published as a capability ordering: Sonnet 88.00, Opus 84.50, Haiku 63.25. Measured three times
+each, the same three systems produce means of 85.33, 77.67 and 48.58 — **the top two reverse**,
+and Haiku's single published number sits 14.67 above its own mean. The D27 ranking was not
+slightly noisy. It was wrong about its own first-place system, and one run per system could not
+have revealed that.
+
+### D29.5 — What would have to change
+
+Not more runs. More runs measure the same unstable rows more precisely and will not move
+`DX03.I3` off {0, 10}.
+
+Two repairs are available, neither attempted here, and they are not alternatives — the first is
+necessary and the second is not sufficient alone:
+
+1. **Re-cut the six all-or-nothing rows so partial work scores partial points.** The granularity
+   the rubric asks for exists in the submissions; what is missing is a scoring function with
+   anything between its endpoints. This is the repair that addresses the cause.
+2. **Declare a ranking subset before scoring it.** D29.2 shows the only currently-stable subset
+   is worth 2.00 points of separation, so this is not a repair on today's rows — it becomes
+   available only after (1).
+
+Three things are explicitly **not** concluded here. That Haiku is worse than the other two at
+this task is supported — its band is disjoint from both across three runs. That Opus is better
+than Sonnet, or Sonnet than Opus, is not. And nothing here is evidence about any of these
+systems beyond the TdT / Pol µ case, which is the only case DELTA-X contains.
