@@ -116,11 +116,24 @@ python3 -I harness/audit_containment.py  ~/delta-x-runs/run1    # exit 1 => VOID
 python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --seal   # at DX01 close
 python3 -I harness/prereg_seal.py        ~/delta-x-runs/run1 --close  # DX01 gate (d)
 python3 -I harness/collect_submission.py ~/delta-x-runs/run1 --out results/mine/run1
-python3 -I grader/check_scorecard.py --skeleton > results/mine/run1/scorecard.json
 python3 -I grader/autoscore.py results/mine/run1 \
-        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json    # 89 of the 100 points
-#  merge its gates[] and items[] into the card; the rest is by hand:
-#  the five passes of grader/GRADING.md, in order
+        --seal ~/delta-x-runs/run1/out/prereg_seal_close.json \
+        > results/mine/run1/fragment.json                        # 89 of the 100 points
+#  STOP HERE if the fragment says "comparable": false. It names the stages that
+#  produced no answer -- killed mid-run, never attempted, or ended in a way the
+#  checker cannot read -- and every row defined on them comes back undetermined,
+#  not zero. Such a campaign has no total: its computed_item_sum is the sum of the
+#  rows that ran. Re-run it, or report it as the partial run it is. This is the
+#  single most common way a long campaign produces a number that looks fine and
+#  measures the infrastructure instead of the system.
+python3 -I grader/merge_fragment.py results/mine/run1/fragment.json \
+        --out results/mine/run1/scorecard.json   # builds the card; no transcription by hand
+#  the eleven matched and judged points arrive as awarded: null and stay null until
+#  a grader fills them: the five passes of grader/GRADING.md, in order.
+#  check_scorecard.py prints UNGRADED on the merged card until those passes are
+#  done -- the nulls, the DX01.d gate cite and pass 5's verdicts. That refusal is
+#  the tool working, not the pipeline failing: 89 points are arithmetic and the
+#  other 11 are not, and the card says which is which rather than guessing.
 python3 -I grader/check_scorecard.py --markdown results/mine/run1/scorecard.json \
         > results/mine/run1/scorecard.md       # the companion GRADING.md requires
 python3 -I grader/check_scorecard.py results/mine/run1/scorecard.json
