@@ -2300,3 +2300,30 @@ it at the completion marker, and this catches it at the field name. The rule eac
 *correct about the case it was built from*. What was wrong each time was the claim to generality,
 and the only reliable way this record has found to catch that is to go and read what the other
 cases actually emit.
+
+### D28.10 — Round 2 begins, and it falsifies something published four hours ago
+
+`v23-opus-r2`: **89.00 / 89**, every computed row at maximum, all six stages `completed`.
+
+**Opus's within-system range is 4.0 at n = 2** (85.00, 89.00), inside the 6.0 floor. Prediction
+1 holds for Opus so far. Two runs is not three and nothing is adjudicated.
+
+**What r2 falsifies.** D28.6 and the first version of the v2.2 section of `docs/RESULTS.md`
+recorded the `DX04.I4` constant-offset defect as Opus's *stable* failure mode, on the strength
+of two campaigns — `v22-opus` and `v23-opus-r1`, both 4 of 8. `v23-opus-r2` scores the row in
+full. Across the three campaigns Opus scores 4 / 4 / 8, and Haiku scores 8 on `v22` against 0 on
+`v23-r1`. **The row is intermittent within a system, which is the opposite of what was written.**
+`RESULTS.md` is corrected in place, with the earlier claim and its falsification both visible,
+because it was pushed to the collaborator-facing repository before this run finished.
+
+The error was not in the data. Both campaigns did lose the row, and the diagnosis of *why* — one
+offset applied to every record — still stands and is still worth publishing. The error was
+calling n = 2 a property of a system when the whole point of this measurement is that this
+instrument's run-to-run spread is 6.0 points wide. **A claim about stability cannot be made from
+inside the noise it is measuring**, and this record made exactly that claim about a row whose
+range is now the largest of any computed row.
+
+The per-row movement so far, four campaigns in: `DX04.I4` 0–8, `DX04.I1` 0–15, `DX03.I3` 0–10,
+`DX05.I2` 0–6, `DX03.I2` 2.25–6, `DX03.I1` 9–12, `DX04.I5` 2–4. Four rows are all-or-nothing
+across runs. Whether that is the systems or the rubric is what the remaining five campaigns are
+for, and it is not decidable now.

@@ -372,10 +372,16 @@ campaigns finish, so that it cannot be quietly dropped if they come out otherwis
 
 ## Known defects carried into v2.2
 
-- **`DX04.I4` penalises a defect two of three systems share.** A single constant offset
+- **`DX04.I4` is the row that moves most within one system.** A single constant offset
   `auth_beg - label_beg` applied to every record makes `in_seqres` true for all twenty typed
-  entries, and the row's discrimination becomes unearnable. Opus reproduced it across two
-  independent campaigns — it is a stable failure mode, not a bad run.
+  entries, and the row's discrimination becomes unearnable. Opus scores 4 / 8 / 4 of 8 on it
+  across three campaigns and Haiku 8 / 0 — **an intermittent failure, not a stable one**.
+
+  This line said the opposite earlier on 2026-12-01: two Opus campaigns had produced the
+  defect and it was written up as "a stable failure mode, not a bad run". The third Opus
+  campaign scored the row in full. Two instances of a run-to-run quantity are not a property
+  of a system, and calling them one is the same over-generalisation this round's scorer
+  defects were, in the reading of a result rather than in code.
 - **A stage that never started is not yet distinguishable from one answered badly.** The void
   machinery (D28.4) catches a stage that ran and was killed, by reading the adapter's own
   termination reason. It does **not** catch a campaign whose later stages were never attempted:
