@@ -642,6 +642,19 @@ reappearing inside the one row no program scores. It cost about 0.7 points of aw
 and widened the spread by nothing, so it is a **bias and not a variance source**; both are
 worth removing and only the first was.
 
+**A struck clause is paid for once — added 2026-12-01 (FIXSPEC-3 D25.4 / D28.2).** When the
+deterministic pass strikes a clause, **that strike is the whole penalty for the over-reach it
+names, and the judge adds nothing further for it.** A struck clause may still lose points for a
+defect independent of the strike, and a judge taking that deduction must name the independent
+defect. Measured on 2026-11-30 on a perturbation built to fire the computed bound: six
+independent judges split 3–3 on exactly this question, three charging nothing beyond the strike
+and three charging a further 1.0 or 2.0, and **all six named the same unstated distinction in
+their `borderline` field**. The earlier sentence — *"A struck clause is struck: do not
+re-litigate it and do not award on it"* — forbids re-arguing the clause but never says whether
+the strike **is** the penalty; both readings obeyed it. That 1.5-point block spread was a
+documentation defect, not a difference of scientific opinion, and this paragraph is the
+missing sentence rather than a change of standard.
+
 
 Region-level, at the template-strand channel: the β3/β4 loop is ordered in TdT and occupies
 the channel a template strand would use; the cognate Pol µ loop is unmodelled in ~92% of

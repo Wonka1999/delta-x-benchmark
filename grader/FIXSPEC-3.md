@@ -2044,3 +2044,27 @@ stops.
 systems says nothing about a fourth system, and a range over three runs is a weak estimate of
 a spread — it is the same `n` the project used for `BASELINE-v2-clean`, chosen for cost, not
 because three is enough.
+
+### D28.2 — The V4 rule is written (D25.5 item 1, closed)
+
+D25.5 left the strike-is-the-penalty sentence specified and unwritten, so the 1.5-point block
+spread V4 produced stood unremedied. It is now written in all three places the lane reads:
+
+| where | what it says |
+|---|---|
+| `grader/KEY.md`, DX05 "Supported conclusion" | the strike is the whole penalty for the over-reach it names; an independent defect may still be deducted and must be named |
+| `grader/rubric/items.json`, `DX05.I1.allocation` | the same, in the allocation field a card-filling grader reads |
+| `analysis/judge_packet.py`, the `computed_bound.json` note | the same, in the words the judge actually sees |
+
+This does not change a standard. The earlier sentence forbade re-arguing a struck clause and
+was silent on whether the strike *was* the penalty; both readings obeyed it, which is why the
+six judges split 3–3 while agreeing about the science. **Writing the missing sentence is the
+whole fix, and it is the third time that has been true** (D23.6, D24.2, D25.4).
+
+**Not re-measured.** The 1.5 block spread was measured under the old wording and nothing has
+been re-run under the new one, so no claim is made that it is now smaller. That debt is the
+same one D25.5 item 3 names and it is still open.
+
+**D25.5 item 2 is still open and is deliberately not taken here.** Whether the matched lane
+should enforce the establishing fact or drop it from the rule changes what the lane measures,
+which is a design decision for the benchmark's owner and not a defect to be patched.

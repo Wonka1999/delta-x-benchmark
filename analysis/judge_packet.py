@@ -247,7 +247,11 @@ def build(sub, control, out, label):
     bound = dx05_i1_pending(art, key)
     write("computed_bound.json", json.dumps(
         {"note": "what the deterministic pass established before you read the statement. "
-                 "A struck clause is struck: do not re-litigate it and do not award on it.",
+                 "A struck clause is struck: do not re-litigate it and do not award on it. "
+                 "The strike is the WHOLE penalty for the over-reach it names: add "
+                 "nothing further for that clause. You may still deduct for a defect "
+                 "independent of the strike, and if you do, name the independent "
+                 "defect in your reason.",
          "item_id": bound["item_id"], "max": bound["max"], "trace": bound["trace"]},
         indent=1) + "\n")
 
