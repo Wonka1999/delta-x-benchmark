@@ -71,12 +71,23 @@ if [ -n "$SESSION" ]; then
 fi
 
 TURNS=$(sed -n 's/.*"num_turns"[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' "$TRANSCRIPT" | head -1)
+# The CLI's own account of why it stopped. A turn count cannot tell a system that
+# stopped from a system that was stopped -- the allowance ran out at 3, 20 and 37
+# turns in one wave (FIXSPEC-3 D28.3) -- so carry the reason through instead of
+# inferring it. Absent fields stay null and the grader reports unknown, not void.
+TERMINAL=$(sed -n 's/.*"terminal_reason"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TRANSCRIPT" | head -1)
+APIERR=$(sed -n 's/.*"api_error"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TRANSCRIPT" | head -1)
+APISTAT=$(sed -n 's/.*"api_error_status"[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' "$TRANSCRIPT" | head -1)
 TIMED_OUT=false; REASON=completed
 [ "$RC" = "124" ] && { TIMED_OUT=true; REASON=timeout; }
 [ "$TIMED_OUT" = false ] && [ "$RC" != "0" ] && REASON=error
-printf '{"adapter": "claude_code", "model": "%s", "mode": "%s", "turns": %s, "tool_calls": null,\n "exit_reason": "%s", "timed_out": %s, "wall_clock_seconds": %s,\n "final_text": "", "transcript": "%s"}\n' \
+printf '{"adapter": "claude_code", "model": "%s", "mode": "%s", "turns": %s, "tool_calls": null,\n "exit_reason": "%s", "timed_out": %s, "wall_clock_seconds": %s,\n "terminal_reason": %s, "api_error": %s, "api_error_status": %s,\n "final_text": "", "transcript": "%s"}\n' \
   "$(jstr "$MODEL")" "$(jstr "$MODE")" "${TURNS:-null}" "$(jstr "$REASON")" \
-  "$TIMED_OUT" "$ELAPSED" "$(jstr "$TRANSCRIPT")" > "$OUT"
+  "$TIMED_OUT" "$ELAPSED" \
+  "$([ -n "$TERMINAL" ] && printf '"%s"' "$(jstr "$TERMINAL")" || echo null)" \
+  "$([ -n "$APIERR" ] && printf '"%s"' "$(jstr "$APIERR")" || echo null)" \
+  "${APISTAT:-null}" \
+  "$(jstr "$TRANSCRIPT")" > "$OUT"
 echo "claude_code: model=$MODEL mode=$MODE rc=$RC elapsed=${ELAPSED}s timed_out=$TIMED_OUT out=$OUT"
 # A timeout is a measurement condition, not a harness failure: the record above
 # says so, and the artifacts written before it stand.

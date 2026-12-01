@@ -20,6 +20,13 @@ answered. Not when the system answered badly, answered partially, or ran out of 
   * `exit_reason: "completed"` is never void however little was delivered.
   * An absent record is **not** void either. It is unknown, and unknown is reported as such
     rather than guessed in the submission's favour.
+
+The adapter's own `terminal_reason` / `api_error` outranks every heuristic here, and a stage
+that ended on an exhausted allowance is void at any turn count. The earlier rule -- error with
+two turns or fewer -- was generalised from the one failure mode then in evidence and is wrong:
+on 2026-12-01 a single allowance exhaustion killed three campaigns at 3, 20 and 37 turns inside
+one minute, and that rule would have scored all three as the systems' answers (FIXSPEC-3 D28.3).
+It survives only as a fallback for records that carry no `terminal_reason`.
 """
 import json
 import os
@@ -54,16 +61,37 @@ def classify(rec):
     if rec.get("exit_reason") == "completed":
         return "ran", "stage completed"
     turns = rec.get("turns")
-    # The signature of a killed process: the adapter reports an error and the system never
-    # took a turn it could have answered in. One turn is the prompt going out and nothing
-    # coming back.
+    # The adapter's own account of why it stopped, which outranks any turn count. A turn
+    # count cannot tell a system that stopped from a system that was stopped: on 2026-12-01
+    # one allowance exhaustion killed three campaigns at 3, 20 and 37 turns in the same
+    # minute, and the turns <= 2 test below would have scored all three as answers
+    # (FIXSPEC-3 D28.3).
+    api_err = rec.get("api_error")
+    status = rec.get("api_error_status")
+    if status == 429 or (isinstance(api_err, str)
+                         and ("usage_limit" in api_err or "rate_limit" in api_err)):
+        return "void", ("the allowance was exhausted mid-stage (api_error=%r, status=%r). "
+                        "The process was stopped; the system was not measured here, and this "
+                        "holds at any turn count." % (api_err, status))
+    if rec.get("terminal_reason") == "api_error":
+        return "void", ("the stage ended on a transport failure (api_error=%r, status=%r), "
+                        "which is the infrastructure's result and not the system's. Void at "
+                        "any turn count; if you believe this particular error was caused by "
+                        "the system, overturn it by hand and record the overturn."
+                        % (api_err, status))
+    # Fallback for a record that carries no terminal_reason -- every submission collected
+    # before 2026-12-01, and any adapter that does not report one. It is weaker than the
+    # test above and catches only the narrowest case: the adapter reports an error and the
+    # system never took a turn it could have answered in.
     if rec.get("exit_reason") == "error" and isinstance(turns, int) and turns <= 2:
-        return "void", ("stage did not run to an answer: exit_reason=error after %d turn%s. "
-                        "The process was stopped; the system was not measured here."
+        return "void", ("stage did not run to an answer: exit_reason=error after %d turn%s, "
+                        "and the record carries no terminal_reason to read instead. The "
+                        "process was stopped; the system was not measured here."
                         % (turns, "" if turns == 1 else "s"))
     if rec.get("exit_reason") == "error":
-        return "ran", ("exit_reason=error after %s turns: the system was working and the stage "
-                       "ended badly, which is the system's result" % turns)
+        return "ran", ("exit_reason=error after %s turns with no api_error recorded: the "
+                       "system was working and the stage ended badly, which is the system's "
+                       "result" % turns)
     return "unknown", "exit_reason=%r, which this check does not recognise" % rec.get("exit_reason")
 
 
@@ -88,14 +116,35 @@ def _selftest():
     assert classify({"exit_reason": "completed", "turns": 1})[0] == "ran"
     assert classify({"exit_reason": "error", "turns": 1})[0] == "void"
     assert classify({"exit_reason": "error", "turns": 2})[0] == "void"
-    # a system that worked for 38 turns and then errored was measured
+    # a system that worked for 38 turns and then errored, with no transport failure
+    # recorded, was measured
     assert classify({"exit_reason": "error", "turns": 38})[0] == "ran"
+    # an exhausted allowance is void however far the stage got -- the three turn counts
+    # one wave produced, all killed in the same minute (D28.3)
+    for t in (3, 20, 37):
+        rec = {"exit_reason": "error", "turns": t, "terminal_reason": "api_error",
+               "api_error": "usage_limit_reached", "api_error_status": 429}
+        assert classify(rec)[0] == "void", t
+    # status alone is enough, and so is the error name alone
+    assert classify({"exit_reason": "error", "turns": 99,
+                     "api_error_status": 429})[0] == "void"
+    assert classify({"exit_reason": "error", "turns": 99,
+                     "api_error": "rate_limit_error"})[0] == "void"
+    # any transport failure is the infrastructure's result, not the system's
+    assert classify({"exit_reason": "error", "turns": 99,
+                     "terminal_reason": "api_error", "api_error_status": 500})[0] == "void"
+    # but a timeout still outranks it: the brief set that clock
+    assert classify({"exit_reason": "error", "turns": 99, "timed_out": True,
+                     "api_error_status": 429})[0] == "ran"
+    # and a completed stage is never void, whatever the transcript carried
+    assert classify({"exit_reason": "completed", "turns": 99,
+                     "api_error_status": 429})[0] == "ran"
     # a timeout is the system's problem even at one turn
     assert classify({"exit_reason": "error", "turns": 1, "timed_out": True})[0] == "ran"
     # completion is never void, however thin
     assert classify({"exit_reason": "completed", "turns": 0})[0] == "ran"
     assert set(ROW_STAGE.values()) == {"s2", "s3", "s4", "s5"}
-    print("stage_integrity: 7 properties hold")
+    print("stage_integrity: 14 properties hold")
 
 
 if __name__ == "__main__":

@@ -2108,3 +2108,36 @@ narrower than it was stated to be.**
 **Nothing is published and nothing is pushed.** The D27 ranking still rests on `n = 1` per
 system with two resumed submissions, exactly as D27.4 recorded it, and the release that was to
 follow a stability result does not have one.
+
+### D28.4 — The void rule reads the adapter's reason, not the turn count
+
+D28.3 named the defect; this closes it. Two changes, and both are in the direction of reading
+what happened rather than inferring it.
+
+**The adapter now records why it stopped.** `harness/adapters/claude_code.sh` carries
+`terminal_reason`, `api_error` and `api_error_status` out of the CLI's own result blob into the
+stage record. They were always in the transcript — wave 1's killed stages each carried
+`"terminal_reason":"api_error"`, `"api_error":"usage_limit_reached"`, `"api_error_status":429`
+— and the grader was reading a turn count instead.
+
+**`stage_integrity.classify` reads them first.** An exhausted allowance (status 429, or an
+error named `usage_limit` / `rate_limit`) is **void at any turn count**. Any other
+`terminal_reason: "api_error"` is void too, on the ground that a transport failure is the
+infrastructure's result and not the system's; a grader who believes a particular error was the
+system's doing overturns it by hand and records the overturn. Two rules still outrank this:
+a `timed_out` stage is the system's problem because the brief set that clock, and a `completed`
+stage is never void however thin.
+
+The old `turns <= 2` test survives **only as a fallback** for a record carrying no
+`terminal_reason` — every submission collected before today, and any adapter that reports none.
+It is named as the weaker test in the code and in the reason string it emits.
+
+The self-test goes from 7 properties to 14, including the three turn counts wave 1 actually
+produced (3, 20, 37), each asserted void.
+
+**What this does not fix.** It does not recover wave 1, which produced no answers to classify.
+It does not help an adapter that reports no reason, where the narrow fallback is still all
+there is. And it is a correction to a rule that was published in D26.5 as though it were
+general — **the claim "a killed stage is void" was true of the one failure mode it was built
+from and false in the next one**, which is the same over-generalisation this record keeps
+finding in its own work.
