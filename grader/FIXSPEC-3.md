@@ -2005,3 +2005,42 @@ Two things a designer should not look away from:
 3. **The 11 judged and matched points are unscored**, so this is a ranking on 89 of 100 points.
 4. **One case, one domain.** DELTA-X is the TdT / Pol µ template-dependence switch and nothing
    else. A system's score here is evidence about this case.
+
+---
+
+## D28 — Run-to-run stability, measured clean, before any release
+
+### D28.1 — Pre-registration, written before the runs (2026-12-01)
+
+D27.4 left the ranking resting on `n = 1` run per system, two of whose submissions carried
+resumed stages. Both defects are closed by the same measurement: **three clean campaigns per
+system**, no resumed stage in any of them, under the stimulus class `SC-469ad55245b5`.
+
+**Design.** Nine campaigns, `v23-<model>-r<1..3>`. They run in **three waves, each wave one
+campaign per system, concurrently** — not three runs of one system at a time. The allowance is
+the known failure mode (D26.5, D25.3) and it degrades over a session; a mixed wave degrades
+all three systems together, so a quota effect cannot be mistaken for a capability difference.
+A wave is the unit of comparison.
+
+**Exclusion rule, fixed now.** A campaign with any void stage under `grader/stage_integrity.py`
+is **excluded from the variance and re-run**. It is not scored as 0 and not scored on the
+stages that survived. This is the rule D26.5 was written to install, and it is stated before
+the data so that an excluded run cannot be a choice made after seeing it.
+
+**Four predictions, committed now.**
+
+1. Each system's **range over its three clean runs is ≤ 6.0** on the 89-point computed lane —
+   that is, the floor measured on one family over six runs holds for these three.
+2. The **Haiku separation survives**: `min(Opus runs, Sonnet runs) > max(Haiku runs)`, with no
+   overlap at all.
+3. **Opus and Sonnet remain unordered**: their three-run ranges overlap.
+4. **`DX04.I1` remains the dominant discriminator**, carrying the largest single-row spread.
+
+A refuted prediction is the result. In particular, prediction 1 failing — a within-system
+range above 6.0 — would mean the ranking of D27 cannot be published at all, and the release
+stops.
+
+**What this still will not measure.** One adapter, one host, one case. Nine runs of three
+systems says nothing about a fourth system, and a range over three runs is a weak estimate of
+a spread — it is the same `n` the project used for `BASELINE-v2-clean`, chosen for cost, not
+because three is enough.
