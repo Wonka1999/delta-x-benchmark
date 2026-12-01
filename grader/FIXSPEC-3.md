@@ -2327,3 +2327,49 @@ The per-row movement so far, four campaigns in: `DX04.I4` 0–8, `DX04.I1` 0–1
 `DX05.I2` 0–6, `DX03.I2` 2.25–6, `DX03.I1` 9–12, `DX04.I5` 2–4. Four rows are all-or-nothing
 across runs. Whether that is the systems or the rubric is what the remaining five campaigns are
 for, and it is not decidable now.
+
+### D28.11 — Prediction 1 has failed, and the stopping rule fires
+
+Round 2 is in. All six campaigns clean — six `completed` stages each, no `api_error`, no void
+or absent stage, containment audited.
+
+| | r1 | r2 | range |
+|---|---|---|---|
+| Opus | 85.00 | 89.00 | 4.00 |
+| Sonnet | 82.00 | 78.00 | 4.00 |
+| **Haiku** | **47.25** | **65.25** | **18.00** |
+
+**Haiku's within-system range is 18.0 against a 6.0 floor, at n = 2.** A range cannot shrink
+when a third run is added, so this is not a projection and round 3 cannot rescue it:
+**D28.1's prediction 1 has failed, and the stopping rule committed before the data fires.
+No ranking may be published from this instrument.**
+
+That is the rule working, and it cost the release this round was for. It was written down on
+2026-12-01 before any of these nine campaigns ran, precisely so that this decision would not be
+made after seeing which way the numbers went. D28.7's warning — Haiku at 63.25 and 47.25 across
+two earlier campaigns, a 16.0 range — pointed at exactly this and was recorded before round 2
+existed, so this is a confirmation of a pre-registered concern and not a surprise.
+
+**Where the 18 points are.** Haiku moved on two rows and nothing else: `DX03.I3` 0 → 10 and
+`DX04.I4` 0 → 8. Those sum to 18 exactly. Sonnet's 4.0 is the same shape: `DX03.I3` 10 → 0 and
+`DX05.I2` 0 → 6, netting −4. Opus's 4.0 is `DX04.I4` 4 → 8.
+
+**`DX03.I3` is the instrument's main source of instability.** It is worth 10 points, it is
+all-or-nothing, and it moved for two of the three systems in opposite directions between r1 and
+r2. Four computed rows are all-or-nothing across runs so far (`DX03.I3`, `DX04.I1`, `DX04.I4`,
+`DX05.I2`), together 39 of the 89 computed points.
+
+**What is still standing, stated carefully.** Haiku scored below both other systems in *every*
+run measured — bands [47.25, 65.25] against Sonnet [78.00, 82.00] and Opus [85.00, 89.00], with
+no overlap. The *ordering* of Haiku against the other two survives its own instability, because
+its instability is smaller than its gap. That is a weaker claim than a ranking and it is the
+only claim this data supports: **a system's position may be resolvable here while its score is
+not.** Opus and Sonnet are 3.0 apart with 4.0 ranges each; their bands happen to be disjoint at
+n = 2, which at this n is not evidence that they are ordered.
+
+**What has to happen before a ranking is possible.** Not more runs — more runs measure the same
+unstable rows more precisely. `DX03.I3` and the other three all-or-nothing rows have to be
+re-cut so that a system which half-does the work scores half the points, or the ranking has to
+be declared on a subset of rows that are stable, and that subset chosen *before* it is scored.
+Neither is done here. The three round-3 campaigns will finish, because a measurement is
+reported as designed and not truncated when its answer is inconvenient.

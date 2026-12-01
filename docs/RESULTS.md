@@ -360,7 +360,23 @@ Round 1 is in, all three clean — six stages `completed`, no API error, no void
 | DX05.I3b | 3 | 3 | 3 | 3 |
 | **computed** | **89** | **85.00** | **82.00** | **47.25** |
 
-One round is not a range and adjudicates none of the four predictions.
+**Round 2 is in, and the stopping rule has fired.** Opus 89.00 (range 4.00), Sonnet 78.00
+(range 4.00), **Haiku 65.25 against round 1's 47.25 — a range of 18.00 against the 6.0 floor.**
+A range cannot shrink when a third run is added, so this is settled and not a projection:
+**no ranking may be published from this instrument.** The rule was committed before the data
+and it is being honoured. Round 3 will still be run and reported.
+
+The 18 points are two rows: `DX03.I3` 0 → 10 and `DX04.I4` 0 → 8. Four computed rows are
+all-or-nothing across runs so far — `DX03.I3`, `DX04.I1`, `DX04.I4`, `DX05.I2`, together 39 of
+the 89 computed points — and `DX03.I3` alone moved for two of three systems, in opposite
+directions. More runs will not fix that; re-cutting those rows so that half the work scores half
+the points might.
+
+**One claim does survive.** Haiku scored below both other systems in every run measured: bands
+[47.25, 65.25] against Sonnet [78.00, 82.00] and Opus [85.00, 89.00], no overlap. Its position
+is resolvable here even though its score is not, because its instability is smaller than its
+gap. Opus and Sonnet are 3.0 apart with 4.0 ranges each, and this measurement does not order
+them.
 
 **One warning that is already visible.** Haiku scored **63.25** in the run above and **47.25**
 here, on the same rubric and the same stimulus class, both campaigns clean. If those two runs
