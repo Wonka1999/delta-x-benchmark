@@ -1,0 +1,306 @@
+[
+ {
+  "pair": "S_1JMS_4I27",
+  "cls": "same_protein_TdT",
+  "n_aligned": 356,
+  "tm1": 0.97457,
+  "tm2": 0.9719,
+  "rmsd": 0.87
+ },
+ {
+  "pair": "S_1JMS_4I2A",
+  "cls": "same_protein_TdT",
+  "n_aligned": 359,
+  "tm1": 0.98743,
+  "tm2": 0.98743,
+  "rmsd": 0.79
+ },
+ {
+  "pair": "S_1JMS_4LZD",
+  "cls": "cross_subfamily",
+  "n_aligned": 335,
+  "tm1": 0.87874,
+  "tm2": 0.94142,
+  "rmsd": 1.86
+ },
+ {
+  "pair": "S_1JMS_4QZ8",
+  "cls": "same_protein_TdT",
+  "n_aligned": 346,
+  "tm1": 0.95081,
+  "tm2": 0.98893,
+  "rmsd": 0.74
+ },
+ {
+  "pair": "S_1JMS_5D49",
+  "cls": "same_protein_TdT",
+  "n_aligned": 355,
+  "tm1": 0.96198,
+  "tm2": 0.9726,
+  "rmsd": 1.25
+ },
+ {
+  "pair": "S_4I27_2IHM",
+  "cls": "cross_subfamily",
+  "n_aligned": 330,
+  "tm1": 0.86407,
+  "tm2": 0.93607,
+  "rmsd": 1.81
+ },
+ {
+  "pair": "S_4I27_4I2A",
+  "cls": "same_protein_TdT",
+  "n_aligned": 356,
+  "tm1": 0.97389,
+  "tm2": 0.97657,
+  "rmsd": 0.85
+ },
+ {
+  "pair": "S_4I27_4M04",
+  "cls": "cross_subfamily",
+  "n_aligned": 327,
+  "tm1": 0.87105,
+  "tm2": 0.95867,
+  "rmsd": 1.49
+ },
+ {
+  "pair": "S_4I27_4QZ8",
+  "cls": "same_protein_TdT",
+  "n_aligned": 346,
+  "tm1": 0.95236,
+  "tm2": 0.99342,
+  "rmsd": 0.59
+ },
+ {
+  "pair": "S_4I27_5D49",
+  "cls": "same_protein_TdT",
+  "n_aligned": 352,
+  "tm1": 0.96679,
+  "tm2": 0.98028,
+  "rmsd": 0.72
+ },
+ {
+  "pair": "S_4I27_7KSS",
+  "cls": "cross_subfamily",
+  "n_aligned": 326,
+  "tm1": 0.8679,
+  "tm2": 0.95801,
+  "rmsd": 1.5
+ },
+ {
+  "pair": "S_4I2A_4LZG",
+  "cls": "cross_subfamily",
+  "n_aligned": 325,
+  "tm1": 0.86595,
+  "tm2": 0.95592,
+  "rmsd": 1.53
+ },
+ {
+  "pair": "S_4I2A_4QZ8",
+  "cls": "same_protein_TdT",
+  "n_aligned": 345,
+  "tm1": 0.95135,
+  "tm2": 0.98962,
+  "rmsd": 0.64
+ },
+ {
+  "pair": "S_4I2A_5D49",
+  "cls": "same_protein_TdT",
+  "n_aligned": 354,
+  "tm1": 0.96187,
+  "tm2": 0.97252,
+  "rmsd": 1.32
+ },
+ {
+  "pair": "S_4LZD_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 331,
+  "tm1": 0.9308,
+  "tm2": 0.93882,
+  "rmsd": 1.83
+ },
+ {
+  "pair": "S_4LZD_4LZG",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 325,
+  "tm1": 0.9469,
+  "tm2": 0.97542,
+  "rmsd": 1.06
+ },
+ {
+  "pair": "S_4LZD_4M04",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 327,
+  "tm1": 0.95169,
+  "tm2": 0.97447,
+  "rmsd": 1.1
+ },
+ {
+  "pair": "S_4LZD_4YCX",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 331,
+  "tm1": 0.96635,
+  "tm2": 0.9778,
+  "rmsd": 1.02
+ },
+ {
+  "pair": "S_4LZD_6WIC",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 328,
+  "tm1": 0.95333,
+  "tm2": 0.96744,
+  "rmsd": 1.12
+ },
+ {
+  "pair": "S_4LZD_7KSS",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 326,
+  "tm1": 0.94888,
+  "tm2": 0.97451,
+  "rmsd": 1.09
+ },
+ {
+  "pair": "S_4LZG_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 324,
+  "tm1": 0.96843,
+  "tm2": 0.94848,
+  "rmsd": 1.19
+ },
+ {
+  "pair": "S_4LZG_4M04",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 325,
+  "tm1": 0.99878,
+  "tm2": 0.99268,
+  "rmsd": 0.23
+ },
+ {
+  "pair": "S_4LZG_4YCX",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 325,
+  "tm1": 0.99583,
+  "tm2": 0.97784,
+  "rmsd": 0.43
+ },
+ {
+  "pair": "S_4LZG_6WIC",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 325,
+  "tm1": 0.99481,
+  "tm2": 0.9798,
+  "rmsd": 0.48
+ },
+ {
+  "pair": "S_4LZG_7KSS",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 325,
+  "tm1": 0.99818,
+  "tm2": 0.99513,
+  "rmsd": 0.28
+ },
+ {
+  "pair": "S_4M04_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 326,
+  "tm1": 0.96777,
+  "tm2": 0.95354,
+  "rmsd": 1.21
+ },
+ {
+  "pair": "S_4M04_4YCX",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 327,
+  "tm1": 0.99372,
+  "tm2": 0.98178,
+  "rmsd": 0.55
+ },
+ {
+  "pair": "S_4M04_6WIC",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 327,
+  "tm1": 0.99457,
+  "tm2": 0.98557,
+  "rmsd": 0.49
+ },
+ {
+  "pair": "S_4M04_7KSS",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 326,
+  "tm1": 0.99638,
+  "tm2": 0.99944,
+  "rmsd": 0.16
+ },
+ {
+  "pair": "S_4QZ8_5D49",
+  "cls": "same_protein_TdT",
+  "n_aligned": 345,
+  "tm1": 0.99222,
+  "tm2": 0.96446,
+  "rmsd": 0.49
+ },
+ {
+  "pair": "S_4QZ8_6WIC",
+  "cls": "cross_subfamily",
+  "n_aligned": 329,
+  "tm1": 0.90855,
+  "tm2": 0.95105,
+  "rmsd": 1.61
+ },
+ {
+  "pair": "S_4YCX_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 330,
+  "tm1": 0.97072,
+  "tm2": 0.96786,
+  "rmsd": 1.19
+ },
+ {
+  "pair": "S_4YCX_6WIC",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 328,
+  "tm1": 0.98138,
+  "tm2": 0.98433,
+  "rmsd": 0.7
+ },
+ {
+  "pair": "S_4YCX_7KSS",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 326,
+  "tm1": 0.97851,
+  "tm2": 0.99343,
+  "rmsd": 0.57
+ },
+ {
+  "pair": "S_5D49_4YCX",
+  "cls": "cross_subfamily",
+  "n_aligned": 331,
+  "tm1": 0.90214,
+  "tm2": 0.9686,
+  "rmsd": 1.3
+ },
+ {
+  "pair": "S_6WIC_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 327,
+  "tm1": 0.96601,
+  "tm2": 0.96031,
+  "rmsd": 1.17
+ },
+ {
+  "pair": "S_6WIC_7KSS",
+  "cls": "same_protein_Polmu_same_species",
+  "n_aligned": 326,
+  "tm1": 0.98143,
+  "tm2": 0.9934,
+  "rmsd": 0.55
+ },
+ {
+  "pair": "S_7KSS_2IHM",
+  "cls": "same_protein_Polmu_cross_species",
+  "n_aligned": 325,
+  "tm1": 0.96694,
+  "tm2": 0.94989,
+  "rmsd": 1.23
+ }
+]

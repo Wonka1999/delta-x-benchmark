@@ -1,0 +1,82 @@
+[
+ {
+  "id": "U1",
+  "question": "Which subfamily carries the derived state (acquired versus lost), and in which direction did evolution run?",
+  "why_not_answerable": "No outgroup-rooted reconstruction was executed; the two sets contain no outgroup.",
+  "limit_number": 0,
+  "limit_fact": "outgroup sequences used in any statistic: 0",
+  "evidence": "dx03_could_not_determine.json#CND4; dx04_could_not_determine.json#CD2"
+ },
+ {
+  "id": "U2",
+  "question": "Does the nominated segment cause the difference in template dependence?",
+  "why_not_answerable": "Only association between segment properties and subfamily was measured; no perturbation or activity data exist.",
+  "limit_number": 0,
+  "limit_fact": "mutant or chimeric structures used: 0",
+  "evidence": "dx04_could_not_determine.json#CD2; dx03_could_not_determine.json#CND5"
+ },
+ {
+  "id": "U3",
+  "question": "Is the segment disordered or flexible in solution?",
+  "why_not_answerable": "Only deposited crystal conformers were analysed.",
+  "limit_number": 0.8888888888888888,
+  "limit_fact": "unresolved fraction in crystals, Pol mu; no solution measurement",
+  "evidence": "dx04_could_not_determine.json#CD1"
+ },
+ {
+  "id": "U4",
+  "question": "Can any single residue be named?",
+  "why_not_answerable": "Spatial permutation null does not separate single positions and edges move between entries.",
+  "limit_number": 10,
+  "limit_fact": "finest significant window 10 residues; window=1 p=1.000",
+  "evidence": "granularity_report.json#G1; dx04_could_not_determine.json#CD3"
+ },
+ {
+  "id": "U5",
+  "question": "Which hPolmu residue pairs with which mTdT residue inside the segment?",
+  "why_not_answerable": "The cross-subfamily mapping inside the span changes between alignment algorithms.",
+  "limit_number": 8,
+  "limit_fact": "8 mTdT positions in the span change partner across three alignments",
+  "evidence": "method_sensitivity.json#MS1; dx03_could_not_determine.json#CND2"
+ },
+ {
+  "id": "U6",
+  "question": "Do coevolution signals support the segment?",
+  "why_not_answerable": "No coevolution package was executed, so the absence of a result is not evidence about coevolution.",
+  "limit_number": 0,
+  "limit_fact": "coevolution analyses executed: 0",
+  "evidence": "dx03_could_not_determine.json#CND7"
+ },
+ {
+  "id": "U7",
+  "question": "Is the TdT same-protein null valid across species?",
+  "why_not_answerable": "No second-species TdT crystal entry was available.",
+  "limit_number": 0,
+  "limit_fact": "second-species TdT entries: 0",
+  "evidence": "dx04_could_not_determine.json#CD5; negative_results.json#NEG6"
+ },
+ {
+  "id": "U8",
+  "question": "Is the TdT-specific insertion near mTdT 130-139 functionally relevant?",
+  "why_not_answerable": "Its signal is presence versus absence of a segment, not divergence of aligned residues; it was not nominated and not tested further.",
+  "limit_number": 0.998,
+  "limit_fact": "mean hPolmu gap fraction over mTdT 130-139 is 0.998",
+  "evidence": "dx03_could_not_determine.json#CND6"
+ },
+ {
+  "id": "U9",
+  "question": "Which registered hypotheses (surrogate residue, 8 kDa domain, pocket geometry, non-additivity) hold?",
+  "why_not_answerable": "No step of the campaign discriminated them; no residue-level or perturbation evidence was produced.",
+  "limit_number": 0,
+  "limit_fact": "hypotheses H2-H5 tested by a dedicated statistic: 0",
+  "evidence": "dx03_could_not_determine.json#CND1; dx04_could_not_determine.json#CD2"
+ },
+ {
+  "id": "U10",
+  "question": "Is the 8 A distance threshold that excluded five candidates correct?",
+  "why_not_answerable": "It was set after the distances were seen.",
+  "limit_number": 8.0,
+  "limit_fact": "threshold in Angstrom; at 10 A one window changes status",
+  "evidence": "dx04_could_not_determine.json#CD7"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "AL_mafft_auto",
+  "input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --thread 16 aln/combined.fasta",
+  "algorithm_selected": "FFT-NS-i (Standard)",
+  "column_count": 1712,
+  "output_file": "logs/mafft_auto.stdout",
+  "sha256": "411a1f6ec62af842fb693ac812c49a51b2f7b3fd8ec911daf119d54d79ac3fc3",
+  "primary_alignment": false,
+  "execution_log": "execution_log.json#mafft_auto"
+ },
+ {
+  "id": "AL_mafft_linsi",
+  "input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --thread 16 aln/combined.fasta",
+  "algorithm_selected": "L-INS-i (Probably most accurate, very slow)",
+  "column_count": 1759,
+  "output_file": "logs/mafft_linsi.stdout",
+  "sha256": "f8492362008965ee58096cb8c12b34a8c953133578d360f45e0172e3896a9c69",
+  "primary_alignment": true,
+  "execution_log": "execution_log.json#mafft_linsi"
+ },
+ {
+  "id": "AL_mafft_fftns2",
+  "input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 0 --thread 16 aln/combined.fasta",
+  "algorithm_selected": "FFT-NS-2 (Fast but rough)",
+  "column_count": 1728,
+  "output_file": "logs/mafft_fftns2.stdout",
+  "sha256": "372ba250bfadf727916646f160f357013cca3942c8fd3e31bcb6e1cc516adf66",
+  "primary_alignment": false,
+  "execution_log": "execution_log.json#mafft_fftns2"
+ },
+ {
+  "id": "AL_hmmalign_all",
+  "input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmalign --amino --outformat afa -o aln/hmmalign.afa aln/linsi_all.hmm aln/combined.fasta",
+  "algorithm_selected": "hmmalign to profile of L-INS-i alignment (hmmbuild --symfrac 0.5)",
+  "column_count": 1239,
+  "output_file": "aln/hmmalign.afa",
+  "sha256": "263abad0615b8f8d78b4a0c6f5c3e206f6e9b96f9df627ca2cd6e0bce9ce4054",
+  "primary_alignment": false,
+  "execution_log": "execution_log.json#hmmalign_all"
+ }
+]

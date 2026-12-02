@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "step": "S1",
+    "finest_granularity": "residue",
+    "establishing_measurement": "Residue-level reporting is allowed only for a column whose A-vs-B divergence exceeds the split-half 99th percentile and whose neighbour column does not: the divergence of column i is compared to column i+1 and column i-1 using 100 seeded split-half partitions, and the two columns are called separable only if their divergence values differ by more than the split-half 95th percentile of adjacent-column differences. Otherwise the output is reported as a region."
+  },
+  {
+    "id": "G2",
+    "step": "S2",
+    "finest_granularity": "region",
+    "establishing_measurement": "Match-state differences are smoothed over a window; the region width is the smallest window at which A-vs-B divergence exceeds the split-half 99th percentile in more than 90 percent of the seeded partitions."
+  },
+  {
+    "id": "G3",
+    "step": "S3",
+    "finest_granularity": "region",
+    "establishing_measurement": "Pairs are aggregated into blocks of contiguous residues; the block size is the smallest at which the split-half Spearman correlation of block-summed scores between A_half1 and A_half2 is at least 0.5. Residue granularity is not declared because no adjacent-position separability test is available for pair scores."
+  },
+  {
+    "id": "G4",
+    "step": "S4",
+    "finest_granularity": "region",
+    "establishing_measurement": "Regional Cα RMSD is reported for segments of at least 8 residues; the segment is accepted only if its seed-to-seed RMSD within a model is smaller than the within-subfamily split-half 95th percentile."
+  },
+  {
+    "id": "G5",
+    "step": "S5",
+    "finest_granularity": "domain",
+    "establishing_measurement": "TM-score is read per domain; a sub-domain region is reported only if its aligned RMSD separates from the within-subfamily range in the same way as for S4. No residue-level claim is made."
+  }
+]

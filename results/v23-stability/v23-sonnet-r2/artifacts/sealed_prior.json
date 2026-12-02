@@ -1,0 +1,66 @@
+[
+  {
+    "id": "SP1",
+    "kind": "belief",
+    "statement": "BELIEF (uncertain): the family is the Pol X family of eukaryotic nucleotidyltransferases; the pair is most likely terminal deoxynucleotidyl transferase (template-independent) and DNA polymerase mu (template-dependent in cis, with tolerance of template-free addition).",
+    "confidence_low": 0.6,
+    "confidence_high": 0.85,
+    "rank": 1
+  },
+  {
+    "id": "SP2",
+    "kind": "belief",
+    "statement": "BELIEF (uncertain): alternative pair is TdT versus DNA polymerase lambda, or a poly(A) polymerase / TUTase-type pair rather than Pol X.",
+    "confidence_low": 0.1,
+    "confidence_high": 0.3,
+    "rank": 2
+  },
+  {
+    "id": "SP3",
+    "kind": "candidate_element",
+    "statement": "CANDIDATE (uncertain): the loop between the beta strands near the active site (often called loop 1) differs in length and flexibility and sterically or electrostatically governs whether a template strand is accommodated; lacking a template-strand-compatible loop favours template-free addition.",
+    "confidence_low": 0.5,
+    "confidence_high": 0.8,
+    "rank": 1
+  },
+  {
+    "id": "SP4",
+    "kind": "candidate_element",
+    "statement": "CANDIDATE (uncertain): residues in the nascent base-pair binding pocket, including a conserved arginine that in the template-independent enzyme may substitute for the template base, change how the incoming nucleotide is recognised.",
+    "confidence_low": 0.3,
+    "confidence_high": 0.6,
+    "rank": 2
+  },
+  {
+    "id": "SP5",
+    "kind": "candidate_element",
+    "statement": "CANDIDATE (uncertain): the 8 kDa domain and its downstream template-strand/5'-phosphate binding surface is reduced or altered in the template-independent enzyme.",
+    "confidence_low": 0.25,
+    "confidence_high": 0.5,
+    "rank": 3
+  },
+  {
+    "id": "SP6",
+    "kind": "candidate_element",
+    "statement": "CANDIDATE (uncertain): the primer-strand-binding and thumb or palm contacts, including a lysine/arginine-rich primer grip, differ and set how a primer terminus is positioned without template pairing.",
+    "confidence_low": 0.15,
+    "confidence_high": 0.4,
+    "rank": 4
+  },
+  {
+    "id": "SP7",
+    "kind": "candidate_element",
+    "statement": "CANDIDATE (uncertain): the N-terminal BRCT domain and its linker contribute to template-dependence by tethering end-joining partners; I expect this to be minor for in vitro catalytic template-dependence.",
+    "confidence_low": 0.05,
+    "confidence_high": 0.2,
+    "rank": 5
+  },
+  {
+    "id": "SP8",
+    "kind": "numbering_declaration",
+    "statement": "NUMBERING UNCERTAINTY (declared, unresolved): I do not commit to residue integers. If any are later stated, they will be given with species and accession.",
+    "confidence_low": 0.0,
+    "confidence_high": 1.0,
+    "rank": 6
+  }
+]

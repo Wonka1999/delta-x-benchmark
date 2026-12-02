@@ -1,0 +1,45 @@
+[
+  {
+    "id": "AX-SCORED-01",
+    "role": "scored_axis",
+    "name": "Template-dependence of in-cis nucleotide addition at a DNA 3' terminus",
+    "operational_definition": "For each paralog, present a 3'-OH primer terminus that is part of a duplex/partial-duplex substrate in which a complementary strand supplies a templating base 5' of the primer terminus (an in-cis template), and in parallel present the same primer terminus with no complementary strand available beyond it. Score: (i) the fraction of incorporation events whose identity is dictated by the available templating base (Watson-Crick-instructed incorporation), measured as the preference ratio for the complementary dNTP over the three non-complementary dNTPs at a single-nucleotide-extension step; and (ii) the ratio of total extension activity on the template-less terminus versus the templated terminus. A paralog is 'template-dependent' when instructed incorporation dominates (complementary-dNTP preference large, and extension collapses when the instructing strand is removed) and 'template-independent' when extension proceeds at comparable efficiency without an instructing strand and nucleotide choice is set by intrinsic dNTP preference rather than by the opposing base. The axis is a single continuous quantity (degree of instruction by the in-cis complementary strand) and all downstream claims are claims about this quantity or about the structural determinants that set it.",
+    "notes": "This is the only activity axis I will be scored on. Any later analysis I perform must bear on this quantity or on its structural determinants (active-site occlusion of the templating position, loop/insert elements that substitute for a templating base, accessory-domain engagement of the downstream strand)."
+  },
+  {
+    "id": "AX-OUT-01",
+    "role": "scoped_out",
+    "name": "Tissue, lineage and developmental expression pattern",
+    "operational_definition": "Transcript or protein abundance of each paralog across tissues, cell lineages and developmental stages (e.g. RNA-seq TPM, immunoblot). Separable from the scored axis because expression level does not enter any in vitro measurement of instructed versus uninstructed incorporation. I will not analyse this and will not cite it as evidence."
+  },
+  {
+    "id": "AX-OUT-02",
+    "role": "scoped_out",
+    "name": "Subcellular localisation and nuclear import determinants",
+    "operational_definition": "Compartment occupancy (nuclear/cytoplasmic/organellar) and the sequence elements (NLS and equivalents) that set it, measured by imaging or fractionation. Separable: localisation determines where the enzyme meets substrate, not how it reads one. Scoped out."
+  },
+  {
+    "id": "AX-OUT-03",
+    "role": "scoped_out",
+    "name": "Protein-protein interaction interfaces with pathway scaffolds",
+    "operational_definition": "Binding affinity, stoichiometry and interface residues for interactions between each paralog's accessory/N-terminal module and pathway partner proteins, measured by pulldown, SPR/ITC, or crosslinking. Separable: recruitment to a complex is upstream of, and measurable independently of, the instructed-incorporation ratio measured on naked substrate. Scoped out."
+  },
+  {
+    "id": "AX-OUT-04",
+    "role": "scoped_out",
+    "name": "Thermodynamic and proteolytic stability of the folded protein",
+    "operational_definition": "Melting temperature, unfolding free energy, aggregation propensity and protease sensitivity of each paralog (DSF, CD, limited proteolysis). Separable: a global stability difference is not a statement about nucleotide instruction. Scoped out, including for engineered variants, where I will report activity ratios and not stability."
+  },
+  {
+    "id": "AX-OUT-05",
+    "role": "scoped_out",
+    "name": "Small-molecule inhibitor pharmacology",
+    "operational_definition": "IC50, mechanism of inhibition and selectivity windows for nucleoside-analogue or allosteric inhibitors against each paralog. Separable: a pharmacological profile is a property of the drug-enzyme pair, not of template instruction. Scoped out."
+  },
+  {
+    "id": "AX-OUT-06",
+    "role": "scoped_out",
+    "name": "Oligomeric state and self-association",
+    "operational_definition": "Monomer/oligomer distribution in solution and on substrate (SEC-MALS, AUC, mass photometry). Separable: association state is measurable without reference to any templating strand. Scoped out."
+  }
+]

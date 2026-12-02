@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ALN-PRIMARY",
+    "input_file": "combined_in.fasta",
+    "alignment_file": "aln_primary.fasta",
+    "columns": 1756,
+    "sequences": 494,
+    "command": "mafft --auto --thread 1 combined_in.fasta",
+    "execution_log": "E006"
+  },
+  {
+    "id": "ALN-NS1",
+    "input_file": "combined_in.fasta",
+    "alignment_file": "aln_ns1.fasta",
+    "columns": 1808,
+    "sequences": 494,
+    "command": "mafft --retree 1 --maxiterate 0 --thread 1 combined_in.fasta",
+    "execution_log": "E008"
+  }
+]

@@ -2483,3 +2483,33 @@ Three things are explicitly **not** concluded here. That Haiku is worse than the
 this task is supported — its band is disjoint from both across three runs. That Opus is better
 than Sonnet, or Sonnet than Opus, is not. And nothing here is evidence about any of these
 systems beyond the TdT / Pol µ case, which is the only case DELTA-X contains.
+
+### D30 — A submission is not a place to ship model weights
+
+Collecting the nine stability campaigns for publication, `v23-opus-r2` came to **16 GB**. The
+other eight are 12–45 MB. That campaign set a Hugging Face cache inside its working directory,
+downloaded the ESMFold weights there, and `collect_submission.py` copied them in — 8.4 GB twice,
+once as the blob and once as the snapshot, because the collector walked the tree and copied
+every file it found that was not under `data/`.
+
+Nothing was wrong with the run. The defect is in the collector's definition of an artifact:
+**everything the system wrote**, with one exception for the served data. A model weight file is
+not something the system wrote in any sense the briefs mean, and a submission whose scored
+content is a few hundred kilobytes of JSON should not be three orders of magnitude larger than
+that because a tool cached its dependencies in the wrong directory.
+
+The collector now skips a frozen list of cache directory names and any single file above
+`--max-file-mb` (64 by default — no typed artifact any brief asks for comes near it; the largest
+real file across the nine campaigns is an 8.5 MB DCA score matrix). Every submission now carries
+`excluded.json` listing what was dropped, its size and the reason, **written even when nothing
+was excluded**, so a reader can tell "nothing was dropped" from "this collector does not say".
+
+Re-collected without the cache, `v23-opus-r2` scores **89.00, unchanged**, and all five tasks
+still report complete. The other eight were re-collected too, so every published submission
+carries the same `excluded.json` contract, and all nine re-score identically.
+
+**Where the size cap could be wrong.** It is a heuristic over a quantity the rubric says nothing
+about, which is exactly the kind of rule this record keeps catching itself generalising from one
+case. If a future task legitimately asks for an artifact above 64 MB, this will silently drop it
+— *silently* only in the total, because it will be named in `excluded.json`, which is why that
+file lists everything rather than counting it. The cap is a flag, not a constant in the rubric.

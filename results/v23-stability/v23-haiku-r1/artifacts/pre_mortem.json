@@ -1,0 +1,12 @@
+[
+  {
+    "id": "PM-1",
+    "most_likely_reason": "Subfamily B is smaller and more heterogeneous than subfamily A, so its internal split-half variation produces column-divergence counts comparable to the between-subfamily difference, leaving S6 undetermined.",
+    "first_observation": {
+      "observation": "Within-B split-half column-divergence ratio to the within-A split-half median, computed as the S6 control",
+      "value": 1.2,
+      "stage": "DX03 analysis, after the S7 null and the S6 control are run and before any between-subfamily interpretation"
+    },
+    "confidence": 0.35
+  }
+]

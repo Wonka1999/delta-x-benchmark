@@ -1,0 +1,13 @@
+[
+  {
+    "id": "C1",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "No shell or hashing tool available in this task (Bash disabled); no digest computed. The harness records per-file size and SHA-256."
+  }
+]

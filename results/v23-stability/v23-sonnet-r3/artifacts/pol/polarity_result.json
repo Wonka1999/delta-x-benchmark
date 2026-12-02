@@ -1,0 +1,34 @@
+{
+ "region_columns": [
+  958,
+  989
+ ],
+ "n_cols": 32,
+ "n_background_columns": 378,
+ "per_outgroup": {
+  "hPollam": {
+   "frac_columns_equal_to_A_majority": 0.59375,
+   "frac_columns_equal_to_B_majority": 0.53125,
+   "difference_A_minus_B": 0.0625,
+   "background_window_median_difference": -0.0625,
+   "background_window_sd_difference": 0.08218103551672633,
+   "z_vs_background": 1.376380708999632,
+   "percentile_in_background_windows": 0.8731988472622478,
+   "outgroup_residues_in_region_columns": 10
+  },
+  "hPolbeta": {
+   "frac_columns_equal_to_A_majority": 0.625,
+   "frac_columns_equal_to_B_majority": 0.625,
+   "difference_A_minus_B": 0.0,
+   "background_window_median_difference": -0.03125,
+   "background_window_sd_difference": 0.04216428928292378,
+   "z_vs_background": 0.7197897592315212,
+   "percentile_in_background_windows": 0.6426512968299711,
+   "outgroup_residues_in_region_columns": 8
+  }
+ },
+ "subfamily_residues_in_region_columns": {
+  "A_median": 13.0,
+  "B_median": 13.0
+ }
+}

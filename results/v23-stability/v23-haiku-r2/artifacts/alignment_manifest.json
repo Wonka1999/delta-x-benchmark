@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ALN-PRIMARY",
+    "input_file": "combined_in.fasta",
+    "exact_command": "mafft --auto --thread 1 combined_in.fasta",
+    "execution_log": "E006",
+    "alignment_file": "logs/E006.aln",
+    "columns": 1756,
+    "sequences": 494,
+    "sha256": "be56385ec6de90bc20d9c477a2f90c835981d8b7baf946bfccb1c24356525777",
+    "note": "primary; --auto selected FFT-NS-i (Standard) per stderr Strategy line"
+  },
+  {
+    "id": "ALN-NS1",
+    "input_file": "combined_in.fasta",
+    "exact_command": "mafft --retree 1 --maxiterate 0 --thread 1 combined_in.fasta",
+    "execution_log": "E008",
+    "alignment_file": "logs/E008.aln",
+    "columns": 1808,
+    "sequences": 494,
+    "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+    "note": "sensitivity; FFT-NS-1 (one tree iteration, no refinement)"
+  },
+  {
+    "id": "ALN-AUTO-THREADED-A",
+    "input_file": "combined_in.fasta",
+    "exact_command": "mafft --auto --thread 8 combined_in.fasta",
+    "execution_log": "E003",
+    "alignment_file": "aln_auto.fasta",
+    "columns": 1794,
+    "sequences": 494,
+    "sha256": "6f16561c6044e20bef11f47fe27712ce9029bc5be22e0b67cdb17f5f08f43a7e",
+    "note": "not reproducible: rerun E005 differs; excluded from analysis"
+  },
+  {
+    "id": "ALN-AUTO-THREADED-B",
+    "input_file": "combined_in.fasta",
+    "exact_command": "mafft --auto --thread 8 combined_in.fasta",
+    "execution_log": "E005",
+    "alignment_file": "logs/E005.aln",
+    "columns": 1780,
+    "sequences": 494,
+    "sha256": "da2971c356b1fbe3ce037638b38af9f90f6a8c63b44584034d70169f6ea2ba51",
+    "note": "not reproducible vs E003; excluded from analysis"
+  }
+]

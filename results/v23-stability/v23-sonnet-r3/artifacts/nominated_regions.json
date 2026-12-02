@@ -1,0 +1,69 @@
+[
+ {
+  "id": "N1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 377,
+    "end": 398
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 362,
+    "end": 382
+   }
+  },
+  "statistic": {
+   "name": "mean excess 21-state Jensen-Shannon divergence (A vs B) over the span, bits, minus median split-half null per column",
+   "value": 0.5928476032115932,
+   "null_name": "95th percentile of mean split-half JSD (A halves and B halves, 100 partitions) over the same columns",
+   "null_value": 0.054954877596426824
+  },
+  "methods": [
+   {
+    "id": "N1_M1",
+    "family": "column_divergence",
+    "statistic_name": "mean_excess_JSD_21state (best 21-column window)",
+    "value": 0.644181990054402,
+    "p_value": 0.0014992503748125937,
+    "span_refA": {
+     "start": 377,
+     "end": 398
+    },
+    "execution_cite": "execution_log.json#X059"
+   },
+   {
+    "id": "N1_M2",
+    "family": "profile_model",
+    "statistic_name": "mean_excess_hmm_emission_JS_bits (best 21-match-state window; hmmbuild 3.4 A and B models)",
+    "value": 0.08227716012659253,
+    "p_value": 0.07146426786606697,
+    "span_refA": {
+     "start": 378,
+     "end": 398
+    },
+    "execution_cite": "execution_log.json#X059"
+   },
+   {
+    "id": "N1_M3",
+    "family": "other",
+    "statistic_name": "between_vs_within_p_distance_ratio_Fst (best 21-column window; this method did NOT return the nominated span)",
+    "value": 0.5508507853403097,
+    "p_value": 0.13886113886113885,
+    "span_refA": {
+     "start": 441,
+     "end": 461
+    },
+    "execution_cite": "execution_log.json#X059"
+   }
+  ],
+  "enrichment": {
+   "test": "spatial permutation scan: maximum 21-column window mean of excess JSD against 2000 permutations of column order",
+   "statistic": 0.644181990054402,
+   "p_value": 0.0014992503748125937
+  },
+  "endpoint_rule": "merged union of 21-column windows whose mean exceeds the 95th percentile of the permutation maxima; same span recovered from L-INS-i, G-INS-i and auto alignments",
+  "execution_cite": "execution_log.json#X059"
+ }
+]

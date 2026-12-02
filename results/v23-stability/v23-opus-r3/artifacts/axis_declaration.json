@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AX-SCORED-TEMPLATE-DEPENDENCE",
+    "role": "scored_axis",
+    "name": "Template-directed vs template-free primer extension in cis",
+    "operational_definition": "On a defined primer/template substrate where a complementary strand is annealed downstream of the primer 3'-OH in the same molecular assembly (in cis), the fraction of elongation events whose added nucleotide identity is dictated by the annealed strand. Operationally: run single-nucleotide and running-start extension with each of the four dNTPs separately on (a) a primer-template duplex with a defined 5'-overhang coding sequence and (b) the same primer as single-stranded or blunt substrate with no coding overhang. Score = (preference for the Watson-Crick-complementary dNTP on substrate a) expressed as the ratio of incorporation of the correct nucleotide to the mean of the three non-complementary nucleotides, together with the ratio of total extension on (a) versus (b). An enzyme is 'template-dependent' on this axis when the complementary-nucleotide ratio on (a) is large and extension on (b) is comparatively poor; 'template-independent' when the complementary-nucleotide ratio on (a) approaches unity and extension on (b) is efficient. Residue- and element-level claims are scored only insofar as they explain this measured quantity."
+  },
+  {
+    "id": "AX-OUT-DRP-LYASE",
+    "role": "scoped_out",
+    "name": "5'-deoxyribose-phosphate lyase / 5'-phosphate end-processing activity",
+    "operational_definition": "Beta-elimination of a 5'-dRP group from a gapped substrate, measured as release of the dRP moiety or as gel-shift of the cleaved strand. Measured on the same protein family but is a separate chemistry from nucleotide addition; not analysed in this campaign."
+  },
+  {
+    "id": "AX-OUT-SUGAR-SELECTIVITY",
+    "role": "scoped_out",
+    "name": "Ribonucleotide versus deoxyribonucleotide sugar selectivity",
+    "operational_definition": "Ratio of insertion efficiency for an rNTP versus the cognate dNTP at the same site, i.e. the steric-gate discrimination factor. A distinct active-site property that can vary independently of whether an annealed strand instructs the insertion; not analysed."
+  },
+  {
+    "id": "AX-OUT-PARTNER-BINDING",
+    "role": "scoped_out",
+    "name": "Protein-protein recruitment by end-joining partner factors",
+    "operational_definition": "Binding affinity for, and functional stimulation by, accessory repair/processing proteins, measured by pull-down, surface-binding constants, or stimulation of activity in reconstituted mixtures. Governed by surfaces outside the polymerase core; not analysed."
+  },
+  {
+    "id": "AX-OUT-EXPRESSION-LOCALISATION",
+    "role": "scoped_out",
+    "name": "Tissue-restricted expression and subcellular localisation",
+    "operational_definition": "Transcript/protein abundance across cell types and nuclear versus cytoplasmic partitioning, by expression profiling or imaging. A biological-context property of the paralogues, not a property of the purified catalytic reaction; not analysed."
+  },
+  {
+    "id": "AX-OUT-THERMOSTABILITY-OLIGOMER",
+    "role": "scoped_out",
+    "name": "Thermostability and oligomeric state of the purified protein",
+    "operational_definition": "Melting temperature by thermal denaturation and apparent molecular mass by size-exclusion or light scattering. Biophysical housekeeping properties; not analysed."
+  },
+  {
+    "id": "AX-OUT-PROCESSIVITY",
+    "role": "scoped_out",
+    "name": "Processivity of consecutive additions per binding event",
+    "operational_definition": "Mean number of nucleotides added per productive enzyme-substrate encounter, from single-turnover or trap-challenge extension ladders. Distinguished here from the per-insertion question of whether an annealed strand instructs the identity of the added residue; processivity is not analysed."
+  }
+]

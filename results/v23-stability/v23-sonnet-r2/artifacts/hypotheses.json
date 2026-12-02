@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H1",
+    "statement": "A flexible active-site loop (loop 1) of distinct length and sequence in the template-independent enzyme occupies or blocks the template-strand path, so template-free addition dominates; the template-dependent enzyme has a loop that permits template accommodation.",
+    "prediction": "Transplanting the loop of the template-independent enzyme into the template-dependent enzyme lowers template-instructed incorporation and raises template-free addition; the reverse transplant raises template-dependence.",
+    "intervention": "Loop swap and loop truncation or extension chimeras between the two paralogs, with template-plus and template-minus primer extension assays.",
+    "validity_conditions": "Chimeras fold and retain measurable catalytic activity; assays at matched protein, dNTP and metal concentrations; same primer and template sequences for both enzymes.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Loop-swapped chimeras of both paralogs",
+      "inverting_verdict": "Both chimeras keep the template-dependence profile of their parental backbone despite being folded and active.",
+      "observable": "Ratio of templated to template-free extension product for each chimera versus parental enzymes."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Differences in nascent base-pair pocket residues, notably a conserved arginine acting as a stand-in for the template base, determine whether incoming nucleotide binding needs a template partner.",
+    "prediction": "Mutating the pocket residues of the template-independent enzyme toward the template-dependent enzyme increases template-matched incorporation without loop changes; the reverse reduces it.",
+    "intervention": "Point and small-cluster mutants in the pocket residues in both enzymes, in a loop-matched background.",
+    "validity_conditions": "Mutants retain activity above background; loop identity held constant; template-minus control included.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Pocket point mutants in a loop-matched background",
+      "inverting_verdict": "Pocket mutants of either enzyme show no change in template-matched versus template-free extension while loop swaps do.",
+      "observable": "Template-matched base fidelity and templated fraction of extension for each pocket mutant."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "The 8 kDa domain and its downstream-template-strand and 5'-phosphate contacts are the main source of template-dependence, because they anchor the annealed template in the template-dependent enzyme.",
+    "prediction": "Deleting or swapping the 8 kDa domain reduces template-dependent extension on gapped or nicked substrates but leaves template-free addition largely unchanged; adding it to the template-independent enzyme gives modest gain.",
+    "intervention": "Domain deletion and domain-swap constructs, tested on a primer-template with downstream strand and on single-stranded primer.",
+    "validity_conditions": "Substrate has downstream duplex with a 5'-phosphate; constructs are soluble and active.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "8 kDa domain deletion and swap constructs",
+      "inverting_verdict": "Domain deletion leaves templated extension on a primer-template unchanged.",
+      "observable": "Templated extension on primer-template substrates with and without downstream strand for domain-altered constructs."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Primer-strand grip residues in the palm and thumb position the primer terminus so that synthesis can proceed without base-pairing, giving template-free addition in one enzyme; the other relies more on template pairing for primer positioning.",
+    "prediction": "Altering primer-contact residues in the template-independent enzyme to the template-dependent counterpart reduces template-free extension of single-stranded primers while sparing templated extension.",
+    "intervention": "Primer-contact residue substitutions in both paralogs, tested on single-stranded primers and annealed primer-template.",
+    "validity_conditions": "Primer length is the same across constructs; binding is checked separately so loss of activity is not confused with loss of binding.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Primer-contact substitution mutants",
+      "inverting_verdict": "Primer-contact mutants change overall activity equally on single-stranded and templated substrates, with no shift in template-dependence.",
+      "observable": "Single-stranded versus templated extension ratio across primer-contact mutants."
+    }
+  },
+  {
+    "id": "H5",
+    "statement": "Template-dependence is distributed, with no single region sufficient: loop, pocket and domain differences act additively, and any single swap produces only partial conversion.",
+    "prediction": "Single-region swaps produce partial shifts in templated fraction; combined swaps of loop plus pocket plus domain give near full conversion, and effects sum approximately.",
+    "intervention": "Combinatorial chimera series with single, double and triple region swaps.",
+    "validity_conditions": "All chimeras express and fold; assay dynamic range covers both extremes of template-dependence.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Combinatorial single, double and triple region swaps",
+      "inverting_verdict": "A single region swap alone converts template-dependence to the donor level, or combined swaps give no more conversion than the best single swap.",
+      "observable": "Templated fraction for each swap combination compared with parental extremes."
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "RESIDUAL (uncertain): the true explanation may lie outside hypotheses H1 to H5, for example in conformational dynamics, interactions with other proteins, regulation by a region not considered, or a property of the substrates rather than the enzyme.",
+    "prediction": "Constructs designed under H1 to H5 fail to shift template-dependence in a manner consistent with any of them.",
+    "intervention": "Not specified in advance; to be chosen after the H1 to H5 results are in.",
+    "validity_conditions": "H1 to H5 were each tested with valid, active constructs.",
+    "residual": true
+  }
+]

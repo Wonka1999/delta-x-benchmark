@@ -1,0 +1,34 @@
+{
+ "id": "O02",
+ "purpose": "region_nominations.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/occl2.py",
+  "dx04/results/occl2.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.231,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/occl2.py",
+   "sha256": "e46143b8aa591940f873f2e9590c8c48173d7a819e30621b65cef4a997caa1fd"
+  },
+  {
+   "path": "dx04/results/T05.mat",
+   "sha256": "3b97b2135e35ac25da2f3c15625af8d882f8aa66fea98541024b71e13fead3c3"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/occl2.json",
+   "sha256": "3d3faa038e2f427fa65a99aaf63504b942ea42e6b832df3da7e9a41060a3e6ba"
+  }
+ ],
+ "stdout_path": "logs/O02.stdout.txt",
+ "stderr_path": "logs/O02.stderr.txt"
+}

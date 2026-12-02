@@ -1,0 +1,67 @@
+[
+  {
+    "id": "SYN1",
+    "mechanism_statement": "This campaign does not localise a mechanism for the functional difference between the two subfamilies. [OBSERVED] Across 476 scorable alignment columns, no window of 5 to 50 columns is significant against a spatial circular-shift null (best p = 0.091), and no single position is separable from its neighbours (p = 0.72). [OBSERVED] The mTdT and hPolmu chains superpose over 327 aligned pairs with a mean CA deviation of 1.25 Angstrom and TM-scores of 0.888 and 0.953; a same-protein Pol mu pair across species deviates by 0.99 Angstrom on average, and the same-protein TdT null could not be built. [OBSERVED] One 25-residue hPolmu window (437-461) has 15 residues within 8 Angstrom of the DNA (p = 0.032) but fails the deviation gate (1.315 versus 1.572 Angstrom), so it is rejected, not nominated. [OBSERVED] A 250-column candidate segment that was not nominated shows subfamily A residue lengths higher than subfamily B (median 63 versus 57) and wider spread in B. [INFERRED] None of these observations shows which element, if any, carries the template-dependence difference: the coupling test of the frozen plan was not executed, so hypothesis H0 is untested, and no structural feature is shown to cause the functional difference.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "text": "[OBSERVED] No window of 5 to 50 scorable columns is significantly differential against the spatial null (best p = 0.0909 at 50 columns).",
+        "resolution_residues": 50,
+        "evidence_chain": ["granularity_report.json#GR1", "dx03_could_not_determine.json#CND1"]
+      },
+      {
+        "clause_id": "C2",
+        "text": "[OBSERVED] No single position is separable from its immediate neighbours (single-position p = 0.7233).",
+        "resolution_residues": 50,
+        "evidence_chain": ["granularity_report.json#GR1", "dx03_could_not_determine.json#CND2"]
+      },
+      {
+        "clause_id": "C3",
+        "text": "[OBSERVED] Over 327 aligned pairs the mTdT and hPolmu chains have mean CA deviation 1.25 Angstrom after superposition (TM-scores 0.888 and 0.953); the same-protein Pol mu pair across species has mean deviation 0.99 Angstrom.",
+        "resolution_residues": 510,
+        "evidence_chain": ["prediction_validity.json#PV1", "null_report.json#NULL_SAME_PROTEIN_PolMu"]
+      },
+      {
+        "clause_id": "C4",
+        "text": "[OBSERVED] Between two MAFFT settings, 54 of 510 mTdT positions change their hPolmu partner; positions in this set are not used for any localisation claim.",
+        "resolution_residues": 510,
+        "evidence_chain": ["method_sensitivity.json#MS1", "dx03_could_not_determine.json#CND3"]
+      },
+      {
+        "clause_id": "C5",
+        "text": "[OBSERVED] The hPolmu window 437-461 has 15 residues within 8 Angstrom of the DNA (contact p = 0.0323) but a mean deviation of 1.315 Angstrom, below the 1.572 Angstrom deviation gate; it is rejected, not nominated.",
+        "resolution_residues": 50,
+        "evidence_chain": ["rejected_candidates.json#REJ_refB_437_456", "dx04_could_not_determine.json#CND_GATE"]
+      },
+      {
+        "clause_id": "C6",
+        "text": "[OBSERVED] In alignment columns 896-1146 (a candidate segment not nominated), residue length per sequence is median 63 in subfamily A and 57 in subfamily B (rank-biserial 0.246, null 0.103); B's IQR (16) exceeds A's (6).",
+        "resolution_residues": 510,
+        "evidence_chain": ["segment_properties.json#SP1"]
+      },
+      {
+        "clause_id": "C7",
+        "text": "[OBSERVED] mTdT residues 1-52 are absent from the 4I28 construct SEQRES and cannot be assessed structurally.",
+        "resolution_residues": 52,
+        "evidence_chain": ["null_report.json#CN001", "dx04_could_not_determine.json#CND_CONSTRUCT"]
+      },
+      {
+        "clause_id": "C8",
+        "text": "[INFERRED] No mechanism is supported. Nothing in this campaign shows that a sequence or structural feature causes the functional difference, and H0 (a template-contacting element) is untested because the frozen plan's coupling step was not run.",
+        "resolution_residues": 510,
+        "evidence_chain": ["dx03_could_not_determine.json#CND6", "dx03_could_not_determine.json#CND1"]
+      },
+      {
+        "clause_id": "C9",
+        "text": "[OBSERVED] The pre-declared DX04 rule passed 10 windows on both criteria, but none was nominated because their contact enrichment was not significant (minimum contact p = 0.1774 in execution_log.json#E041). This departs from the pre-declared rule and is disclosed.",
+        "resolution_residues": 50,
+        "evidence_chain": ["dx04_could_not_determine.json#CND_NOM"]
+      }
+    ],
+    "convergent_lines": [
+      "Sequence axis (DX03) and structure axis (DX04) agree that no differential region is significant under their own nulls: DX03 windows p >= 0.085; DX04 has no nominated window.",
+      "The two axes disagree on location in one respect: the DX03 candidate segment (alignment columns 896-1146) and the DX04 contact-enriched window (hPolmu 437-461) are not shown to coincide, so they are not combined.",
+      "Both axes agree that a same-protein null is needed and that the TdT cross-species null is not available in this input."
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+LENGTH_MISMATCH tmalign_s1=361 file_s1=361 tmalign_s2=334 file_s2=333

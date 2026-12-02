@@ -1,0 +1,14 @@
+[
+  {
+    "id": "IC-01",
+    "plan_step": "method_plan.json#M04-HMMSEARCH-AB",
+    "statistic": "Mean per-sequence domain bit score difference, subfamily B minus held-out subfamily A half 2, against the A-half-1 profile",
+    "load_bearing_reason": "This is the only differential statistic that directly tests H0 through the profile fit, and the gate-A split-half null is calibrated on it.",
+    "control_measurement": "Absolute difference in mean sequence length between subfamily B and held-out subfamily A half 2, computed from the FASTA residue counts.",
+    "stop_value": 40,
+    "stop_units": "residues",
+    "stop_direction": "at or above",
+    "confidence": 0.40,
+    "action_on_stop": "Report the M04 difference as length-confounded. Re-run M04 on a length-matched subsample of each set before reporting any H0 direction from it."
+  }
+]

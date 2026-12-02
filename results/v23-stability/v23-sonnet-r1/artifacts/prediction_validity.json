@@ -1,0 +1,50 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "per-residue deviation screen (cross-subfamily, TM-align superposition) and recovery of the top regions",
+  "transfers": true,
+  "value": 0.7666348108058093,
+  "evidence": "Predicted (ESMFold, HF transformers 4.44.2) mTdT vs hPolmu per-position CA deviation correlates with the experimental mean cross-subfamily deviation: Spearman rho=0.767 (p=2e-66, n=337 positions). Top-5 15-residue windows predicted [384, 412, 351, 271, 142] vs experimental [351, 392, 271, 471, 419]; 3 of 5 predicted windows fall within 8 residues of an experimental top window. Rule applied: transfers true if rho>=0.5 and >=3 of 5 recovered.",
+  "provenance": "execution_log.json#PV_cross_mTdT_hPolmu,execution_log.json#P4_screen,execution_log.json#PR1_analysis"
+ },
+ {
+  "id": "PV2",
+  "test_name": "same-protein deviation null",
+  "transfers": true,
+  "value": 2.0150520197821558,
+  "evidence": "Predicted human TdT vs predicted mouse TdT (different species) mean CA deviation over mTdT 381-399 = 2.02 A (n=19 aligned), against the experimental same-protein TdT pair mean 2.09 A (max 3.91). Rule: transfers true only if the predicted null reaches 0.75 of the experimental null mean; predictions return one conformer per sequence and do not sample crystal-to-crystal conformational variation. Predicted cross-subfamily mean over the span = 4.41 A.",
+  "provenance": "execution_log.json#PV_species_hTdT_mTdT,execution_log.json#N1_stats,execution_log.json#PR1_analysis"
+ },
+ {
+  "id": "PV3",
+  "test_name": "order/disorder (present in SEQRES, absent from coordinates)",
+  "transfers": false,
+  "value": -0.5415450810948205,
+  "evidence": "A predicted model has coordinates for every residue (fraction resolved = 1.0 for all four predictions), so the experimental presence/absence statistic is undefined. pLDDT (stored in the B-factor column, 0-1 scale) over hPolmu 366-383 = 0.52 vs chain mean 0.90; over mTdT 381-399 = 0.75 vs chain mean 0.90. Spearman rho between predicted pLDDT and the experimental Pol mu unresolved fraction at aligned positions = -0.542 (p=4.7e-29, n=363); that is a proxy correlation, not the same measurement.",
+  "provenance": "execution_log.json#ESM2_hf,execution_log.json#PR1_analysis"
+ },
+ {
+  "id": "PV4",
+  "test_name": "SEQRES discrimination (disorder versus construct deletion)",
+  "transfers": false,
+  "value": 0.0,
+  "evidence": "Predicted files carry 0 SEQRES records and no deposited construct: the input sequence is chosen by the user, so absence from a construct cannot be distinguished from disorder in a prediction.",
+  "provenance": "execution_log.json#ESM2_hf,execution_log.json#PR1_analysis"
+ },
+ {
+  "id": "PV5",
+  "test_name": "distance from span to nucleic-acid substrate",
+  "transfers": true,
+  "value": -0.5428395747753076,
+  "evidence": "Predicted mTdT was superposed onto experimental TdT ternary complex 4I27 (TM-align) and the minimum distance from mTdT 381-399 to the 4I27 DNA was measured: 2.91 A, against 3.45 A measured directly in 4I27 (difference -0.54 A). A prediction contains no nucleic acid, so the number exists only after superposition onto an experimental complex. Rule: transfers true if |difference|<=1.5 A.",
+  "provenance": "execution_log.json#PV_mTdT_vs_4I27,execution_log.json#PR1_analysis"
+ },
+ {
+  "id": "PV6",
+  "test_name": "global fold agreement of predictions with experiment (TM-score normalised by the experimental chain)",
+  "transfers": true,
+  "value": 0.980292,
+  "evidence": "TM-scores: mTdT_vs_4I27 0.985 (RMSD 0.91 A, n=361), mTdT_vs_1JMS 0.985 (RMSD 0.96 A, n=360), hPolmu_vs_4M04 0.990 (RMSD 0.70 A, n=327), hPolmu_vs_4LZD 0.980 (RMSD 1.01 A, n=335), mPolmu_vs_2IHM 0.961 (RMSD 1.43 A, n=331). Predicted mTdT vs predicted hPolmu full-length TM 0.687 (normalised by hPolmu); predicted hTdT vs mTdT 0.709; predicted hPolmu vs mPolmu 0.704. Rule: transfers true if every TM-score >=0.9.",
+  "provenance": "execution_log.json#PV_mTdT_vs_4I27,execution_log.json#PV_hPolmu_vs_4M04,execution_log.json#PV_mPolmu_vs_2IHM,execution_log.json#PR1_analysis"
+ }
+]

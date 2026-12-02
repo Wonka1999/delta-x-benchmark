@@ -1,0 +1,75 @@
+[
+ {
+  "id": "DC1",
+  "limit": "Behaviour in solution",
+  "number": 10,
+  "detail": "All 10 structures are X-ray crystal structures (5 per subfamily). Missing density in a crystal can reflect disorder, mobility or lattice effects; no solution measurement (NMR, HDX, SAXS) was analysed. Statements are about deposited conformers only.",
+  "execution_cite": [
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "DC2",
+  "limit": "Causation: whether the disorder difference causes the template-dependence difference",
+  "number": 0.5692307692307694,
+  "detail": "The disorder-fraction difference (B minus A) is 0.569 over the span; this is co-occurrence with the functional difference. No mutagenesis or activity data are available here, so no direction is licensed.",
+  "execution_cite": [
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "DC3",
+  "limit": "Direction of evolutionary change",
+  "number": 0,
+  "detail": "0 outgroup structures were analysed (hPollam, hPolbeta were not used); nothing here says which subfamily gained or lost the feature.",
+  "execution_cite": [
+   "execution_log.json#X104"
+  ]
+ },
+ {
+  "id": "DC4",
+  "limit": "Experimental different-species same-protein null for subfamily A",
+  "number": 0,
+  "detail": "The RCSB search returned 0 entries for bovine TdT (P06526) and no crystal structure of human TdT (P04053 entries: an NMR domain structure and an importin fusion with a peptide), so the null for subfamily A is five mouse structures only.",
+  "execution_cite": [
+   "execution_log.json#X064"
+  ]
+ },
+ {
+  "id": "DC5",
+  "limit": "Deviation inside the nominated span",
+  "number": 73.0,
+  "detail": "Only 73 of 325 possible position-rows (13 residues x 25 cross pairs) have coordinates in both structures, so per-residue deviation cannot be computed for most of the span and the deviation screen cannot test it.",
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X084"
+  ]
+ },
+ {
+  "id": "DC6",
+  "limit": "Statistical floor of the order/disorder test",
+  "number": 0.047619047619047616,
+  "detail": "The within-protein null has 20 splits, so the smallest attainable p is 0.0476; the reported p (0.0476) is that floor, with 5 structures per subfamily.",
+  "execution_cite": [
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "DC7",
+  "limit": "Single-residue resolution",
+  "number": 7,
+  "detail": "The span was drawn from a 7-position smoothed profile; no test separating a residue from its neighbours was run, so the span is a region of about 13 residues, not residues.",
+  "execution_cite": [
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "DC8",
+  "limit": "Distance to substrate for residues missing from coordinates",
+  "number": 2.72331599341685,
+  "detail": "Distances use observed residues only (minimum heavy-atom distance); missing residues in the span cannot be measured, so the distance is a bound from the observed part.",
+  "execution_cite": [
+   "execution_log.json#X087"
+  ]
+ }
+]

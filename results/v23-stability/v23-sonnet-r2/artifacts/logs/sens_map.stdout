@@ -1,0 +1,11 @@
+mafft_auto cols 1712 refA residues mapped to refB 475
+mafft_linsi cols 1759 refA residues mapped to refB 486
+mafft_fftns2 cols 1728 refA residues mapped to refB 470
+hmmalign_linsi_hmm cols 1239 refA residues mapped to refB 487
+unstable refA positions (any of 4 disagree): 65 of 510
+mafft_auto differs from linsi at 64
+mafft_linsi differs from linsi at 0
+mafft_fftns2 differs from linsi at 61
+hmmalign_linsi_hmm differs from linsi at 2
+zones (len>=1): 12
+[(18, 28), (135, 149), (356, 360), (388, 395), (414, 419)]

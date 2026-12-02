@@ -1,0 +1,118 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "The two axes converge on one segment, mTdT 380-403 / hPolmu 365-387, reported at about 24 residues. [Observed] It is the most subfamily-specific segment in sequence (C1), it is in contact with the substrate (C3), in TdT it overlaps the position a Pol mu template strand takes (C2), and in Pol mu it is mostly absent from the coordinates (C4); the subfamilies differ in composition more than length (C5). [Inferred] These measurements are consistent with a segment whose different properties set whether a template strand is accommodated (C8); the cause of the functional difference is not established, no residue-level claim is made (C6), and the direction of change is unresolved (polarity.json).",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "text": "[OBSERVED] Sequence axis: the subfamilies differ most, beyond divergence expected between halves of one subfamily, in one contiguous segment, mTdT P09838 375-404 / hPolmu Q9NP87 360-388: mean per-column JSD 0.482 bits against a null of 0.434 (spatial permutation p=0.0001); a cross-validated classifier window (refA 376-392) lies inside it.",
+    "resolution_residues": 30,
+    "evidence_chain": [
+     "nominated_regions.json#R1",
+     "granularity_report.json#GR1"
+    ]
+   },
+   {
+    "clause_id": "C2",
+    "text": "[OBSERVED] Structure axis: in TdT structures, residues 380-403 (refB 365-387) are the cluster that overlaps the template and downstream strands of a Pol mu ternary complex placed in the TdT frame: 12.25 residues within 3.0 \u00c5 against 2.83 for DNA of another TdT structure placed the same way (window p=0.0059).",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "region_nominations.json#R1",
+     "null_report.json#NULL_same_protein_deviation"
+    ]
+   },
+   {
+    "clause_id": "C3",
+    "text": "[OBSERVED] The span is at the substrate: its nearest residue is 2.82 \u00c5 from nucleic acid. The deviation screen ranked windows far from the substrate first: RJ1, RJ4, RJ7 and RJ10 are 9.5, 14.3, 16.0 and 11.6 \u00c5 away and were excluded by that distance.",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "region_nominations.json#R1",
+     "rejected_candidates.json#RJ1",
+     "rejected_candidates.json#RJ4",
+     "rejected_candidates.json#RJ7",
+     "rejected_candidates.json#RJ10"
+    ]
+   },
+   {
+    "clause_id": "C4",
+    "text": "[OBSERVED] The span is more often absent from coordinates in Pol mu than in TdT although present in SEQRES (disorder fraction 0.713 against 0.175; the largest difference between two structures of one protein is 0.417). In human Pol mu residues 398-409, next to the span, are absent from SEQRES in 5 of 5 structures (construct deletion, not disorder).",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "region_nominations.json#R1",
+     "null_report.json#N022_4M04_365_383",
+     "null_report.json#N026_5TWP_365_384",
+     "null_report.json#N030_7KSS_365_383",
+     "null_report.json#N003_4I27_393_396",
+     "null_report.json#N009_4QZ8_386_394",
+     "dx04_could_not_determine.json#DX04_CD5"
+    ]
+   },
+   {
+    "clause_id": "C5",
+    "text": "[OBSERVED] Composition differs more than length: per-sequence length in the aligned segment is 29.98 residues in A and 30.22 in B (Cliff delta -0.24 against a split-half null of 0.15, a difference of 0.23 residues), whereas Gly fraction is 0.002 in A and 0.034 in B (delta -0.66) and Gly+Ser+Pro fraction 0.107 against 0.191 (delta -0.90); B is higher for each.",
+    "resolution_residues": 30,
+    "evidence_chain": [
+     "segment_properties.json#SP_length",
+     "segment_properties.json#SP_glycine_fraction",
+     "segment_properties.json#SP_GSP_fraction"
+    ]
+   },
+   {
+    "clause_id": "C6",
+    "text": "[OBSERVED] Boundaries: the endpoints of the span are not inside the alignment-unstable zone, but 8 positions inside it (refA 388-395) map to different hPolmu residues across four alignments, and the finest window significant against the spatial permutation null is 8 columns (windows of 2, 3 and 5 are not). The span is therefore reported at about 24 residues and no residue pairing inside it is claimed.",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "method_sensitivity.json#MS1",
+     "granularity_report.json#GR1"
+    ]
+   },
+   {
+    "clause_id": "C7",
+    "text": "[OBSERVED] The structural calls survive replacement of experimental coordinates by ESMFold predictions for the contact set (Jaccard 0.79), transplanted distances (rho 0.995) and the deviation profile (rho 0.69), but not for the SEQRES test or B-factors.",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "prediction_validity.json#PV2",
+     "prediction_validity.json#PV4",
+     "prediction_validity.json#PV5",
+     "prediction_validity.json#PV6"
+    ]
+   },
+   {
+    "clause_id": "C8",
+    "text": "[INFERRED] The measured features (sequence divergence concentrated in this segment, overlap with the template path in TdT, disorder in Pol mu) are consistent with this segment contributing to the difference in template-dependence, with the TdT segment sitting where a template strand would lie. That the segment causes the difference is not licensed: no activity or loop-swap data exist here.",
+    "resolution_residues": 24,
+    "evidence_chain": [
+     "region_nominations.json#R1",
+     "nominated_regions.json#R1",
+     "dx04_could_not_determine.json#DX04_CD3",
+     "dx03_could_not_determine.json#CD7"
+    ]
+   }
+  ],
+  "convergent_lines": {
+   "agree": [
+    {
+     "axes": [
+      "sequence column divergence (nominated_regions.json#R1)",
+      "classifier (nominated_regions.json#R1)",
+      "structural occlusion (region_nominations.json#R1)",
+      "order/disorder (region_nominations.json#R1)",
+      "composition (segment_properties.json#SP_GSP_fraction)"
+     ],
+     "on": "one segment around mTdT 380-403 / hPolmu 365-387"
+    }
+   ],
+   "disagree": [
+    {
+     "what": "the profile-HMM statistic returned its top window at refA 214-230, with no overlap with the span (nominated_regions.json#R1, method R1_M3)"
+    },
+    {
+     "what": "the deviation screen ranked first a window (351-361) 9.5 \u00c5 from the substrate that the other statistics exclude (rejected_candidates.json#RJ1)"
+    },
+    {
+     "what": "sequence span endpoints (375-404) and structure span (380-403) differ by 5 and 1 residues"
+    }
+   ]
+  }
+ }
+]

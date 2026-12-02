@@ -1,0 +1,207 @@
+[
+ {
+  "id": "SP-LENGTH",
+  "region_id": "nominated_regions.json#NOM-LOOP1",
+  "property": "Residue length of the nominated segment",
+  "property_role": "length",
+  "measurement": "Per sequence, the number of non-gap characters in alignment columns 945-973 of ALN-AUTO (the 29 columns spanned by mTdT 378-398, which include the four columns carrying the subfamily-B-only insertion at hPolmu 377-380). Reported for all 322 subfamily-A and all 167 subfamily-B sequences.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 20.98447204968944,
+    "dispersion": 0.2786391062876764,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 21.0,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 20.994011976047904,
+    "dispersion": 2.2211931179718682,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 21.0,
+    "iqr": 2.0
+   }
+  },
+  "test": "Mann-Whitney U, two-sided",
+  "test_statistic_U": 21028.5,
+  "test_p_value": 2.3695447843774594e-07,
+  "effect_size": {
+   "name": "Cliff's delta (A vs B)",
+   "value": -0.21789340573511362
+  },
+  "null": {
+   "name": "negligible-effect threshold for Cliff's delta (Romano et al. 2006 conversion of Cohen's d benchmarks: |delta| < 0.147 negligible, < 0.33 small, < 0.474 medium). The verdict is held against the small-effect boundary 0.33.",
+   "value": 0.33
+  },
+  "within_A_split_half_null_cliffs_delta_q95": 0.006211180124223602,
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "note": "COMPOSITION, NOT LENGTH. Central tendency is effectively identical: median 21.0 in both subfamilies, mean 20.984 (A) vs 20.994 (B), |Cliff's delta| = 0.2179, below the declared 0.33 negligible/small boundary. The Mann-Whitney p of 2.37e-07 is significant only because n is large and subfamily A is degenerate (321 of 322 sequences carry exactly 21 residues), which is also why the within-A split-half Cliff's-delta null is 0.0062 and is NOT the null this verdict is held against: a null that a constant vector drives to zero cannot adjudicate a magnitude claim. The same non-difference holds at every interval width measured (mTdT 374-399: 25.98 vs 25.95; 370-405: 34.68 vs 36.34; 360-420: 60.93 vs 66.26 with B medians equal to A medians and the B mean pulled by outliers to 155 residues). What does differ is spread: sd 0.2786 (A) vs 2.2212 (B), a factor of 8.0, and the full length range is 16-21 in A versus 5-25 in B.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "SP-HYDRO",
+  "region_id": "nominated_regions.json#NOM-LOOP1",
+  "property": "Mean Kyte-Doolittle hydropathy of the segment",
+  "property_role": "other",
+  "measurement": "Per sequence, the mean Kyte-Doolittle hydropathy index over the non-gap residues in the same columns.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.32149511978704515,
+    "dispersion": 0.21565898408549694,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": -0.2666666666666666,
+    "iqr": 0.29404761904761906
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -1.5356748629968737,
+    "dispersion": 0.4104340993463593,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": -1.5318181818181815,
+    "iqr": 0.4640692640692641
+   }
+  },
+  "test": "Mann-Whitney U, two-sided",
+  "test_statistic_U": 52852.5,
+  "test_p_value": 6.832955869846781e-69,
+  "effect_size": {
+   "name": "Cliff's delta (A vs B)",
+   "value": 0.9657269312307063
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between two random halves of subfamily A, 200 replicates",
+   "value": 0.1224239033987885
+  },
+  "within_A_split_half_null_cliffs_delta_q95": 0.1224239033987885,
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "The largest effect measured anywhere in this segment: Cliff's delta 0.9657 against a within-A split-half null of 0.1224, a near-complete separation of the two subfamilies. Subfamily A is markedly more hydrophobic (mean -0.321) than subfamily B (mean -1.536) over the same columns in which their lengths do not differ. This is the measurement behind the composition-not-length verdict in SP-LENGTH.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "SP-GP",
+  "region_id": "nominated_regions.json#NOM-LOOP1",
+  "property": "Glycine plus proline fraction of the segment",
+  "property_role": "other",
+  "measurement": "Per sequence, (count of G + count of P) divided by the number of non-gap residues in the same columns.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.050327196095829634,
+    "dispersion": 0.012196022806531532,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 0.047619047619047616,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.11607951075395379,
+    "dispersion": 0.07555185474569133,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 0.09523809523809523,
+    "iqr": 0.12256023690940909
+   }
+  },
+  "test": "Mann-Whitney U, two-sided",
+  "test_statistic_U": 7829.0,
+  "test_p_value": 2.1993815520045975e-50,
+  "effect_size": {
+   "name": "Cliff's delta (A vs B)",
+   "value": -0.7088183880685833
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between two random halves of subfamily A, 200 replicates",
+   "value": 0.04367115466224297
+  },
+  "within_A_split_half_null_cliffs_delta_q95": 0.04367115466224297,
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "Subfamily B carries 2.3-fold more Gly+Pro over the same columns (mean 0.1161 vs 0.0503), Cliff's delta -0.7088 against a within-A null of 0.0437.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "SP-CHARGE",
+  "region_id": "nominated_regions.json#NOM-LOOP1",
+  "property": "Net charge (K+R minus D+E) of the segment",
+  "property_role": "other",
+  "measurement": "Per sequence, (count of K + count of R) minus (count of D + count of E) over the non-gap residues in the same columns.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -1.065217391304348,
+    "dispersion": 0.8993428455488499,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": -1.0,
+    "iqr": 0.75
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.7005988023952096,
+    "dispersion": 1.6151204590082409,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 1.0,
+    "iqr": 2.0
+   }
+  },
+  "test": "Mann-Whitney U, two-sided",
+  "test_statistic_U": 8776.0,
+  "test_p_value": 1.037658251146398e-36,
+  "effect_size": {
+   "name": "Cliff's delta (A vs B)",
+   "value": -0.6735969055677465
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between two random halves of subfamily A, 200 replicates",
+   "value": 0.11725627869295162
+  },
+  "within_A_split_half_null_cliffs_delta_q95": 0.11725627869295162,
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "Subfamily A is net-negative over this segment (mean -1.065) and subfamily B net-positive (mean 0.701); Cliff's delta -0.6736 against a within-A null of 0.1173.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "SP-AROM",
+  "region_id": "nominated_regions.json#NOM-LOOP1",
+  "property": "Aromatic residue fraction (F+W+Y) of the segment",
+  "property_role": "other",
+  "measurement": "Per sequence, (count of F + W + Y) divided by the number of non-gap residues in the same columns.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.07447870452528836,
+    "dispersion": 0.03797958785112441,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 0.047619047619047616,
+    "iqr": 0.047619047619047616
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.03818479001798257,
+    "dispersion": 0.03274528042011303,
+    "dispersion_statistic": "standard deviation (ddof=1)",
+    "median": 0.045454545454545456,
+    "iqr": 0.047619047619047616
+   }
+  },
+  "test": "Mann-Whitney U, two-sided",
+  "test_statistic_U": 44302.0,
+  "test_p_value": 1.7130742599978785e-34,
+  "effect_size": {
+   "name": "Cliff's delta (A vs B)",
+   "value": 0.6477107896009224
+  },
+  "null": {
+   "name": "95th percentile of |Cliff's delta| between two random halves of subfamily A, 200 replicates",
+   "value": 0.117105821534663
+  },
+  "within_A_split_half_null_cliffs_delta_q95": 0.117105821534663,
+  "verdict": "A_greater",
+  "dispersion_verdict": "A_greater",
+  "note": "Subfamily A carries roughly twice the aromatic fraction (mean 0.0745 vs 0.0382), Cliff's delta 0.6477 against a within-A null of 0.1171. Medians are nearly equal (0.0476 vs 0.0455), so the effect is carried by the upper half of the A distribution.",
+  "execution_log_ref": "execution_log.json#S06"
+ }
+]

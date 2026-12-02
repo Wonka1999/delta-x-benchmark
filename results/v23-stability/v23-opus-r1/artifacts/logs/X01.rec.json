@@ -1,0 +1,30 @@
+{
+ "id": "X01",
+ "purpose": "structures_manifest.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/fetch_pdblist.py",
+  "dx04/results/pdblist.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 2.806,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/fetch_pdblist.py",
+   "sha256": "d73bbe0192635f8ddbbcd7d671d9a82848b398fa2f8238c24d713d47837d5c73"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/pdblist.json",
+   "sha256": "ed53522704dbdf14299ee33c8e2286d6bdc78dca7477ff0e30efc8824705d069"
+  }
+ ],
+ "stdout_path": "logs/X01.stdout.txt",
+ "stderr_path": "logs/X01.stderr.txt"
+}

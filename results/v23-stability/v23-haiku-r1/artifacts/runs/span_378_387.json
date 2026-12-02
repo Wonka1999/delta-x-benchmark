@@ -1,0 +1,96 @@
+{
+ "span_refA": {
+  "start": 378,
+  "end": 387
+ },
+ "span_refB_from_columns": {
+  "start": 363,
+  "end": 372
+ },
+ "n_columns_in_span": 10,
+ "enrichment": {
+  "column_statistic": {
+   "n_inside": 10,
+   "n_outside": 462,
+   "mean_inside": 0.6889504908680423,
+   "mean_outside": 0.3222039064454502,
+   "AUC": 0.8603896103896104,
+   "p_value": 4.799242702597406e-05,
+   "test": "Mann-Whitney U, span greater than rest of scorable columns"
+  },
+  "profile_statistic": {
+   "n_inside": 10,
+   "n_outside": 462,
+   "mean_inside": 0.2862833262871015,
+   "mean_outside": 0.21741632047623938,
+   "AUC": 0.6268398268398269,
+   "p_value": 0.08502589056096754,
+   "test": "Mann-Whitney U, span greater than rest of scorable columns"
+  }
+ },
+ "properties": [
+  {
+   "property": "length",
+   "property_role": "length",
+   "measurement": "per-sequence residues in the reference-A span",
+   "distribution": {
+    "subfamily_A": {
+     "n": 322,
+     "central_tendency": 10.0,
+     "dispersion": 0.0,
+     "dispersion_statistic": "IQR"
+    },
+    "subfamily_B": {
+     "n": 165,
+     "central_tendency": 10.0,
+     "dispersion": 0.0,
+     "dispersion_statistic": "IQR"
+    }
+   },
+   "test": "Mann-Whitney U two-sided, p=3.42e-07; rank-biserial effect",
+   "effect_size": {
+    "name": "rank_biserial",
+    "value": 0.07878787878787885
+   },
+   "null": {
+    "name": "95th percentile of |rank_biserial| under 1000 label relabelings",
+    "value": 0.031150009410878976
+   },
+   "verdict": "A_greater",
+   "dispersion_verdict": "does_not_differ",
+   "dispersion_test": "IQR per subfamily; larger IQR named"
+  },
+  {
+   "property": "hydrophobic_fraction",
+   "property_role": "other",
+   "measurement": "per-sequence hydrophobic fraction (AILMFVWY) of the residues in the span",
+   "distribution": {
+    "subfamily_A": {
+     "n": 322,
+     "central_tendency": 0.4,
+     "dispersion": 0.1,
+     "dispersion_statistic": "IQR"
+    },
+    "subfamily_B": {
+     "n": 165,
+     "central_tendency": 0.2,
+     "dispersion": 0.1,
+     "dispersion_statistic": "IQR"
+    }
+   },
+   "test": "Mann-Whitney U two-sided, p=1.1e-72; rank-biserial effect",
+   "effect_size": {
+    "name": "rank_biserial",
+    "value": 0.9378505552418597
+   },
+   "null": {
+    "name": "95th percentile of |rank_biserial| under 1000 label relabelings",
+    "value": 0.09807453416149058
+   },
+   "verdict": "A_greater",
+   "dispersion_verdict": "does_not_differ",
+   "dispersion_test": "IQR per subfamily; larger IQR named"
+  }
+ ],
+ "alignment": "runs/aln_auto.fasta"
+}

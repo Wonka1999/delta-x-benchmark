@@ -1,0 +1,51 @@
+[
+  {
+    "id": "NEG1",
+    "analysis": "Spatial window test, column JSD divergence (DX03), best window across 5-50 scorable columns against a circular-shift null",
+    "statistic_name": "best window p-value",
+    "statistic_value": 0.0909,
+    "execution_cite": "execution_log.json#E028"
+  },
+  {
+    "id": "NEG2",
+    "analysis": "Spatial window test, HMM emission divergence (DX03), best window against a circular-shift null",
+    "statistic_name": "best window p-value",
+    "statistic_value": 0.0849,
+    "execution_cite": "execution_log.json#E028"
+  },
+  {
+    "id": "NEG3",
+    "analysis": "Single-position separability test, column JSD divergence (DX03)",
+    "statistic_name": "single-position p-value",
+    "statistic_value": 0.7233,
+    "execution_cite": "execution_log.json#E028"
+  },
+  {
+    "id": "NEG4",
+    "analysis": "Single-position separability test, HMM emission divergence (DX03)",
+    "statistic_name": "single-position p-value",
+    "statistic_value": 0.6603,
+    "execution_cite": "execution_log.json#E028"
+  },
+  {
+    "id": "NEG5",
+    "analysis": "DX04 contact-enrichment test on the 10 windows that passed both the deviation and proximity criteria",
+    "statistic_name": "minimum contact p-value among rule-passing windows",
+    "statistic_value": 0.1774,
+    "execution_cite": "execution_log.json#E041"
+  },
+  {
+    "id": "NEG6",
+    "analysis": "Same-protein TdT null by structural superposition, 4I28 A against 5W4E B (cross-species TdT)",
+    "statistic_name": "TM-score normalised by Structure_1",
+    "statistic_value": 0.2256,
+    "execution_cite": "execution_log.json#E038"
+  },
+  {
+    "id": "NEG7",
+    "analysis": "Cross-species TdT null sequence check: identity of 5W4E B SEQRES to the hTdT reference",
+    "statistic_name": "identity fraction",
+    "statistic_value": 0.3196,
+    "execution_cite": "execution_log.json#E040"
+  }
+]

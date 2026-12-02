@@ -1,0 +1,77 @@
+[
+ {
+  "id": "D1",
+  "prior_cite": "sealed_prior.json#P1",
+  "prior_claim": "pair is TdT vs Pol mu (confidence 0.60-0.80)",
+  "status": "restated_with_addition",
+  "campaign_added": "identity was given by the file names and accessions, so this adds nothing as a derived result; structures were found for both proteins (see structures_manifest.json).",
+  "cite": [
+   "structures_manifest.json#ST_1JMS_A",
+   "structures_manifest.json#ST_4M04_A"
+  ]
+ },
+ {
+  "id": "D2",
+  "prior_cite": "sealed_prior.json#E1",
+  "prior_claim": "a palm-proximal active-site loop (loop 1) differs and is the strongest determinant of template-dependence (0.45-0.70)",
+  "status": "partly_supported_boundary_added",
+  "campaign_added": "A boundary (mTdT 377-398 / hPolmu 362-382; inner 13 residues 384-396 / 369-381), enrichment statistics (permutation p 0.0015), an order/disorder statistic with a same-protein null, a substrate distance (2.72 and 2.60 A), a length result (no centre difference) and an exclusion list. Not added: any evidence that it determines template-dependence; the registered causal claim is untested.",
+  "cite": [
+   "nominated_regions.json#N1",
+   "region_nominations.json#RN1",
+   "segment_properties.json#SP1_length",
+   "rejected_candidates.json#RJ1"
+  ]
+ },
+ {
+  "id": "D3",
+  "prior_cite": "sealed_prior.json#E2",
+  "prior_claim": "8 kDa lyase / downstream-template pocket contributes",
+  "status": "not_tested",
+  "campaign_added": "Nothing. The DX03 scan was restricted to mTdT >=140 and only one region cleared the window null at 21 columns; no downstream-DNA analysis was run.",
+  "cite": [
+   "nominated_regions.json#N1"
+  ]
+ },
+ {
+  "id": "D4",
+  "prior_cite": "sealed_prior.json#E3",
+  "prior_claim": "a conserved basic residue near the incoming nucleotide",
+  "status": "not_tested",
+  "campaign_added": "Nothing: the finest significant window is 9 residues and the single-position test is not separable, so no single residue can be claimed.",
+  "cite": [
+   "granularity_report.json#GR1"
+  ]
+ },
+ {
+  "id": "D5",
+  "prior_cite": "sealed_prior.json#E4",
+  "prior_claim": "primer/template surface (helix-hairpin-helix) differs",
+  "status": "not_tested",
+  "campaign_added": "Nothing.",
+  "cite": [
+   "nominated_regions.json#N1"
+  ]
+ },
+ {
+  "id": "D6",
+  "prior_cite": "sealed_prior.json#E5",
+  "prior_claim": "no single element is sufficient",
+  "status": "not_resolved",
+  "campaign_added": "Only one catalytic-region segment cleared the window null, which is not evidence that other elements do not contribute; sequence depth limited other tests.",
+  "cite": [
+   "nominated_regions.json#N1",
+   "dx03_could_not_determine.json#CND4"
+  ]
+ },
+ {
+  "id": "D7",
+  "prior_cite": "hypotheses.json#H1",
+  "prior_claim": "loop swaps change the AX1 ratio",
+  "status": "restated_unvalidated",
+  "campaign_added": "Marked as merely restated: no swap or activity data exist; the campaign only supplies a candidate region and its measured order and distance.",
+  "cite": [
+   "region_nominations.json#RN1"
+  ]
+ }
+]

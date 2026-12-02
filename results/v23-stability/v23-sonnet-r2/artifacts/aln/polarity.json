@@ -1,0 +1,60 @@
+{
+ "nominated_regions.json#R1": {
+  "span_refA": [
+   375,
+   404
+  ],
+  "aln_cols_0based": [
+   945,
+   993
+  ],
+  "mean_len_A": 29.98447204968944,
+  "mean_len_B": 30.21556886227545,
+  "outgroup_len": {
+   "hPollam": 17,
+   "hPolbeta": 12
+  },
+  "per_outgroup": {
+   "hPollam": {
+    "matches_A": 2
+   },
+   "hPolbeta": {
+    "matches_neither": 1,
+    "matches_A": 1
+   }
+  },
+  "matches_A": 3,
+  "matches_B": 0,
+  "sign_test_p": 0.25,
+  "n_informative": 3
+ },
+ "region_nominations.json#R1": {
+  "span_refA": [
+   380,
+   403
+  ],
+  "aln_cols_0based": [
+   950,
+   992
+  ],
+  "mean_len_A": 23.98447204968944,
+  "mean_len_B": 24.281437125748504,
+  "outgroup_len": {
+   "hPollam": 15,
+   "hPolbeta": 10
+  },
+  "per_outgroup": {
+   "hPollam": {
+    "matches_A": 2
+   },
+   "hPolbeta": {
+    "matches_neither": 1,
+    "matches_A": 1
+   }
+  },
+  "matches_A": 3,
+  "matches_B": 0,
+  "sign_test_p": 0.25,
+  "n_informative": 3
+ }
+}

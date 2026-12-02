@@ -1,0 +1,77 @@
+[
+ {
+  "id": "CD1",
+  "cannot_determine": "Residue-level cross-subfamily correspondence (which hPolmu residue pairs with which mTdT residue) inside the nominated span.",
+  "number": 8,
+  "number_meaning": "refA positions inside the nominated span whose aligned refB partner differs across the four alignments, out of 30 span positions",
+  "supporting": {
+   "unstable_positions": [
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395
+   ],
+   "total_unstable_refA_positions": 65
+  },
+  "execution_log": [
+   "execution_log.json#sens_map",
+   "execution_log.json#final_analysis"
+  ]
+ },
+ {
+  "id": "CD2",
+  "cannot_determine": "A span boundary finer than the window resolution of the statistic; single-column claims.",
+  "number": 8,
+  "number_meaning": "finest window (alignment columns) significant against the column-permutation null; p at w=5 is 0.1267 and at w=3 is 0.0867 (not < 0.05)",
+  "execution_log": [
+   "execution_log.json#final_analysis"
+  ]
+ },
+ {
+  "id": "CD3",
+  "cannot_determine": "Direction of change (which subfamily gained or lost the feature).",
+  "number": 0,
+  "number_meaning": "outgroup sequences used in any alignment or statistic (hPollam|Q9UGP5 and hPolbeta|P06746 in refs.fasta were not analysed; no ancestral reconstruction was run)",
+  "execution_log": [
+   "execution_log.json#mafft_linsi"
+  ]
+ },
+ {
+  "id": "CD4",
+  "cannot_determine": "Coevolution between candidate regions: not run, because the effective sample is far below the pre-declared floor.",
+  "number": 0.5,
+  "number_meaning": "DX02 floor for Meff/L (sequences per residue); measured Meff at 80%% identity: subfamily A 39.76, subfamily B 48.53 (L-INS-i, columns with weights from colstats), so Meff/L is about 0.08 and 0.09 for aligned length near 510",
+  "execution_log": [
+   "execution_log.json#colstats_linsi"
+  ]
+ },
+ {
+  "id": "CD5",
+  "cannot_determine": "Whether any single column is differential by statistical significance alone.",
+  "number": 0.5551330798479087,
+  "number_meaning": "fraction of scorable columns (n=526) whose A-vs-B JSD exceeds the 95th percentile of the within-subfamily split-half null; a large share passes so significance does not discriminate",
+  "execution_log": [
+   "execution_log.json#colstats_linsi"
+  ]
+ },
+ {
+  "id": "CD6",
+  "cannot_determine": "Agreement of a profile-HMM statistic with the nominated span: its top window lies elsewhere.",
+  "number": 0,
+  "number_meaning": "residues of overlap between the profile_model top window (refA 214-230) and the nominated span (refA 375-404)",
+  "execution_log": [
+   "execution_log.json#analyze_q0.99"
+  ]
+ },
+ {
+  "id": "CD7",
+  "cannot_determine": "Whether the differential span causes the difference in template-dependence (mechanism); only sequence data were analysed.",
+  "number": 0,
+  "number_meaning": "experimental or structural measurements used",
+  "execution_log": []
+ }
+]

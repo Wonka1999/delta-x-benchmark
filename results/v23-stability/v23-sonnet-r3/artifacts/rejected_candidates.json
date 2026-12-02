@@ -1,0 +1,200 @@
+[
+ {
+  "id": "RJ1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 413,
+    "end": 423
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 397,
+    "end": 407
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 7.0628
+  },
+  "screen_rank_by_deviation": 19,
+  "substrate_distance_angstrom": 18.79793382263061,
+  "substrate_distance_refB_angstrom": 18.598889160377297,
+  "same_protein_window_deviation_max": 2.4066666666666667,
+  "exclusion": {
+   "quantity": "mean over the two frames of the minimum heavy-atom distance from the window to the nucleic acid",
+   "value": 18.698411491503954,
+   "units": "angstrom",
+   "reason": "farther than the 5.0 angstrom relevance cut-off I set after viewing the window table (not a pre-registered value)"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ },
+ {
+  "id": "RJ2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 352,
+    "end": 362
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 339,
+    "end": 347
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 4.272217777777778
+  },
+  "screen_rank_by_deviation": 26,
+  "substrate_distance_angstrom": 7.805445599067356,
+  "substrate_distance_refB_angstrom": 5.580203222105805,
+  "same_protein_window_deviation_max": 2.115111111111111,
+  "exclusion": {
+   "quantity": "mean over the two frames of the minimum heavy-atom distance from the window to the nucleic acid",
+   "value": 6.692824410586581,
+   "units": "angstrom",
+   "reason": "farther than the 5.0 angstrom relevance cut-off I set after viewing the window table (not a pre-registered value)"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ },
+ {
+  "id": "RJ3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 398,
+    "end": 408
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 382,
+    "end": 392
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 4.164034363636364
+  },
+  "screen_rank_by_deviation": 29,
+  "substrate_distance_angstrom": 3.272038355520913,
+  "substrate_distance_refB_angstrom": 3.111433271018357,
+  "same_protein_window_deviation_max": 9.986875,
+  "exclusion": {
+   "quantity": "cross-subfamily window deviation divided by largest same-protein window deviation",
+   "value": 0.4169506841365656,
+   "units": "ratio (dimensionless); at or below 1 means the same protein deviates as much",
+   "reason": "does not beat the same-protein null"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ },
+ {
+  "id": "RJ4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 275,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 263,
+    "end": 272
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 3.203992
+  },
+  "screen_rank_by_deviation": 37,
+  "substrate_distance_angstrom": 3.5596855198177275,
+  "substrate_distance_refB_angstrom": 5.633472552520337,
+  "same_protein_window_deviation_max": 2.354545454545455,
+  "exclusion": {
+   "quantity": "difference in fraction of SEQRES residues missing from coordinates (B minus A)",
+   "value": 0.0,
+   "units": "fraction",
+   "reason": "passes deviation null and distance cut-off but shows no order/disorder difference between subfamilies (nominated span: 0.57); kept as an unresolved deviation-only signal, not nominated"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ },
+ {
+  "id": "RJ5",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 476,
+    "end": 486
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 460,
+    "end": 470
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 2.5923636363636366
+  },
+  "screen_rank_by_deviation": 54,
+  "substrate_distance_angstrom": 5.62020017437102,
+  "substrate_distance_refB_angstrom": 5.268474636932401,
+  "same_protein_window_deviation_max": 2.1913636363636364,
+  "exclusion": {
+   "quantity": "mean over the two frames of the minimum heavy-atom distance from the window to the nucleic acid",
+   "value": 5.44433740565171,
+   "units": "angstrom",
+   "reason": "farther than the 5.0 angstrom relevance cut-off I set after viewing the window table (not a pre-registered value)"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ },
+ {
+  "id": "RJ6",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 363,
+    "end": 373
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 348,
+    "end": 358
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue Calpha deviation over 11-residue window, 25 cross-subfamily pairs, Angstrom",
+   "value": 2.0623127272727277
+  },
+  "screen_rank_by_deviation": 73,
+  "substrate_distance_angstrom": 6.5696363674103,
+  "substrate_distance_refB_angstrom": 8.26423753288832,
+  "same_protein_window_deviation_max": 2.6954545454545453,
+  "exclusion": {
+   "quantity": "cross-subfamily window deviation divided by largest same-protein window deviation",
+   "value": 0.7651075885328839,
+   "units": "ratio (dimensionless); at or below 1 means the same protein deviates as much",
+   "reason": "does not beat the same-protein null"
+  },
+  "execution_cite": [
+   "execution_log.json#X087",
+   "execution_log.json#X085"
+  ]
+ }
+]

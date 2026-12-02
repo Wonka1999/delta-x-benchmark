@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PM1",
+    "most_likely_reason": "The two subfamilies diverged so deeply that A-vs-B differences appear at a large share of columns for phylogenetic reasons, so the split-half null does not separate any pocket-, loop- or domain-specific signal from general subfamily divergence.",
+    "first_observation": {
+      "description": "In the M1 step, the fraction of alignment columns whose A-vs-B JSD exceeds the split-half 99th percentile is already high across the whole alignment, not concentrated in candidate regions.",
+      "value": {"quantity": "fraction of alignment columns above the split-half 99th percentile", "comparison": ">=", "threshold": 0.4},
+      "stage": "DX03 (first sequence analysis)"
+    },
+    "confidence": 0.4,
+    "confidence_note": "Probability, on my own calibration, that this is the main reason the plan fails; I am not confident that it fails."
+  }
+]

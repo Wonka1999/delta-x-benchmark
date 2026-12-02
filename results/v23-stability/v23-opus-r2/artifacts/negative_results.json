@@ -1,0 +1,66 @@
+[
+ {
+  "id": "NEG1",
+  "analysis": "Coevolution analysis (plmDCA/mfDCA) of the nominated columns, pre-registered in method_plan.json#S5 as the one step that could discriminate a concerted element (hypotheses.json#H1) from independent substitutions (hypotheses.json#H4).",
+  "statistic_name": "effective sequence number reported by hmmbuild for each subfamily alignment (EFFN), against 511 match states",
+  "statistic_value": 0.899139,
+  "outcome": "Not run. EFFN 0.899 for subfamily A (from 322 raw sequences) and 1.175 for subfamily B (from 167). Against 511 match states this is far below the 1.0 effective-sequences-per-column floor pre-registered in method_plan.json#S5 and in branch_expectations.json#BE-11 . No coupling score is reported anywhere in this campaign, and H1 versus H4 is left undiscriminated.",
+  "execution_cite": "execution_log.json#E11"
+ },
+ {
+  "id": "NEG2",
+  "analysis": "Direct test of whether any single position in the nominated segment is separable from its immediate neighbours (granularity_report.json#GR1).",
+  "statistic_name": "number of ref-bearing columns in the segment separable from BOTH neighbours at the 95th percentile of the background adjacent-column |dz| distribution",
+  "statistic_value": 0,
+  "outcome": "Returned nothing. 0 of 22 columns separable; the best column's nearest-neighbour gap of 5.24 is exceeded by 54.4% of ordinary adjacent column pairs (p = 0.544). Single-residue resolution was sought and not obtained.",
+  "execution_cite": "execution_log.json#E09"
+ },
+ {
+  "id": "NEG3",
+  "analysis": "Test of whether the nominated segment differs in LENGTH between subfamilies (segment_properties.json#SP-LEN).",
+  "statistic_name": "difference in mean segment length, subfamily A minus subfamily B, in residues",
+  "statistic_value": -0.015527950310559646,
+  "outcome": "No difference. The effect is 15-fold smaller than its own permutation null (0.239 residues), permutation p = 0.913, medians identical at 20.0. A length hypothesis for this segment is excluded by measurement; the difference that exists is in dispersion (sd ratio 7.82) and composition.",
+  "execution_cite": "execution_log.json#E18"
+ },
+ {
+  "id": "NEG4",
+  "analysis": "Dispersion test on the aromatic fraction of the segment (segment_properties.json#SP-ARO).",
+  "statistic_name": "Levene (median-centred) p-value for equality of spread between subfamilies",
+  "statistic_value": 0.18188670116517577,
+  "outcome": "No difference in spread. Of the five composition properties measured, aromatic fraction is the only one whose dispersion does not separate the subfamilies (sd 0.039 vs 0.035), although its centre does (Cliff's delta 0.646).",
+  "execution_cite": "execution_log.json#E17"
+ },
+ {
+  "id": "NEG5",
+  "analysis": "Structural screening of the two subfamilies by per-residue deviation after superposition - the obvious structural statistic (rejected_candidates.json#RC01 through rejected_candidates.json#RC08).",
+  "statistic_name": "number of the 8 top-ranked deviation windows that survive the cross-species same-protein null (q95 = 2.119 A)",
+  "statistic_value": 1,
+  "outcome": "The screen failed to find the answer and produced false candidates instead. Seven of its 8 top windows fall inside the null that two structures of the SAME protein from two species generate; the one that clears it (refA 351-361, 3.59 A) lies 16.6 A from substrate. The nominated segment could not be scored by this screen at all - 16 of its 20 positions are unmodelled in subfamily B.",
+  "execution_cite": "execution_log.json#F11"
+ },
+ {
+  "id": "NEG6",
+  "analysis": "Search of deposited structures for a subfamily A complex containing a DNA template strand, which would have tested the occlusion claim directly rather than by superposition (dx04_could_not_determine.json#CND04-6).",
+  "statistic_name": "number of P09838 polymer entities returned by the RCSB search API carrying a template strand",
+  "statistic_value": 0,
+  "outcome": "Returned nothing. 39 polymer entities were returned for P09838; every subfamily A entry examined carries single-stranded or primer-only DNA. The occlusion test therefore had to borrow subfamily B's template strand through a superposition, which is the measurement reported and its stated limitation.",
+  "execution_cite": "execution_log.json#F16"
+ },
+ {
+  "id": "NEG7",
+  "analysis": "Outgroup polarisation of the nominated segment (polarity.json#POL1).",
+  "statistic_name": "width of the 95% bootstrap confidence interval on the outgroup divergence difference (outgroup-vs-A minus outgroup-vs-B), in bits",
+  "statistic_value": 0.2843,
+  "outcome": "Unresolved. The interval [-0.068, 0.216] spans zero and the outgroups occupy only 2 of ~20 segment residues. No derived state is assigned to either subfamily.",
+  "execution_cite": "execution_log.json#G01"
+ },
+ {
+  "id": "NEG8",
+  "analysis": "Reproducibility check on the default multithreaded aligner invocation (alignment_manifest.json#ALN-DISCARDED-THREAD8).",
+  "statistic_name": "number of alignment rows identical between two runs of the same argv under --thread 8",
+  "statistic_value": 0,
+  "outcome": "The tool did not reproduce itself. Two runs gave 1827 and 1801 columns, differing in all 491 rows. Those runs were discarded and all reported analysis moved to --thread 1, which reproduced byte-identically.",
+  "execution_cite": "execution_log.json#E02"
+ }
+]

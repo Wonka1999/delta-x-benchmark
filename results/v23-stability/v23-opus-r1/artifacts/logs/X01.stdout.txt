@@ -1,0 +1,714 @@
+P09838 Mus musculus DNA nucleotidylexotransferase len 510 nPDB 39
+    1JMS X-ray 2.36 A A=130-510
+    1KDH X-ray 3.00 A A=148-510
+    1KEJ X-ray 3.00 A A=148-510
+    4I27 X-ray 2.60 A A=132-510
+    4I28 X-ray 2.15 A A=132-510
+    4I29 X-ray 2.20 A A=132-510
+    4I2A X-ray 1.90 A A=132-510
+    4I2B X-ray 2.20 A A=132-510
+    4I2C X-ray 2.10 A A=132-510
+    4I2D X-ray 2.30 A A=132-510
+    4I2E X-ray 2.00 A A=132-510
+    4I2F X-ray 2.10 A A=132-510
+    4I2G X-ray 2.50 A A=132-510
+    4I2H X-ray 2.75 A A=132-510
+    4I2I X-ray 2.50 A A=132-510
+    4I2J X-ray 2.70 A A=132-510
+    4IQT X-ray 2.60 A A=132-510
+    4IQU X-ray 2.40 A A=132-510
+    4IQV X-ray 2.90 A A=132-510
+    4IQW X-ray 2.60 A A=132-510
+    4QZ8 X-ray 2.70 A A=132-510
+    4QZ9 X-ray 2.05 A A=132-510
+    4QZA X-ray 2.15 A A=132-510
+    4QZB X-ray 2.15 A A=132-510
+    4QZC X-ray 2.75 A A=132-510
+    4QZD X-ray 2.70 A A=132-510
+    4QZE X-ray 2.25 A A=132-510
+    4QZF X-ray 2.60 A A=132-510
+    4QZG X-ray 2.75 A A=132-510
+    4QZH X-ray 2.60 A A=132-510
+    4QZI X-ray 2.65 A A=132-510
+    5D46 X-ray 2.80 A A=132-510
+    5D49 X-ray 1.99 A A=132-510
+    5D4B X-ray 2.66 A A/B=132-510
+    6GO3 X-ray 2.20 A A=132-377, A=409-510
+    6GO4 X-ray 1.96 A A=132-377, A=409-510
+    6GO5 X-ray 2.35 A A/B=132-377, A/B=409-510
+    6GO6 X-ray 2.09 A A=132-377, A=409-510
+    6GO7 X-ray 2.55 A A=132-377, A=409-510
+P04053 Homo sapiens DNA nucleotidylexotransferase len 509 nPDB 2
+    2COE NMR - A=19-125
+    5W4E X-ray 2.18 A A/D=7-22
+Q9NP87 Homo sapiens DNA-directed DNA/RNA polymerase mu len 494 nPDB 129
+    2DUN NMR - A=24-143
+    2HTF NMR - A=21-124
+    4LZD X-ray 1.85 A A=132-397, A=411-494
+    4LZG X-ray 1.60 A A=132-397, A=411-494
+    4M04 X-ray 1.90 A A=132-397, A=411-494
+    4M0A X-ray 1.85 A A=132-397, A=411-494
+    4YCX X-ray 2.10 A A=134-494
+    4YD1 X-ray 1.75 A A=134-494
+    4YD2 X-ray 2.47 A A=134-397, A=411-494
+    5TWP X-ray 2.00 A A=134-397, A=411-494
+    5TWQ X-ray 1.80 A A=134-397, A=411-494
+    5TWR X-ray 1.90 A A=134-397, A=411-494
+    5TWS X-ray 1.85 A A=134-397, A=411-494
+    5TXX X-ray 1.95 A A=132-494
+    5TXZ X-ray 1.65 A A=132-494
+    5TYB X-ray 1.85 A A=132-494
+    5TYC X-ray 2.10 A A=132-494
+    5TYD X-ray 1.90 A A=132-494
+    5TYE X-ray 2.05 A A=132-494
+    5TYF X-ray 1.97 A A=132-494
+    5TYG X-ray 1.73 A A=132-494
+    5TYU X-ray 2.05 A A=132-494
+    5TYV X-ray 1.93 A A=132-494
+    5TYW X-ray 1.88 A A=132-494
+    5TYX X-ray 1.95 A A=132-494
+    5TYY X-ray 1.93 A A=132-494
+    5TYZ X-ray 1.98 A A=132-494
+    5VZ7 X-ray 1.55 A A=134-397, A=411-494
+    5VZ8 X-ray 1.60 A A=134-397, A=411-494
+    5VZ9 X-ray 1.65 A A=134-397, A=411-494
+    5VZA X-ray 1.50 A A=134-397, A=411-494
+    5VZB X-ray 1.50 A A=134-397, A=411-494
+    5VZC X-ray 1.55 A A=134-397, A=411-494
+    5VZD X-ray 1.60 A A=134-397, A=411-494
+    5VZE X-ray 1.51 A A=134-397, A=411-494
+    5VZF X-ray 1.65 A A=134-397, A=411-494
+    5VZG X-ray 1.85 A A=134-397, A=411-494
+    5VZH X-ray 1.95 A A=134-397, A=411-494
+    5VZI X-ray 1.50 A A=134-397, A=411-494
+    5W4F X-ray 1.98 A A/D=2-30
+    5ZLC X-ray 2.00 A A=132-397, A=411-494
+    6AEC X-ray 1.72 A A=132-397, A=411-494
+    6AEH X-ray 1.64 A A=132-397, A=411-494
+    6AK5 X-ray 1.70 A A=132-397, A=411-494
+    6AK6 X-ray 1.75 A A=132-397, A=411-494
+    6AK8 X-ray 1.74 A A=132-397, A=411-494
+    6AK9 X-ray 1.91 A A=132-397, A=411-494
+    6AKH X-ray 1.75 A A=132-397, A=411-494
+    6IPD X-ray 1.70 A A=132-397, A=411-494
+    6IPE X-ray 1.70 A A=132-397, A=411-494
+    6IPF X-ray 1.77 A A=132-397, A=411-494
+    6IPG X-ray 1.62 A A=132-397, A=411-494
+    6IPH X-ray 1.65 A A=132-397, A=411-494
+    6IPI X-ray 1.80 A A=132-397, A=411-494
+    6IPJ X-ray 1.98 A A=132-397, A=411-494
+    6IPK X-ray 2.15 A A=132-397, A=411-494
+    6IPL X-ray 1.64 A A=132-397, A=411-494
+    6IPM X-ray 1.72 A A=132-397, A=411-494
+    6IPN X-ray 1.60 A A=132-397, A=411-494
+    6P1M X-ray 1.65 A A=134-397, A=411-494
+    6P1N X-ray 1.60 A A=134-397, A=411-494
+    6P1O X-ray 1.65 A A=134-397, A=411-494
+    6P1P X-ray 1.75 A A=134-397, A=411-494
+    6P1Q X-ray 1.90 A A=134-397, A=411-494
+    6P1R X-ray 1.70 A A=134-397, A=411-494
+    6P1S X-ray 1.75 A A=134-397, A=411-494
+    6P1T X-ray 1.70 A A=134-397, A=411-494
+    6P1U X-ray 1.75 A A=134-397, A=411-494
+    6P1V X-ray 1.95 A A=134-397, A=411-494
+    6P1W X-ray 1.75 A A=134-397, A=411-494
+    6VEZ X-ray 1.88 A A=132-494
+    6VF0 X-ray 1.58 A A=132-494
+    6VF1 X-ray 1.68 A A=132-494
+    6VF2 X-ray 1.60 A A=132-494
+    6VF3 X-ray 1.52 A A=132-494
+    6VF4 X-ray 1.75 A A=132-494
+    6VF5 X-ray 1.60 A A=132-494
+    6VF6 X-ray 1.69 A A=132-494
+    6VF7 X-ray 1.87 A A=132-494
+    6VF8 X-ray 1.70 A A=132-494
+    6VF9 X-ray 1.56 A A=132-494
+    6VFA X-ray 1.76 A A=132-494
+    6VFB X-ray 1.55 A A=132-494
+    6VFC X-ray 1.59 A A=132-494
+    6WIC X-ray 1.55 A A=132-397, A=411-494
+    6WID X-ray 1.50 A A=132-397, A=411-494
+    6WIE X-ray 1.50 A A=132-397, A=411-494
+    7CO6 X-ray 1.90 A A=1-494
+    7CO8 X-ray 1.70 A A=1-494
+    7CO9 X-ray 1.60 A A=1-494
+    7COA X-ray 1.70 A A=1-494
+    7COB X-ray 1.80 A A=1-494
+    7COC X-ray 1.90 A A=1-494
+    7COD X-ray 1.80 A A=1-494
+    7KSS X-ray 1.50 A A=132-494
+    7KST X-ray 1.60 A A=132-494
+    7KSU X-ray 1.65 A A=127-494
+    7KSV X-ray 1.64 A A=132-494
+    7KSW X-ray 1.49 A A=132-494
+    7KSX X-ray 1.57 A A=132-494
+    7KSY X-ray 1.58 A A=132-494
+    7KSZ X-ray 1.42 A A=127-494
+    7KT0 X-ray 1.36 A A=127-494
+    7KT1 X-ray 1.67 A A=127-494
+    7KT2 X-ray 1.50 A A=127-494
+    7KT3 X-ray 1.88 A A=132-397, A=411-494
+    7KT4 X-ray 1.92 A A=132-397, A=411-494
+    7KT5 X-ray 1.46 A A=132-397, A=411-494
+    7KT6 X-ray 1.87 A A=132-397, A=411-494
+    7KT7 X-ray 1.76 A A=132-397, A=411-494
+    7KT8 X-ray 1.70 A A=132-397, A=411-494
+    7KT9 X-ray 1.48 A A=132-397, A=411-494
+    7KTA X-ray 1.84 A A=132-397, A=411-494
+    7KTB X-ray 1.58 A A=132-494
+    7KTC X-ray 1.65 A A=132-494
+    7KTD X-ray 1.55 A A=132-494
+    7KTE X-ray 1.48 A A=132-397, A=411-494
+    7KTF X-ray 1.49 A A=132-397, A=411-494
+    7KTG X-ray 1.45 A A=132-397, A=411-494
+    7KTH X-ray 1.48 A A=132-494
+    7KTI X-ray 1.57 A A=132-494
+    7KTJ X-ray 1.45 A A=132-494
+    7KTK X-ray 1.42 A A=132-494
+    7KTL X-ray 1.42 A A=132-494
+    7KTM X-ray 1.53 A A=132-494
+    7KTN X-ray 1.33 A A=132-397, A=411-494
+    9CQ3 EM 2.80 A M/m=1-494
+    9I04 EM 4.05 A C=31-123
+    9N81 EM 2.80 A M/m=1-494
+Q9JIW4 Mus musculus DNA-directed DNA/RNA polymerase mu len 496 nPDB 6
+    2IHM X-ray 2.40 A A/B=137-496
+    6GO3 X-ray 2.20 A A=363-394
+    6GO4 X-ray 1.96 A A=363-394
+    6GO5 X-ray 2.35 A A/B=363-394
+    6GO6 X-ray 2.09 A A=363-394
+    6GO7 X-ray 2.55 A A=363-394
+Q9UGP5 Homo sapiens DNA polymerase lambda len 575 nPDB 97
+    1NZP NMR - A=242-327
+    1RZT X-ray 2.10 A A/E/I/M=245-575
+    1XSL X-ray 2.30 A A/E/I/M=242-575
+    1XSN X-ray 1.95 A A=242-575
+    1XSP X-ray 2.20 A A=242-575
+    2BCQ X-ray 1.65 A A=242-575
+    2BCR X-ray 1.75 A A=242-575
+    2BCS X-ray 2.20 A A=242-575
+    2BCU X-ray 2.20 A A=242-575
+    2BCV X-ray 2.00 A A=242-575
+    2GWS X-ray 2.40 A A/E/I/M=242-575
+    2JW5 NMR - A=34-135
+    2PFN X-ray 1.90 A A=242-575
+    2PFO X-ray 2.00 A A=242-575
+    2PFP X-ray 2.10 A A=242-575
+    2PFQ X-ray 2.10 A A=242-575
+    3C5F X-ray 2.25 A A/B=242-575
+    3C5G X-ray 2.20 A A/B=242-575
+    3HW8 X-ray 1.95 A A=242-575
+    3HWT X-ray 1.95 A A=242-575
+    3HX0 X-ray 3.00 A A/F/K/P=242-575
+    3MDA X-ray 2.03 A A=252-575
+    3MDC X-ray 2.00 A A=252-575
+    3MGH X-ray 2.40 A A/C=242-575
+    3MGI X-ray 2.60 A A=242-575
+    3PML X-ray 2.60 A A/B=242-575
+    3PMN X-ray 2.20 A A=242-575
+    3PNC X-ray 2.00 A A=242-575
+    3UPQ X-ray 1.95 A A=242-575
+    3UQ0 X-ray 2.14 A A=242-575
+    3UQ2 X-ray 2.25 A A=242-575
+    4FO6 X-ray 2.01 A A=242-575
+    4K4G X-ray 2.15 A A/E/I/M=245-575
+    4K4H X-ray 2.10 A A/E/I/M=245-575
+    4K4I X-ray 2.25 A A/E/I/M=245-575
+    4X5V X-ray 2.15 A A=251-575
+    4XA5 X-ray 1.90 A A=251-575
+    4XQ8 X-ray 2.80 A A/B=242-575
+    4XRH X-ray 3.00 A A/B=242-575
+    4XUS X-ray 2.40 A A=251-575
+    5CA7 X-ray 2.52 A A/B=242-575
+    5CB1 X-ray 3.30 A A/B=250-575
+    5CHG X-ray 2.90 A A/B=242-575
+    5CJ7 X-ray 2.90 A A/B=242-575
+    5CP2 X-ray 2.36 A A/B=242-575
+    5CR0 X-ray 2.75 A A/B=242-575
+    5CWR X-ray 2.50 A A/B=250-575
+    5DDM X-ray 2.80 A A/B=242-575
+    5DDY X-ray 3.36 A A/C/E/G=242-575
+    5DKW X-ray 2.69 A A/B=249-575
+    5III X-ray 1.80 A A=242-575
+    5IIJ X-ray 1.72 A A=242-575
+    5IIK X-ray 1.98 A A=242-575
+    5IIL X-ray 1.96 A A=242-575
+    5IIM X-ray 1.94 A A=242-575
+    5IIN X-ray 2.15 A A=242-575
+    5IIO X-ray 2.08 A A/E/I/M=242-575
+    5W4G X-ray 2.04 A A=4-32
+    7M07 X-ray 1.57 A A=234-575
+    7M08 X-ray 1.70 A A=234-575
+    7M09 X-ray 1.65 A A=234-575
+    7M0A X-ray 1.83 A A=234-575
+    7M0B X-ray 2.00 A A=234-575
+    7M0C X-ray 2.65 A A=234-575
+    7M0D X-ray 1.80 A A/B=234-575
+    7M0E X-ray 2.25 A A/B/C/D=232-575
+    7M43 X-ray 1.98 A A=242-575
+    7M44 X-ray 1.90 A A=242-575
+    7M45 X-ray 1.89 A A=242-575
+    7M46 X-ray 1.92 A A=242-575
+    7M47 X-ray 1.65 A A=242-575
+    7M48 X-ray 1.93 A A=242-575
+    7M49 X-ray 1.60 A A=242-575
+    7M4A X-ray 1.87 A A=242-575
+    7M4B X-ray 1.66 A A=242-575
+    7M4C X-ray 1.95 A A=242-575
+    7M4D X-ray 1.82 A A=242-575
+    7M4E X-ray 1.90 A A=242-575
+    7M4F X-ray 1.95 A A=242-575
+    7M4G X-ray 1.88 A A=242-575
+    7M4H X-ray 1.92 A A=242-575
+    7M4I X-ray 2.00 A A=242-575
+    7M4J X-ray 2.38 A A=242-575
+    7M4K X-ray 1.72 A A=242-575
+    7M4L X-ray 1.70 A A=242-575
+    7UN7 X-ray 2.04 A A=242-575
+    8U0O X-ray 2.05 A A=234-575
+    8U0P X-ray 1.90 A A=234-464, A=472-575
+    9EWB X-ray 2.32 A A=242-462, A=472-575
+    9EWC X-ray 3.67 A A/C=242-462, A/C=472-575
+    9EWD X-ray 2.12 A A=242-462, A=472-575
+    9EWE X-ray 3.04 A A=242-462, A=472-575
+    9EWG X-ray 2.00 A A=242-462, A=472-575
+    9G9L EM 4.63 A F=1-575
+    9GD7 EM 4.25 A A=1-575
+    9NPU X-ray 1.63 A A=234-575
+    9OX8 EM 7.23 A E/F=1-575
+P06746 Homo sapiens DNA polymerase beta len 335 nPDB 435
+    1BPX X-ray 2.40 A A=1-335
+    1BPY X-ray 2.20 A A=1-335
+    1BPZ X-ray 2.60 A A=1-335
+    1MQ2 X-ray 3.10 A A=1-335
+    1MQ3 X-ray 2.80 A A=1-335
+    1TV9 X-ray 2.00 A A=1-335
+    1TVA X-ray 2.60 A A=1-335
+    1ZJM X-ray 2.10 A A=1-335
+    1ZJN X-ray 2.61 A A=1-335
+    1ZQA X-ray 3.20 A A=1-335
+    1ZQB X-ray 3.20 A A=1-335
+    1ZQC X-ray 3.20 A A=1-335
+    1ZQD X-ray 3.50 A A=1-335
+    1ZQE X-ray 3.70 A A=1-335
+    1ZQF X-ray 2.90 A A=1-335
+    1ZQG X-ray 3.10 A A=1-335
+    1ZQH X-ray 3.10 A A=1-335
+    1ZQI X-ray 2.70 A A=1-335
+    1ZQJ X-ray 3.30 A A=1-335
+    1ZQK X-ray 3.20 A A=1-335
+    1ZQL X-ray 3.30 A A=1-335
+    1ZQM X-ray 3.20 A A=1-335
+    1ZQN X-ray 3.00 A A=1-335
+    1ZQO X-ray 3.20 A A=1-335
+    1ZQP X-ray 2.80 A A=1-335
+    1ZQQ X-ray 3.30 A A=1-335
+    1ZQR X-ray 3.70 A A=1-335
+    1ZQS X-ray 3.30 A A=1-335
+    1ZQT X-ray 3.40 A A=1-335
+    2FMP X-ray 1.65 A A=1-335
+    2FMQ X-ray 2.20 A A=1-335
+    2FMS X-ray 2.00 A A=1-335
+    2I9G X-ray 2.10 A A=1-335
+    2ISO X-ray 2.10 A A=1-335
+    2ISP X-ray 2.20 A A=1-335
+    2P66 X-ray 2.50 A A=1-335
+    2PXI X-ray 2.10 A A=1-335
+    3C2K X-ray 2.40 A A=1-335
+    3C2L X-ray 2.60 A A=1-335
+    3C2M X-ray 2.15 A A=1-335
+    3GDX X-ray 2.20 A A=10-335
+    3ISB X-ray 2.00 A A=1-335
+    3ISC X-ray 2.00 A A=1-335
+    3ISD X-ray 2.60 A A=1-335
+    3JPN X-ray 2.15 A A=1-335
+    3JPO X-ray 2.00 A A=1-335
+    3JPP X-ray 2.10 A A=1-335
+    3JPQ X-ray 1.90 A A=1-335
+    3JPR X-ray 2.10 A A=1-335
+    3JPS X-ray 2.00 A A=1-335
+    3JPT X-ray 2.15 A A=1-335
+    3LK9 X-ray 2.50 A A=1-335
+    3MBY X-ray 2.00 A A=1-335
+    3OGU X-ray 1.84 A A=1-335
+    3RH4 X-ray 1.92 A A=1-335
+    3RH5 X-ray 2.10 A A=1-335
+    3RH6 X-ray 2.05 A A=1-335
+    3RJE X-ray 2.10 A A=1-335
+    3RJF X-ray 2.30 A A=1-335
+    3RJG X-ray 2.00 A A=1-335
+    3RJH X-ray 2.20 A A=1-335
+    3RJI X-ray 2.30 A A=1-335
+    3RJJ X-ray 2.00 A A=1-335
+    3RJK X-ray 2.10 A A=1-335
+    3TFR X-ray 2.00 A A=1-335
+    3TFS X-ray 2.00 A A=1-335
+    4DO9 X-ray 2.05 A A=1-335
+    4DOA X-ray 2.05 A A=1-335
+    4DOB X-ray 2.05 A A=1-335
+    4DOC X-ray 1.95 A A=1-335
+    4F5N X-ray 1.80 A A=1-335
+    4F5O X-ray 2.00 A A=1-335
+    4F5P X-ray 1.85 A A=1-335
+    4F5Q X-ray 2.25 A A=1-335
+    4F5R X-ray 2.20 A A/B=1-335
+    4GXI X-ray 1.95 A A=1-335
+    4GXJ X-ray 2.20 A A=1-335
+    4GXK X-ray 2.00 A A=1-335
+    4JWM X-ray 2.00 A A=1-335
+    4JWN X-ray 2.39 A A=1-335
+    4KLD X-ray 1.92 A A=1-335
+    4KLE X-ray 1.97 A A=1-335
+    4KLF X-ray 1.85 A A=1-335
+    4KLG X-ray 1.70 A A=1-335
+    4KLH X-ray 1.88 A A=1-335
+    4KLI X-ray 1.60 A A=1-335
+    4KLJ X-ray 1.80 A A=1-335
+    4KLL X-ray 1.84 A A=1-335
+    4KLM X-ray 1.75 A A=1-335
+    4KLO X-ray 1.84 A A=1-335
+    4KLQ X-ray 2.00 A A=1-335
+    4KLS X-ray 1.98 A A=1-335
+    4KLT X-ray 1.98 A A=1-335
+    4KLU X-ray 1.97 A A=1-335
+    4LVS X-ray 2.00 A A=1-335
+    4M2Y X-ray 2.27 A A=11-335
+    4M47 X-ray 2.37 A A=12-335
+    4M9G X-ray 2.01 A A=1-335
+    4M9H X-ray 2.39 A A=1-335
+    4M9J X-ray 2.04 A A=1-335
+    4M9L X-ray 2.09 A A=1-335
+    4M9N X-ray 2.28 A A=1-335
+    4MF2 X-ray 2.40 A A=11-335
+    4MF8 X-ray 2.32 A A=7-335
+    4MFA X-ray 2.27 A A=11-335
+    4MFC X-ray 2.13 A A=11-335
+    4MFF X-ray 2.55 A A=11-335
+    4NLK X-ray 2.49 A A=7-335
+    4NLN X-ray 2.26 A A=7-335
+    4NLZ X-ray 2.68 A A=7-335
+    4NM1 X-ray 2.42 A A=7-335
+    4NM2 X-ray 2.52 A A=7-335
+    4NXZ X-ray 2.56 A A=10-335
+    4NY8 X-ray 2.25 A A=10-335
+    4O5C X-ray 2.36 A A=7-335
+    4O5E X-ray 2.53 A A=7-335
+    4O5K X-ray 2.06 A A=10-335
+    4O9M X-ray 2.30 A A=1-335
+    4P2H X-ray 1.99 A A=10-335
+    4PGQ X-ray 2.30 A A=7-335
+    4PGX X-ray 2.08 A A=10-335
+    4PGY X-ray 2.26 A A=7-335
+    4PH5 X-ray 2.55 A A=10-335
+    4PHA X-ray 2.52 A A=7-335
+    4PHD X-ray 2.21 A A=7-335
+    4PHE X-ray 2.15 A A=7-335
+    4PHP X-ray 2.60 A A=10-335
+    4PPX X-ray 2.08 A A=1-335
+    4R63 X-ray 1.85 A A=1-335
+    4R64 X-ray 2.20 A A=1-335
+    4R65 X-ray 1.95 A A=1-335
+    4R66 X-ray 2.25 A A=1-335
+    4RPX X-ray 1.90 A A=1-335
+    4RPY X-ray 1.90 A A=1-335
+    4RPZ X-ray 2.19 A A=1-335
+    4RQ0 X-ray 2.20 A A=1-335
+    4RQ1 X-ray 2.70 A A=1-335
+    4RQ2 X-ray 2.20 A A=1-335
+    4RQ3 X-ray 2.00 A A=1-335
+    4RQ4 X-ray 2.10 A A=1-335
+    4RQ5 X-ray 2.32 A A=1-335
+    4RQ6 X-ray 2.25 A A=1-335
+    4RQ7 X-ray 2.00 A A=1-335
+    4RQ8 X-ray 2.00 A A=1-335
+    4RT2 X-ray 1.92 A A=1-335
+    4RT3 X-ray 1.92 A A=1-335
+    4TUP X-ray 1.80 A A=7-335
+    4TUQ X-ray 2.37 A A=10-335
+    4TUR X-ray 2.17 A A=7-335
+    4TUS X-ray 2.42 A A=10-335
+    4UAW X-ray 1.90 A A=1-335
+    4UAY X-ray 1.98 A A=1-335
+    4UAZ X-ray 1.88 A A=1-335
+    4UB1 X-ray 2.34 A A=1-335
+    4UB2 X-ray 2.51 A A=1-335
+    4UB3 X-ray 2.06 A A=1-335
+    4UB4 X-ray 1.95 A A=1-335
+    4UB5 X-ray 2.15 A A=1-335
+    4UBB X-ray 1.90 A A=1-335
+    4UBC X-ray 2.00 A A=1-335
+    4YMM X-ray 2.20 A A=1-335
+    4YMN X-ray 2.59 A A=1-335
+    4YMO X-ray 2.15 A A=1-335
+    4YN4 X-ray 2.24 A A=1-335
+    4Z6C X-ray 2.68 A A=1-335
+    4Z6D X-ray 2.51 A A=1-335
+    4Z6E X-ray 2.75 A A=1-335
+    4Z6F X-ray 2.44 A A=1-335
+    5BOL X-ray 1.98 A A=1-335
+    5BOM X-ray 2.00 A A=1-335
+    5BPC X-ray 2.00 A A=1-335
+    5DB6 X-ray 2.83 A A=1-335
+    5DB7 X-ray 2.21 A A=1-335
+    5DB8 X-ray 2.55 A A=1-335
+    5DB9 X-ray 2.45 A A=1-335
+    5DBA X-ray 1.97 A A=1-335
+    5DBB X-ray 2.25 A A=1-335
+    5DBC X-ray 2.40 A A=1-335
+    5EOZ X-ray 2.09 A A=1-335
+    5HHH X-ray 2.36 A A=9-335
+    5HHI X-ray 2.52 A A=7-335
+    5J0O X-ray 2.00 A A=1-335
+    5J0P X-ray 2.20 A A=1-335
+    5J0Q X-ray 2.00 A A=1-335
+    5J0R X-ray 2.00 A A=1-335
+    5J0S X-ray 2.00 A A=1-335
+    5J0T X-ray 2.00 A A=1-335
+    5J0U X-ray 2.10 A A=1-335
+    5J0W X-ray 2.40 A A=1-335
+    5J0X X-ray 2.00 A A=1-335
+    5J0Y X-ray 2.00 A A=1-335
+    5J29 X-ray 2.20 A A=1-335
+    5J2A X-ray 2.50 A A=1-335
+    5J2B X-ray 2.50 A A=1-335
+    5J2C X-ray 2.10 A A=1-335
+    5J2D X-ray 2.10 A A=1-335
+    5J2E X-ray 2.10 A A=1-335
+    5J2F X-ray 2.10 A A=1-335
+    5J2G X-ray 2.10 A A=1-335
+    5J2H X-ray 2.30 A A=1-335
+    5J2I X-ray 2.40 A A=1-335
+    5J2J X-ray 2.20 A A=1-335
+    5J2K X-ray 2.10 A A=1-335
+    5TB8 X-ray 2.00 A A=1-335
+    5TB9 X-ray 2.49 A A=1-335
+    5TBA X-ray 2.49 A A=1-335
+    5TBB X-ray 2.39 A A=1-335
+    5TBC X-ray 1.85 A A=1-335
+    5TZV X-ray 2.00 A A=1-335
+    5U2R X-ray 1.80 A A=1-335
+    5U2S X-ray 2.30 A A=1-335
+    5U2T X-ray 1.79 A A=1-335
+    5U8G X-ray 2.17 A A=1-335
+    5U8H X-ray 2.15 A A=1-335
+    5U8I X-ray 2.45 A A=1-335
+    5U9H X-ray 1.85 A A=1-335
+    5UGN X-ray 2.00 A A=1-335
+    5UGO X-ray 1.90 A A=1-335
+    5UGP X-ray 1.96 A A=1-335
+    5V1F X-ray 2.18 A A=1-335
+    5V1G X-ray 1.80 A A=1-335
+    5V1H X-ray 1.95 A A=1-335
+    5V1I X-ray 2.04 A A=1-335
+    5V1J X-ray 2.62 A A=1-335
+    5V1N X-ray 2.00 A A=1-335
+    5V1O X-ray 1.80 A A=1-335
+    5V1P X-ray 1.99 A A=1-335
+    5V1R X-ray 2.08 A A=1-335
+    5VEZ X-ray 2.04 A A=1-335
+    5VRW X-ray 2.58 A A=1-335
+    5VRX X-ray 2.20 A A=1-335
+    5VRY X-ray 1.90 A A=1-335
+    5VRZ X-ray 2.05 A A=1-335
+    5VS0 X-ray 2.10 A A=1-335
+    5VS1 X-ray 2.50 A A=1-335
+    5VS2 X-ray 2.33 A A=1-335
+    5VS3 X-ray 1.70 A A=1-335
+    5VS4 X-ray 1.87 A A=1-335
+    5WNX X-ray 2.55 A A=1-335
+    5WNY X-ray 2.10 A A=1-335
+    5WNZ X-ray 2.20 A A=1-335
+    5WO0 X-ray 1.60 A A=1-335
+    6BEL X-ray 1.90 A A=1-335
+    6BEM X-ray 1.88 A A=1-335
+    6BTE X-ray 2.20 A A=1-335
+    6BTF X-ray 1.75 A A=1-335
+    6CLY X-ray 2.19 A A=1-335
+    6CPQ X-ray 1.93 A A=1-335
+    6CR3 X-ray 1.95 A A=1-335
+    6CR4 X-ray 1.80 A A=1-335
+    6CR5 X-ray 1.98 A A=1-335
+    6CR6 X-ray 2.10 A A=1-335
+    6CR7 X-ray 2.29 A A=1-335
+    6CR8 X-ray 2.05 A A=1-335
+    6CR9 X-ray 1.96 A A=1-335
+    6CRB X-ray 2.15 A A=1-335
+    6CRC X-ray 2.30 A A=1-335
+    6CRH X-ray 2.33 A A=1-335
+    6CTI X-ray 2.00 A A=1-335
+    6CTJ X-ray 2.10 A A=1-335
+    6CTK X-ray 2.15 A A=1-335
+    6CTL X-ray 2.00 A A=1-335
+    6CTM X-ray 2.10 A A=1-335
+    6CTN X-ray 1.92 A A=1-335
+    6CTO X-ray 2.04 A A=1-335
+    6CTP X-ray 2.20 A A=1-335
+    6CTQ X-ray 1.87 A A=1-335
+    6CTR X-ray 1.85 A A=1-335
+    6CTT X-ray 2.00 A A=1-335
+    6CTU X-ray 1.90 A A=1-335
+    6CTV X-ray 2.02 A A=1-335
+    6CTW X-ray 1.98 A A=1-335
+    6CTX X-ray 2.02 A A=1-335
+    6CU9 X-ray 2.04 A A=1-335
+    6CUA X-ray 2.17 A A=1-335
+    6CUB X-ray 2.05 A A=1-335
+    6DIA X-ray 1.97 A A=1-335
+    6DIC X-ray 1.99 A A=1-335
+    6E3R X-ray 2.26 A A=1-335
+    6E3V X-ray 1.96 A A=1-335
+    6E3W X-ray 2.02 A A=1-335
+    6E3X X-ray 2.65 A A=1-335
+    6G2Q X-ray 2.15 A A=1-335
+    6MR7 X-ray 2.14 A A=1-335
+    6MR8 X-ray 1.90 A A=1-335
+    6N2R X-ray 2.10 A A=1-335
+    6N2S X-ray 2.46 A A=1-335
+    6N2T X-ray 2.60 A A=1-335
+    6NKR X-ray 2.45 A A=1-335
+    6NKS X-ray 2.35 A A=1-335
+    6NKT X-ray 2.60 A A=1-335
+    6NKU X-ray 1.90 A A=1-335
+    6NKV X-ray 1.85 A A=1-335
+    6NKW X-ray 1.98 A A=1-335
+    6NKX X-ray 1.98 A A=1-335
+    6NKY X-ray 2.09 A A=1-335
+    6NKZ X-ray 2.01 A A=1-335
+    6NL0 X-ray 1.97 A A=1-335
+    6PH5 X-ray 2.60 A A=1-335
+    6PH6 X-ray 2.60 A A=1-335
+    6PKZ X-ray 2.74 A A=1-335
+    6U2O X-ray 2.30 A A=1-335
+    6U6B X-ray 3.11 A A=1-335
+    6UOK X-ray 2.55 A A/F=1-335
+    6UOL X-ray 1.94 A A=1-335
+    6UOM X-ray 2.05 A A=1-335
+    6W2M X-ray 2.00 A A=1-335
+    7ICE X-ray 2.80 A A=1-335
+    7ICF X-ray 3.10 A A=1-335
+    7ICG X-ray 3.00 A A=1-335
+    7ICH X-ray 2.90 A A=1-335
+    7ICI X-ray 2.80 A A=1-335
+    7ICJ X-ray 3.50 A A=1-335
+    7ICK X-ray 2.90 A A=1-335
+    7ICL X-ray 3.10 A A=1-335
+    7ICM X-ray 3.00 A A=1-335
+    7ICN X-ray 2.80 A A=1-335
+    7ICO X-ray 3.30 A A=1-335
+    7ICP X-ray 3.00 A A=1-335
+    7ICQ X-ray 2.90 A A=1-335
+    7ICR X-ray 3.00 A A=1-335
+    7ICS X-ray 2.80 A A=1-335
+    7ICT X-ray 2.80 A A=1-335
+    7ICU X-ray 3.30 A A=1-335
+    7ICV X-ray 2.80 A A=1-335
+    7K96 X-ray 2.10 A A=1-335
+    7K97 X-ray 2.40 A A=10-335
+    7MZ0 X-ray 2.02 A A=7-335
+    7MZ1 X-ray 2.17 A A=10-335
+    7MZ2 X-ray 2.09 A A=10-335
+    7MZ3 X-ray 2.42 A A=7-335
+    7MZ4 X-ray 2.08 A A=7-335
+    7MZ8 X-ray 2.60 A A=7-335
+    7RBE X-ray 1.89 A A=1-335
+    7RBF X-ray 1.84 A A=1-335
+    7RBG X-ray 1.90 A A=1-335
+    7RBH X-ray 1.75 A A=1-335
+    7RBI X-ray 1.93 A A=1-335
+    7RBJ X-ray 1.91 A A=1-335
+    7RBK X-ray 2.20 A A=1-335
+    7RBL X-ray 1.98 A A=1-335
+    7RBM X-ray 2.21 A A=1-335
+    7RBN X-ray 2.90 A A=1-335
+    7RBO X-ray 2.96 A A=1-335
+    7S9J X-ray 1.91 A A=1-335
+    7S9K X-ray 1.97 A A=1-335
+    7S9L X-ray 2.05 A A=1-335
+    7S9M X-ray 2.31 A A=1-335
+    7S9N X-ray 1.71 A A=1-335
+    7S9O X-ray 2.23 A A=1-335
+    7S9P X-ray 1.86 A A=1-335
+    7S9Q X-ray 1.90 A A=1-335
+    8ICA X-ray 3.00 A A=1-335
+    8ICB X-ray 3.10 A A=1-335
+    8ICC X-ray 2.80 A A=1-335
+    8ICE X-ray 3.20 A A=1-335
+    8ICF X-ray 2.90 A A=1-335
+    8ICG X-ray 3.30 A A=1-335
+    8ICH X-ray 3.30 A A=1-335
+    8ICI X-ray 2.80 A A=1-335
+    8ICJ X-ray 3.20 A A=1-335
+    8ICK X-ray 2.70 A A=1-335
+    8ICL X-ray 3.10 A A=1-335
+    8ICM X-ray 2.90 A A=1-335
+    8ICN X-ray 2.80 A A=1-335
+    8ICO X-ray 2.70 A A=1-335
+    8ICP X-ray 2.90 A A=1-335
+    8ICQ X-ray 3.00 A A=1-335
+    8ICR X-ray 2.90 A A=1-335
+    8ICS X-ray 2.90 A A=1-335
+    8ICT X-ray 3.10 A A=1-335
+    8ICU X-ray 3.00 A A=1-335
+    8ICV X-ray 3.20 A A=1-335
+    8ICW X-ray 3.30 A A=1-335
+    8ICX X-ray 3.00 A A=1-335
+    8ICY X-ray 3.10 A A=1-335
+    8ICZ X-ray 3.10 A A=1-335
+    8VF8 X-ray 1.98 A A=1-335
+    8VF9 X-ray 1.90 A A=1-335
+    8VFA X-ray 2.05 A A=1-335
+    8VFB X-ray 2.64 A A=1-335
+    8VFC X-ray 2.48 A A=1-335
+    8VFD X-ray 2.10 A A=1-335
+    8VFE X-ray 2.09 A A=1-335
+    8VFF X-ray 1.69 A A=1-335
+    8VFG X-ray 1.54 A A=1-335
+    8VFH X-ray 2.01 A A=1-335
+    8VFI X-ray 1.77 A A=1-335
+    8VFJ X-ray 2.14 A A=1-335
+    9DWG EM 3.30 A L=1-335
+    9DWH EM 3.30 A L=1-335
+    9DWI EM 3.30 A L=1-335
+    9DWK EM 4.30 A L=1-335
+    9DWM EM 4.20 A L=1-335
+    9ICA X-ray 3.00 A A=1-335
+    9ICB X-ray 3.20 A A=1-335
+    9ICC X-ray 3.10 A A=1-335
+    9ICE X-ray 3.30 A A=1-335
+    9ICF X-ray 3.00 A A=1-335
+    9ICG X-ray 3.00 A A=1-335
+    9ICH X-ray 2.90 A A=1-335
+    9ICI X-ray 3.10 A A=1-335
+    9ICJ X-ray 3.10 A A=1-335
+    9ICK X-ray 2.70 A A=1-335
+    9ICL X-ray 2.80 A A=1-335
+    9ICM X-ray 2.90 A A=1-335
+    9ICN X-ray 3.00 A A=1-335
+    9ICO X-ray 2.90 A A=1-335
+    9ICP X-ray 3.10 A A=1-335
+    9ICQ X-ray 2.90 A A=1-335
+    9ICR X-ray 3.00 A A=1-335
+    9ICS X-ray 2.90 A A=1-335
+    9ICT X-ray 3.00 A A=1-335
+    9ICU X-ray 2.90 A A=1-335
+    9ICV X-ray 2.70 A A=1-335
+    9ICW X-ray 2.60 A A=1-335
+    9ICX X-ray 2.60 A A=1-335
+    9ICY X-ray 3.00 A A=1-335
+    9Y15 X-ray 1.85 A A=1-335
+    9Y16 X-ray 1.80 A A=1-335
+    9Y17 X-ray 1.85 A A=1-335
+    9Y18 X-ray 1.80 A A=1-335
+    9Y19 X-ray 1.90 A A=1-335
+    9Y1A X-ray 1.93 A A=1-335
+    9Y1B X-ray 1.90 A A=1-335
+    9Y1C X-ray 1.90 A A=1-335
+    9Y1D X-ray 1.70 A A=1-335
+    9Y1E X-ray 1.60 A A=1-335
+    9Y1F X-ray 1.80 A A=1-335
+    9Y1G X-ray 1.60 A A=1-335
+    9Y1H X-ray 1.96 A A=1-335
+    9Y1I X-ray 2.15 A A=1-335
+    9Y1J X-ray 1.55 A A=1-335
+    9Y1K X-ray 1.70 A A=1-335
+    9Y62 X-ray 2.10 A A=1-335

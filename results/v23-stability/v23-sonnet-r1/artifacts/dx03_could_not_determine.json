@@ -1,0 +1,58 @@
+[
+ {
+  "id": "CND1",
+  "limit": "Single-position resolution",
+  "statement": "The data do not support naming a single residue as differential. Spatial block-permutation null: window=1 p=1.000, window=3 p=0.068, window=5 p=0.083; first window size below 0.05 is 10 residues. Lag-1 autocorrelation of the per-position excess is 0.190.",
+  "number": 1.0,
+  "provenance": "execution_log.json#A1_analysis,execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND2",
+  "limit": "Residue pairing across subfamilies inside indel-rich segments",
+  "statement": "67 of 510 mTdT positions change their hPolmu partner between L-INS-i, G-INS-i and FFT-NS-2 alignments. Inside the nominated span: mTdT [388, 389, 390, 391, 392, 393, 394, 395] and hPolmu [373, 374, 375, 376, 377, 378, 379, 380] are unstable, so no residue pair is reported there.",
+  "number": 67,
+  "provenance": "execution_log.json#A1_analysis,execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND3",
+  "limit": "Significance as a discriminator",
+  "statement": "0.803 of the 518 scorable columns exceed the 95th percentile of the within-subfamily split-half null, so column-level significance carries almost no information; only effect size and spatial enrichment were used.",
+  "number": 0.803088803088803,
+  "provenance": "execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND4",
+  "limit": "Direction of evolutionary change",
+  "statement": "No directional claim is made. The two subfamily sets contain no outgroup and no ancestral reconstruction or outgroup-rooted tree was run (0 outgroup sequences used; hPollam and hPolbeta in refs.fasta were not analysed).",
+  "number": 0,
+  "provenance": "execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND5",
+  "limit": "Mechanism and template dependence",
+  "statement": "A sequence-divergence statistic cannot say that the nominated span causes template dependence. It also cannot say which of the registered hypotheses holds. In the nominated span the B set is more variable in length (sd 2.25 residues vs 0.28 in A) while medians are equal (21 vs 21); the composition differs (see segment_properties.json).",
+  "number": 2.24606365945856,
+  "provenance": "execution_log.json#B2_analysis"
+ },
+ {
+  "id": "CND6",
+  "limit": "Second enriched segment not nominated",
+  "statement": "A window at mTdT 130-139 is enriched at window=10 (p=0.006), but the mean B gap fraction there is 1.00: the signal is mainly presence versus absence of a segment in B, not a divergence between aligned residues. It was not nominated; this is a decision under the stated rule, and the data cannot say whether it is functionally relevant.",
+  "number": 0.9982035928143713,
+  "provenance": "execution_log.json#A1_analysis,execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND7",
+  "limit": "Coevolution analysis not run",
+  "statement": "No coevolution package (pydca plmdca or mfdca) was executed in this task, so the coevolution family contributes no method to the nomination. The effective sequence number needed to judge it was not measured; the value is 0 analyses.",
+  "number": 0,
+  "provenance": "execution_log.json#C1_analysis"
+ },
+ {
+  "id": "CND8",
+  "limit": "Robustness of the top window to alignment method",
+  "statement": "The top 20-residue window is the same in all three alignments: L-INS-i: mTdT 378-397, permutation p=0.004; G-INS-i: mTdT 378-397, permutation p=0.006; FFT-NS-2: mTdT 378-397, permutation p=0.002. Which window sizes are significant elsewhere changes by alignment.",
+  "number": 0.005994005994005994,
+  "provenance": "execution_log.json#C1_analysis"
+ }
+]

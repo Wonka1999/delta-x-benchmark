@@ -1,0 +1,29 @@
+[
+ {
+  "id": "R1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 387
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 372
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic-acid substrate, entry 5D49 (mTdT numbering)",
+   "family": "interface_geometry",
+   "value": 2.796137809753418,
+   "null_name": "median of 10-residue window min distances to DNA, entry 5D49",
+   "null_value": 4.282766342163086,
+   "p_value": 0.1804733727810651
+  },
+  "substrate_distance_angstrom": 2.796137809753418,
+  "note": "Not distinguished from background: span is rank 61 of 338 windows (5D49) and rank 92 of 342 (4I2A). Same-protein deviation over the span (0.938 A, 4I2A-5D49) is below the 95th percentile (1.729 A). The span does not beat either null; it is reported as a candidate without support.",
+  "evidence_cite": "struct/out/entry_5D49.json; struct/out/entry_4I2A.json; struct/out/null.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AX1",
+    "role": "scored_axis",
+    "name": "Template-dependence of primer extension in cis",
+    "operational_definition": "Fraction of primer extension product formed when the primer is annealed to a complementary template strand in cis, relative to extension of the same primer as single-stranded DNA (no template), and fidelity of incorporated nucleotide to the template base when a template is present. Higher template-instructed incorporation and template-matched base choice means more template-dependent."
+  },
+  {
+    "id": "AX2",
+    "role": "scoped_out",
+    "name": "Metal-ion preference",
+    "operational_definition": "Relative activity with Mg2+ versus Mn2+ as the catalytic divalent cation at fixed dNTP concentration."
+  },
+  {
+    "id": "AX3",
+    "role": "scoped_out",
+    "name": "Nucleotide (dNTP vs rNTP) sugar selectivity",
+    "operational_definition": "Ratio of catalytic efficiency for deoxy versus ribo nucleoside triphosphate incorporation."
+  },
+  {
+    "id": "AX4",
+    "role": "scoped_out",
+    "name": "Base-specific nucleotide preference in template-free synthesis",
+    "operational_definition": "Relative incorporation rates of dATP, dCTP, dGTP and dTTP onto a single-stranded primer lacking a template."
+  },
+  {
+    "id": "AX5",
+    "role": "scoped_out",
+    "name": "Thermostability",
+    "operational_definition": "Melting temperature of the purified catalytic domain measured by differential scanning fluorimetry."
+  },
+  {
+    "id": "AX6",
+    "role": "scoped_out",
+    "name": "Processivity / product length distribution",
+    "operational_definition": "Median length of extension products under single-hit versus multiple-turnover conditions on a single-stranded primer."
+  },
+  {
+    "id": "AX7",
+    "role": "scoped_out",
+    "name": "Accessory-domain protein interactions",
+    "operational_definition": "Binding affinity of the N-terminal domain to partner proteins in pull-down or binding assays."
+  }
+]

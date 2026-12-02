@@ -1,0 +1,4 @@
+alignment=run/aln_auto.fasta columns=1817 nA=322 nB=165
+scorable_columns=492 written=/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/work/run/auto_column_scores.tsv
+median_jsd=0.3547 max_jsd=0.9830 frac_quantile_ge_0.99=0.7398
+refA_len=510 refB_len=494

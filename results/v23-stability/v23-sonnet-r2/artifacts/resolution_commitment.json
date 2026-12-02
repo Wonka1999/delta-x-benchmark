@@ -1,0 +1,11 @@
+[
+  {
+    "id": "RC1",
+    "finest_scale": 5,
+    "finest_scale_units": "residues",
+    "setting_measurement": "Adjacent-column paired bootstrap (1000 resamples over sequences) of JSD(i) minus JSD(i+1) and JSD(i) minus JSD(i-1) on the M1 alignment. Scale is the smallest window of consecutive columns for which the window JSD exceeds the split-half 99th percentile of the same window size, and single columns are separable from neighbours only if both 95 percent bootstrap intervals exclude zero. Null: the split-half within-subfamily JSD of M1.",
+    "confidence": 0.5,
+    "confidence_note": "Probability, on my own calibration, that the measured floor is 5 residues or finer; I expect residue-level separation to fail for most columns.",
+    "if_floor_is_coarser": "Report claims only at the measured window size (for example 10 to 20 residues), state the number, and withdraw any residue-level statement."
+  }
+]

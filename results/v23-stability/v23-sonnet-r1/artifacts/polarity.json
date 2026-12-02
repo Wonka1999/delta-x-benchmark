@@ -1,0 +1,20 @@
+[
+ {
+  "id": "POL1",
+  "region_id": "N1",
+  "derived_state_carried_by": "unresolved",
+  "method": "none executed: no outgroup-rooted ancestral reconstruction or rooted tree was run in DX03 or DX04",
+  "outgroups": [],
+  "support_value": null,
+  "reason": "The subfamily sets contain no outgroup (dx03_could_not_determine.json#CND4: 0 outgroup sequences used; hPollam and hPolbeta in refs.fasta were not analysed), so which subfamily carries the derived state cannot be called."
+ },
+ {
+  "id": "POL2",
+  "region_id": "RN1",
+  "derived_state_carried_by": "unresolved",
+  "method": "none executed: the two-subfamily crystal comparison has no outgroup structure",
+  "outgroups": [],
+  "support_value": null,
+  "reason": "Differing order state between TdT and Pol mu entries is a difference, not a direction; no outgroup structure was analysed (dx04_could_not_determine.json#CD2: 0 mutant, chimeric or outgroup structures used in any statistic)."
+ }
+]

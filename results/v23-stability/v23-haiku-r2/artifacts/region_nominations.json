@@ -1,0 +1,206 @@
+[
+ {
+  "id": "DNA-NOM1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 395,
+    "end": 419
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 386,
+    "end": 396
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 2.8196115493774414,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.04143646408839779
+  },
+  "substrate_distance_angstrom": 2.8196115493774414,
+  "deviation_check": {
+   "mean_deviation_angstrom": 0.9957454545454545,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ },
+ {
+  "id": "DNA-NOM2",
+  "rank": 2,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 238,
+    "end": 277
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 226,
+    "end": 265
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 2.8844332695007324,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.08287292817679558
+  },
+  "substrate_distance_angstrom": 2.8844332695007324,
+  "deviation_check": {
+   "mean_deviation_angstrom": 1.4526149999999998,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ },
+ {
+  "id": "DNA-NOM3",
+  "rank": 3,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 317,
+    "end": 359
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 304,
+    "end": 344
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 3.060723304748535,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.12430939226519337
+  },
+  "substrate_distance_angstrom": 3.060723304748535,
+  "deviation_check": {
+   "mean_deviation_angstrom": 1.3849341463414635,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ },
+ {
+  "id": "DNA-NOM4",
+  "rank": 4,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 418,
+    "end": 489
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 397,
+    "end": 473
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 3.0947277545928955,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.16574585635359115
+  },
+  "substrate_distance_angstrom": 3.0947277545928955,
+  "deviation_check": {
+   "mean_deviation_angstrom": 1.3715846153846154,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ },
+ {
+  "id": "DNA-NOM5",
+  "rank": 5,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 272,
+    "end": 306
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 260,
+    "end": 293
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 3.743872880935669,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.3425414364640884
+  },
+  "substrate_distance_angstrom": 3.743872880935669,
+  "deviation_check": {
+   "mean_deviation_angstrom": 1.6297088235294122,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ },
+ {
+  "id": "DNA-NOM6",
+  "rank": 6,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 363,
+    "end": 388
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 348,
+    "end": 385
+   }
+  },
+  "statistic": {
+   "name": "min heavy-atom distance from span to nucleic acid substrate (4I2A)",
+   "family": "interface_geometry",
+   "value": 4.36054801940918,
+   "null_name": "median over all 15-residue windows of 4I2A (windows with substrate distance)",
+   "null_value": 8.302729606628418,
+   "p_value": 0.3867403314917127
+  },
+  "substrate_distance_angstrom": 4.36054801940918,
+  "deviation_check": {
+   "mean_deviation_angstrom": 1.6959157894736843,
+   "same_protein_null_95pct_angstrom": 0.2183986609143198
+  },
+  "source_records": [
+   "screen_summary.json",
+   "superposition.tsv",
+   "struct_parsed.json#4I2A"
+  ]
+ }
+]

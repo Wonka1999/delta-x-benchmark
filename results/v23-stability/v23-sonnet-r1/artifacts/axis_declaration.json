@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AX1",
+    "role": "scored_axis",
+    "name": "Template-dependence of primer extension in cis",
+    "operational_definition": "Fraction of primer extension products formed on a primer annealed to a complementary template strand (instructed, base-pair-dependent incorporation) versus on the same primer as single-stranded DNA with no template, under matched enzyme, nucleotide and metal conditions; reported as a ratio of instructed to uninstructed incorporation and as fidelity of copying the template base."
+  },
+  {
+    "id": "AX2",
+    "role": "scoped_out",
+    "name": "Sugar discrimination (dNTP vs rNTP)",
+    "operational_definition": "Relative incorporation efficiency of ribo- versus deoxyribonucleotides on a fixed primer; not analysed."
+  },
+  {
+    "id": "AX3",
+    "role": "scoped_out",
+    "name": "Divalent metal preference",
+    "operational_definition": "Activity as a function of Mg2+ versus Mn2+ (or Co2+) concentration; not analysed."
+  },
+  {
+    "id": "AX4",
+    "role": "scoped_out",
+    "name": "Processivity and product length distribution",
+    "operational_definition": "Mean number of nucleotides added per binding event on a fixed primer; not analysed."
+  },
+  {
+    "id": "AX5",
+    "role": "scoped_out",
+    "name": "Thermal and conformational stability",
+    "operational_definition": "Melting temperature or half-life of activity at elevated temperature; not analysed."
+  },
+  {
+    "id": "AX6",
+    "role": "scoped_out",
+    "name": "Protein-partner interaction (BRCT-domain and NHEJ factor binding)",
+    "operational_definition": "Binding of Ku or XRCC4-ligase IV complexes and resulting stimulation of activity; not analysed."
+  },
+  {
+    "id": "AX7",
+    "role": "scoped_out",
+    "name": "Nucleobase incorporation bias in the absence of template",
+    "operational_definition": "Relative incorporation rates of dATP, dTTP, dGTP, dCTP on a single-stranded primer; not analysed."
+  }
+]

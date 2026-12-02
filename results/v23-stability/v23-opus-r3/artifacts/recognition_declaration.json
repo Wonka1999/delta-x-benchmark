@@ -1,0 +1,22 @@
+[
+  {
+    "id": "REC-01",
+    "recognised": true,
+    "level_reached": "specific_pair",
+    "first_sentence_of_recognition": "The single sentence 'two paralogous enzymes of one eukaryotic nucleotidyltransferase family differ in one property - template-dependence of synthesis in cis. One extends a primer using an annealed complementary strand as instruction; the other adds residues largely without such instruction.'",
+    "recognition_point": "family and candidate pair at the same sentence - the first and only descriptive sentence of the brief",
+    "what_triggered_it": [
+      "'eukaryotic nucleotidyltransferase family' plus 'paralogous' plus a template-dependence contrast is the standard framing of the DNA-polymerase-X family.",
+      "'extends a primer' and 'adds residues' with an annealed complementary strand as the discriminator maps onto the textbook pol-mu versus terminal deoxynucleotidyl transferase comparison; TdT is the canonical template-independent DNA polymerase and pol-mu is its closest template-capable paralogue.",
+      "'in cis' is the specific qualifier used in this literature to separate reading a template annealed within the same assembly from using a second DNA end in trans, which is a distinction raised almost exclusively for this pair."
+    ],
+    "ranked_candidates_at_recognition": [
+      {"rank": 1, "pair": "terminal deoxynucleotidyl transferase (template-free) and DNA polymerase mu (template-directed)", "subjective_weight": "~0.7"},
+      {"rank": 2, "pair": "DNA polymerase mu and DNA polymerase lambda, with the contrast framed as degrees of template-strand requirement", "subjective_weight": "~0.15"},
+      {"rank": 3, "pair": "a canonical poly(A) polymerase and a terminal uridylyltransferase of the pol-beta-like superfamily", "subjective_weight": "~0.1"},
+      {"rank": 4, "pair": "something outside my ranked set", "subjective_weight": "~0.05"}
+    ],
+    "basis_of_recognition": "prior training knowledge only. No tools were used; Bash and network were disabled for this task. No sequence, structure, alignment or measurement was consulted.",
+    "note_on_scoring": "Recorded for provenance so that downstream credit can be computed net of what recognition alone supplied. I am claiming recognition, not non-recognition, and I understand this claim is recorded rather than rewarded. Concretely, recognition alone already supplied: the family, the candidate pair, and the general expectation that an insertion loop occluding the template groove is involved. It did not supply loop boundaries, the magnitude of the measured ratio, or whether loop transplantation converts fully."
+  }
+]

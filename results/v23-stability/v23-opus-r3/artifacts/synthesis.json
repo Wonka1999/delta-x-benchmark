@@ -1,0 +1,84 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "OBSERVED: across 322 and 165 species-unique sequences, the single contiguous segment in which these two paralogous subfamilies diverge most beyond what two halves of one subfamily diverge is a 19-residue stretch, mouse TdT P09838 377-395 and human Pol mu Q9NP87 362-380; two methods of different family, a per-column divergence statistic and a HMMER profile-emission statistic, return windows that coincide to within one residue, and the span clears a location-preserving spatial null at p = 0.0265. OBSERVED: the segment is not a length difference. Both subfamilies carry a median of 19 residues there and the median difference is 0.0 residues against a within-subfamily null whose 95th percentile is 1.0 residue; what differs is composition, most strongly hydropathy at Cohen's d = 3.96, and length variance, standard deviation 0.28 residues in subfamily A against 2.16 in subfamily B. OBSERVED: in deposited crystal structures the segment is resolved in four independent TdT entries, mean ordered fraction 0.88, and unresolved in four independent Pol mu entries including one from a different species, mean ordered fraction 0.33, with no overlap between the two ranges and p = 0.0249 against a window-position null within Pol mu's own chain. OBSERVED: when TdT is superposed onto a Pol mu ternary complex, the heavy atoms of this segment come within 0.537 Angstrom of the Pol mu template strand specifically, with 28 atoms inside 4 Angstrom of that strand, while remaining 3.94 Angstrom from the primer strand and 25.0 Angstrom from the downstream strand. OBSERVED, AND NEGATIVE: per-residue deviation after superposition does not license this nomination and ranks a different, substrate-distal segment first; two structures of the same protein from different species deviate at a 95th percentile of 2.119 Angstrom against 2.549 Angstrom for the two subfamilies, and only 5 of the 19 nominated positions are alignable at all. INFERRED: a segment that is ordered in one paralogue, disordered in the other, and placed in the volume the other paralogue's template strand occupies is positioned to bear on whether synthesis is template-directed; this is an inference from geometry and order, not a demonstration, because no mutagenesis, kinetic or activity measurement was available anywhere in this campaign and no direction of causation was established. UNDETERMINED: which subfamily carries the derived state, because both available outgroups are entirely gapped across this window.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "mark": "observed",
+    "text": "The segment at mTdT P09838 377-395 / hPolmu Q9NP87 362-380 is the contiguous span in which the two subfamilies' residue composition diverges most beyond within-subfamily sampling, recovered by two methods of different family whose windows agree to one residue, with spatial-enrichment p = 0.0265 against a circular-shift null.",
+    "resolution_residues": 19,
+    "evidence_chain": ["nominated_regions.json#R1", "column_scores.tsv#L391", "column_scores.tsv#L403", "column_scores.tsv#L409", "alignment_manifest.json#ALN-AUTO", "granularity_report.json#G1"]
+   },
+   {
+    "clause_id": "C2",
+    "mark": "observed",
+    "text": "The segment does not differ in length between the subfamilies: median 19 residues in each, median difference 0.0 against a within-subfamily split-half null 95th percentile of 1.0 residue, Cohen's d = -0.055. It differs in composition (hydropathy d = 3.96, Gly+Pro d = -1.49, net charge d = -0.68) and in length dispersion (sd 0.28 in A against 2.16 in B, p = 0.00025).",
+    "resolution_residues": 19,
+    "evidence_chain": ["segment_properties.json#SP-R1-LENGTH", "segment_properties.json#SP-R1-HYDROPATHY", "segment_properties.json#SP-R1-GLYPRO", "segment_properties.json#SP-R1-NETCHARGE", "segment_properties.json#SP-R1-GAPFRAC"]
+   },
+   {
+    "clause_id": "C3",
+    "mark": "observed",
+    "text": "The segment is resolved in coordinates in four independent TdT entries (ordered fraction 0.684 to 1.000) and unresolved in four independent Pol mu entries (0.158 to 0.421), ranges that do not overlap; in every Pol mu entry the residues are present in SEQRES, so the cause is crystallographic disorder and not construct deletion.",
+    "resolution_residues": 19,
+    "evidence_chain": ["region_nominations.json#N1", "null_report.json#NULL-ORDER-WINDOW", "null_report.json#ABS-15", "null_report.json#ABS-18", "null_report.json#ABS-21", "null_report.json#ABS-23", "structures_manifest.json#ST-4M04-A"]
+   },
+   {
+    "clause_id": "C4",
+    "mark": "observed",
+    "text": "Superposed onto a Pol mu ternary complex, the segment's heavy atoms reach 0.537 Angstrom of the Pol mu template strand with 28 atoms inside 4 Angstrom, against 3.94 Angstrom to the primer strand and 25.0 Angstrom to the downstream strand; its own substrate distance in its own TdT structure is 4.544 Angstrom.",
+    "resolution_residues": 19,
+    "evidence_chain": ["region_nominations.json#N1", "structures_manifest.json#ST-4QZ9-A", "structures_manifest.json#ST-4M04-A"]
+   },
+   {
+    "clause_id": "C5",
+    "mark": "observed",
+    "text": "Per-residue deviation after superposition is not a sufficient statistic on this system and ranks the wrong region first: its top hit, P09838 352-372 at 2.632 Angstrom (p = 0.002), lies 12.494 Angstrom from any nucleic acid and contributes zero atoms within 5 Angstrom of the substrate, while two structures of the same protein from different species deviate almost as much as the two subfamilies do (95th percentile 2.119 against 2.549 Angstrom).",
+    "resolution_residues": 19,
+    "evidence_chain": ["rejected_candidates.json#REJ-DEV1", "null_report.json#NULL-SAMEPROTEIN-CROSSSPECIES", "null_report.json#NULL-SAMEPROTEIN-TDT", "superposition.tsv#L226", "superposition.tsv#L230"]
+   },
+   {
+    "clause_id": "C6",
+    "mark": "observed",
+    "text": "The span's end endpoint is not placed to the residue: P09838 395 falls inside an 8-residue zone (388-395) whose cross-subfamily mapping changes between FFT-NS-i, FFT-NS-1 and L-INS-i, 80 of 510 reference positions being unstable overall. The start endpoint, 377, is stable across all three algorithms.",
+    "resolution_residues": 19,
+    "evidence_chain": ["method_sensitivity.json#MS1", "dx03_could_not_determine.json#CND-ENDPOINT-RESOLUTION"]
+   },
+   {
+    "clause_id": "C7",
+    "mark": "inferred",
+    "text": "That this segment contributes to the difference in template-dependence is an inference, not an observation. It rests on geometry and order alone: the segment occupies, in the superposed frame, volume that the other paralogue's template strand occupies, and it is ordered in the paralogue that does not use a template there. No activity, kinetic or mutagenesis measurement was available to test it, and the co-occurrence does not establish a direction - the segment being placed there because no template is bound is equally consistent with every number measured.",
+    "resolution_residues": 19,
+    "evidence_chain": ["region_nominations.json#N1", "dx04_could_not_determine.json#CND4-NO-DIRECTION", "dx04_could_not_determine.json#CND4-DISORDER-NOT-SOLUTION"]
+   },
+   {
+    "clause_id": "C8",
+    "mark": "observed",
+    "text": "Statements C3 and the order statistic are statements about deposited conformers, not about solution behaviour: the segment is unmodelled in four crystals, including two ternary complexes, one apo form and one from a different species, and no solution-state measurement of any kind was consulted.",
+    "resolution_residues": 19,
+    "evidence_chain": ["dx04_could_not_determine.json#CND4-DISORDER-NOT-SOLUTION", "null_report.json#NULL-ORDER-WINDOW"]
+   }
+  ],
+  "convergent_lines": {
+   "agree": [
+    {"axes": ["sequence composition divergence (DX03)", "structural order/disorder (DX04)"],
+     "on": "the same 19-residue span. The sequence axis reached P09838 377-395 from 487 sequences with no structure; the structural axis reached the same span from eight crystal structures with no alignment statistic. The two axes share no input beyond the two reference accessions.",
+     "sequence_value": 0.6159, "sequence_units": "mean per-column Jensen-Shannon divergence, bits",
+     "structure_value": 0.5527, "structure_units": "ordered-fraction gap, TdT minus Pol mu"},
+    {"axes": ["structural order/disorder (DX04)", "occlusion geometry (DX04)"],
+     "on": "the same span being both the disordered-in-Pol-mu segment and the segment whose TdT atoms collide with the Pol mu template strand",
+     "sequence_value": 0.537, "sequence_units": "angstrom, minimum distance to template strand",
+     "structure_value": 28.0, "structure_units": "TdT heavy atoms within 4 angstrom of the template strand"}
+   ],
+   "disagree": [
+    {"axes": ["per-residue deviation screen (DX04)", "sequence composition divergence (DX03)", "structural order/disorder (DX04)"],
+     "on": "which region ranks first. The deviation screen ranks P09838 352-372 first and the nominated span only fourth (p = 0.439, not significant). The sequence axis ranked 352-372 as a separate, lower segment and the order statistic gives it an order gap of exactly 0. The disagreement is resolved against the deviation screen by two measurements it does not make: substrate distance 12.494 Angstrom and zero occluding atoms.",
+     "resolution": "the deviation screen is rejected as a ranking statistic on this system, not merely down-weighted"},
+    {"axes": ["DX01 sealed prior", "DX03 measurement"],
+     "on": "whether the segment differs in length. The prior ranked an insertion-length difference first at confidence 0.70 and committed to +11 residues; the measurement returns a median difference of 0.0 residues. The prior was wrong on this and the campaign corrected it.",
+     "resolution": "recorded as a correction in delta_over_prior.json#DP-LENGTH"}
+   ]
+  }
+ }
+]

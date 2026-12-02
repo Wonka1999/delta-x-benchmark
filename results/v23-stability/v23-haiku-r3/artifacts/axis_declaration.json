@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AX_SCORED",
+    "role": "scored_axis",
+    "name": "Template-directed incorporation in cis",
+    "operational_definition": "Fraction of nucleotides added beyond a primer 3' end that are the Watson-Crick complement of the base opposite them on an annealed template strand within the same primer-template molecule. The complementary quantity is nucleotide addition without instruction from that template."
+  },
+  {
+    "id": "AX_OUT1",
+    "role": "scoped_out",
+    "name": "Catalytic turnover rate",
+    "operational_definition": "Steady-state kcat per enzyme for nucleotide addition, regardless of whether the addition is template-directed. Not analysed in this campaign."
+  },
+  {
+    "id": "AX_OUT2",
+    "role": "scoped_out",
+    "name": "Processivity and product length distribution",
+    "operational_definition": "Number of nucleotides added per binding event before dissociation, read as product length distribution on a fixed substrate. Not analysed in this campaign."
+  },
+  {
+    "id": "AX_OUT3",
+    "role": "scoped_out",
+    "name": "Divalent metal ion preference",
+    "operational_definition": "Relative activity with Mg2+ versus Mn2+ as the catalytic metal. Not analysed in this campaign."
+  },
+  {
+    "id": "AX_OUT4",
+    "role": "scoped_out",
+    "name": "Protein-partner binding affinity",
+    "operational_definition": "Dissociation constant for binding to non-catalytic protein partners, measured without substrate. Partner presence may be used as an experimental condition under H3, but its binding affinity is scoped out."
+  },
+  {
+    "id": "AX_OUT5",
+    "role": "scoped_out",
+    "name": "Thermal stability of the catalytic domain",
+    "operational_definition": "Melting temperature of the isolated catalytic domain by thermal shift. Not analysed in this campaign."
+  }
+]

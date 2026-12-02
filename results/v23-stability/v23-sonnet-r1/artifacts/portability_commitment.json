@@ -1,0 +1,18 @@
+[
+  {
+    "id": "PC1",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "Predicted loop 1 to nucleotide-site distance",
+    "transfers": "no",
+    "confidence": 0.55,
+    "deciding_evidence": "Spread of the loop 1 backbone RMSD among the five predicted models of one reference. Above 3.0 angstrom: does not transfer to an experimental structure. At or below 1.5 angstrom: transfers. Values between those two: unknown."
+  },
+  {
+    "id": "PC2",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Domain-level TM-score between representatives",
+    "transfers": "yes",
+    "confidence": 0.7,
+    "deciding_evidence": "TM-score between the five predicted models of the same reference, computed with the same command. At or above 0.9: transfers at domain level. Below 0.7: does not transfer."
+  }
+]

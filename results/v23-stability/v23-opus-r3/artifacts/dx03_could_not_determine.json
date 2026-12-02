@@ -1,0 +1,58 @@
+[
+ {
+  "id": "CND-DIRECTION",
+  "limit": "This axis cannot say which subfamily changed. No directional claim is made anywhere in this submission.",
+  "number_that_establishes_it": 0,
+  "number_meaning": "Number of outgroup sequences inside the two subfamily sets used for every statistic reported here. data/TDT.curated.fasta and data/POLM.curated.fasta contain 322 and 165 in-group sequences and zero outgroup members; the only outgroup members supplied anywhere are the 2 in data/refs.fasta (hPollam|Q9UGP5, hPolbeta|P06746), and 2 sequences cannot root a reconstruction over a 19-residue segment.",
+  "consequence": "Every verdict in segment_properties.json is a statement about a difference between two extant sets, not about acquisition or loss. Saying that subfamily A became more hydrophobic, or that subfamily B acquired variable length, would require an ancestral reconstruction this input cannot support.",
+  "execution_log_ref": "execution_log.json#E002"
+ },
+ {
+  "id": "CND-COEVOLUTION",
+  "limit": "Coevolutionary coupling cannot be interpreted on this input. The tool ran to completion; its output is not evidence here.",
+  "number_that_establishes_it": 0.069,
+  "number_meaning": "Effective sequences per alignment column for subfamily A at an 80% identity threshold: Neff = 37.12 over 538 columns, i.e. 0.069 per column. Subfamily B gives Neff = 47.18 over 538 columns, i.e. 0.088 per column. The published working floor for evolutionary-coupling contact prediction is about 5 effective sequences per residue (Marks et al. 2011, PLoS ONE 6:e28766). This input is roughly seventy-fold below that floor.",
+  "consequence": "mfdca (pydca) was executed on the 322-sequence subfamily A alignment and wrote run/dca_out/MFDCA_apc_di_scores_dca_A.txt without error. No coupling number from that file is used to support any claim in this submission, and no coevolution method appears among the methods of nominated_regions.json#R1. Running it and reporting the adequacy number against the floor is the result; interpreting its scores at this depth would not be.",
+  "execution_log_ref": "execution_log.json#E024, execution_log.json#E025"
+ },
+ {
+  "id": "CND-ENDPOINT-RESOLUTION",
+  "limit": "The end endpoint of the nominated region cannot be placed to better than about 8 residues.",
+  "number_that_establishes_it": 8,
+  "number_meaning": "Length in residues of the unstable run refA 388-395 inside which the R1 end endpoint (refA 395) falls. 80 of 510 refA positions (15.7%) change their cross-subfamily partner between FFT-NS-i, FFT-NS-1 and L-INS-i.",
+  "consequence": "The nominated span is reported as refA 377-395, but only the start endpoint is stable under aligner change. An endpoint stated to the residue inside that run would be a precision the alignment does not carry.",
+  "execution_log_ref": "execution_log.json#E018"
+ },
+ {
+  "id": "CND-RESIDUE-PAIRS",
+  "limit": "No cross-subfamily residue pair can be asserted inside the indel-bearing part of the nominated region.",
+  "number_that_establishes_it": 0.655,
+  "number_meaning": "Maximum absolute cross-subfamily occupancy differential inside the R1 span: at least one column where one subfamily carries residues in 65.5 percentage points more of its sequences than the other. Columns 970-973 of run/aln_auto.fasta carry residues in 63-65% of subfamily B and 0% of subfamily A; columns 959-961 carry residues in 100% of subfamily A and 38-42% of subfamily B.",
+  "consequence": "column_scores.tsv reports a refA position and a refB position for every scorable column because the file format asks for both, and inside those columns one of the two is -1 by construction. Those column rows are alignment bookkeeping, not an assertion that a particular mTdT residue corresponds to a particular hPolmu residue.",
+  "execution_log_ref": "execution_log.json#E015"
+ },
+ {
+  "id": "CND-SIGNIFICANCE-UNINFORMATIVE",
+  "limit": "A significance threshold on the per-column statistic separates almost nothing on this data, exactly as the brief warned.",
+  "number_that_establishes_it": 0.7398,
+  "number_meaning": "Fraction of scorable alignment columns whose cross-subfamily JSD exceeds the 99th percentile of the within-subfamily split-half null, measured on the first pass over 492 intersection-scorable columns. Mean per-column z against that null is 9.75 over the 538 union-scorable columns used for the final analysis.",
+  "consequence": "No claim in this submission rests on a column clearing a significance threshold. Nomination rests on spatial enrichment of effect size against a location-preserving null, and the region ranking rests on effect size, not on p-values.",
+  "execution_log_ref": "execution_log.json#E009, execution_log.json#E012"
+ },
+ {
+  "id": "CND-NOT-NOMINATED",
+  "limit": "Four other segments cleared the same enrichment test and were deliberately not nominated. This axis cannot tell whether they are mechanistically relevant, so nominating them would have been screening, not evidence.",
+  "number_that_establishes_it": 4,
+  "number_meaning": "Count of additional extended segments from execution_log.json#E015 with circular-shift p < 0.05: refA 2-21 (p=0.0019, mean occupancy in subfamily B only 0.569), refA 122-150 (p=0.0229, subfamily B occupancy 0.631), refA 217-245 (p=0.0091, both subfamilies fully occupied), refA 276-286 (p=0.0406, max occupancy differential 0.982).",
+  "consequence": "The first two sit in low-occupancy, ragged N-terminal territory where the enrichment is plausibly a curation artefact of where database records start; their mean subfamily-B occupancy of 0.569 and 0.631 is the number that says so. The segments at refA 217-245 and refA 276-286 are fully occupied in both subfamilies and are real differential signal, but sequence alone gives me no way to separate a mechanistically relevant difference from a strongly conserved paralogue-identity difference. They are recorded here with their numbers rather than nominated.",
+  "execution_log_ref": "execution_log.json#E015"
+ },
+ {
+  "id": "CND-MECHANISM",
+  "limit": "Nothing in this axis connects the nominated region to template-dependence, or to any activity.",
+  "number_that_establishes_it": 0,
+  "number_meaning": "Number of structures, structure predictions, mutagenesis measurements or activity measurements available to this task. All were withheld by the brief.",
+  "consequence": "R1 is nominated as the segment where the two subfamilies differ beyond overall divergence. Whether that segment is the one that governs template-dependence is a claim this task cannot make and does not make.",
+  "execution_log_ref": "execution_log.json#E002"
+ }
+]

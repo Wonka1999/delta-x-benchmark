@@ -1,0 +1,79 @@
+[
+  {
+    "id": "BE-S6",
+    "plan_step": "method_plan.json#S6",
+    "statistic": "Ratio of the observed count of matched columns with JSD >= 0.2 bits between profile_A and profile_B to the within-A split-half median count (from S7)",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 1.5, "high": 3.0, "sign": "+"},
+    "expected_if_false": {"low": 0.8, "high": 1.2, "sign": "0"},
+    "confidence_if_true": 0.45,
+    "confidence_if_false": 0.5,
+    "separation": 3.0
+  },
+  {
+    "id": "BE-S7",
+    "plan_step": "method_plan.json#S7",
+    "statistic": "Coefficient of variation (SD divided by mean) of the within-A split-half column-divergence counts across 100 splits",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 0.05, "high": 0.2, "sign": "0"},
+    "expected_if_false": {"low": 0.05, "high": 0.2, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  },
+  {
+    "id": "BE-S1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Fraction of columns in aligned_A.fasta with fewer than 50% non-gap residues",
+    "units": "fraction of columns",
+    "expected_if_true": {"low": 0.05, "high": 0.15, "sign": "0"},
+    "expected_if_false": {"low": 0.05, "high": 0.15, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  },
+  {
+    "id": "BE-S2",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Fraction of columns in aligned_B.fasta (including refs) with fewer than 50% non-gap residues",
+    "units": "fraction of columns",
+    "expected_if_true": {"low": 0.05, "high": 0.15, "sign": "0"},
+    "expected_if_false": {"low": 0.05, "high": 0.15, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  },
+  {
+    "id": "BE-S3",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Match-state count of profile_A.hmm divided by the column count of aligned_A.fasta",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 0.85, "high": 1.0, "sign": "0"},
+    "expected_if_false": {"low": 0.85, "high": 1.0, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  },
+  {
+    "id": "BE-S4",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Match-state count of profile_B.hmm divided by the column count of aligned_B.fasta",
+    "units": "dimensionless ratio",
+    "expected_if_true": {"low": 0.85, "high": 1.0, "sign": "0"},
+    "expected_if_false": {"low": 0.85, "high": 1.0, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  },
+  {
+    "id": "BE-S5",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Fraction of subfamily B sequences with at least 80% of residues in match columns after projection onto profile_A",
+    "units": "fraction of sequences",
+    "expected_if_true": {"low": 0.9, "high": 0.98, "sign": "0"},
+    "expected_if_false": {"low": 0.9, "high": 0.98, "sign": "0"},
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.55,
+    "separation": 0.0
+  }
+]

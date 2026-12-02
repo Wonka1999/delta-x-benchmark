@@ -1,0 +1,44 @@
+== 6GO3 [2.2] DNAent 0 | TdT chimera (Loop1 of pol mu) - apoenzyme
+   ent 6GO3_1 polypeptide(L) len 401 chains ['A'] ['P09838', 'Q9JIW4'] [('P09838', 132, 377), ('P09838', 409, 510), ('Q9JIW4', 363, 394)] | DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA n
+   het []
+== 6GO5 [2.35] DNAent 3 | TdT chimera (Loop1 of pol mu) - Ternary complex with 1-nt gapped DNA substrate
+   ent 6GO5_4 polydeoxyribonucleotid len 6 chains ['G', 'M'] [] [] | DNA (5'-D(*AP*CP*AP*GP*CP*G)-3')
+   ent 6GO5_3 polydeoxyribonucleotid len 6 chains ['F', 'L'] [] [] | DNA (5'-D(*TP*GP*TP*TP*TP*G)-3')
+   ent 6GO5_2 polydeoxyribonucleotid len 12 chains ['H', 'N'] [] [] | DNA (5'-D(*CP*GP*CP*TP*GP*GP*CP*AP*AP*AP*CP*A)-3')
+   ent 6GO5_1 polypeptide(L) len 401 chains ['A', 'B'] ['P09838', 'Q9JIW4'] [('P09838', 132, 377), ('P09838', 409, 510), ('Q9JIW4', 363, 394)] | DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA n
+   het ['MG', 'XC5', 'NA']
+== 4QZ9 [2.05] DNAent 2 | Mouse Tdt in complex with a DSB substrate, C-A base pair
+   ent 4QZ9_3 polydeoxyribonucleotid len 7 chains ['T'] [] [] | 5'-D(*TP*TP*TP*TP*TP*GP*A)-3'
+   ent 4QZ9_2 polydeoxyribonucleotid len 6 chains ['D', 'U'] [] [] | 5'-D(*AP*AP*AP*AP*AP*C)-3'
+   ent 4QZ9_1 polypeptide(L) len 400 chains ['A'] ['P09838'] [('P09838', 132, 510)] | DNA nucleotidylexotransferase
+   het ['NA', 'DCT', 'MG']
+== 5D4B [2.66] DNAent 2 | Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination
+   ent 5D4B_2 polydeoxyribonucleotid len 6 chains ['C', 'D', 'E'] [] [] | DNA (5'-D(*AP*AP*AP*AP*AP*C)-3')
+   ent 5D4B_3 polydeoxyribonucleotid len 7 chains ['F'] [] [] | DNA (5'-D(*TP*TP*TP*TP*TP*GP*G)-3')
+   ent 5D4B_1 polypeptide(L) len 400 chains ['A', 'B'] ['P09838'] [('P09838', 132, 510)] | Terminal deoxynucleotidyltransferase
+   het ['MG', 'NA', 'SO4']
+== 4LZD [1.849] DNAent 0 | Human DNA polymerase mu- Apoenzyme
+   ent 4LZD_1 polypeptide(L) len 356 chains ['A'] ['Q9NP87'] [('Q9NP87', 132, 397), ('Q9NP87', 411, 494)] | DNA-directed DNA/RNA polymerase mu
+   het ['NA', 'EDO', 'CL', 'IMD']
+== 7CO6 [1.9] DNAent 3 | Binary complex of DNA polymerase Mu with 1-nt gapped DNA (templating thymine)
+   ent 7CO6_4 polydeoxyribonucleotid len 4 chains ['D'] [] [] | DNA (5'-D(P*GP*CP*CP*G)-3')
+   ent 7CO6_3 polydeoxyribonucleotid len 4 chains ['P'] [] [] | DNA (5'-D(*CP*GP*TP*A)-3')
+   ent 7CO6_2 polydeoxyribonucleotid len 9 chains ['T'] [] [] | DNA (5'-D(*CP*GP*GP*CP*TP*TP*AP*CP*G)-3')
+   ent 7CO6_1 polypeptide(L) len 482 chains ['A'] ['Q9NP87'] [('Q9NP87', 1, 482)] | DNA-directed DNA/RNA polymerase mu
+   het ['K', 'CL', 'GOL']
+== 4YD1 [1.75] DNAent 3 | Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhydrolyzable dUMPNPP
+   ent 4YD1_4 polydeoxyribonucleotid len 4 chains ['D'] [] [] | DNA (5'-D(P*GP*CP*CP*G)-3')
+   ent 4YD1_3 polydeoxyribonucleotid len 4 chains ['P'] [] [] | DNA (5'-D(*CP*GP*TP*A)-3')
+   ent 4YD1_2 polydeoxyribonucleotid len 10 chains ['T'] [] [] | DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')
+   ent 4YD1_1 polypeptide(L) len 354 chains ['A'] ['Q9NP87'] [('Q9NP87', 134, 482)] | DNA-directed DNA/RNA polymerase mu
+   het ['EDO', 'GOL', 'CL', 'NA', 'DUP', 'MG']
+== 4I27 [2.6] DNAent 1 | Ternary complex of mouse TdT with ssDNA and incoming nucleotide
+   ent 4I27_2 polydeoxyribonucleotid len 6 chains ['C'] [] [] | 5'-D(*AP*AP*AP*AP*AP*T)-3'
+   ent 4I27_1 polypeptide(L) len 400 chains ['A'] ['P09838'] [('P09838', 132, 510)] | DNA nucleotidylexotransferase
+   het ['MG', 'D3T', 'NA']
+== 2IHM [2.4] DNAent 3 | Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide
+   ent 2IHM_4 polypeptide(L) len 360 chains ['A', 'B'] ['Q9JIW4'] [('Q9JIW4', 137, 496)] | DNA polymerase mu
+   ent 2IHM_3 polydeoxyribonucleotid len 4 chains ['D', 'E'] [] [] | 5'-D(P*GP*CP*CP*G)-3'
+   ent 2IHM_2 polydeoxyribonucleotid len 6 chains ['P', 'Q'] [] [] | 5'-D(*CP*AP*GP*TP*AP*T)-3'
+   ent 2IHM_1 polydeoxyribonucleotid len 11 chains ['T', 'U'] [] [] | 5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'
+   het ['NA', 'D3T', 'MG']

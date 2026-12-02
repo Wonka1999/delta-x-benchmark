@@ -1,0 +1,2489 @@
+{
+ "data": {
+  "entries": [
+   {
+    "rcsb_id": "1JMS",
+    "struct": {
+     "title": "Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.36
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "TERMINAL DEOXYNUCLEOTIDYLTRANSFERASE"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "NSSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "1KDH",
+    "struct": {
+     "title": "Binary Complex of Murine Terminal Deoxynucleotidyl Transferase with a Primer Single Stranded DNA"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      3.0
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 2
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Terminal deoxynucleotidyltransferase short isoform"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "KKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(P*(BRU)P*(BRU)P*(BRU)P*(BRU))-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "UUUU",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     }
+    ]
+   },
+   {
+    "rcsb_id": "1KEJ",
+    "struct": {
+     "title": "Crystal Structure of Murine Terminal Deoxynucleotidyl Transferase complexed with ddATP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      3.0
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Terminal deoxynucleotidyltransferase short isoform"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "KKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4I27",
+    "struct": {
+     "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.6
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 2
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*AP*AP*AP*AP*AP*T)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "AAAAAT",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4I2A",
+    "struct": {
+     "title": "Binary complex of mouse TdT with ssDNA in absence of divalent transition metal ion"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.9
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 2
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*AP*AP*(BRU)P*AP*A)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "AAUAA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4IQT",
+    "struct": {
+     "title": "Tdt core in complex with inhibitor 6-[4-(3-fluorobenzoyl)-1H-pyrrol-2-yl]-2-hydroxy-4-oxohexa-2,5-dienoic acid"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.6
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "HMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNAMGSSHHHHHHSSGLVPRGS",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5D46",
+    "struct": {
+     "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.8
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*TP*TP*TP*TP*TP*GP*C)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "TTTTTGC",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C",
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*AP*AP*AP*AP*AP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "AAAAAC",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "B",
+        "E"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Terminal deoxynucleotidyltransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6GO3",
+    "struct": {
+     "title": "TdT chimera (Loop1 of pol mu) - apoenzyme"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.2
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        },
+        {
+         "database_accession": "Q9JIW4",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "2COE",
+    "struct": {
+     "title": "Solution structure of BRCT domain of terminal deoxynucleotidyltransferase"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": null,
+     "experimental_method": "NMR",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "deoxynucleotidyltransferase, terminal variant"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSSGSSGTGALMASSPQDIKFQDLVVFILEKKMGTTRRALLMELARRKGFRVENELSDSVTHIVAENNSGSDVLEWLQAQKVQVSSQPELLDVSWLIECIGAGKPVEMTGKHQLSGPSSG",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P04053",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "2IHM",
+    "struct": {
+     "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.4
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCAATACTG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T",
+        "U"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*CP*AP*GP*TP*AP*T)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CAGTAT",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P",
+        "Q"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(P*GP*CP*CP*G)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D",
+        "E"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "SMPAYACQRPSPLTHHNTLLSEALETLAEAAGFEANEGRLLSFSRAASVLKSLPCPVASLSQLHGLPYFGEHSTRVIQELLEHGTCEEVKQVRCSERYQTMKLFTQVFGVGVKTANRWYQEGLRTLDELREQPQRLTQQQKAGLQYYQDLSTPVRRADAEALQQLIEAAVRQTLPGATVTLTGGFRRGKLQGHDVDFLITHPEEGQEVGLLPKVMSCLQSQGLVLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILGLPQPQQAALAGALPPCPTWKAVRVDLVVTPSSQFPFALLGWTGSQFFERELRRFSRQEKGLWLNSHGLFDPEQKRVFHATSEEDVFRLLGLKYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "B"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9JIW4",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4LZD",
+    "struct": {
+     "title": "Human DNA polymerase mu- Apoenzyme"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.849
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4M04",
+    "struct": {
+     "title": "Human DNA Polymerase Mu ternary complex"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.898
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "downstream primer strand"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": null
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "upstream primer strand"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": null
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "template strand"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": null
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4YCX",
+    "struct": {
+     "title": "Binary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.1
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCAATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5TWP",
+    "struct": {
+     "title": "Pre-catalytic ternary complex of human Polymerase Mu with incoming nonhydrolyzable UMPNPP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.001
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5TXX",
+    "struct": {
+     "title": "DNA Polymerase Mu Pre-Catalytic Ground State Ternary Complex, Ca2+"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.948
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5TYB",
+    "struct": {
+     "title": "DNA Polymerase Mu Reactant Complex, 10mM Mg2+ (7.5 min)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.848
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*AP*T)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTAT",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "unidentified"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5VZ7",
+    "struct": {
+     "title": "Pre-catalytic ternary complex of human Polymerase Mu (G433A) mutant with incoming nonhydrolyzable UMPNPP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.551
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLAWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5ZLC",
+    "struct": {
+     "title": "Binary complex of human DNA Polymerase Mu with MndGTP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.0
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6AEC",
+    "struct": {
+     "title": "Binary complex of human DNA Polymerase Mu with MnATP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.72
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       },
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6IPD",
+    "struct": {
+     "title": "Post-catalytic Complex of Human DNA Polymerase Mu with Templating Adenine and Mn-8oxodGMP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.7
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*AP*(8OG))-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTAG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       },
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6P1M",
+    "struct": {
+     "title": "Binary complex of human DNA Polymerase Mu with 1-nt gapped substrate containing template 8OG"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.65
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*(8OG)P*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCGTACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6VEZ",
+    "struct": {
+     "title": "DNA Polymerase Mu, 8-oxorGTP:At Pre-Catalytic Ternary Complex, 20 mM Ca2+ (60 min)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.875
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCATACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6WIC",
+    "struct": {
+     "title": "Pre-catalytic quaternary complex of human Polymerase Mu on a complementary DNA double-strand break substrate"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.55
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 5
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "ACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "U"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*T)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCAT",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "7KSS",
+    "struct": {
+     "title": "DNA Polymerase Mu, dGTP:Ct Pre-Catalytic Ground State Ternary Complex, 10 mM Ca2+ (20min)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.503
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*CP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCCTACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "7KTA",
+    "struct": {
+     "title": "DNA Polymerase Mu, 8-oxodGTP:Ct Pre-Catalytic Ground State Ternary Complex, 20 mM Ca2+ (120min)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.844
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*CP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCCTACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "9CQ3",
+    "struct": {
+     "title": "The gap-filling complex with Pol mu engaged in the NHEJ pathway"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.8
+     ],
+     "experimental_method": "EM",
+     "polymer_entity_count": 11
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (34-MER)"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GACTAGATCAGAAGCAGTAGAGCATGCATAGTTTTTAGTTTATTGGGCGCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "K"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (42-MER)"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGCGCCCAGCTTTCCCAGCTAATAAACTAAAAACATTCGTTCACGTGAGTTCCAGTACAAGTCTAGTC",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "J"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (38-MER)"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGCGCCCAGCTTTCCCAGCTAATAAACTAAAAACTATGCATGCTCTACTGCTTCTGATCTAGTCGACT",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "I"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Protein PAXX"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSQDPMDPLSPPLCTLPPGPEPPRFVCYCEGEESGEGDRGGFNLYVTDAAELWSTCFTPDSLAALKARFGLSAAEDITPRFRAACEQQAVALTLQEDRASLTLSGGPSALAFDLSKVPGPEAAPRLRALTLGLAKRVWSLERRLAAAEETAVSPRKSPRPAGPQLFLPDPDPQRGGPGPGVRRRCPGESLINPGFKSKKPAGGVDFDET",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "G",
+        "H"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9BUH6",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA ligase 4"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GPVMAASQTSQTVASHVPFADLCSTLERIQKSKGRAEKIRHFREFLDSWRKFHDALHKNHKDVTDSFYPAMRLILPQLERERMAYGIKETMLAKLYIELLNLPRDGKDALKLLNYRTPTGTHGDAGDFAMIAYFVLKPRCLQKGSLTIQQVNDLLDSIASNNSAKRKDLIKKSLLQLITQSSALEQKWLIRMIIKDLKLGVSQQTIFSVFHNDAAELHNVTTDLEKVCRQLHDPSVGLSDISITLFSAFKPMLAAIADIEHIEKDMKHQSFYIETKLDGERMQMHKDGDVYKYFSRNGYNYTDQFGASPTEGSLTPFIHNAFKADIQICILDGEMMAYNPNTQTFMQKGTKFDIKRMVEDSDLQTCYCVFDVLMVNNKKLGHETLRKRYEILSSIFTPIPGRIEIVQKTQAHTKNEVIDALNEAIDKREEGIMVKQPLSIYKPDKRGEGWLKIKPEYVSGLMDELDILIVGGYWGKGSRGGMMSHFLCAVAEKPPPGEKPSVFHTLSRVGSGCTMKELYDLGLKLAKYWKPFHRKAPPSSILCGTEKPEVYIEPCNSVIVQIKAAEIVPSDMYKTGCTLRFPRIEKIRDDKEWHECMTLDDLEQLRGKASGKLASKHLYIGGDDEPQEKKRKAAPKMKKVIGIIEHLKAPNLTNVNKISNIFEDVEFCVMSGTDSQPKPDLENRIAEFGGYIVQNPGPDTYCVIAGSENIRVKNIILSNKHDVVKPAWLLECFKTKSFVPWQPRFMIHMCPSTKEHFAREYDCYGDSYFIDTDLNQLKEVFSGIKNSNEQTPEEMASLIADLEYRYSWDCSPLSMFRRHTVYLDSYAVINDLSTKNEGTRLAIKALELRFHGAKVVSCLAEGVSHVIIGEDHSRVADFKAFRRTFKRKFKILKESWVTDSIDKCELQEENQYLI",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "F",
+        "f"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P49917",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA repair protein XRCC4"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MERKISRIHLVSEPSITHFLQVSWEKTLESGFVITLTDGHSAWTGTVSESEISQEADDMAMEKGKYVGELRKALLSGAGPADVYTFNFSKESCYFFFEKNLKDVSFRLGSFNLEKVENPAEVIRELICYCLDTIAENQAKNEHLQKENERLLRDWNDVQGRFEKCVSAKEALETDLYKRFILVLNEKKTKIRSLHNKLLNAAQEREKDIKQEGETAICSEMTADRDPVYDESTDEESENQTDLSGLASAAVSKDDSIISSLDVTDIAPSRKRRQRMQRNLGTEPKMAPQENQLQEKENSRPDSSLPETSKKEHISAENMSLETLRNSSPEDLFDEI",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D",
+        "E",
+        "d",
+        "e"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q13426",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Non-homologous end-joining factor 1"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GPVMEELEQGLLMQPWAWLQLAENSLLAKVFITKQGYALLVSDLQQVWHEQVDTSVVSQRAKELNKRLTAPPAAFLCHLDNLLRPLLKDAAHPSEATFSCDCVADALILRVRSELSGLPFYWNFHCMLASPSLVSQHLIRPLMGMSLALQCQVRELATLLHMKDLEIQDYQESGATLIRDRLKTEPFEENSFLEQFMIEKLPEACSIGDGKPFVMNLQDLYMAVTTQEVQVGQKHQGAGDPHTSNSASLQGIDSQCVNQPEQLVSSAPTLSAPEKESTGTSGPLQRPQLSKVKRKKPRGLFS",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C",
+        "c"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9H9Q4",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "X-ray repair cross-complementing protein 5"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MVRSGNKAAVVLCMDVGFTMSNSIPGIESPFEQAKKVITMFVQRQVFAENKDEIALVLFGTDGTDNPLSGGDQYQNITVHRHLMLPDFDLLEDIESKIQPGSQQADFLDALIVSMDVIQHETIGKKFEKRHIEIFTDLSSRFSKSQLDIIIHSLKKCDISLQFFLPFSLGKEDGSGDRGDGPFRLGGHGPSFPLKGITEQQKEGLEIVKMVMISLEGEDGLDEIYSFSESLRKLCVFKKIERHSIHWPCRLTIGSNLSIRIAAYKSILQERVKKTWTVVDAKTLKKEDIQKETVYCLNDDDETEVLKEDIIQGFRYGSDIVPFSKVDEEQMKYKSEGKCFSVLGFCKSSQVQRRFFMGNQVLKVFAARDDEAAAVALSSLIHALDDLDMVAIVRYAYDKRANPQVGVAFPHIKHNYECLVYVQLPFMEDLRQYMFSSLKNSKKYAPTEAQLNAVDALIDSMSLAKKDEKTDTLEDLFPTTKIPNPRFQRLFQCLLHRALHPREPLPPIQQHIWNMLNPPAEVTTKSQIPLSKIKTLFPLIEAKKKDQVTAQEIFQDNHEDGPTAKKLKTEQGGAHFSVSSLAEGSVTSVGSVNPAENFRVLVKQKKASFEEASNQLINHIEQFLDTNETPYFMKSIDCIRAFREEAIKFSEEQRFNNFLKALQEKVEIKQLNHFWEIVVQDGITLITKEEASGSSVTAEEAKKFLAPKDKPSGDTAAVFEEGGDVDDLLDMI",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "B",
+        "b"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P13010",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "HHHHHHSSGLEVLFQGPHMLPKRRRARVGSPSGDAASSTPPSTRFPGVAIYLVEPRMGRSRRAFLTGLARSKGFRVLDACSSEATHVVMEETSAEEAVSWQERRMAAAPPGCTPPALLDISWLTESLGAGQPVPVECRHRLEVAGPRKGPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPPGAAVGGSTRPCPSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "M",
+        "m"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (37-MER)"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GACTTGTACTGGAACTCACGTGAACGAATGTTTTTAGTTTATTGGGCGCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "L"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "X-ray repair cross-complementing protein 6"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GPVMSGWESYYKTEGDEEAEEEQEENLEASGDYKYSGRDSLIFLVDASKAMFESQSEDELTPFDMSIQCIQSVYISKIISSDRDLLAVVFYGTEKDKNSVNFKNIYVLQELDNPGAKRILELDQFKGQQGQKRFQDMMGHGSDYSLSEVLWVCANLFSDVQFKMSHKRIMLFTNEDNPHGNDSAKASRARTKAGDLRDTGIFLDLMHLKKPGGFDISLFYRDIISIAEDEDLRVHFEESSKLEDLLRKVRAKETRKRALSRLKLKLNKDIVISVGIYNLVQKALKPPPIKLYRETNEPVKTKTRTFNTSTGGLLLPSDTKRSQIYGSRQIILEKEETEELKRFDDPGLMLMGFKPLVLLKKHHYLRPSLFVYPEESLVIGSSTLFSALLIKCLEKEVAALCRYTPRRNIPPYFVALVPQEEELDDQKIQVTPPGFQLVFLPFADDKRKMPFTEKIMATPEQVGKMKAIVEKLRFTYRSDSFENPVLQQHFRNLEALALDLMEPEQAVDLTLPKVEAMNKRLGSLVDEFKELVYPPDYNPEGKVTKRKHDNEGSGSKRPKVEYSEEELKTHISKGTLGKFTVPMLKEACRAYGLKSGLKKQELLEALTKHFQD",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "a"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P12956",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "7CO6",
+    "struct": {
+     "title": "Binary complex of DNA polymerase Mu with 1-nt gapped DNA (templating thymine)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.9
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*TP*TP*AP*CP*G)-3')"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "CGGCTTACG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "synthetic construct"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MLPKRRRARVGSPSGDAASSTPPSTRFPGVAIYLVEPRMGRSRRAFLTGLARSKGFRVLDACSSEATHVVMEETSAEEAVSWQERRMAAAPPGCTPPALLDISWLTESLGAGQPVPVECRHRLEVAGPRKGPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "Q9NP87",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "6GO4",
+    "struct": {
+     "title": "TdT chimera (Loop1 of pol mu) - binary complex with ddCTP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.96
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 1
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        },
+        {
+         "database_accession": "Q9JIW4",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5W4E",
+    "struct": {
+     "title": "Importin binding to Tdt NLS peptide"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.18
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 2
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "human DNA repair polymerase Tdt"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "SHLSPRKKRPRQTGAL",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "D"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P04053",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Homo sapiens"
+       }
+      ]
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Importin subunit alpha-1,Importin subunit alpha-1"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MHHHHHHSSGLVPRGSGMKETAAAKFERQHMDSPDLGTDDDDKAMADIGSNQGTVNWSVEDIVKGINSNNLESQLQATQAARKLLSREKQPPIDNIIRAGLIPKFVSFLGKTDCSPIQFESAWALTNIASGTSEQTKAVVDGGAIPAFISLLASPHAHISEQAVWALGNIAGDGSAFRDLVIKHGAIDPLLALLAVPDLSTLACGYLRNLTWTLSNLCRNKNPAPPLDAVEQILPTLVRLLHHNDPEVLADSCWAISYLTDGPNERIEMVVKKGVVPQLVKLLGATELPIVTPALRAIGNIVTGTDEQTQKVIDAGALAVFPSLLTNPKTNIQKEATWTMSNITAGRQDQIQQVVNHGLVPFLVGVLSKADFKTQKEAAWAITNYTSGGTVEQIVYLVHCGIIEPLMNLLSAKDTKIIQVILDAISNIFQAAEKLGETEKLSIMIEECGGLDKIEALQRHENESVYKASLNLIEKYFSVEEEEDQNVVPETTSEGFAFQVQDGAPGTFNF",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "B"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "A0A2R2JFW7",
+         "database_name": "UniProt"
+        },
+        {
+         "database_accession": "P52293",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Glaciozyma antarctica"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4QZ8",
+    "struct": {
+     "title": "Mouse Tdt in complex with a DSB substrate, C-G base pair"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.7
+     ],
+     "experimental_method": "X-ray",
+     "polymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*TP*TP*TP*TP*TP*GP*G)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "TTTTTGG",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*AP*AP*AP*AP*AP*C)-3'"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "AAAAAC",
+       "rcsb_entity_polymer_type": "DNA"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D",
+        "U"
+       ],
+       "reference_sequence_identifiers": null
+      },
+      "rcsb_entity_source_organism": null
+     },
+     {
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "entity_poly": {
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_entity_polymer_type": "Protein"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ],
+       "reference_sequence_identifiers": [
+        {
+         "database_accession": "P09838",
+         "database_name": "UniProt"
+        }
+       ]
+      },
+      "rcsb_entity_source_organism": [
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       },
+       {
+        "ncbi_scientific_name": "Mus musculus"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

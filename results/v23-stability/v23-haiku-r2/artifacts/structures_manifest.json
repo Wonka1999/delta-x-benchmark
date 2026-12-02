@@ -1,0 +1,149 @@
+[
+ {
+  "id": "4I2A",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "P09838",
+  "chain": "A",
+  "span_in_coordinates": [
+   149,
+   510
+  ],
+  "span_in_seqres": [
+   1,
+   510
+  ],
+  "identical_aligned_residues": 387,
+  "aligned_ref_positions": 398,
+  "reference_length": 510,
+  "identity_over_aligned": 0.9723618090452262,
+  "coverage_of_reference": 0.7803921568627451,
+  "source": "structures/4I2A.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "4I2C",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "P09838",
+  "chain": "A",
+  "span_in_coordinates": [
+   149,
+   510
+  ],
+  "span_in_seqres": [
+   1,
+   510
+  ],
+  "identical_aligned_residues": 387,
+  "aligned_ref_positions": 398,
+  "reference_length": 510,
+  "identity_over_aligned": 0.9723618090452262,
+  "coverage_of_reference": 0.7803921568627451,
+  "source": "structures/4I2C.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "2COE",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "P04053",
+  "chain": "A",
+  "span_in_coordinates": [
+   6,
+   509
+  ],
+  "span_in_seqres": [
+   6,
+   509
+  ],
+  "identical_aligned_residues": 110,
+  "aligned_ref_positions": 120,
+  "reference_length": 509,
+  "identity_over_aligned": 0.9166666666666666,
+  "coverage_of_reference": 0.2357563850687623,
+  "source": "structures/2COE.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "5W4E",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "P04053",
+  "chain": "B",
+  "span_in_coordinates": [
+   61,
+   484
+  ],
+  "span_in_seqres": [
+   1,
+   509
+  ],
+  "identical_aligned_residues": 113,
+  "aligned_ref_positions": 397,
+  "reference_length": 509,
+  "identity_over_aligned": 0.28463476070528965,
+  "coverage_of_reference": 0.7799607072691552,
+  "source": "structures/5W4E.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "4M04",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "Q9NP87",
+  "chain": "A",
+  "span_in_coordinates": [
+   137,
+   494
+  ],
+  "span_in_seqres": [
+   11,
+   494
+  ],
+  "identical_aligned_residues": 355,
+  "aligned_ref_positions": 356,
+  "reference_length": 494,
+  "identity_over_aligned": 0.9971910112359551,
+  "coverage_of_reference": 0.7206477732793523,
+  "source": "structures/4M04.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "4YD1",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "Q9NP87",
+  "chain": "A",
+  "span_in_coordinates": [
+   138,
+   494
+  ],
+  "span_in_seqres": [
+   11,
+   494
+  ],
+  "identical_aligned_residues": 353,
+  "aligned_ref_positions": 354,
+  "reference_length": 494,
+  "identity_over_aligned": 0.9971751412429378,
+  "coverage_of_reference": 0.7165991902834008,
+  "source": "structures/4YD1.cif",
+  "parsed_by": "struct_parsed.json"
+ },
+ {
+  "id": "2IHM",
+  "found_by": "RCSB search API exact match on UniProt accession (logs/S_*.stdout); metadata in entry_metadata.json",
+  "accession": "Q9JIW4",
+  "chain": "A",
+  "span_in_coordinates": [
+   137,
+   496
+  ],
+  "span_in_seqres": [
+   137,
+   496
+  ],
+  "identical_aligned_residues": 359,
+  "aligned_ref_positions": 360,
+  "reference_length": 496,
+  "identity_over_aligned": 0.9972222222222222,
+  "coverage_of_reference": 0.7258064516129032,
+  "source": "structures/2IHM.cif",
+  "parsed_by": "struct_parsed.json"
+ }
+]

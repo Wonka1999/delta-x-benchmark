@@ -1,0 +1,26 @@
+[
+ {
+  "id": "analyze_regions",
+  "note": "First run of scripts/analyze.py (before it was parameterised, hard-coded 99.9% threshold). Superseded by analyze_q0.99; no reported number comes from it. stdout/stderr retained at logs/analyze_regions.*"
+ },
+ {
+  "id": "final_analysis_v1",
+  "note": "First run of scripts/final.py (single-position test selected and tested on the same sequences). Superseded by the record `final_analysis` (stdout at logs/final_analysis_v2.stdout). Its stdout/stderr retained at logs/final_analysis.*; no reported number comes from it."
+ },
+ {
+  "id": "assemble",
+  "note": "First assemble run, superseded by assemble_final (citation ids fixed)."
+ },
+ {
+  "id": "explore_unlogged",
+  "note": "scripts/explore.py was run once as an exploratory printout of the auto alignment profile directly (not through the logger); no number from it is in any artifact."
+ },
+ {
+  "id": "esmfold_first_attempt",
+  "note": "first run of scripts/esmfold_run.py failed (KeyError mean_plddt, exit 1, 30 s); script corrected to use plddt.mean() and re-run as execution_log.json#esmfold; no number comes from the failed run"
+ },
+ {
+  "id": "meta_and_exploration",
+  "note": "scripts/explore2.py, scripts/analyze_struct.py (analyze_struct1) and scripts/peek.py are exploratory screens run through the logger; reported numbers come from final_struct, struct_feat, build_sup, pred_validity, finish_struct"
+ }
+]

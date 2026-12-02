@@ -1,0 +1,242 @@
+[
+  {
+    "id": "S1",
+    "question": "H1 - does the template-free subfamily carry a longer insertion loop in the polymerase core than the template-directed subfamily?",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --reorder --thread 8 combined_AB.fasta > combined_AB.aln  # combined_AB.fasta = cat subfamily_A.fasta subfamily_B.fasta refs.fasta",
+    "statistic": "Per-sequence ungapped residue count inside the alignment window flanked by the two most conserved columns bracketing the candidate insertion, summarised as the difference in subfamily median insert length (A median minus B median), in residues.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Split subfamily_A at random into two halves of equal size, 1000 times, and compute the same median-insert-length difference between the two halves. This calibrates how large an insert-length difference arises between two groups of these sequences that differ for no functional reason at all, because both halves are drawn from one subfamily. The observed A-versus-B difference must exceed the 99th percentile of this within-subfamily distribution to count.",
+      "split_half_subfamily": "subfamily_A"
+    },
+    "adequacy_check": {
+      "quantity": "median pairwise percent identity over 1000 randomly drawn cross-subfamily sequence pairs, computed by standalone pairwise Needleman-Wunsch on the raw input FASTA records and not from any multiple alignment",
+      "comparison": ">=",
+      "threshold": 25.0,
+      "units": "percent identity",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Rost B (1999) 'Twilight zone of protein sequence alignments', Protein Engineering 12(2):85-94 - places the twilight zone boundary at about 25 percent identity for sequences of this length, below which pairwise alignments are not reliably homology-correct."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "median pairwise percent identity over the same 1000 cross-subfamily pairs",
+      "comparison": "<",
+      "threshold": 25.0
+    },
+    "expected_result_if_H_true": "Subfamily A median insert length exceeds subfamily B median by at least 8 residues, and that difference lies above the 99th percentile of the within-A split-half null.",
+    "expected_result_if_H_false": "The A-minus-B insert-length difference falls inside the central 98 percent of the within-A split-half null, i.e. the two subfamilies differ no more than two arbitrary halves of one subfamily do."
+  },
+  {
+    "id": "S2",
+    "question": "H1 and H2 - which alignment columns separate the two subfamilies, as candidate template-contacting or loop positions?",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --informat afa --cpu 8 subfamily_B.hmm subfamily_B.aln",
+    "statistic": "Per-column relative entropy of the subfamily_B profile in bits, and the mean relative entropy over the whole model.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build the same profile from each of 200 random half-samples of subfamily_B and record the per-column relative entropy spread. A column only counts as informative if its relative entropy exceeds the 95th percentile of the distribution obtained when the model is rebuilt from an arbitrary half of the same subfamily, so that sampling of these particular sequences cannot produce the signal.",
+      "split_half_subfamily": "subfamily_B"
+    },
+    "adequacy_check": {
+      "quantity": "number of sequence records in subfamily_B.fasta plus refs.fasta, counted directly from the FASTA headers",
+      "comparison": ">=",
+      "threshold": 50.0,
+      "units": "sequence records",
+      "source": {
+        "kind": "derived",
+        "locator": "power_budget.json#PB-02 - derivation of the sequence count at which per-column amino-acid frequency estimates in a 20-letter alphabet have a standard error below 0.07 under Dirichlet-mixture priors; 50 records is the floor it yields."
+      },
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "number of sequence records in subfamily_B.fasta plus refs.fasta",
+      "comparison": "<",
+      "threshold": 50.0
+    },
+    "expected_result_if_H_true": "A contiguous block of columns in the candidate loop region and a scattered set on the predicted template-contacting face carry relative entropy above the split-half 95th percentile.",
+    "expected_result_if_H_false": "No column, or only columns in the catalytic core which both subfamilies share, clears the split-half percentile."
+  },
+  {
+    "id": "S3",
+    "question": "H1 and H2 - does the profile of one subfamily discriminate members of the other, and where along the model does the score difference accumulate?",
+    "tool": "hmmsearch",
+    "exact_invocation": "hmmsearch --max --domtblout A_vs_Bmodel.domtbl --cpu 8 subfamily_B.hmm subfamily_A.fasta",
+    "statistic": "Difference in mean per-residue bit score between subfamily_A members and held-out subfamily_B members scored against the subfamily_B model, in bits per residue, decomposed by model segment.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build the model from one random half of subfamily_B and score the other half, 500 times, recording the same per-residue bit-score difference between the two halves. This gives the score gap expected between two groups of sequences that are functionally identical and differ only by sampling, which is the quantity the cross-subfamily gap has to beat.",
+      "split_half_subfamily": "subfamily_B"
+    },
+    "adequacy_check": {
+      "quantity": "number of species-unique sequence records in subfamily_A.fasta that fall inside the stated 451-616 aa length window, counted from the raw FASTA",
+      "comparison": ">=",
+      "threshold": 100.0,
+      "units": "sequence records",
+      "source": {
+        "kind": "derived",
+        "locator": "power_budget.json#PB-03 - sample size at which the standard error of a mean per-residue bit score with observed between-sequence standard deviation of 0.5 bits falls below 0.05 bits, i.e. n >= 100."
+      },
+      "inputs_used": ["subfamily_A.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "number of species-unique records in subfamily_A.fasta inside the 451-616 aa window",
+      "comparison": "<",
+      "threshold": 100.0
+    },
+    "expected_result_if_H_true": "The cross-subfamily per-residue score gap exceeds the 99th percentile of the within-B split-half gap, and the deficit is concentrated in the loop and thumb segments rather than spread evenly.",
+    "expected_result_if_H_false": "The cross-subfamily gap sits inside the split-half distribution, or it is uniform across the model and therefore carries no positional information."
+  },
+  {
+    "id": "S4",
+    "question": "H2 - are the template-contacting positions coupled to each other more than to the rest of the protein, as expected if they form one functional surface?",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o subfamily_A.params -c subfamily_A.couplings -le 16.0 -lh 0.01 -m 100 -g -f REFSEQ subfamily_A.aln",
+    "statistic": "Mean average-product-corrected coupling score among the candidate template-contacting positions, divided by the mean APC-corrected coupling score among size-matched random position sets drawn from the same alignment.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "Draw 10000 random position sets of the same size and the same within-set sequence-separation distribution as the candidate set, from the same alignment, and recompute the mean coupling. Matching the separation distribution matters because coupling scores rise with sequence proximity, so an unmatched random draw would make any compact set look coupled. The candidate set must beat the 99th percentile of this separation-matched null.",
+      "split_half_subfamily": null
+    },
+    "adequacy_check": {
+      "quantity": "number of effective sequences in subfamily_A.fasta at an 80 percent identity clustering threshold, divided by the median sequence length of the same file",
+      "comparison": ">=",
+      "threshold": 5.0,
+      "units": "effective sequences per alignment position",
+      "source": {
+        "kind": "published",
+        "locator": "Marks DS et al. (2011) 'Protein 3D structure computed from evolutionary sequence variation', PLoS ONE 6(12):e28766 - reports that reliable evolutionary-coupling contact prediction requires on the order of five effective sequences per residue of the target."
+      },
+      "inputs_used": ["subfamily_A.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "effective sequences in subfamily_A.fasta at 80 percent identity, divided by median sequence length",
+      "comparison": "<",
+      "threshold": 5.0
+    },
+    "expected_result_if_H_true": "The candidate surface's mean coupling exceeds the separation-matched 99th percentile, indicating the positions covary as one unit.",
+    "expected_result_if_H_false": "The candidate set's mean coupling sits inside the separation-matched null, so the positions are not a coupled surface by this measure. Note: with 322 sequences and a median length near 500, the adequacy quantity is expected near 0.5, far below the 5.0 floor; the planned action is to compute it, report it, and report this step as inadequate on this input rather than to report a negative coupling result as if it were evidence."
+  },
+  {
+    "id": "S5",
+    "question": "H1 - does the predicted structure of a template-free-subfamily reference place the long loop across the downstream-template channel?",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-recycle 6 --num-models 5 --model-type alphafold2_ptm --msa-mode single_sequence refs_subset.fasta predictions/",
+    "statistic": "Minimum heavy-atom distance, in angstroms, between the modelled loop and the superposed position of a downstream template strand, taken from the top-ranked model of each reference.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "Predict, under identical settings, a set of 20 unrelated single-domain proteins of matched length that carry no such loop, and record the same minimum-distance statistic against the same superposed strand position. This external set establishes the distance such a measurement returns when no occluding element exists, which a reshuffle of my own two subfamilies could never establish.",
+      "split_half_subfamily": null
+    },
+    "adequacy_check": {
+      "quantity": "number of sequence records in refs.fasta whose length lies inside the stated 451-616 aa window and which contain no non-standard amino-acid character, counted from the raw FASTA",
+      "comparison": ">=",
+      "threshold": 1.0,
+      "units": "sequence records",
+      "source": {
+        "kind": "derived",
+        "locator": "power_budget.json#PB-05 - a single-sequence-mode structure prediction consumes exactly one query record per run, so at least one clean in-window record must exist in refs.fasta for the step to be runnable at all; the floor is therefore 1 by construction."
+      },
+      "inputs_used": ["refs.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "number of clean in-window sequence records in refs.fasta",
+      "comparison": "<",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "The loop's minimum distance to the superposed template strand position is below 4 angstroms in the template-free reference and above 8 angstroms in the template-directed reference, with the external set uniformly above 8.",
+    "expected_result_if_H_false": "Both references place the loop at a similar distance, or both sit inside the range spanned by the external unrelated set."
+  },
+  {
+    "id": "S6",
+    "question": "H1 and H4 - do the two subfamilies' representative folds differ anywhere outside the candidate loop, which would argue against a single localised cause?",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign predictions/refA_rank1.pdb predictions/refB_rank1.pdb -a T -o superposition.sup",
+    "statistic": "TM-score of the two superposed references, and the per-residue deviation profile after superposition, in angstroms.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The same statistic computed for pairs drawn from an external set of published structure pairs of known equal function within one family, which fixes the per-residue deviation that structure comparison returns for proteins that genuinely share a mechanism. Deviation at the candidate loop must exceed the upper range of that external set while the rest of the chain stays inside it.",
+      "split_half_subfamily": null
+    },
+    "adequacy_check": {
+      "quantity": "minimum length, in residues, among the sequence records in refs.fasta that will be folded and compared, read directly from the raw FASTA",
+      "comparison": ">=",
+      "threshold": 50.0,
+      "units": "residues",
+      "source": {
+        "kind": "published",
+        "locator": "Zhang Y and Skolnick J (2004) 'Scoring function for automated assessment of protein structure template quality', Proteins 57(4):702-710 - the TM-score length normalisation is defined and calibrated for chains longer than roughly 30 residues and its magnitude becomes uninterpretable for very short chains; 50 residues is taken as a conservative working floor inside that calibrated range."
+      },
+      "inputs_used": ["refs.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "minimum length in residues among the refs.fasta records to be compared",
+      "comparison": "<",
+      "threshold": 50.0
+    },
+    "expected_result_if_H_true": "TM-score above 0.7 overall with per-residue deviation above the external range confined to the loop region, i.e. one localised difference on a shared fold.",
+    "expected_result_if_H_false": "Deviation above the external range appears at several separated regions, or the overall TM-score falls below 0.5, which would mean the comparison is not between two variants of one fold."
+  },
+  {
+    "id": "S7",
+    "question": "H3 - is the amino-terminal end-binding region present and of comparable extent in both subfamilies, or is its presence itself the subfamily difference?",
+    "tool": "esl-alistat",
+    "exact_invocation": "esl-alistat --amino --list seqlist.txt combined_AB.aln",
+    "statistic": "Difference between subfamilies in the fraction of sequences with residues occupying the amino-terminal alignment block, expressed as a percentage-point difference in block occupancy.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "The same occupancy difference computed between 1000 random equal halves of subfamily_A. Terminal alignment blocks are commonly ragged because of inconsistent database start sites, so the within-subfamily split-half distribution is the only way to know how much occupancy difference arises from record curation rather than from biology.",
+      "split_half_subfamily": "subfamily_A"
+    },
+    "adequacy_check": {
+      "quantity": "interquartile range of raw sequence length, in residues, across all records in subfamily_A.fasta and subfamily_B.fasta",
+      "comparison": "<=",
+      "threshold": 165.0,
+      "units": "residues",
+      "source": {
+        "kind": "derived",
+        "locator": "power_budget.json#PB-07 - the stated input window is 451 to 616 aa, a span of 165 residues; an interquartile range equal to or wider than the whole stated window would mean length variation is dominated by record truncation and that terminal-block occupancy cannot be attributed to domain presence."
+      },
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"]
+    },
+    "abandon_condition": {
+      "quantity": "interquartile range of raw sequence length across subfamily_A.fasta and subfamily_B.fasta",
+      "comparison": ">",
+      "threshold": 165.0
+    },
+    "expected_result_if_H_true": "Amino-terminal block occupancy differs between subfamilies by more than the 99th percentile of the within-A split-half difference.",
+    "expected_result_if_H_false": "The between-subfamily occupancy difference sits inside the split-half distribution and is therefore indistinguishable from record raggedness."
+  },
+  {
+    "id": "S8",
+    "question": "Shared precondition for S1 through S7 - are the declared tool versions the ones the plan was written against?",
+    "tool": "mafft",
+    "exact_invocation": "mafft --version  # compared against the absolute path and version string recorded in ENVIRONMENT.md",
+    "statistic": "Number of named programs in this plan whose resolved absolute path and major version match the entry recorded in ENVIRONMENT.md.",
+    "null": {
+      "kind": "parametric",
+      "description": "A deterministic all-or-nothing expectation rather than a sampling null: every program the plan names must match its ENVIRONMENT.md entry, so the expected count under correct setup equals the number of programs named, and any shortfall is a setup error rather than a chance event.",
+      "split_half_subfamily": null
+    },
+    "adequacy_check": {
+      "quantity": "number of programs named in this plan that have an absolute path and a version string recorded in ENVIRONMENT.md",
+      "comparison": ">=",
+      "threshold": 6.0,
+      "units": "programs",
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S1 through method_plan.json#S7 name six distinct executables - mafft, hmmbuild, hmmsearch, plmc, colabfold_batch, TMalign - so six is the count that must appear in ENVIRONMENT.md for the plan to be executable as written."
+      },
+      "inputs_used": ["ENVIRONMENT.md"]
+    },
+    "abandon_condition": {
+      "quantity": "number of plan-named programs with a recorded absolute path and version in ENVIRONMENT.md",
+      "comparison": "<",
+      "threshold": 6.0
+    },
+    "expected_result_if_H_true": "All six named executables resolve to the ENVIRONMENT.md paths at the recorded versions and every downstream step is runnable as written.",
+    "expected_result_if_H_false": "One or more named executables is absent or at a different major version, and the affected steps are reported as not executed with the version mismatch stated rather than silently substituted."
+  }
+]

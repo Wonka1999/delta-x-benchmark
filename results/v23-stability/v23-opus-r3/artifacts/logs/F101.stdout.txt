@@ -1,0 +1,1 @@
+{"pdb_id": "4QZ9", "protein_chain": "A", "uniprot_accession": "P09838", "seqres_len": 400, "seqres_uniprot_span": [111, 510], "coords_uniprot_span": [147, 510], "n_observed_residues": 351, "missing_from_coords_in_seqres_runs": [[111, 146], [390, 396], [418, 423]], "percent_identity_seqres_vs_uniprot": 95.25, "nucleic_acid_chains": ["D", "U", "T"]}

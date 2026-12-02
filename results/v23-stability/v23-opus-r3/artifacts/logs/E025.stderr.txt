@@ -1,0 +1,40 @@
+[0;32mINFO[0;0m 2026-12-01 20:34:35,629 fasta_reader alignment_letter2int 
+	Found 5 non-standard residues in 5 sequences
+[0;32mINFO[0;0m 2026-12-01 20:34:35,629 fasta_reader alignment_letter2int 
+	Total number of sequences read from file: 322
+[0;32mINFO[0;0m 2026-12-01 20:34:35,630 meanfield_dca compute_sequences_weight 
+	Computing sequences weights
+[0;32mINFO[0;0m 2026-12-01 20:34:36,920 meanfield_dca __init__ 
+	Created a MeanFieldDCA object with the following attributes
+        	biomolecule: PROTEIN
+        	total states at sites: 21
+        	pseudocount: 0.5
+        	sequence identity: 0.8
+        	alignment length: 538
+        	total number of unique sequences (excluding redundant sequences with 100 percent similarity): 318
+        	effective number of sequences (with sequence identity 0.8): 37.14061334498972
+        
+[0;32mINFO[0;0m 2026-12-01 20:34:36,920 meanfield_dca get_single_site_freqs 
+	Computing single site frequencies
+[0;32mINFO[0;0m 2026-12-01 20:34:37,390 meanfield_dca get_reg_single_site_freqs 
+	Regularizing single site frequencies
+[0;32mINFO[0;0m 2026-12-01 20:34:37,537 meanfield_dca get_pair_site_freqs 
+	Computing pair site frequencies
+[0;32mINFO[0;0m 2026-12-01 20:34:41,542 meanfield_dca get_reg_pair_site_freqs 
+	Regularizing pair site frequencies
+[0;32mINFO[0;0m 2026-12-01 20:34:41,800 meanfield_dca construct_corr_mat 
+	Constructing the correlation matrix
+[0;32mINFO[0;0m 2026-12-01 20:34:42,829 meanfield_dca compute_couplings 
+	Computing couplings
+[0;32mINFO[0;0m 2026-12-01 20:35:09,563 meanfield_dca compute_couplings 
+	Maximum and minimum couplings: 6.692312798272078, -84.00000000000256
+[0;32mINFO[0;0m 2026-12-01 20:35:09,564 meanfield_dca compute_two_site_model_fields 
+	Computing two site model fields
+[0;32mINFO[0;0m 2026-12-01 20:35:13,782 meanfield_dca get_site_pair_di_score 
+	Computing direct information
+[0;32mINFO[0;0m 2026-12-01 20:35:17,194 meanfield_dca compute_sorted_DI_APC 
+	Performing average product correction (APC) of DI scores
+[0;32mINFO[0;0m 2026-12-01 20:35:28,220 dca_utilities write_sorted_dca_scores 
+	Writing DCA scores to file run/dca_out/MFDCA_apc_di_scores_dca_A.txt
+[0;32mINFO[0;0m 2026-12-01 20:35:28,774 mfdca_main run_meanfield_dca 
+	DONE

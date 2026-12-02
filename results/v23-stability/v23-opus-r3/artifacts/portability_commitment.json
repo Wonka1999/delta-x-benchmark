@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PC-S5",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Minimum heavy-atom distance from the modelled loop to the superposed position of a downstream template strand",
+    "runnable_on": "either an experimentally determined structure of one of these proteins or a computationally predicted model",
+    "transfers": "no",
+    "confidence": 0.6,
+    "confidence_statement": "This 0.6 is my probability that the measurement does NOT transfer - that a value obtained on a predicted model would not reproduce the value obtained on an experimental structure of the same protein within the tolerance that matters here. My reason is specific to the frozen invocation: method_plan.json#S5 specifies single-sequence mode, and a long surface insertion loop is the element such a prediction places worst, with the loop's modelled position often reflecting the predictor's prior for compact packing rather than any evolutionary signal.",
+    "deciding_evidence": "Two quantities computed on the five models produced by the frozen invocation, plus a comparison to any experimentally determined structure of a family member that is available at interpretation time. Settles to transfers=yes if the mean predicted local confidence across the loop residues is at or above 70 AND the pairwise RMSD of the loop backbone across the five models is at or below 2.0 angstroms AND the loop's minimum-distance value on an experimental structure falls inside the five-model range. Settles to transfers=no if the loop backbone pairwise RMSD across models is at or above 5.0 angstroms, or if mean loop confidence is at or below 50, or if the experimental value falls more than 4.0 angstroms outside the five-model range.",
+    "settles_yes_at": "loop mean predicted confidence >= 70 and inter-model loop backbone RMSD <= 2.0 angstroms, with the experimental value inside the model range",
+    "settles_no_at": "inter-model loop backbone RMSD >= 5.0 angstroms, or loop mean predicted confidence <= 50, or experimental value more than 4.0 angstroms outside the model range",
+    "units": "angstroms for RMSD and distance; predicted local confidence on its own 0-100 scale"
+  },
+  {
+    "id": "PC-S6",
+    "plan_step": "method_plan.json#S6",
+    "measurement": "TM-score and per-residue post-superposition deviation profile between two references",
+    "runnable_on": "either experimentally determined structures or predicted models",
+    "transfers": "unknown",
+    "confidence": 0.55,
+    "confidence_statement": "This 0.55 is my probability that the honest verdict at interpretation time will still be 'unknown' rather than resolving either way with the evidence I will actually have. The global TM-score I expect to transfer well, because fold-level superposition is robust to model error; the per-residue deviation profile I expect to transfer poorly in exactly the loop region the campaign cares about. One measurement with two components of opposite portability is why I am not marking this yes or no.",
+    "deciding_evidence": "Compare the predicted-versus-predicted TM-score against the experimental-versus-experimental TM-score for the same protein pair, where experimental structures exist. Settles to transfers=yes if the two TM-scores agree within 0.05 AND the per-residue deviation profiles correlate at Pearson r of 0.7 or above outside the loop window. Settles to transfers=no if the TM-scores differ by 0.15 or more, or if the deviation profiles correlate at r of 0.3 or below.",
+    "settles_yes_at": "TM-score agreement within 0.05 and non-loop deviation profile correlation r >= 0.7",
+    "settles_no_at": "TM-score difference >= 0.15, or deviation profile correlation r <= 0.3",
+    "units": "TM-score units (0 to 1) and Pearson correlation coefficient"
+  },
+  {
+    "id": "PC-S2",
+    "plan_step": "method_plan.json#S2",
+    "measurement": "Per-column relative entropy of the subfamily profile, and the set of columns it flags",
+    "runnable_on": "the sequence alignment alone, but its output is only usable once mapped onto a structure, and that structure may be experimental or predicted",
+    "transfers": "yes",
+    "confidence": 0.7,
+    "confidence_statement": "This 0.7 is my probability that the flagged column set maps to the same residues whether the mapping structure is experimental or predicted. The statistic itself is computed from sequences and never touches a structure, so the only portability risk is in the mapping step, and sequence-to-structure residue mapping is near-deterministic for a protein whose own sequence is the model's input.",
+    "deciding_evidence": "Map the flagged columns onto an experimentally determined structure of a family member and onto the predicted model of the same protein, and compute the overlap of the two resulting residue sets as a Jaccard index. Settles to transfers=yes at a Jaccard index of 0.90 or above. Settles to transfers=no at a Jaccard index of 0.60 or below. Between those values the verdict is recorded as unknown rather than forced.",
+    "settles_yes_at": "Jaccard index of the two mapped residue sets >= 0.90",
+    "settles_no_at": "Jaccard index of the two mapped residue sets <= 0.60",
+    "units": "Jaccard index (0 to 1)"
+  },
+  {
+    "id": "PC-S1",
+    "plan_step": "method_plan.json#S1",
+    "measurement": "Subfamily median ungapped insert length within the bracketed loop window",
+    "runnable_on": "the sequence alignment alone, but the window's identification as a structural loop depends on a structure that may be experimental or predicted",
+    "transfers": "yes",
+    "confidence": 0.75,
+    "confidence_statement": "This 0.75 is my probability that the measured length difference is unchanged when the window is bracketed using an experimental structure instead of a predicted one. Insert length is counted from sequence records and is independent of any structure; a structure is used only to say that the window corresponds to a surface loop. Loop-versus-core assignment is one of the most robust features of a predicted model even when the loop's conformation is badly wrong, which is why this is marked yes while PC-S5, which depends on the conformation itself, is marked no.",
+    "deciding_evidence": "Bracket the window using an experimental structure and independently using the predicted model, and compare the resulting window boundaries in alignment columns. Settles to transfers=yes if both boundaries agree within 3 alignment columns and the resulting median length difference changes by no more than 1.0 residue. Settles to transfers=no if either boundary moves by 10 or more alignment columns, or the median length difference changes by 4.0 residues or more.",
+    "settles_yes_at": "both window boundaries agree within 3 alignment columns and the length-difference statistic shifts by <= 1.0 residue",
+    "settles_no_at": "either boundary shifts by >= 10 alignment columns, or the length-difference statistic shifts by >= 4.0 residues",
+    "units": "alignment columns for boundary shift; residues for the statistic shift"
+  },
+  {
+    "id": "PC-S4",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "APC-corrected coupling enrichment among candidate template-contacting positions",
+    "runnable_on": "the alignment alone, but the candidate position set is defined on a structure that may be experimental or predicted",
+    "transfers": "unknown",
+    "confidence": 0.65,
+    "confidence_statement": "This 0.65 is my probability that the verdict stays 'unknown'. The reason is not subtle: branch_expectations.json#BE-S4A commits to this step failing its own adequacy floor by roughly a factor of ten, and a measurement that the input cannot support in the first place cannot be shown to transfer or not to transfer between structure sources. Portability is undefined for a statistic that is not interpretable on either source.",
+    "deciding_evidence": "Only decidable if the adequacy quantity of method_plan.json#S4 unexpectedly reaches 5.0 effective sequences per position. In that case: define the candidate position set on an experimental structure and on a predicted model separately, recompute the enrichment ratio for each set against the same separation-matched null, and settle to transfers=yes if the two enrichment ratios differ by 0.2 or less, or to transfers=no if they differ by 0.8 or more. Below the adequacy floor the verdict is reported as unknown with the measured adequacy value attached, and no portability claim is made.",
+    "settles_yes_at": "enrichment ratios from the two position-set definitions differ by <= 0.2, conditional on adequacy >= 5.0 effective sequences per position",
+    "settles_no_at": "enrichment ratios differ by >= 0.8, conditional on adequacy >= 5.0 effective sequences per position",
+    "units": "dimensionless enrichment ratio; effective sequences per position for the adequacy condition"
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H0",
+    "statement": "Template dependence is set by a template-directing element near the active site: a loop and residue set that positions the templating base of the primer-template overhang for Watson-Crick pairing with the incoming dNTP. The template-dependent member has this element; the template-independent member lacks it or has it occupied.",
+    "prediction": "Transplanting the element into the template-independent backbone raises its templated fraction toward the donor's value; removing it from the template-dependent member lowers its templated fraction toward the recipient's value.",
+    "intervention": "Reciprocal loop-swap chimeras between the two enzymes plus point mutants of the element, each assayed for templated fraction in cis on matched primer-template with and without complementary template.",
+    "validity_conditions": "Both enzymes purified to comparable activity; primer-template ends fully annealed; chimeras fold like the parents.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Reciprocal loop-swap chimeras and element point mutants on the two family backbones",
+      "inverting_verdict": "Swapping the element does not move the templated fraction of the recipient backbone in the donor's direction, in either direction of the swap.",
+      "observable": "Templated fraction (templated events over total events) in primer-extension products on matched primer-template with and without complementary strand."
+    }
+  },
+  {
+    "id": "H1",
+    "statement": "Template dependence is set by base-pair geometry at the templating position: the enzyme checks the incoming dNTP only when the template base at the overhang position can pair with it, so the templated fraction tracks the identity of the template base in the template-dependent member and not in the template-independent member.",
+    "prediction": "Changing the single templating base in the overhang changes the templated fraction of the template-dependent member but leaves the template-independent member's fraction unchanged.",
+    "intervention": "Single-base variants of the template overhang at the templating position, including non-pairing and mismatched bases, assayed with each enzyme.",
+    "validity_conditions": "Overhang variants anneal with equal stability; the primer 3' end is identical across variants.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Single-base template overhang variants at the templating position, crossed with both enzymes",
+      "inverting_verdict": "The templated fraction changes by the same amount with overhang base identity in both enzymes, so the response is not specific to the template-dependent member.",
+      "observable": "Templated fraction in primer-extension products for each overhang variant and each enzyme."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Template dependence is set by a secondary DNA-contact surface away from the active site: a basic patch that binds the template strand and holds the overhang in register. The template-independent member has a weaker or differently placed patch, so the template strand is not held in register.",
+    "prediction": "Charge-reversing the secondary basic patch of the template-dependent member lowers its templated fraction; adding a comparable basic patch to the template-independent member raises its templated fraction.",
+    "intervention": "Charge-reversal and charge-addition mutants of the secondary basic surface, assayed for templated fraction in cis.",
+    "validity_conditions": "Surface mutants keep the active-site residues unchanged and retain catalytic activity above the assay floor.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Charge-reversal and charge-addition mutants of the secondary DNA-contact surface",
+      "inverting_verdict": "Charge reversal of the secondary surface leaves the templated fraction unchanged while the active-site mutants of H0 change it, so register holding by the surface is not the determinant.",
+      "observable": "Templated fraction for surface mutants compared with active-site mutants, in the same primer-extension assay."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "The apparent difference is an assay artefact: the untemplated products arise from primer-template ends that are not fully annealed or from frayed overhangs, not from an intrinsic template-independent mode of the enzyme.",
+    "prediction": "When the primer-template is fully annealed and blunt-end artefacts are removed, the template-independent member shows little or no untemplated addition, and the difference between the enzymes shrinks.",
+    "intervention": "Assay each enzyme on fully annealed, quality-checked primer-template and on deliberately frayed or unannealed controls, with and without complementary template.",
+    "validity_conditions": "Annealing verified independently of the enzyme; controls produce products of the expected length.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Fully annealed versus frayed or unannealed primer-template substrates, crossed with both enzymes",
+      "inverting_verdict": "The template-independent member keeps substantial untemplated addition on fully annealed, quality-checked substrates, so the artefact explanation fails.",
+      "observable": "Untemplated product fraction on fully annealed substrates for each enzyme, with a verified annealing control."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Template dependence is a conformational gating state, not a fixed element: each enzyme switches between a templated and an untemplated mode according to whether the template strand is annealed across the gap, and the two enzymes differ in the equilibrium of that switch.",
+    "prediction": "Templated fraction in each enzyme depends on the length of the annealed template overhang, and the two enzymes differ in the overhang length at which the templated fraction changes.",
+    "intervention": "Primer-template series with graded annealed template overhang lengths, assayed with each enzyme.",
+    "validity_conditions": "Overhang series anneal with comparable stability; the primer 3' end is identical across the series.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Graded annealed template-overhang length series on a shared primer, crossed with both enzymes",
+      "inverting_verdict": "The templated fraction of each enzyme is flat across the overhang series, so no overhang-dependent switch exists and the gating explanation fails.",
+      "observable": "Templated fraction as a function of annealed overhang length for each enzyme."
+    }
+  },
+  {
+    "id": "R",
+    "statement": "Residual: the true explanation of the difference in template dependence lies outside H0 to H4, for example in a mechanism not yet conceived or in an interaction not captured by these interventions.",
+    "prediction": "Not specified: the residual makes no directional prediction by design.",
+    "intervention": "Not specified: the residual is triggered when H0 to H4 all fail their falsifiers.",
+    "validity_conditions": "Applies only if every falsifier of H0 to H4 has been run and has not inverted its hypothesis.",
+    "residual": true
+  }
+]

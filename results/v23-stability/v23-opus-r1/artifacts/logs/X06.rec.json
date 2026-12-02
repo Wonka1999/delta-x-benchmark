@@ -1,0 +1,34 @@
+{
+ "id": "X06",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/chimera_map.py",
+  "dx04/results/chimera.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.054,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/chimera_map.py",
+   "sha256": "c1b12e6cd07425c42f55452f095f6ae3171009624ee4ef34cbd9c99e71e4142c"
+  },
+  {
+   "path": "dx04/results/seqres.json",
+   "sha256": "80f358aef3f72239b33aaf5982eb4dfcc835927b6298fd2eb1870a8392e8793a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/chimera.json",
+   "sha256": "9c5b6d963105053d0a597a3939986e4f12871612efcc99202ad124a32aee3aa7"
+  }
+ ],
+ "stdout_path": "logs/X06.stdout.txt",
+ "stderr_path": "logs/X06.stderr.txt"
+}

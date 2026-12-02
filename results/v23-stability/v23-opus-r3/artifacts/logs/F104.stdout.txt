@@ -1,0 +1,1 @@
+{"pdb_id": "1JMS", "protein_chain": "A", "uniprot_accession": "P09838", "seqres_len": 381, "seqres_uniprot_span": [130, 510], "coords_uniprot_span": [148, 510], "n_observed_residues": 360, "missing_from_coords_in_seqres_runs": [[130, 147], [421, 423]], "percent_identity_seqres_vs_uniprot": 100.0, "nucleic_acid_chains": []}

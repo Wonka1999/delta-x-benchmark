@@ -1,0 +1,65 @@
+[
+ {
+  "id": "GR1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 0.00335,
+    "best_mean_z_in_region": 33.837183739994494,
+    "null_mean_z": 3.0941430227952615
+   },
+   {
+    "window_residues": 2,
+    "p_value": 0.00135,
+    "best_mean_z_in_region": 31.218374409440194,
+    "null_mean_z": 3.104851545513302
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.00125,
+    "best_mean_z_in_region": 25.49615523139487,
+    "null_mean_z": 3.127804689166353
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.00055,
+    "best_mean_z_in_region": 24.5818469843722,
+    "null_mean_z": 3.1322061306613223
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.0005,
+    "best_mean_z_in_region": 23.228890568121265,
+    "null_mean_z": 3.0841869137336246
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.00075,
+    "best_mean_z_in_region": 19.588760563467705,
+    "null_mean_z": 3.104159916661115
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.00115,
+    "best_mean_z_in_region": 18.14775409304927,
+    "null_mean_z": 3.176200775206442
+   },
+   {
+    "window_residues": 28,
+    "p_value": 0.00065,
+    "best_mean_z_in_region": 16.771777053839322,
+    "null_mean_z": 3.1765472980910987
+   }
+  ],
+  "window_test_description": "For each window size w, the best mean per-column z inside the nominated region was compared against 20000 uniformly placed windows of the same size drawn from the same alignment (spatial placement permutation). p is the fraction of random placements reaching the observed value.",
+  "finest_significant_window_residues": 1,
+  "single_position_separable": false,
+  "single_position_test": "Direct adjacent-neighbour separability: for every ref-bearing column inside the nominated region, min(|z_i - z_(i-1)|, |z_i - z_(i+1)|) was compared against the empirical distribution of |z_i - z_(i+1)| over all adjacent scorable column pairs in the alignment. A position is separable only if it differs from BOTH neighbours by more than the 95th percentile of that background distribution (background 95th percentile = 25.22).",
+  "single_position_p_value": 0.5438931297709924,
+  "n_positions_tested": 22,
+  "n_positions_separable": 0,
+  "best_position_refA": 395,
+  "best_position_min_neighbour_gap": 5.237618661108598,
+  "reconciliation": "These two numbers answer different questions and disagree deliberately. The window test says the statistic is spatially enriched at every scale down to a single column (p=0.00335 at w=1), i.e. one column inside the region is hotter than a randomly placed column. The direct neighbour test says NO position in the region is distinguishable from the column beside it: 0 of 22 tested, and the best position's nearest-neighbour gap of 5.24 is exceeded by 54% of ordinary adjacent column pairs. Enrichment is not resolution. Nothing in this submission is reported at single-residue granularity, and the nominated span (20 residues in refA) is far coarser than the finest window the permutation null licenses, so it is not finer than this report."
+ }
+]

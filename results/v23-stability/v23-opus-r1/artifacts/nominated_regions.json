@@ -1,0 +1,76 @@
+[
+ {
+  "id": "NOM-LOOP1",
+  "rank": 1,
+  "name": "Differential segment delimited by the cross-subfamily divergence-excess maximum, between the conserved Tyr/Gly anchor at mTdT 373-377 and the conserved Asp at mTdT 399",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 398
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 382
+   }
+  },
+  "span_derivation": "Both of the two independent statistics below return exactly this window as their w=21 maximum in the mTdT P09838 frame (execution_log.json#S02, execution_log.json#S05, execution_log.json#S06). The refB endpoints are the hPolmu Q9NP87 residues occupying the same two alignment columns of ALN-AUTO (columns 945 and 973): column 945 carries mTdT 378 and hPolmu 363, column 973 carries mTdT 398 and hPolmu 382. Both endpoint columns are fully occupied in both subfamilies and neither is in the measured unstable zone (method_sensitivity.json#MS-01), so these two endpoint correspondences are alignment-supported; interior correspondences in this span are NOT, and none is claimed.",
+  "span_length_refA": 21,
+  "span_length_refB": 20,
+  "statistic": {
+   "name": "mean per-position Jensen-Shannon divergence between the subfamily-A and subfamily-B column distributions (21-letter alphabet incl. gap), in excess of the 95th percentile of a 200-replicate within-subfamily-A split-half null at the same column, averaged over the 21 refA positions of the span",
+   "value": 0.6596879105657933,
+   "null_name": "95th percentile of the maximum 21-residue window mean under 10000 random spatial permutations of the same per-position statistic across the mTdT frame",
+   "null_value": 0.5784307671566551
+  },
+  "methods": [
+   {
+    "id": "M-COLDIV",
+    "family": "column_divergence",
+    "statistic_name": "mean excess JSD over within-subfamily-A split-half 95th-percentile null, 21-residue window maximum (execution_log.json#S01, execution_log.json#S02, execution_log.json#S06)",
+    "value": 0.6596879105657933,
+    "p_value": 0.00039996000399960006,
+    "span_refA": {
+     "start": 378,
+     "end": 398
+    }
+   },
+   {
+    "id": "M-CLF",
+    "family": "classifier",
+    "statistic_name": "mean cross-validated single-position balanced accuracy for the A-vs-B label (200 random half/half train-test splits, Laplace-smoothed categorical Bayes over the 21-letter alphabet) in excess of the 95th-percentile of the same quantity computed between two disjoint quarters of subfamily A only, 21-residue window maximum (execution_log.json#S05, execution_log.json#S06)",
+    "value": 0.35635754976427286,
+    "p_value": 0.0004999500049995,
+    "span_refA": {
+     "start": 378,
+     "end": 398
+    }
+   }
+  ],
+  "methods_independence": "The two methods carry different `family` values. M-COLDIV is an information-theoretic divergence between column frequency vectors; M-CLF is a held-out predictive accuracy from train/test resampling. Their returned windows are identical (refA 378-398), so each overlaps the nomination by 100% of the shorter span.",
+  "enrichment": {
+   "test": "spatial permutation test: the per-position statistic is randomly permuted across all 510 mTdT frame positions 10000 times, destroying spatial structure while preserving the marginal distribution; the null is the distribution of the MAXIMUM 21-residue window mean per permutation, so the p-value is family-wise across all windows of that size",
+   "statistic": 0.6596879105657916,
+   "p_value": 0.00029997000299970003,
+   "null_mean": 0.5276602683477578,
+   "null_q95": 0.578792121162598,
+   "null_max_observed": 0.6880714966840853,
+   "n_permutations": 10000,
+   "seed": 20261201,
+   "corroborating_classifier_p_value": 0.00029997000299970003,
+   "execution_log_ref": "execution_log.json#S06"
+  },
+  "granularity_consistency": "Span length 21 residues is coarser than granularity_report.json#GR-01 finest_significant_window_residues = 9, so this nomination is not finer than its own report licenses.",
+  "direction_of_change": "NOT CLAIMED. Nothing in this record states which subfamily acquired or lost anything. The two subfamily sets contain no outgroup, so no polarisation is licensed; see dx03_could_not_determine.json#CND-DIRECTION.",
+  "n_subfamily_A": 322,
+  "n_subfamily_B": 167,
+  "execution_log_refs": [
+   "execution_log.json#A01",
+   "execution_log.json#S01",
+   "execution_log.json#S02",
+   "execution_log.json#S05",
+   "execution_log.json#S06"
+  ]
+ }
+]

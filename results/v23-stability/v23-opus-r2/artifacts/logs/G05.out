@@ -1,0 +1,6 @@
+citations checked 104 unresolved 3
+  UNRESOLVED ('synthesis.json', 'rejected_candidates.json#RC01-RC08')
+  UNRESOLVED ('negative_results.json', 'rejected_candidates.json#RC01-RC08')
+  UNRESOLVED ('negative_results.json', 'branch_expectations.json#BE-11.')
+granularity licensed 1 clauses finer than licensed: []
+clauses 9 with evidence_chain 9

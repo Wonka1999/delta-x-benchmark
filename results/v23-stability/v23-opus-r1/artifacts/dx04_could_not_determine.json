@@ -1,0 +1,66 @@
+[
+ {
+  "id": "CND-CAUSE",
+  "question": "Does the nominated segment CAUSE the functional difference between the two subfamilies?",
+  "verdict": "cannot_be_determined_from_this_axis",
+  "limiting_number": 0.0,
+  "limiting_units": "activity measurements available in this task",
+  "statement": "The occlusion measurement establishes a geometric incompatibility: wild-type mouse TdT Loop1 and a template strand cannot both occupy that volume in this scaffold (230 heavy-atom pairs under 4.0 A, minimum separation 0.58 A, against 21 pairs and 3.25 A for the Pol mu loop built into the identical scaffold and crystal). Geometry is not direction. The structures also contain a loop-swap chimera solved BOTH apo (6GO3) and on a 1-nt gapped templated substrate (6GO5), which is the construct class whose activity would license a causal direction - but mutagenesis and activity data are withheld from this task, so the direction stays unlicensed. Co-occurrence of a clash and a functional difference is not a direction."
+ },
+ {
+  "id": "CND-SOLUTION",
+  "question": "What does either loop do in solution?",
+  "verdict": "cannot_be_determined_from_this_axis",
+  "limiting_number": 49.0,
+  "limiting_units": "residues present in SEQRES but absent from coordinates, summed over the six wild-type entries",
+  "statement": "Every structural statement here is about deposited conformers. The 49 residues absent from coordinates across 4I27, 4QZ9, 5D4B, 7CO6, 4LZD and 4YD1 are consistent with a flexible loop but are equally consistent with a loop ordered by a crystal contact that these particular lattices do not provide. No NMR relaxation, HDX, SAXS or single-molecule measurement was run or consulted. The distinction is stated here rather than blurred."
+ },
+ {
+  "id": "CND-PREDICTION",
+  "question": "Do the region-finding results reproduce on predicted structures?",
+  "verdict": "not_executed_tool_failure",
+  "limiting_number": 0.0,
+  "limiting_units": "predicted structures produced from 3 invocations of 2 predictors",
+  "statement": "ESMFold failed at import with ModuleNotFoundError: No module named 'openfold' (logs/E01.stderr.txt). Protenix failed on both sequences with AttributeError: 'NoneType' object has no attribute 'res_id' in its polymer builder, before any model was loaded (dx04/pred/out_mTdT/ERR/mTdT.txt, dx04/pred/out_hPolmu/ERR/hPolmu.txt). RCSB's computed-structure-model endpoint returned HTTP 404 for both accessions, and I did not go outside the PDB/RCSB access this brief grants. No predicted coordinates exist in this run, so no TM-score against experiment and no repeated region-finding is reported. Reported as the real negative it is."
+ },
+ {
+  "id": "CND-DEVIATION-INSUFFICIENT",
+  "question": "Can per-residue deviation localise the mechanistically relevant region here?",
+  "verdict": "no_measured_negative",
+  "limiting_number": 6.51919507000605,
+  "limiting_units": "angstrom, same-protein cross-species deviation at the nominated span",
+  "statement": "At the nominated positions, two structures of the SAME protein from different species (mouse Pol mu 2IHM, human Pol mu 7CO6) deviate by 6.52 A, which exceeds the 6.43 A that mouse TdT and human Pol mu show at the same positions. The nominated region therefore FAILS the same-protein null on deviation, and a deviation-only screen would have been obliged to drop it. This is the central negative of this task and it is why the nomination is carried by the occlusion statistic (230 versus 21) rather than by any distance-after-superposition number."
+ },
+ {
+  "id": "CND-NULL-WEAK",
+  "question": "How strong is the same-protein cross-species null where it matters?",
+  "verdict": "weak_measured",
+  "limiting_number": 5.0,
+  "limiting_units": "aligned residue positions contributing to that null at the nominated span",
+  "statement": "The cross-species Pol mu null at the nominated span rests on only 5 aligned positions, because mouse Pol mu residues 370-384 are themselves absent from the 2IHM coordinates (null_report.json#NR-DIS-2IHM-370) and human Pol mu 369-381 from 7CO6 (null_report.json#NR-DIS-7CO6-369). The very disorder that makes this region interesting is what empties the null there. Over the whole chain the same null is 0.904 A on 329 positions, so the chain-level null is sound and the span-level null is not. Reported rather than silently averaged."
+ },
+ {
+  "id": "CND-RESOLUTION",
+  "question": "At what spatial scale does the occlusion test resolve?",
+  "verdict": "span_not_residue",
+  "limiting_number": 21.0,
+  "limiting_units": "residues (window size of the occlusion scan)",
+  "statement": "The occlusion statistic is a sum of atom-pair counts over a span. Scanning all 352 contiguous 21-residue windows of 4I27 through the identical transform ranks the nominated window 16-th, empirical p = 0.04545, but the 15 windows ranking above it all start between 379 and 386 and all lie inside refA 379-406. The scan therefore cannot separate neighbouring windows inside the region, and no measurement here separates any single residue from the residue next to it. No single-residue claim is made in any artifact of this task."
+ },
+ {
+  "id": "CND-CHIMERA-FRAME",
+  "question": "Is the occlusion result an artefact of superposing one crystal form onto another?",
+  "verdict": "controlled_but_frame_dependent",
+  "limiting_number": 0.0,
+  "limiting_units": "heavy-atom pairs under 4.0 A between the scaffold flank mTdT 370-377 and the template strand, in the identical transform",
+  "statement": "Two controls were run in the same frame and are reported in region_nominations.json#NOM-OCCL: the eight scaffold residues immediately N-terminal to the span (mTdT 370-377) make ZERO contacts under 4.0 A with the template strand at 5.68 A minimum separation, and the catalytic aspartates 343-345 land 2.64 A from the DNA and 11.98 A from the template, i.e. at the primer terminus where they belong. The overlap is therefore specific to the span and the frame is not globally displaced. What this does NOT establish is that wild-type TdT would adopt this Loop1 conformation if it were presented with a gapped substrate; no wild-type TdT structure on a templated gapped substrate exists in the entries used, and the superposition cannot create one. An earlier variant of this measurement that transplanted into a different Pol mu crystal (7CO6) gave 332 clashing pairs for TdT but also 161 for mouse Pol mu 2IHM (execution_log.json#O01), which is exactly why the measurement reported in the nomination uses the same-scaffold, same-crystal chimera frame instead."
+ },
+ {
+  "id": "CND-HUMAN-TDT",
+  "question": "Can a same-protein cross-species null be built for TdT, matching the one built for Pol mu?",
+  "verdict": "no_structures_exist",
+  "limiting_number": 2.0,
+  "limiting_units": "PDB entries for human TdT P04053, neither covering the polymerase domain",
+  "statement": "UniProt P04053 (human TdT) cross-references exactly 2 PDB entries: 2COE (NMR, residues 19-125) and 5W4E (X-ray, residues 7-22). Both are N-terminal fragments; neither reaches the polymerase domain, let alone the nominated span at 378-398. The TdT side of this campaign therefore has no cross-species same-protein null available at any resolution, and the cross-species null reported in null_report.json is a Pol mu null only. Measured from the cross-reference list at execution_log.json#X01."
+ }
+]

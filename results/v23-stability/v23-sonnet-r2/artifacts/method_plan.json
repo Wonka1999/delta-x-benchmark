@@ -1,0 +1,147 @@
+[
+  {
+    "id": "M1",
+    "question": "H2",
+    "tool": "mafft",
+    "exact_invocation": "mafft --auto --thread 8 --reorder subfamily_A_plus_B_plus_refs.fasta > combined.aln.fasta  (input is subfamily_A.fasta, subfamily_B.fasta and refs.fasta concatenated, with the two refs.fasta references of the smaller subfamily appended to subfamily_B)",
+    "statistic": "Per-alignment-column Jensen-Shannon divergence (JSD) between the amino-acid distributions of subfamily_A and subfamily_B, gap-weighted; reported as the max and the top-10 columns.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Randomly split subfamily_A (322) into two halves and subfamily_B (165 plus appended references) into two halves, 1000 times; compute the per-column JSD between the two halves of the same subfamily, with half sizes matched to the A/B comparison. The 99th percentile of the max-column JSD across splits is the chance level for how far two groups of this size differ for no functional reason."
+    },
+    "adequacy_check": {
+      "quantity": "Ratio of longest to shortest sequence length across subfamily_A.fasta, subfamily_B.fasta and refs.fasta, computed by counting residues per FASTA record",
+      "comparison": "<=",
+      "threshold": 1.5,
+      "units": "ratio (dimensionless)",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: a global progressive aligner needs sequences of comparable length to avoid large terminal gap blocks; the declared range 451-616 aa gives 1.37, and 1.5 is my declared floor (50 percent length variation). Computed with a record-length count on the three FASTA files before running mafft."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Ratio of the observed max-column A-vs-B JSD to the 99th percentile of the split-half max-column JSD",
+      "comparison": "<=",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "A small number of columns near the nascent base-pair pocket show A-vs-B JSD well above the split-half 99th percentile (ratio clearly above 1), conserved within each subfamily but different between them.",
+    "expected_result_if_H_false": "A-vs-B max-column JSD is within the split-half range (ratio at or below 1), or the differing columns lie only far from the pocket, so no pocket-specific signal is supported."
+  },
+  {
+    "id": "M2",
+    "question": "H4",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --informat afa --wblosum --symfrac 0.5 --cpu 8 half_A1.hmm half_A1.aln.fasta  (and likewise half_A2, half_B1, half_B2, full_A, full_B built from the combined mafft alignment of M1)",
+    "statistic": "Per-match-state Kullback-Leibler divergence between the match emission distributions of the full subfamily_A HMM and the full subfamily_B HMM, summed over match states in the primer-contact region and compared with the genome-wide average over all match states.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build HMMs from two random halves of subfamily_A and from two random halves of subfamily_B; the per-state KL divergence between halves of the same subfamily, repeated 200 times, gives the chance spread of emission divergence at each state. The 95th percentile per state is the null."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in the smaller of subfamily_A.fasta and subfamily_B.fasta (counting FASTA header lines), halved to give the size of each split-half model",
+      "comparison": ">=",
+      "threshold": 50,
+      "units": "sequences per split-half model",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: a profile HMM with about 20 emission parameters per state needs at least about 2 observations per parameter at each match state, so I set the floor at 50 sequences per model. Subfamily_B has 165, giving about 82 per half before effective weighting. Counted from the header lines of the two FASTA files."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of primer-contact-region match states whose A-vs-B KL divergence exceeds the split-half 95th percentile for that state",
+      "comparison": "<=",
+      "threshold": 0.05
+    },
+    "expected_result_if_H_true": "Primer-contact states are enriched for A-vs-B divergence above the split-half null, with a fraction well above 0.05.",
+    "expected_result_if_H_false": "The fraction of primer-contact states above the null is at or below 0.05, the rate expected by chance."
+  },
+  {
+    "id": "M3",
+    "question": "H5",
+    "tool": "plmc",
+    "exact_invocation": "plmc -c subfamily_A.couplings -o subfamily_A.params -le 16.0 -lh 0.01 -m 50 -t 0.2 -n 8 subfamily_A.aln.fasta  (replaced by the coevolution binary named in ENVIRONMENT.md if that is not plmc; the same flags are run on subfamily_B with its appended references, and on random halves of each)",
+    "statistic": "Fraction of the top L/2 APC-corrected coupling pairs (L = alignment length) that link two or more of the candidate regions (loop 1, pocket, 8 kDa domain, primer grip), compared between subfamilies.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Fit couplings separately on two random halves of subfamily_A and of subfamily_B, 20 repeats each. Two measures set the null: (i) the overlap of the top-L/2 pairs between halves of one subfamily, giving the reproducibility ceiling; (ii) the cross-region fraction in each half, giving the chance spread of the statistic within a subfamily."
+    },
+    "adequacy_check": {
+      "quantity": "Smaller of the sequence counts of subfamily_A.fasta and subfamily_B.fasta divided by the longest sequence length across the two files (raw count per residue, an upper bound on Meff/L)",
+      "comparison": ">=",
+      "threshold": 0.5,
+      "units": "sequences per residue",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: effective sequences Meff cannot exceed the raw count N, so N/L is a necessary condition for Meff/L. My declared floor is 0.5 sequences per residue as a minimum for a pairwise model with about 20 squared parameters per pair. With 165 and 616 the value is 0.27, which is below this floor; I will run the step anyway and report the number."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Median top-L/2 coupling overlap between two random halves of the same subfamily",
+      "comparison": "<",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "Cross-region couplings make up a larger share of top couplings than the split-half spread, replicated in both subfamilies and reproducible between halves.",
+    "expected_result_if_H_false": "Half-to-half coupling overlap is below 0.3, so couplings are not reproducible, or the cross-region fraction lies inside the split-half spread."
+  },
+  {
+    "id": "M4",
+    "question": "H1",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-models 5 --num-seeds 5 --num-recycle 3 --amber --msa-mode mmseqs2_uniref_env refs_subset.fasta predictions/  (refs_subset.fasta holds the reference sequences from refs.fasta of both subfamilies, and a loop-1 length-matched representative of each subfamily)",
+    "statistic": "Backbone RMSD (angstroms) over the loop 1 residues after superposing the rest of the domain, between predictions for subfamily_A references and subfamily_B references.",
+    "null": {
+      "kind": "other",
+      "description": "RMSD over the same loop residues between predictions for different references from the same subfamily, and between the 5 seeds of one sequence. Together these give the spread expected from within-subfamily variation and from predictor stochasticity, which could produce a difference by chance."
+    },
+    "adequacy_check": {
+      "quantity": "Longest sequence length in refs.fasta, counted from the FASTA records",
+      "comparison": "<=",
+      "threshold": 1000,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta", "ENVIRONMENT.md"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: the predictor's memory cost grows with the square of sequence length; on a single GPU a monomer of 1000 residues or fewer runs without chunking. The task brief states all sequences are 451-616 aa. The installed version and GPU are read from ENVIRONMENT.md."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Ratio of the A-vs-B loop RMSD to the 95th percentile of the within-subfamily and between-seed loop RMSD",
+      "comparison": "<=",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "Loop 1 differs between subfamilies by more than the within-subfamily and seed spread (ratio above 1), with a consistent displacement toward the template path.",
+    "expected_result_if_H_false": "Loop RMSD between subfamilies lies inside the within-subfamily and seed spread (ratio at or below 1), so predictions give no loop difference."
+  },
+  {
+    "id": "M5",
+    "question": "H3",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign pred_A_ref1.pdb pred_B_ref1.pdb -a T -outfmt 2  (run for every cross-subfamily and within-subfamily pair of M4 top-ranked models, and on the 8 kDa-domain segment alone)",
+    "statistic": "TM-score of the 8 kDa-domain segment between subfamily_A and subfamily_B predicted models, and the inter-domain placement distance (angstroms) between 8 kDa domain centroid and the palm centroid.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "TM-score and centroid distance between pairs of references drawn from the same subfamily in refs.fasta (the within-subfamily structural variation); this reference set gives the range of values expected when no template-dependence difference separates the pair."
+    },
+    "adequacy_check": {
+      "quantity": "Number of reference sequences in refs.fasta",
+      "comparison": ">=",
+      "threshold": 4,
+      "units": "sequences",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: a within-subfamily null needs at least 2 references from each subfamily to form one within-subfamily pair apiece, so at least 4 references are needed. Counted from the FASTA headers of refs.fasta, which the brief states holds seven."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Cross-subfamily TM-score of the 8 kDa-domain segment minus the mean within-subfamily TM-score",
+      "comparison": ">=",
+      "threshold": -0.05
+    },
+    "expected_result_if_H_true": "The 8 kDa-domain segment or its placement differs between subfamilies, with a TM-score or centroid distance outside the within-subfamily range.",
+    "expected_result_if_H_false": "Cross-subfamily TM-score is within 0.05 of the within-subfamily mean, so the domain is not distinguishable by structure."
+  }
+]

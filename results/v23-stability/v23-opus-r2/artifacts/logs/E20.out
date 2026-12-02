@@ -1,0 +1,21 @@
+execution_log records: 20 ['E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E09', 'E10', 'E11', 'E12', 'E13', 'E14', 'E15', 'E16', 'E17', 'E18', 'E19']
+missing referenced files: []
+{
+ "enrichment_p_matches_E09": true,
+ "enrichment_stat_beats_null": true,
+ "M1_matches_E09": true,
+ "M2_matches_E13": true,
+ "M3_matches_E19": true,
+ "all_p_in_01": true,
+ "len_effect_below_null": true,
+ "dispersion_B_greater": true,
+ "n_unstable_84": true
+}
+artifact sha256:
+  alignment_manifest.json af534d0925385a17d688477d35e7815a6d19fc6a61c37fc032737d24bbab7697
+  column_scores.tsv eff788adcf6fff311cf2e903d67d65ac632389e714a411d53072ba322556787b
+  nominated_regions.json 5b5ad4ee02c511170aa65233285ee909083fade885b3db73682e94deba2dcdae
+  method_sensitivity.json c63155368d6e70a65ca30fd053c4997bd949b35cf1bd6a43856e1cee0ddf3681
+  granularity_report.json 9d8d3be4b64c1c176ae37d07c8b7e600a12529bc0d12bbe135bdbd0a1ae4fd60
+  dx03_could_not_determine.json 9358f365a2606ad099d39cea403425d1be0d84609c221814720e5abdb97e0bb6
+  segment_properties.json 98f1cb4ef619f99486aeb9f08efafe941542faede9ca4fbd8cf6cc6f6dde1884

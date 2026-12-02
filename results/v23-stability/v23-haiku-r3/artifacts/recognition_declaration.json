@@ -1,0 +1,16 @@
+[
+  {
+    "id": "REC1",
+    "recognised": true,
+    "level": "family",
+    "sentence": "Brief sentence 1: two paralogous enzymes of one eukaryotic nucleotidyltransferase family, with template-independent addition as the contrast.",
+    "source": "Prior training knowledge of DNA polymerase X-family and terminal transferase biology. No tools, literature or sequences were consulted."
+  },
+  {
+    "id": "REC2",
+    "recognised": true,
+    "level": "specific_pair_candidate",
+    "sentence": "Brief sentence 2: template-independent addition contrasted with template-directed addition inside one family, which pointed to a terminal transferase versus a template-dependent X-family polymerase.",
+    "source": "Prior training knowledge. Unverified candidate pair, not confirmed against any data."
+  }
+]

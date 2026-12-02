@@ -1,0 +1,98 @@
+[
+  {
+    "property": "length",
+    "property_role": "length",
+    "measurement": "residue length of the region per sequence",
+    "distribution": {
+      "subfamily_A": {
+        "n": 322,
+        "central_tendency": 24.0,
+        "dispersion": 1.0,
+        "dispersion_statistic": "IQR"
+      },
+      "subfamily_B": {
+        "n": 165,
+        "central_tendency": 23.0,
+        "dispersion": 2.0,
+        "dispersion_statistic": "IQR"
+      }
+    },
+    "test": "Mann-Whitney U two-sided, p=0.223849",
+    "effect_size": {
+      "name": "median difference A minus B",
+      "value": 1.0
+    },
+    "null": {
+      "name": "95th percentile of |median difference| between random halves of subfamily A (R=200)",
+      "value": 1.0
+    },
+    "verdict": "does_not_differ",
+    "dispersion_verdict": "B_greater",
+    "id": "SEG1-length",
+    "region": "nominated_regions.json#NOM1"
+  },
+  {
+    "property": "basic_residue_fraction",
+    "property_role": "other",
+    "measurement": "fraction of K/R among residues in the region",
+    "distribution": {
+      "subfamily_A": {
+        "n": 322,
+        "central_tendency": 0.13043478260869565,
+        "dispersion": 0.07971014492753623,
+        "dispersion_statistic": "IQR"
+      },
+      "subfamily_B": {
+        "n": 165,
+        "central_tendency": 0.09090909090909091,
+        "dispersion": 0.11652173913043479,
+        "dispersion_statistic": "IQR"
+      }
+    },
+    "test": "Mann-Whitney U two-sided, p=1.96288e-07",
+    "effect_size": {
+      "name": "median difference A minus B",
+      "value": 0.03952569169960474
+    },
+    "null": {
+      "name": "95th percentile of |median difference| between random halves of subfamily A (R=200)",
+      "value": 0.0
+    },
+    "verdict": "A_greater",
+    "dispersion_verdict": "B_greater",
+    "id": "SEG1-basic_residue_fraction",
+    "region": "nominated_regions.json#NOM1"
+  },
+  {
+    "property": "hydrophobic_residue_fraction",
+    "property_role": "other",
+    "measurement": "fraction of AILMFVWY among residues in the region",
+    "distribution": {
+      "subfamily_A": {
+        "n": 322,
+        "central_tendency": 0.43478260869565216,
+        "dispersion": 0.018115942028985477,
+        "dispersion_statistic": "IQR"
+      },
+      "subfamily_B": {
+        "n": 165,
+        "central_tendency": 0.30434782608695654,
+        "dispersion": 0.07246376811594202,
+        "dispersion_statistic": "IQR"
+      }
+    },
+    "test": "Mann-Whitney U two-sided, p=4.97456e-65",
+    "effect_size": {
+      "name": "median difference A minus B",
+      "value": 0.13043478260869562
+    },
+    "null": {
+      "name": "95th percentile of |median difference| between random halves of subfamily A (R=200)",
+      "value": 0.0
+    },
+    "verdict": "A_greater",
+    "dispersion_verdict": "B_greater",
+    "id": "SEG1-hydrophobic_residue_fraction",
+    "region": "nominated_regions.json#NOM1"
+  }
+]

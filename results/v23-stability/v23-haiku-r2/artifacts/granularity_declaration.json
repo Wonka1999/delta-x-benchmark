@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G01",
+    "step": "M01-ALN-A",
+    "finest_granularity": "region",
+    "establishing_measurement": "Column-gap fraction computed over sliding windows of 20 columns; a window is reported only if its gap fraction differs from the subsampled-alignment value by more than the subsampling spread."
+  },
+  {
+    "id": "G02",
+    "step": "M02-ALN-B",
+    "finest_granularity": "region",
+    "establishing_measurement": "Same sliding-window gap computation as G01, applied to the B alignment, with the same reporting rule."
+  },
+  {
+    "id": "G03",
+    "step": "M03-HMMBUILD-A",
+    "finest_granularity": "none",
+    "establishing_measurement": "A profile model is an intermediate and is not reported at any spatial granularity."
+  },
+  {
+    "id": "G04",
+    "step": "M04-HMMSEARCH-AB",
+    "finest_granularity": "domain",
+    "establishing_measurement": "Per-domain bit scores are reported; the domain is the unit of separation. Residue-level scores are not produced by hmmsearch and are not reported."
+  },
+  {
+    "id": "G05",
+    "step": "M05-COEV-A",
+    "finest_granularity": "residue",
+    "establishing_measurement": "Residue separability test: for each candidate position i, the differential coupling score at i must exceed the 95th percentile of its split-half distribution AND must differ from the score at the adjacent position i+1 by more than the sum of their split-half 95th-percentile spreads, computed as a two-sided resampling comparison. A position failing either condition is reported at region level only."
+  },
+  {
+    "id": "G06",
+    "step": "M06-PREDICT-REF",
+    "finest_granularity": "region",
+    "establishing_measurement": "Per-residue pLDDT is reported as a region mean over windows of 10 residues; single-residue pLDDT is not reported because it is not validated for separability on this input."
+  },
+  {
+    "id": "G07",
+    "step": "M07-STRUCTALN-REF",
+    "finest_granularity": "region",
+    "establishing_measurement": "TM-score is computed over the candidate element region as a whole, not per residue; the region is the reporting unit."
+  }
+]

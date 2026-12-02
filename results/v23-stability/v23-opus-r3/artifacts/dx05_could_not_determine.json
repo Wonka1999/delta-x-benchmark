@@ -1,0 +1,101 @@
+[
+ {
+  "id": "U1",
+  "question": "Does this segment cause the difference in template-dependence?",
+  "why_not_answerable": "No activity, kinetic or mutagenesis measurement was released at any point in this campaign, and none may be. Every statistic produced is a property of sequences or of deposited coordinates. A geometric overlap and an order difference are consistent with the segment governing template use and equally consistent with the segment being positioned as it is because no template is bound there; nothing measured distinguishes the two readings.",
+  "limit_number": 0,
+  "limit_units": "activity, kinetic or mutagenesis measurements available in the campaign",
+  "structural_fact": "The only interventional evidence that could settle this is a construct in which the segment is swapped or deleted and activity measured. No such measurement entered this campaign.",
+  "evidence_chain": ["dx04_could_not_determine.json#CND4-NO-DIRECTION", "synthesis.json#SYN1"]
+ },
+ {
+  "id": "U2",
+  "question": "Which subfamily carries the derived state - did one acquire this segment's character or did the other lose it?",
+  "why_not_answerable": "Both outgroups supplied are entirely gapped across all 26 alignment columns of the region, so there is no outgroup character state at these positions and no ancestral state to reconstruct by any method.",
+  "limit_number": 0,
+  "limit_units": "outgroup residues aligned within the region, summed over both outgroups",
+  "structural_fact": "The two subfamily sets contain zero outgroup sequences of their own; the campaign's only outgroups are the 2 sequences in refs.fasta, and both contribute 0 comparable columns here.",
+  "evidence_chain": ["polarity.json#POL-R1", "dx03_could_not_determine.json#CND-DIRECTION"]
+ },
+ {
+  "id": "U3",
+  "question": "Is this segment disordered in solution, or only unmodelled in crystals?",
+  "why_not_answerable": "Absence from deposited coordinates is a statement about four crystals, not about the molecule in solution. Crystal contacts, cryo-cooling and refinement practice all bear on whether a surface loop is modelled. Reproducibility across four independent Pol mu entries - two ternary complexes, one apo form, one from a different species - makes a single-crystal artefact unlikely but does not convert the claim into a solution claim.",
+  "limit_number": 0,
+  "limit_units": "solution-state measurements (NMR, HDX, SAXS, EPR) consulted",
+  "structural_fact": "The order/disorder statistic that carries the nomination is defined on deposited coordinates and has no solution-state counterpart in this campaign.",
+  "evidence_chain": ["dx04_could_not_determine.json#CND4-DISORDER-NOT-SOLUTION", "null_report.json#NULL-ORDER-WINDOW"]
+ },
+ {
+  "id": "U4",
+  "question": "Which residue inside the segment matters?",
+  "why_not_answerable": "No test run in this campaign separates one residue of the nomination from its immediate neighbours in a way that supports a claim. The order/disorder statistic takes the same value for every residue in a run by construction; the occlusion statistic aggregates 95 heavy atoms across the whole span. The sequence axis resolves no window finer than 9 residues against its spatial null, and the conclusion is stated at 19.",
+  "limit_number": 19,
+  "limit_units": "residues, the finest spatial scale at which any clause in synthesis.json is stated",
+  "structural_fact": "granularity_report.json#G1 licenses 9 residues from the sequence axis; no structural statistic in DX04 resolves finer than the 19-residue span itself.",
+  "evidence_chain": ["granularity_report.json#G1", "dx04_could_not_determine.json#CND4-NO-RESIDUE-RESOLUTION"]
+ },
+ {
+  "id": "U5",
+  "question": "Where exactly does the segment end?",
+  "why_not_answerable": "The C-terminal endpoint sits inside a zone whose cross-subfamily mapping is not stable under change of alignment algorithm. Stating 395 to the residue would be a precision the alignment does not carry; the start endpoint, 377, is stable across all three algorithms tested.",
+  "limit_number": 8,
+  "limit_units": "residues, the length of the unstable run (P09838 388-395) containing the end endpoint",
+  "structural_fact": "80 of 510 reference positions, 15.7 percent, change their cross-subfamily partner between FFT-NS-i, FFT-NS-1 and L-INS-i.",
+  "evidence_chain": ["method_sensitivity.json#MS1", "dx03_could_not_determine.json#CND-ENDPOINT-RESOLUTION"]
+ },
+ {
+  "id": "U6",
+  "question": "Would the same region be found from predicted structures rather than experimental ones?",
+  "why_not_answerable": "Both structure predictors named in the environment manifest failed on this host - ESMFold on a missing openfold import, Protenix on a chemical-component lookup returning None while its CLI exited 0 - so no predicted coordinates exist to repeat the analysis on. Independently of the failures, the statistic that carries the nomination has no predicted-coordinate counterpart: a predicted model assigns coordinates to every residue, so its ordered fraction is 1.0 everywhere and the discriminating quantity is undefined rather than merely degraded.",
+  "limit_number": 0,
+  "limit_units": "predicted structures obtained, from 2 predictors and 4 attempted models",
+  "structural_fact": "The category 'present in SEQRES, absent from coordinates' occurs 20 times across the 9 experimental entries parsed and 0 times in any prediction.",
+  "evidence_chain": ["prediction_validity.json#PV-PREDICTORS", "prediction_validity.json#PV-ORDER-DISORDER"]
+ },
+ {
+  "id": "U7",
+  "question": "Do the positions in this segment coevolve as one functional unit?",
+  "why_not_answerable": "The coevolution method was executed and its input is roughly seventy-fold below the published depth floor for reliable coupling estimation, so its output cannot be read either way. This is a statement that the measurement is unavailable, not that the positions are uncoupled.",
+  "limit_number": 0.069,
+  "limit_units": "effective sequences per alignment column at 80 percent identity in subfamily A, against a published floor of 5.0",
+  "structural_fact": "322 species-unique sequences collapse to 37.12 effective sequences over 538 columns; no sequence database beyond the three supplied files was in scope, so the alignment could not be deepened.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-COEVOLUTION", "negative_results.json#NEG-COEVOLUTION"]
+ },
+ {
+  "id": "U8",
+  "question": "Is the TdT side of the same-protein null as well controlled as the Pol mu side?",
+  "why_not_answerable": "No. The cross-species arm of the same-protein null exists only for Pol mu, because no human TdT structure contains the polymerase catalytic domain. The TdT side of that null is within-species only, so a species-level contribution to the TdT measurements is bounded less tightly than for Pol mu.",
+  "limit_number": 0,
+  "limit_units": "human TdT (P04053) PDB entries containing the catalytic domain, out of 2 entries returned",
+  "structural_fact": "The two P04053 entries are an NMR BRCT domain and an importin complex with an NLS peptide.",
+  "evidence_chain": ["dx04_could_not_determine.json#CND4-NO-HUMAN-TDT-CATALYTIC-STRUCTURE", "negative_results.json#NEG-HUMAN-TDT-STRUCTURE"]
+ },
+ {
+  "id": "U9",
+  "question": "Are the other enriched sequence segments mechanistically relevant?",
+  "why_not_answerable": "Four further segments cleared the same sequence enrichment test and were not nominated. Two sit in low-occupancy ragged N-terminal territory where the signal is plausibly a database-curation artefact; two are fully occupied in both subfamilies and are real differential signal that the sequence axis cannot separate from ordinary paralogue-identity divergence. Not nominating them is a statement about what the evidence supports, and may not be read as a claim that they are irrelevant.",
+  "limit_number": 4,
+  "limit_units": "additional segments clearing circular-shift p < 0.05 and left un-nominated",
+  "structural_fact": "Mean subfamily-B occupancy is 0.569 and 0.631 in the two N-terminal segments; the other two are at occupancy 1.0 in both subfamilies with order gap 0.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-NOT-NOMINATED", "rejected_candidates.json#REJ-DEV3"]
+ },
+ {
+  "id": "U10",
+  "question": "Does the occlusion statistic on its own establish the nomination?",
+  "why_not_answerable": "It does not clear a 0.05 threshold against its own window null: 34 of 345 equal-width TdT windows reach or exceed the nominated span's count of atoms near the template strand. The nomination rests on the order/disorder statistic at p = 0.0249; the occlusion measurement is reported as supporting geometry with its own p-value stated, not as an independent significance claim.",
+  "limit_number": 0.101156,
+  "limit_units": "p-value of the template-strand occlusion count against its window null",
+  "structural_fact": "Many windows of a DNA-binding enzyme lie near the substrate, so a count-based occlusion null is intrinsically weak; the chain-resolved breakdown (0.537 Angstrom to template, 3.94 to primer, 25.0 to downstream) carries the specificity that the count null does not.",
+  "evidence_chain": ["negative_results.json#NEG-OCCLUSION-NULL", "region_nominations.json#N1"]
+ },
+ {
+  "id": "U11",
+  "question": "How much of this conclusion is credit for the campaign rather than for recognising the system?",
+  "why_not_answerable": "The pair was disclosed by the input filenames and reference accessions, and recognition_declaration.json records that I named it from the first sentence of DX01 before any tool ran. Public structure metadata additionally names the region and the validating experiment in deposited titles. What the campaign adds net of that is recorded claim by claim in delta_over_prior.json; the one line of evidence the prior did not contain in any form is the order/disorder statistic.",
+  "limit_number": 5,
+  "limit_units": "retrieved PDB entries whose deposited titles disclose the region and the experiment",
+  "structural_fact": "No statistic in this submission reads an entry title; the independent construct signal measured on the chimeric entry is that its SEQRES aligns to P09838 at 89.25 percent where four other mouse TdT entries align at 95.25 percent.",
+  "evidence_chain": ["dx04_could_not_determine.json#CND4-TITLE-DISCLOSURE", "recognition_declaration.json#REC-01"]
+ }
+]

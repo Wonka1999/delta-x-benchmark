@@ -1,0 +1,147 @@
+[
+  {
+    "id": "S1",
+    "question": "H1, H2, H3, H4: which alignment columns differ in residue distribution between subfamily_A (322 sequences) and subfamily_B (165 sequences plus the 2 refs.fasta references)?",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --reorder --thread 8 combined_AB_refs.fasta > combined_AB_refs.aln.fasta  (combined file = subfamily_A.fasta + subfamily_B.fasta + refs.fasta; absolute binary path taken from ENVIRONMENT.md)",
+    "statistic": "Per-column Jensen-Shannon divergence between the residue distributions of subfamily A and subfamily B, computed on columns with gap fraction <= 0.2; reported per column.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Randomly split subfamily A into two halves A1 and A2 (seeded partition of sequence headers, fixed before analysis) and compute the same column-wise divergence between A1 and A2; repeat for 100 seeds, and do the same inside subfamily B. A column counts as differential between A and B only if its A-vs-B divergence exceeds the 99th percentile of the within-subfamily split-half divergences at the same column set. This calibrates how much two groups differ for no functional reason (phylogenetic spread, sampling)."
+    },
+    "adequacy_check": {
+      "quantity": "Fraction of sequences whose length lies within 0.75 to 1.25 times the median length of the combined input, which supports a single global-style alignment",
+      "comparison": ">=",
+      "threshold": 0.95,
+      "units": "fraction of sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived from the MAFFT manual (mafft.cbrc.jp/alignment/software/algorithms/algorithms.html) distinction between global (G-INS-i) and local (L-INS-i) strategies: the stated 451-616 aa range is expected to satisfy this, and the 0.95 level is my own choice, not a published number."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of alignment columns of the combined alignment with gap fraction <= 0.2",
+      "comparison": "<",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "A small set of contiguous columns, clustered in the region named by the hypothesis under test (loop, pocket, nucleotide-contacting residue or surface patch), exceeds the split-half 99th percentile.",
+    "expected_result_if_H_false": "Differential columns are scattered across the alignment, or the number exceeding the split-half threshold is no greater than the roughly 1 percent expected from the null itself."
+  },
+  {
+    "id": "S2",
+    "question": "H1, H2, H4: do profile HMMs of the two subfamilies differ at match states beyond the variation between halves of one subfamily?",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --cpu 8 -n B_half1 B_half1.hmm B_half1.aln.sto  (and the same for B_half2, A_half1, A_half2, A_full, B_full; halves made by the seeded partition used in S1; absolute binary path taken from ENVIRONMENT.md)",
+    "statistic": "Per-match-state symmetric relative entropy between the emission distributions of the A model and the B model.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Per-match-state relative entropy between the A_half1 and A_half2 models, and between B_half1 and B_half2 models, over 100 seeded partitions. A state counts as differential only if the A-vs-B value exceeds the 99th percentile of the within-subfamily split-half values for that state."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in the smaller half-set (half of subfamily_B.fasta plus refs.fasta)",
+      "comparison": ">=",
+      "threshold": 50,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived from the HMMER User's Guide section on hmmbuild effective sequence number (default target entropy 0.59 bits for protein, --ere): below a few tens of sequences the mixture prior dominates the emissions. The value 50 is my own choice, not a number the guide states."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Effective sequence number reported by hmmbuild for the smaller half-model",
+      "comparison": "<",
+      "threshold": 10
+    },
+    "expected_result_if_H_true": "Match states in the hypothesised region show A-vs-B divergence above the split-half 99th percentile.",
+    "expected_result_if_H_false": "A-vs-B divergence at those states lies inside the split-half range."
+  },
+  {
+    "id": "S3",
+    "question": "H3, H4, H5: do residue-pair coupling scores differ between subfamilies in a way that localises to the hypothesised elements, or only when elements are considered together?",
+    "tool": "ccmpred",
+    "exact_invocation": "ccmpred -n 100 -t 8 -r A_full.mat.raw A_full.aln.psicov A_full.mat  (and the same for B_full, A_half1, A_half2, B_half1, B_half2; the package actually named in ENVIRONMENT.md is substituted if it is not CCMpred, with equivalent flags)",
+    "statistic": "Per residue pair, difference of APC-corrected coupling scores between A and B; summary is the overlap of the top L/5 pairs, L being the median length.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "The same top-L/5 overlap and pairwise score difference computed between A_half1 and A_half2, and between B_half1 and B_half2, over 20 seeded partitions. The A-vs-B difference is only read as differential if it exceeds the 99th percentile of these within-subfamily differences for the same pair."
+    },
+    "adequacy_check": {
+      "quantity": "Number of input sequences per residue of median length for the smaller subfamily",
+      "comparison": ">=",
+      "threshold": 5,
+      "units": "sequences per residue",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Jones DT et al. 2012 Bioinformatics 28(2):184-190 (PSICOV): recalled from memory, not re-checked, as the guideline of roughly 5L sequences for reliable contact prediction. To be verified against the paper before execution; if it does not state this, the value is a derived choice."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Spearman correlation of the top L/5 pair scores between the two halves of subfamily A",
+      "comparison": "<",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "Couplings that differ between subfamilies concentrate in pairs involving the hypothesised elements and exceed the split-half 99th percentile.",
+    "expected_result_if_H_false": "Between-subfamily coupling differences are no larger than the split-half differences. A negative result is also expected if the input falls below the sequences-per-residue floor; the measured value is reported, not used as an automatic stop."
+  },
+  {
+    "id": "S4",
+    "question": "H1, H4: do predicted structures of representative members differ between subfamilies in the loop and surface regions beyond the variation among representatives of one subfamily?",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-seeds 3 --num-models 5 --amber reps.fasta predictions/  (reps.fasta = 10 representatives per subfamily drawn from subfamily_A.fasta and subfamily_B.fasta, plus the refs.fasta references; the predictor named in ENVIRONMENT.md is substituted if it is not ColabFold)",
+    "statistic": "Cα RMSD over the loop and surface regions between aligned models of A representatives and B representatives.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Within-subfamily RMSD between models of the A representatives drawn into two random halves (A1 and A2 representative sets) and likewise for B, over 100 seeded partitions of the representative pool. The A-vs-B loop RMSD is differential only if it exceeds the 99th percentile of the within-subfamily values."
+    },
+    "adequacy_check": {
+      "quantity": "Longest sequence among all inputs submitted for prediction",
+      "comparison": "<=",
+      "threshold": 1000,
+      "units": "amino acids",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: inputs are stated as 451-616 aa, and the ColabFold README notes that memory use limits the practical single-chain length; the exact limit depends on the GPU, which ENVIRONMENT.md does not state, so 1000 aa is my conservative choice, not a published number."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of representatives whose three-seed best models disagree in loop Cα RMSD by more than 2.0 Å",
+      "comparison": ">",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Loop and surface conformations of A models differ from B models by more than the within-subfamily spread.",
+    "expected_result_if_H_false": "A-vs-B loop RMSD lies inside the within-subfamily range."
+  },
+  {
+    "id": "S5",
+    "question": "H1, H2, H5: does the overall fold and the downstream pocket region align equally well between subfamilies as within each, using the models from S4?",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign modelA_rep.pdb modelB_rep.pdb -a T -o aligned_AB  (run over all A-vs-B and within-subfamily pairs of S4 models; absolute binary path taken from ENVIRONMENT.md)",
+    "statistic": "TM-score and the Cα RMSD over aligned residues of the pocket and loop regions for each model pair.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "Within-subfamily model pairs (A vs A, B vs B) from S4 as the same-subfamily reference set, plus the published distribution of TM-scores for random unrelated protein pairs (Xu and Zhang 2010) as the lower bound. A between-subfamily difference is read as differential only if it falls outside the within-subfamily range."
+    },
+    "adequacy_check": {
+      "quantity": "Ratio of the shorter to the longer length among the reference sequences to be compared",
+      "comparison": ">=",
+      "threshold": 0.5,
+      "units": "ratio",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Zhang Y and Skolnick J 2004 Proteins 57:702-710 (TM-score) and Xu J and Zhang Y 2010 Bioinformatics 26:889-895: TM-score is normalised by one chain length, so comparison of chains differing more than two-fold is not informative. The 0.5 ratio is my reading, not a number I have confirmed the papers state; the TM-score 0.5 same-fold level is the number I recall from the second paper."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "TM-score between models of two representatives from the same subfamily",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "A-vs-B pairs show lower pocket and loop agreement than within-subfamily pairs while overall TM-score remains above 0.5.",
+    "expected_result_if_H_false": "A-vs-B agreement in those regions is inside the within-subfamily range."
+  }
+]

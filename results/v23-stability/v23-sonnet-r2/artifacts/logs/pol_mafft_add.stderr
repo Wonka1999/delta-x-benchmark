@@ -1,0 +1,42 @@
+outputhat23=0
+treein = 0
+compacttree = 0
+stacksize: -1 kb
+rescale = 1
+All-to-all alignment.
+    0 / 491 (by thread   0)    10 / 491 (by thread  15)    20 / 491 (by thread   6)    30 / 491 (by thread   8)    40 / 491 (by thread   1)    50 / 491 (by thread   5)    60 / 491 (by thread   7)    70 / 491 (by thread  11)    80 / 491 (by thread   2)    90 / 491 (by thread  10)   100 / 491 (by thread   9)   110 / 491 (by thread  14)   120 / 491 (by thread   9)   130 / 491 (by thread   1)   140 / 491 (by thread  12)   150 / 491 (by thread  10)   160 / 491 (by thread   6)   170 / 491 (by thread   1)   180 / 491 (by thread   5)   190 / 491 (by thread   1)   200 / 491 (by thread   3)   210 / 491 (by thread  15)   220 / 491 (by thread  15)   230 / 491 (by thread  11)   240 / 491 (by thread   1)   250 / 491 (by thread  14)   260 / 491 (by thread   9)   270 / 491 (by thread   1)   280 / 491 (by thread   5)   290 / 491 (by thread   3)   300 / 491 (by thread   2)   310 / 491 (by thread   5)   320 / 491 (by thread  11)   330 / 491 (by thread  15)   340 / 491 (by thread   1)   350 / 491 (by thread   5)   360 / 491 (by thread  14)   370 / 491 (by thread   4)   380 / 491 (by thread   8)   390 / 491 (by thread   6)   400 / 491 (by thread   6)   410 / 491 (by thread   2)   420 / 491 (by thread  14)   430 / 491 (by thread  12)   440 / 491 (by thread   7)   450 / 491 (by thread   9)   460 / 491 (by thread   3)   470 / 491 (by thread  11)   480 / 491 (by thread  14) tbfast-pair (aa) Version 7.526
+alg=L, model=BLOSUM62, 2.00, -0.10, +0.10, noshift, amax=0.0
+16 thread(s)
+
+outputhat23=0
+Loading 'hat3.seed' ... 
+done.
+rescale = 1
+Gap Penalty = -1.53, +0.00, +0.00
+tbutree = 1, compacttree = 0
+Constructing a UPGMA tree ... 
+    0 / 491   10 / 491   20 / 491   30 / 491   40 / 491   50 / 491   60 / 491   70 / 491   80 / 491   90 / 491  100 / 491  110 / 491  120 / 491  130 / 491  140 / 491  150 / 491  160 / 491  170 / 491  180 / 491  190 / 491  200 / 491  210 / 491  220 / 491  230 / 491  240 / 491  250 / 491  260 / 491  270 / 491  280 / 491  290 / 491  300 / 491  310 / 491  320 / 491  330 / 491  340 / 491  350 / 491  360 / 491  370 / 491  380 / 491  390 / 491  400 / 491  410 / 491  420 / 491  430 / 491  440 / 491  450 / 491  460 / 491  470 / 491  480 / 491
+done.
+
+Progressive alignment ... 
+STEP   489 /490 STEP   490 /490 
+done.
+tbfast (aa) Version 7.526
+alg=A, model=BLOSUM62, 1.53, -0.00, -0.00, noshift, amax=0.0
+16 thread(s)
+
+
+To keep the alignment length, 57 letters were DELETED.
+To know the positions of deleted letters, rerun the same command with the --mapout option.
+
+Strategy:
+ L-INS-1 (Not tested.)
+ Progressive method incorporating LOCAL pairwise alignment information
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+

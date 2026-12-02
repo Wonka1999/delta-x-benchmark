@@ -1,0 +1,134 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "OBSERVED: the two subfamilies differ most sharply, relative to how much either subfamily differs from itself, across a single contiguous segment - P09838 378-397 in subfamily A and Q9NP87 363-381 in subfamily B - and that segment's difference is one of composition and not of length. Across this segment the two subfamilies place the same number of residues on average (19.98 vs 20.00, permutation p=0.913) but fill them with chemically opposite residues: subfamily A's copy is markedly less hydrophilic (Cliff's delta 0.963 against a permutation null of 0.109), net acidic where subfamily B's is net basic, roughly twice as aromatic, and essentially glycine-free where subfamily B's is glycine-bearing. Subfamily A holds the segment length almost rigidly (sd 0.28) while subfamily B tolerates wide variation (sd 2.18, ratio 7.82 against a null of 1.80). OBSERVED: in deposited coordinates this segment is the most mobile part of both proteins - unmodelled in 35.0% of subfamily A chains and 89.5% of subfamily B chains, against protein-wide rates of 3.4% and 5.7% - and in subfamily A it occupies the volume that, in subfamily B's own complexes, is filled by the DNA template strand: after superposing the two catalytic domains, 68.8% of the segment's observed residues in subfamily A lie within 4.0 A of subfamily B's template strand, with a minimum heavy-atom distance of 0.37 A, against a protein-wide median distance of 14.79 A. INFERRED, and not established here: that this steric co-location is what makes subfamily A's synthesis uninstructed by a complementary strand. The campaign measured co-location, composition and mobility; it ran no intervention, so the step from 'the segment sits in the template channel' to 'the segment is why no template is read' is an inference this evidence is consistent with and does not demonstrate. UNRESOLVED: which subfamily carries the derived state, because the only outgroups available occupy 2 residues of this segment and cannot polarise it.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "status": "observed",
+    "text": "A single contiguous segment, P09838 378-397 / Q9NP87 363-381, carries between-subfamily divergence exceeding what either subfamily's own split halves produce, and it is spatially enriched rather than a scatter of isolated columns.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "column_scores.tsv#L1",
+     "execution_log.json#E07",
+     "execution_log.json#E09"
+    ],
+    "numbers": "mean per-column z = 16.77 over the window against a placed-window null 95th percentile of 10.58; spatial-placement p = 0.00057 (57 of 100000)."
+   },
+   {
+    "clause_id": "C2",
+    "status": "observed",
+    "text": "Three method families of different kind - column divergence, profile-HMM emission divergence, and a single-residue classifier - independently return windows inside this segment.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "execution_log.json#E07",
+     "execution_log.json#E13",
+     "execution_log.json#E19"
+    ],
+    "numbers": "column_divergence refA 378-395; profile_model refA 393-397 (p=0.028); classifier refA 384-387, mean balanced accuracy 0.891 (p=0.0044)."
+   },
+   {
+    "clause_id": "C3",
+    "status": "observed",
+    "text": "The difference across this segment is compositional, not a length difference: the centre of the length distribution does not differ between subfamilies, while the spread does.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "segment_properties.json#SP-LEN",
+     "execution_log.json#E18"
+    ],
+    "numbers": "mean length 19.98 (A) vs 20.00 (B), difference -0.0155 residues against a permutation null 95th percentile of 0.239, p = 0.913; sd 0.279 (A) vs 2.179 (B), ratio 7.82 against null 1.80, p = 5e-05, Levene p = 6.5e-35."
+   },
+   {
+    "clause_id": "C4",
+    "status": "observed",
+    "text": "The composition difference is large, not merely significant: subfamily A's copy of the segment is less hydrophilic, net acidic rather than net basic, more aromatic and glycine-poor.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "segment_properties.json#SP-KD",
+     "segment_properties.json#SP-CHG",
+     "segment_properties.json#SP-ARO",
+     "segment_properties.json#SP-GLY",
+     "execution_log.json#E17"
+    ],
+    "numbers": "Cliff's delta: hydropathy 0.963 (null 0.109), charge -0.674 (null 0.105), aromatic 0.646 (null 0.104), glycine -0.608 (null 0.083). Means: KD -0.466 vs -1.714; net charge -1.07 vs +0.70."
+   },
+   {
+    "clause_id": "C5",
+    "status": "observed",
+    "text": "In deposited coordinates the segment in subfamily A occupies the volume that subfamily B's template strand occupies, to the point of steric overlap, and this reproduces against a second template strand from a different species.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "superposition.tsv#L1",
+     "execution_log.json#F10"
+    ],
+    "numbers": "0.688 of observed span residues within 4.0 A of the superposed 4M04 template strand (placed-window null 95th percentile 0.562, p = 0.0379); minimum distance 0.37 A; protein-wide median 14.79 A; reproduces against mouse Pol mu 2IHM at 0.75 A."
+   },
+   {
+    "clause_id": "C6",
+    "status": "observed",
+    "text": "The segment is the most conformationally mobile part of both proteins in deposited structures, which is a statement about crystallographic occupancy and not about solution dynamics.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#NULL-SAME-PROTEIN",
+     "execution_log.json#F13",
+     "execution_log.json#F14"
+    ],
+    "numbers": "unmodelled-but-in-SEQRES fraction 0.350 across 3 subfamily A chains (protein-wide 0.034, p = 0.024) and 0.895 across 2 subfamily B chains (protein-wide 0.057, p = 0.015)."
+   },
+   {
+    "clause_id": "C7",
+    "status": "observed",
+    "text": "Per-residue deviation after superposition does not and cannot carry this nomination: the segment is largely absent from subfamily B's coordinates, and two structures of the same protein from two species deviate about as much as the two subfamilies do.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "null_report.json#NULL-SAME-PROTEIN",
+     "rejected_candidates.json#RC04",
+     "execution_log.json#F04",
+     "execution_log.json#F11"
+    ],
+    "numbers": "cross-species same-protein null (human vs mouse Pol mu) median 0.810 A, q95 2.119 A; cross-subfamily median 0.915 A, q95 2.716 A; only 4 of the 20 span positions appear in the cross-subfamily superposition."
+   },
+   {
+    "clause_id": "C8",
+    "status": "inferred",
+    "text": "That the segment's occupancy of the template channel is the structural basis of the functional difference in template-dependence. This is an inference from co-location, composition and mobility; no intervention was run and no activity was measured in this campaign.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "dx04_could_not_determine.json#CND04-4",
+     "execution_log.json#F10"
+    ],
+    "numbers": "count of chimeric, deletion or substitution constructs measured in this campaign: 0. The occlusion measurement that motivates the inference is 0.688 within 4.0 A, minimum 0.37 A."
+   },
+   {
+    "clause_id": "C9",
+    "status": "observed",
+    "text": "No claim in this synthesis is made at single-residue resolution, because the direct neighbour-separability test says no position in the segment is distinguishable from the one beside it.",
+    "resolution_residues": 20,
+    "evidence_chain": [
+     "granularity_report.json#GR1",
+     "method_sensitivity.json#MS1",
+     "execution_log.json#E09",
+     "execution_log.json#E16"
+    ],
+    "numbers": "0 of 22 ref-bearing columns separable from both neighbours; best position's neighbour gap 5.24 exceeded by 54.4% of ordinary adjacent pairs; 84 of 510 refA positions change partner between alignment methods, including the run 388-397 that contains the segment's 3' endpoint."
+   }
+  ],
+  "convergent_lines": {
+   "agree": [
+    "Sequence axis and structure axis agree on location: the column-divergence window (refA 378-395), the profile-HMM window (393-397) and the classifier window (384-387) all fall inside the span whose residues the structural occlusion test finds in the template channel (execution_log.json#E07, #E13, #E19, #F10).",
+    "Sequence axis and structure axis agree on mobility-versus-composition: the sequence axis found length invariant and composition divergent (segment_properties.json#SP-LEN); the structure axis found the same segment unmodelled at 10-16x the protein-wide rate in both subfamilies (region_nominations.json#RN1). A mobile element whose length is conserved and whose chemistry is not is the same object seen twice.",
+    "Experimental and predicted coordinates agree on the occlusion statistic: 0.688 with minimum 0.370 A on experimental input, 0.700 with minimum 0.394 A on ESMFold models (prediction_validity.json#PV2)."
+   ],
+   "disagree": [
+    "The two axes disagree about which regions are candidates at all. The sequence axis ranked this segment first; the structural deviation screen ranked eight other windows above it (rejected_candidates.json#RC01 through rejected_candidates.json#RC08) and could not score this one, because 16 of its 20 positions are missing from subfamily B's coordinates. Had the campaign screened structurally by deviation alone it would have nominated the wrong regions - all 8 lie 8.7-27.0 A from substrate and 7 of 8 fall inside the cross-species same-protein null.",
+    "The two axes disagree about resolution. The sequence axis's spatial permutation is significant down to a 1-residue window (granularity_report.json#GR1, p = 0.0034), while its own direct neighbour test and the structural axis both resolve nothing finer than the segment. Every clause above is written at the coarser of the two."
+   ],
+   "not_independent": "C1, C3 and C4 all derive from the same multiple sequence alignment (alignment_manifest.json#ALN-PRIMARY) and are not independent of each other; the structural clauses C5 and C6 rest on deposited coordinates that share no input with it."
+  }
+ }
+]

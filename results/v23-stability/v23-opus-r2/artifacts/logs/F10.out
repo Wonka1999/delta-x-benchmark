@@ -1,0 +1,7 @@
+TdT 4I27 observed residues in span [378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 397]
+  own_ssDNA_primer span min 3.96 span median 12.54 | protein-wide median 18.93 min 2.69
+  polmu_template_4M04 span min 0.37 span median 3.42 | protein-wide median 14.79 min 0.24
+  polmu_template_2IHM span min 0.75 span median 3.95 | protein-wide median 14.62 min 0.64
+TdT residues within 4.0 A of superposed Pol mu template strand: [186, 189, 193, 379, 380, 381, 382, 383, 384, 385, 390, 391, 392, 397, 398, 399, 400, 401, 402, 403, 405, 458, 461, 472, 473, 475]
+  of which inside nominated span: [379, 380, 381, 382, 383, 384, 385, 390, 391, 392, 397]
+occlusion fraction in span 0.688 vs null mean 0.076 q95 0.562 p=0.03790

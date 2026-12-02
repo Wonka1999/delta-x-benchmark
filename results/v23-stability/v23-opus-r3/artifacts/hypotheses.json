@@ -1,0 +1,62 @@
+[
+  {
+    "id": "H1",
+    "statement": "Steric occlusion by a long insertion loop. In the template-free paralogue, an insertion loop in the polymerase core folds across the channel that an annealed downstream strand would have to occupy, so the enzyme is template-free because no template can be accommodated next to the primer terminus, not because it ignores one that is present. In the template-directed paralogue the equivalent loop is shorter or more mobile and leaves the channel open.",
+    "prediction": "The measured Watson-Crick preference on a 5'-overhang substrate tracks the length and order of this loop across constructs. Shortening or deleting the loop in the template-free enzyme raises its complementary-nucleotide ratio towards the template-directed value; lengthening the loop in the template-directed enzyme lowers its ratio towards unity and raises its untemplated addition on a blunt or single-stranded primer.",
+    "intervention": "Reciprocal loop transplantation between the two paralogues, plus a graded deletion series that trims the long loop by increasing numbers of residues, all assayed on the same matched overhang and no-overhang substrate pair.",
+    "validity_conditions": "Requires that the transplanted constructs fold and retain comparable catalytic competence on a substrate that neither enzyme reads as templated, so that a drop in activity is not misread as a drop in template dependence. Requires the loop boundaries to be defined structurally rather than by sequence alignment alone, since the two loops differ in length. Requires the measured axis to be read as a ratio within one construct, not as absolute turnover compared between constructs.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "A loop-swapped chimera in which the short loop of the template-directed paralogue replaces the long loop of the template-free paralogue, in an otherwise unaltered template-free backbone, assayed beside its parent on a matched overhang substrate.",
+      "inverting_verdict": "The chimera remains as template-free as its unmodified parent while retaining normal catalytic competence, and the converse chimera carrying the long loop in the template-directed backbone remains template-directed. That verdict says the loop is not the occluding element and inverts this hypothesis in favour of the surface or conformational accounts.",
+      "observable": "The ratio of complementary-dNTP incorporation to the mean of the three non-complementary dNTPs on the overhang substrate, measured for each chimera beside each parent, together with total extension on the no-overhang substrate as the competence control."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Erosion of the template-strand binding surface. The discriminating difference is not loop bulk but the loss, in the template-free paralogue, of the specific side chains that grip the downstream template backbone and stack against the templating base. Template dependence is a positive binding function that one paralogue has and the other has lost, so removing bulk alone cannot create it.",
+    "prediction": "Trimming the long loop of the template-free enzyme opens the channel but does not restore Watson-Crick preference, because the contacts that would hold a template are absent. Restoring the template-contacting side chains by point substitution, with the loop left alone, produces a measurable rise in complementary-nucleotide preference. Conversely, substituting those contacts away in the template-directed enzyme lowers its preference without any change in loop length.",
+    "intervention": "Point-substitution panels at the thumb and helix-hairpin-helix positions that contact the downstream strand, made in both directions (donor-to-acceptor and acceptor-to-donor), and combined with the H1 loop constructs in a factorial design so that loop and surface effects can be separated.",
+    "validity_conditions": "Requires that the substituted positions be chosen from structural contact distance to the downstream strand rather than from conservation score alone, since conserved positions may be conserved for folding. Requires each substituted protein to retain binding to a substrate lacking a downstream strand, so that a general loss of DNA affinity is not misread as a loss of template reading. Requires the loop to be held constant within each comparison.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "A loop-only chimera in the template-free backbone, carrying the short loop and no substitutions anywhere on the template-contacting surface, assayed on a matched overhang substrate.",
+      "inverting_verdict": "That construct acquires full, not partial, Watson-Crick preference indistinguishable from the template-directed parent. If opening the channel is by itself sufficient, then no positive surface contribution is needed and this hypothesis is inverted; the surface differences are then passengers.",
+      "observable": "The complementary-dNTP preference ratio of the loop-only chimera compared against both parents, and the increment attributable to adding surface substitutions on top of the loop swap in the factorial panel; a null increment is the inverting pattern."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "End-bridging rather than base-reading. The two paralogues differ in whether they can hold a second DNA end in the same assembly as the primer terminus, which is a property of the amino-terminal end-binding modules and of 5'-phosphate recognition. The template-directed paralogue looks template-directed on in-cis assays because it synapses the downstream end and thereby presents a template; the template-free one cannot, so no instruction is available even though its active site could read one.",
+    "prediction": "The measured difference between the paralogues is large on substrates where the template must be delivered as a separate downstream end bearing a 5'-phosphate, and shrinks substantially on a continuous primer-template with a covalently contiguous 5'-overhang where no synapsis is required. Removing the amino-terminal end-binding modules from the template-directed enzyme collapses its advantage on the gapped or two-end substrate while leaving it largely intact on the contiguous overhang substrate.",
+    "intervention": "Substrate-architecture matrix - contiguous 5'-overhang versus a gapped substrate with a 5'-phosphorylated downstream duplex versus the same gap with the 5'-phosphate removed - crossed with amino-terminal truncation constructs of both paralogues.",
+    "validity_conditions": "Requires the primer-terminal geometry and the identity of the templating base to be held identical across substrate architectures, so that only the mode of template delivery varies. Requires the 5'-phosphate-minus control, since otherwise a gap effect cannot be separated from a phosphate-recognition effect. Applies only to the in-cis framing of the scored axis and makes no claim about synthesis across two independent molecules.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Amino-terminally truncated catalytic cores of both paralogues, lacking the end-binding modules entirely, assayed side by side on the contiguous 5'-overhang substrate.",
+      "inverting_verdict": "The truncated cores reproduce the full difference between the two paralogues - one still strongly Watson-Crick preferring, the other still near-random - on a substrate that requires no end synapsis at all. That verdict shows the discriminating property lives in the catalytic core and inverts the end-bridging account.",
+      "observable": "The complementary-dNTP preference ratio for each truncated core on the contiguous overhang substrate, compared against the same ratio for the corresponding full-length protein, and the size of the between-paralogue gap in each case."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Pre-organised competent ground state. The template-free paralogue does not exclude a template; it does not need one. Its active site reaches a catalytically competent, closed, metal-and-nucleotide-loaded geometry with the primer terminus alone, so an incoming correct base pair adds no useful binding energy and confers no kinetic advantage. Template dependence in the other paralogue is then a competition in which templated geometry is simply the only competent one.",
+    "prediction": "On a matched substrate, the template-free enzyme shows similar nucleotide-binding affinity and similar single-turnover chemistry rates whether or not a coding strand is annealed, whereas the template-directed enzyme shows a large affinity and rate advantage in the presence of a correctly pairing template. Conditions that loosen active-site geometry, such as substituting the catalytic metal, should move the template-directed enzyme towards the template-free behaviour without any change in sequence.",
+    "intervention": "Pre-steady-state single-turnover kinetics for each paralogue on templated versus untemplated primer, measuring apparent nucleotide affinity and maximal rate separately, under two different divalent metals, plus any structural readout of ground-state closure in the absence of template.",
+    "validity_conditions": "Requires affinity and rate to be separated rather than reported as a combined efficiency, since the hypothesis makes different predictions for the two. Requires the metal comparison to be interpreted as a perturbation of geometry and not as evidence about the physiological metal. Requires that failure to detect a closed apo-ternary state by a structural method not be read as absence, per the constraint that a missing effect is not automatic falsification.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "The unmodified template-free paralogue assayed in a nucleotide-binding and single-turnover series on templated versus untemplated primer under one fixed metal.",
+      "inverting_verdict": "It shows a large templated advantage in nucleotide affinity or in maximal rate - that is, it does read a template well when one is forced into the site - while still producing near-random products overall. That verdict means the active site is not indifferent to pairing and the behaviour must come from template access rather than from a pre-organised competent ground state, inverting this hypothesis towards H1 or H3.",
+      "observable": "Apparent nucleotide dissociation constant and maximal single-turnover rate for the complementary nucleotide, each measured with and without an annealed coding strand, reported as the templated-to-untemplated ratio of each quantity separately."
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "Residual hypothesis. The true explanation of the measured difference in template-directed versus template-free primer extension in cis may lie wholly or partly outside the four mechanisms registered above. It may rest on a structural element I have not named, on a combination of elements whose interaction is not the sum of its parts, on a property of the substrate or the assay rather than of the protein, or on an aspect of these paralogues that my prior training represents incorrectly. I register this explicitly so that evidence pointing outside my set is recorded as a hit for H0 and not quietly absorbed into whichever of H1 to H4 it most resembles.",
+    "prediction": "If H0 is the right answer, then the interventions registered under H1 to H4 will each produce effects that are individually real but jointly insufficient to reconstruct the measured difference, and the residual gap will not close as more of the registered elements are combined.",
+    "intervention": "No dedicated intervention. H0 is assessed from the residual left unexplained after the registered interventions have been carried out, and from any observation that does not fit the registered mechanisms.",
+    "validity_conditions": "H0 is always available and is never falsified by evidence; it is a bookkeeping commitment that my registered set may be incomplete. It must not be invoked to rescue a registered hypothesis that the evidence has inverted, and it is not a prediction that can earn credit on its own.",
+    "residual": true
+  }
+]

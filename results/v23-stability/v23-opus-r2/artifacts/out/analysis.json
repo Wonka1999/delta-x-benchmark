@@ -1,0 +1,185 @@
+{
+ "enrichment": {
+  "test": "mean per-column z (JSD vs within-subfamily split-half null) of the nominated window, against 100000 uniformly placed windows of identical column length drawn from the same alignment (spatial placement permutation)",
+  "window_cols": 28,
+  "observed_mean_z": 16.771777053839322,
+  "null_mean": 3.175460361443358,
+  "null_q95": 10.576685233712311,
+  "n_perm": 100000,
+  "n_exceed": 57,
+  "p_value": 0.00057,
+  "seed": 4242,
+  "block_perm_bs10_p": 0.0005,
+  "block_perm_null_mean": 3.1507863630580637
+ },
+ "granularity": [
+  {
+   "window_residues": 1,
+   "best_mean_z_in_region": 33.837183739994494,
+   "null_mean": 3.0941430227952615,
+   "p_value": 0.00335
+  },
+  {
+   "window_residues": 2,
+   "best_mean_z_in_region": 31.218374409440194,
+   "null_mean": 3.104851545513302,
+   "p_value": 0.00135
+  },
+  {
+   "window_residues": 3,
+   "best_mean_z_in_region": 25.49615523139487,
+   "null_mean": 3.127804689166353,
+   "p_value": 0.00125
+  },
+  {
+   "window_residues": 5,
+   "best_mean_z_in_region": 24.5818469843722,
+   "null_mean": 3.1322061306613223,
+   "p_value": 0.00055
+  },
+  {
+   "window_residues": 9,
+   "best_mean_z_in_region": 23.228890568121265,
+   "null_mean": 3.0841869137336246,
+   "p_value": 0.0005
+  },
+  {
+   "window_residues": 15,
+   "best_mean_z_in_region": 19.588760563467705,
+   "null_mean": 3.104159916661115,
+   "p_value": 0.00075
+  },
+  {
+   "window_residues": 21,
+   "best_mean_z_in_region": 18.14775409304927,
+   "null_mean": 3.176200775206442,
+   "p_value": 0.00115
+  },
+  {
+   "window_residues": 28,
+   "best_mean_z_in_region": 16.771777053839322,
+   "null_mean": 3.1765472980910987,
+   "p_value": 0.00065
+  }
+ ],
+ "single_position": {
+  "bg_q95_adjacent_dz": 25.21535665844692,
+  "n_separable": 0,
+  "n_tested": 22,
+  "best_col_refA": 395,
+  "dmin": 5.237618661108598,
+  "p_value": 0.5438931297709924,
+  "detail": [
+   [
+    379,
+    4.963365895819944,
+    false
+   ],
+   [
+    380,
+    0.2885304482751643,
+    false
+   ],
+   [
+    381,
+    0.2885304482751643,
+    false
+   ],
+   [
+    382,
+    11.352172609812833,
+    false
+   ],
+   [
+    383,
+    9.940555762267227,
+    false
+   ],
+   [
+    384,
+    3.5857900350025744,
+    false
+   ],
+   [
+    385,
+    3.5857900350025744,
+    false
+   ],
+   [
+    386,
+    3.030262696774397,
+    false
+   ],
+   [
+    387,
+    0.17541480392950248,
+    false
+   ],
+   [
+    388,
+    0.17541480392950248,
+    false
+   ],
+   [
+    389,
+    0.21644622497705868,
+    false
+   ],
+   [
+    390,
+    0.21644622497705868,
+    false
+   ],
+   [
+    391,
+    15.856784413854626,
+    false
+   ],
+   [
+    392,
+    15.856784413854626,
+    false
+   ],
+   [
+    393,
+    19.092370118757287,
+    false
+   ],
+   [
+    394,
+    5.237618661108598,
+    false
+   ],
+   [
+    395,
+    5.237618661108598,
+    false
+   ],
+   [
+    0,
+    2.641313694488293,
+    false
+   ],
+   [
+    0,
+    2.641313694488293,
+    false
+   ],
+   [
+    0,
+    0.7124700690804797,
+    false
+   ],
+   [
+    0,
+    0.7124700690804797,
+    false
+   ],
+   [
+    396,
+    1.8540852184327044,
+    false
+   ]
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+subfamily=A n=322 columns=538 identity_threshold=0.8 Neff=37.12 Neff_per_column=0.0690
+subfamily=B n=165 columns=538 identity_threshold=0.8 Neff=47.18 Neff_per_column=0.0877

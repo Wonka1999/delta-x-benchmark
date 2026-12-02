@@ -1,0 +1,13 @@
+method	window_scorable_cols	obs_max_mean_z	start_s	p
+column_divergence	5	0.734380	350	0.4196
+column_divergence	10	0.680452	350	0.4176
+column_divergence	15	0.628285	350	0.4176
+column_divergence	20	0.544351	351	0.3846
+column_divergence	30	0.507049	350	0.4176
+column_divergence	50	0.433374	347	0.0909
+profile_model	5	0.123075	195	0.3087
+profile_model	10	0.090467	196	0.8671
+profile_model	15	0.073149	192	0.7632
+profile_model	20	0.070263	193	0.0849
+profile_model	30	0.066239	190	0.1229
+profile_model	50	0.054203	182	0.5045

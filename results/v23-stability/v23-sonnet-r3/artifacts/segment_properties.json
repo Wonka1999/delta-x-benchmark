@@ -1,0 +1,190 @@
+[
+ {
+  "id": "SP1_length",
+  "nomination_id": "N1",
+  "property": "length",
+  "property_role": "length",
+  "measurement": "per-sequence value over residues falling in alignment columns 951-991 (1-based 952-992, L-INS-i) spanning mTdT 377-398 and hPolmu 362-382",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 22.0,
+    "dispersion": 0.0,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 22.0,
+    "dispersion": 1.5,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   }
+  },
+  "test": "Mann-Whitney U (location); Brown-Forsythe/Levene median-centred (spread)",
+  "test_p_value_location": 9.753595669603261e-09,
+  "test_p_value_spread": 9.914420945110468e-34,
+  "effect_size": {
+   "name": "difference_of_means_A_minus_B (units of the property)",
+   "value": -0.255048908394393
+  },
+  "null": {
+   "name": "95th percentile of |difference of means| between random halves of one subfamily (200 splits each of A and B, pooled, seed 20261201)",
+   "value": 0.5186746987951778
+  },
+  "cliffs_delta_A_minus_B_not_used_for_verdict": -0.2418083088481422,
+  "verdict_rule": "a location verdict needs |mean difference| above the split-half null AND Mann-Whitney p<0.05; Cliffs delta is reported but not used because subfamily A is a near point mass for several properties, which inflates rank statistics",
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#X062",
+  "robustness_other_alignments": {
+   "ginsi": {
+    "columns": [
+     960,
+     988
+    ],
+    "median_A": 22.0,
+    "median_B": 22.0,
+    "cliffs_delta": -0.21793059843046825,
+    "mwu_p": 2.3575717178467274e-07
+   },
+   "auto": {
+    "columns": [
+     897,
+     926
+    ],
+    "median_A": 22.0,
+    "median_B": 22.0,
+    "cliffs_delta": -0.21192397813069508,
+    "mwu_p": 5.395319602679276e-07
+   }
+  },
+  "length_min_max": {
+   "A": [
+    17,
+    22
+   ],
+   "B": [
+    10,
+    35
+   ]
+  }
+ },
+ {
+  "id": "SP2_gly_pro_fraction",
+  "nomination_id": "N1",
+  "property": "gly_pro_fraction",
+  "property_role": "other",
+  "measurement": "per-sequence value over residues falling in alignment columns 951-991 (1-based 952-992, L-INS-i) spanning mTdT 377-398 and hPolmu 362-382",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.045454545454545456,
+    "dispersion": 0.0,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.09090909090909091,
+    "dispersion": 0.11666666666666665,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   }
+  },
+  "test": "Mann-Whitney U (location); Brown-Forsythe/Levene median-centred (spread)",
+  "test_p_value_location": 9.045018008283067e-50,
+  "test_p_value_spread": 4.690532279646e-60,
+  "effect_size": {
+   "name": "difference_of_means_A_minus_B (units of the property)",
+   "value": -0.06246147595944033
+  },
+  "null": {
+   "name": "95th percentile of |difference of means| between random halves of one subfamily (200 splits each of A and B, pooled, seed 20261201)",
+   "value": 0.017041341787715096
+  },
+  "cliffs_delta_A_minus_B_not_used_for_verdict": -0.7031465020270019,
+  "verdict_rule": "a location verdict needs |mean difference| above the split-half null AND Mann-Whitney p<0.05; Cliffs delta is reported but not used because subfamily A is a near point mass for several properties, which inflates rank statistics",
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "SP3_net_charge_KR_minus_DE",
+  "nomination_id": "N1",
+  "property": "net_charge_KR_minus_DE",
+  "property_role": "other",
+  "measurement": "per-sequence value over residues falling in alignment columns 951-991 (1-based 952-992, L-INS-i) spanning mTdT 377-398 and hPolmu 362-382",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -1.0,
+    "dispersion": 0.75,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 1.0,
+    "dispersion": 2.0,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   }
+  },
+  "test": "Mann-Whitney U (location); Brown-Forsythe/Levene median-centred (spread)",
+  "test_p_value_location": 7.297188387139399e-37,
+  "test_p_value_spread": 3.0709330159176666e-14,
+  "effect_size": {
+   "name": "difference_of_means_A_minus_B (units of the property)",
+   "value": -1.783780265555845
+  },
+  "null": {
+   "name": "95th percentile of |difference of means| between random halves of one subfamily (200 splits each of A and B, pooled, seed 20261201)",
+   "value": 0.37349397590361444
+  },
+  "cliffs_delta_A_minus_B_not_used_for_verdict": -0.6751775951203184,
+  "verdict_rule": "a location verdict needs |mean difference| above the split-half null AND Mann-Whitney p<0.05; Cliffs delta is reported but not used because subfamily A is a near point mass for several properties, which inflates rank statistics",
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "SP4_mean_kyte_doolittle",
+  "nomination_id": "N1",
+  "property": "mean_kyte_doolittle",
+  "property_role": "other",
+  "measurement": "per-sequence value over residues falling in alignment columns 951-991 (1-based 952-992, L-INS-i) spanning mTdT 377-398 and hPolmu 362-382",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.3068181818181818,
+    "dispersion": 0.2772727272727272,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -1.5217391304347827,
+    "dispersion": 0.44288537549407136,
+    "dispersion_statistic": "IQR",
+    "central_statistic": "median"
+   }
+  },
+  "test": "Mann-Whitney U (location); Brown-Forsythe/Levene median-centred (spread)",
+  "test_p_value_location": 9.5070232985834e-69,
+  "test_p_value_spread": 1.9095231876606175e-13,
+  "effect_size": {
+   "name": "difference_of_means_A_minus_B (units of the property)",
+   "value": 1.1624033925631543
+  },
+  "null": {
+   "name": "95th percentile of |difference of means| between random halves of one subfamily (200 splits each of A and B, pooled, seed 20261201)",
+   "value": 0.09156424069453964
+  },
+  "cliffs_delta_A_minus_B_not_used_for_verdict": 0.9646855357607766,
+  "verdict_rule": "a location verdict needs |mean difference| above the split-half null AND Mann-Whitney p<0.05; Cliffs delta is reported but not used because subfamily A is a near point mass for several properties, which inflates rank statistics",
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_cite": "execution_log.json#X062"
+ }
+]

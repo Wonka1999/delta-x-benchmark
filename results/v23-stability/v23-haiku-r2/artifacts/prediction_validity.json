@@ -1,0 +1,16 @@
+[
+ {
+  "id": "PV-01",
+  "test_name": "min heavy-atom distance to nucleic acid (substrate distance)",
+  "transfers": false,
+  "evidence": "needs substrate coordinates; no predicted model with DNA produced (execution_log.json#P_ESM failed)",
+  "value": null
+ },
+ {
+  "id": "PV-02",
+  "test_name": "same-species same-protein window deviation null (4I2A vs 4I2C)",
+  "transfers": false,
+  "evidence": "not run on predicted coordinates; predictions not produced",
+  "value": 0.2183986609143198
+ }
+]

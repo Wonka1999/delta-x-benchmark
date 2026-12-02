@@ -1,0 +1,61 @@
+[
+  {
+    "id": "SYN-01",
+    "mechanism_statement": "OBSERVED: a 494-sequence MAFFT alignment of the two subfamilies (plus the seven references) gives no window of the per-column JSD statistic that exceeds a spatial placement null at p<0.05 at any tested size from 5 to 80 columns (best p=0.080 at 40 columns), so the sequence axis does not localise a subfamily-specific segment; the top candidate NOM1 (refA 372-395) has placement p=0.067 and is exploratory only, and its endpoints move under a change of alignment algorithm. OBSERVED: in the deposited mouse TdT ternary structure 4I2A, six segments of 24 to 70 residues lie within 8 A of the nucleic-acid substrate and deviate from the TdT-to-Pol mu superposition more than the within-species same-protein null (0.218 A); the closest, refA 395-419, is 2.82 A from the substrate. INFERRED, NOT LICENSED AS FACT: the substrate-proximal segments are the elements that give subfamily A its distinct behaviour. This inference is not supported: the sequence axis does not confirm these segments, the cross-species same-protein null could not be established, no ancestral reconstruction was run, so no direction of change is assigned, and no functional data exist. Predicted structures were not produced, so no claim transfers to predicted coordinates.",
+    "clauses": [
+      {
+        "clause_id": "C1",
+        "text": "OBSERVED: no window of the sequence divergence statistic exceeds the spatial placement null at p<0.05 at any tested window size (5, 10, 20, 40, 80 columns).",
+        "resolution_residues": 80,
+        "evidence_chain": ["granularity_report.json#GRAN-01", "nominated_regions.json#NOM1", "execution_log.json#E016"]
+      },
+      {
+        "clause_id": "C2",
+        "text": "OBSERVED: the top sequence candidate NOM1 (refA 372-395, refB 357-379) has mean JSD 0.472 against a placement null of 0.337 and placement p=0.067; it does not meet the 0.05 threshold and is recorded as exploratory.",
+        "resolution_residues": 80,
+        "evidence_chain": ["nominated_regions.json#NOM1", "execution_log.json#E016"]
+      },
+      {
+        "clause_id": "C3",
+        "text": "OBSERVED: sequence-level endpoints are not stable: 59 refA positions change cross-subfamily mapping between MAFFT --auto (FFT-NS-i) and FFT-NS-1, and the NOM1 end (refA 395) lies inside that unstable zone.",
+        "resolution_residues": 80,
+        "evidence_chain": ["method_sensitivity.json#SENS-01", "execution_log.json#E016", "execution_log.json#E006", "execution_log.json#E008"]
+      },
+      {
+        "clause_id": "C4",
+        "text": "OBSERVED: six segments of the deposited mouse TdT structure 4I2A (DNA-NOM1 to DNA-NOM6) lie within 8 A of the nucleic-acid substrate and exceed the within-species same-protein deviation null of 0.218 A; DNA-NOM1 (refA 395-419) is the closest, at 2.82 A.",
+        "resolution_residues": 80,
+        "evidence_chain": ["region_nominations.json#DNA-NOM1", "region_nominations.json#DNA-NOM2", "region_nominations.json#DNA-NOM3", "region_nominations.json#DNA-NOM4", "region_nominations.json#DNA-NOM5", "region_nominations.json#DNA-NOM6", "null_report.json#NULL-SAME-SPECIES", "execution_log.json#SP1", "execution_log.json#FIN1"]
+      },
+      {
+        "clause_id": "C5",
+        "text": "OBSERVED: the mouse TdT structure 4I2A and the mouse Pol mu structure 4M04 superpose with TM-score 0.869 over 327 aligned residues and 45.6% sequence identity over the aligned positions.",
+        "resolution_residues": 80,
+        "evidence_chain": ["structures_manifest.json#4I2A", "structures_manifest.json#4M04", "execution_log.json#TM_4I2A_4M04"]
+      },
+      {
+        "clause_id": "C6",
+        "text": "OBSERVED: the cross-species same-protein null could not be established: 4I2A against human TdT 5W4E gives TM-score 0.202 over 122 aligned residues at 8.2% identity, and the human entry 2COE is a 120-residue fragment giving TM-score 0.158, so no cross-species deviation null exists for the substrate-proximal segments.",
+        "resolution_residues": 80,
+        "evidence_chain": ["dx04_could_not_determine.json#DX04-L2", "dx04_could_not_determine.json#DX04-L3", "execution_log.json#TM_4I2A_5W4E", "execution_log.json#TM_4I2A_2COE"]
+      },
+      {
+        "clause_id": "C7",
+        "text": "INFERRED (not observed): the DNA-proximal segments are candidate members of a substrate-contact surface; the inference rests only on measured distance and is not a measured function.",
+        "resolution_residues": 80,
+        "evidence_chain": ["region_nominations.json#DNA-NOM1", "dx04_could_not_determine.json#DX04-L4"]
+      },
+      {
+        "clause_id": "C8",
+        "text": "OBSERVED: the sequence and structure lines agree only partly. Of the NOM1 span 372-395, positions 372-388 lie inside DNA-NOM6 (363-388) and position 395 lies inside DNA-NOM1 (395-419); positions 389-394 lie in no structural segment. The sequence candidate is not significant, so this overlap is not a convergent signal.",
+        "resolution_residues": 80,
+        "evidence_chain": ["nominated_regions.json#NOM1", "region_nominations.json#DNA-NOM6", "region_nominations.json#DNA-NOM1"]
+      }
+    ],
+    "convergent_lines": [
+      "Agreement (partial, observed): the sequence line (NOM1, 372-395) and the structural line (DNA-NOM6 363-388; DNA-NOM1 395-419) share positions 372-388 and 395. This is an overlap of spans only; NOM1 fails its enrichment threshold and its endpoints are unstable.",
+      "Disagreement (observed): the sequence line has no window significant at any size (C1), while the structural line reports six substrate-proximal segments (C4). The structural screen used one statistic family (substrate distance) that the sequence axis did not test.",
+      "No independent line gives a direction of change: no outgroup reconstruction was executed (polarity.json)."
+    ]
+  }
+]

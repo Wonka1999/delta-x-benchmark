@@ -1,0 +1,29 @@
+[
+{
+"id": "AL_mafft_auto",
+"input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+"exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --thread 16 aln/combined.fasta",
+"algorithm_selected": "FFT-NS-i (Standard)",
+"column_count": 1712,
+"output_file": "logs/mafft_auto.stdout",
+"sha256": "411a1f6ec62af842fb693ac812c49a51b2f7b3fd8ec911daf119d54d79ac3fc3",
+"primary_alignment": false,
+"execution_log": "execution_log.json#mafft_auto"
+},
+{
+"id": "AL_mafft_linsi",
+"input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+"exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --thread 16 aln/combined.fasta",
+"algorithm_selected": "L-INS-i (Probably most accurate, very slow)",
+"column_count": 1759,
+"output_file": "logs/mafft_linsi.stdout",
+"sha256": "f8492362008965ee58096cb8c12b34a8c953133578d360f45e0172e3896a9c69",
+"primary_alignment": true,
+"execution_log": "execution_log.json#mafft_linsi"
+},
+{
+"id": "AL_mafft_fftns2",
+"input_file": "aln/combined.fasta (data/TDT.curated.fasta + data/POLM.curated.fasta + hPolmu|Q9NP87 + mPolmu|Q9JIW4 from data/refs.fasta; 489 sequences)",
+"exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 0 --thread 16 aln/combined.fasta",
+"algorithm_selected": "FFT-NS-2 (Fa
+0.5551330798479087

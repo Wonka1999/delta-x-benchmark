@@ -1,0 +1,474 @@
+[
+ {
+  "id": "ST-4QZ9-A",
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "primary TdT structure: mouse TdT with a double-strand-break substrate; chosen because it is the highest-resolution mouse TdT entry carrying more than one nucleic-acid chain",
+  "title": "Mouse Tdt in complex with a DSB substrate, C-A base pair",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.05,
+  "uniprot_accession": "P09838",
+  "uniprot_reference_used_for_numbering": "mTdT|P09838",
+  "span_in_coordinates": {
+   "start": 147,
+   "end": 510
+  },
+  "coordinate_runs_uniprot": [
+   [
+    147,
+    389
+   ],
+   [
+    397,
+    417
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_observed_residues": 351,
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510
+  },
+  "seqres_length": 400,
+  "construct_identity_to_uniprot_percent": 95.25,
+  "n_aligned_seqres_positions": 400,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    111,
+    146
+   ],
+   [
+    390,
+    396
+   ],
+   [
+    418,
+    423
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "D",
+   "U",
+   "T"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-4I27-A",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "second independent mouse TdT entry, for the same-protein null",
+  "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.6,
+  "uniprot_accession": "P09838",
+  "uniprot_reference_used_for_numbering": "mTdT|P09838",
+  "span_in_coordinates": {
+   "start": 146,
+   "end": 510
+  },
+  "coordinate_runs_uniprot": [
+   [
+    146,
+    392
+   ],
+   [
+    397,
+    510
+   ]
+  ],
+  "n_observed_residues": 361,
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510
+  },
+  "seqres_length": 400,
+  "construct_identity_to_uniprot_percent": 95.25,
+  "n_aligned_seqres_positions": 400,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    111,
+    145
+   ],
+   [
+    393,
+    396
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "C"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-5D49-A",
+  "pdb_id": "5D49",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "third independent mouse TdT entry, for the same-protein null",
+  "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.99,
+  "uniprot_accession": "P09838",
+  "uniprot_reference_used_for_numbering": "mTdT|P09838",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510
+  },
+  "coordinate_runs_uniprot": [
+   [
+    148,
+    416
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_observed_residues": 356,
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510
+  },
+  "seqres_length": 400,
+  "construct_identity_to_uniprot_percent": 95.25,
+  "n_aligned_seqres_positions": 400,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    111,
+    147
+   ],
+   [
+    417,
+    423
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-1JMS-A",
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "fourth independent mouse TdT entry, apo catalytic core, for the same-protein null and as a no-substrate control",
+  "title": "Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.36,
+  "uniprot_accession": "P09838",
+  "uniprot_reference_used_for_numbering": "mTdT|P09838",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510
+  },
+  "coordinate_runs_uniprot": [
+   [
+    148,
+    420
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_observed_residues": 360,
+  "span_in_seqres": {
+   "start": 130,
+   "end": 510
+  },
+  "seqres_length": 381,
+  "construct_identity_to_uniprot_percent": 100.0,
+  "n_aligned_seqres_positions": 381,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    130,
+    147
+   ],
+   [
+    421,
+    423
+   ]
+  ],
+  "nucleic_acid_chains": [],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-4M04-A",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "primary Pol mu structure: human Pol mu ternary complex with template, primer and downstream strands",
+  "title": "Human DNA Polymerase Mu ternary complex",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.898,
+  "uniprot_accession": "Q9NP87",
+  "uniprot_reference_used_for_numbering": "hPolmu|Q9NP87",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494
+  },
+  "coordinate_runs_uniprot": [
+   [
+    137,
+    364
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_observed_residues": 327,
+  "span_in_seqres": {
+   "start": 127,
+   "end": 494
+  },
+  "seqres_length": 356,
+  "construct_identity_to_uniprot_percent": 98.6,
+  "n_aligned_seqres_positions": 356,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    127,
+    136
+   ],
+   [
+    365,
+    383
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "T",
+   "P",
+   "D"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-4YD1-A",
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "second independent human Pol mu entry, for the same-protein null",
+  "title": "Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhydrolyzable dUMPNPP",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.75,
+  "uniprot_accession": "Q9NP87",
+  "uniprot_reference_used_for_numbering": "hPolmu|Q9NP87",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494
+  },
+  "coordinate_runs_uniprot": [
+   [
+    138,
+    369
+   ],
+   [
+    381,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_observed_residues": 334,
+  "span_in_seqres": {
+   "start": 129,
+   "end": 494
+  },
+  "seqres_length": 354,
+  "construct_identity_to_uniprot_percent": 98.31,
+  "n_aligned_seqres_positions": 354,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    129,
+    137
+   ],
+   [
+    370,
+    380
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "T",
+   "P",
+   "D"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-4LZD-A",
+  "pdb_id": "4LZD",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "third independent human Pol mu entry, apo, for the same-protein null",
+  "title": "Human DNA polymerase mu- Apoenzyme",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 1.849,
+  "uniprot_accession": "Q9NP87",
+  "uniprot_reference_used_for_numbering": "hPolmu|Q9NP87",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494
+  },
+  "coordinate_runs_uniprot": [
+   [
+    137,
+    369
+   ],
+   [
+    381,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_observed_residues": 335,
+  "span_in_seqres": {
+   "start": 127,
+   "end": 494
+  },
+  "seqres_length": 356,
+  "construct_identity_to_uniprot_percent": 98.6,
+  "n_aligned_seqres_positions": 356,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    127,
+    136
+   ],
+   [
+    370,
+    380
+   ]
+  ],
+  "nucleic_acid_chains": [],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-2IHM-A",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9JIW4 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "mouse Pol mu ternary complex: the cross-species arm of the same-protein null",
+  "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.4,
+  "uniprot_accession": "Q9JIW4",
+  "uniprot_reference_used_for_numbering": "mPolmu|Q9JIW4",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496
+  },
+  "coordinate_runs_uniprot": [
+   [
+    137,
+    369
+   ],
+   [
+    385,
+    398
+   ],
+   [
+    412,
+    496
+   ]
+  ],
+  "n_observed_residues": 332,
+  "span_in_seqres": {
+   "start": 137,
+   "end": 496
+  },
+  "seqres_length": 360,
+  "construct_identity_to_uniprot_percent": 99.72,
+  "n_aligned_seqres_positions": 360,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    370,
+    384
+   ],
+   [
+    399,
+    411
+   ]
+  ],
+  "nucleic_acid_chains": [
+   "T",
+   "U",
+   "P",
+   "Q",
+   "D",
+   "E"
+  ],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ },
+ {
+  "id": "ST-6GO3-A",
+  "pdb_id": "6GO3",
+  "chain": "A",
+  "how_found": "RCSB search API v2, exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 with database_name = UniProt; the returned entry list was then filtered on experimental metadata (resolution and nucleic-acid entity count) from the RCSB data API, not on entry titles.",
+  "selection_reason": "entry whose SEQRES aligns to P09838 at only 89.25 percent identity while every other mouse TdT entry aligns at 95.25 percent; retained as a measured construct anomaly, not used for any nomination statistic",
+  "title": "TdT chimera (Loop1 of pol mu) - apoenzyme",
+  "method": "X-RAY DIFFRACTION",
+  "resolution_angstrom": 2.2,
+  "uniprot_accession": "P09838",
+  "uniprot_reference_used_for_numbering": "mTdT|P09838",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510
+  },
+  "coordinate_runs_uniprot": [
+   [
+    148,
+    383
+   ],
+   [
+    400,
+    419
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_observed_residues": 343,
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510
+  },
+  "seqres_length": 401,
+  "construct_identity_to_uniprot_percent": 89.25,
+  "n_aligned_seqres_positions": 400,
+  "missing_from_coordinates_runs_uniprot": [
+   [
+    111,
+    147
+   ],
+   [
+    384,
+    399
+   ],
+   [
+    420,
+    423
+   ]
+  ],
+  "nucleic_acid_chains": [],
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002, execution_log.json#F003"
+ }
+]

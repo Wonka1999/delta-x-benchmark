@@ -1,0 +1,163 @@
+[
+ {
+  "id": "SY1",
+  "mechanism_statement": "A single catalytic-domain segment, about 22 residues in mTdT (377-398) and hPolmu (362-382), differs between the two subfamilies in a way that is not explained by overall divergence [observed, C1]; its inner 13 residues are far more often absent from deposited crystal coordinates in subfamily B than in subfamily A [observed, C2], lie within about 3 A of the DNA in the structures that carry it [observed, C3], and differ in composition but not in typical length [observed, C4]. Deviation after superposition alone neither located nor excluded it [observed, C5]. That this segment contributes to the difference in template-dependence is an inference from co-location with the substrate and from differential order, not a demonstrated cause [inferred, C7]; the direction of evolutionary change is unresolved. The evidence resolves a region of about 13 residues, not individual residues (finest significant window 9 residues, single-position test not separable).",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "kind": "observed",
+    "resolution_residues": 22,
+    "text": "OBSERVED: A-versus-B column divergence in the catalytic region is enriched in one segment, mTdT 377-398 / hPolmu 362-382: mean excess divergence 0.593 bits against a split-half null 95th percentile of 0.055, spatial permutation scan p = 0.0015; the same span came from three MAFFT settings.",
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "granularity_report.json#GR1",
+     "method_sensitivity.json#MS1",
+     "column_scores.tsv#L385",
+     "column_scores.tsv#L406"
+    ]
+   },
+   {
+    "clause_id": "C2",
+    "kind": "observed",
+    "resolution_residues": 13,
+    "text": "OBSERVED: within it, residues mTdT 384-396 / hPolmu 369-381 are missing from the coordinates of subfamily B structures far more often than subfamily A (difference of mean missing fractions 0.569; largest same-protein split difference 0.423; exact p 0.0476, the minimum attainable with 5 structures per subfamily). This describes deposited crystal conformers, not solution.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#SP5",
+     "dx04_could_not_determine.json#DC1"
+    ]
+   },
+   {
+    "clause_id": "C3",
+    "kind": "observed",
+    "resolution_residues": 13,
+    "text": "OBSERVED: the same span lies 2.72 A (subfamily A structures) and 2.60 A (subfamily B structures) from the nearest nucleic-acid atom, measured from observed residues only. The construct null shows hPolmu 397-410 absent from the SEQRES of the 4M04 construct (construct deletion, not disorder), and 6 other high-deviation windows were excluded by distance, same-protein null or absence of an order difference.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#CN035",
+     "rejected_candidates.json#RJ1",
+     "rejected_candidates.json#RJ2",
+     "rejected_candidates.json#RJ3",
+     "rejected_candidates.json#RJ4",
+     "rejected_candidates.json#RJ5",
+     "rejected_candidates.json#RJ6"
+    ]
+   },
+   {
+    "clause_id": "C4",
+    "kind": "observed",
+    "resolution_residues": 22,
+    "text": "OBSERVED: segment length does not differ in centre (median 22 in both subfamilies; difference of means -0.255 residues against split-half null 0.519), but subfamily B is more variable (IQR 1.5 against 0.0). Composition does differ: Gly+Pro fraction, net charge and mean hydropathy each exceed their split-half null (effect sizes in the cited rows).",
+    "evidence_chain": [
+     "segment_properties.json#SP1_length",
+     "segment_properties.json#SP2_gly_pro_fraction",
+     "segment_properties.json#SP3_net_charge_KR_minus_DE",
+     "segment_properties.json#SP4_mean_kyte_doolittle"
+    ]
+   },
+   {
+    "clause_id": "C5",
+    "kind": "observed",
+    "resolution_residues": 13,
+    "text": "OBSERVED: per-residue deviation is not a sufficient screen: the span contains the top-ranked deviation window, but only 73 of 325 possible position-rows are observed in both structures, and windows ranked by deviation elsewhere were rejected by measurement.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#SP3",
+     "dx04_could_not_determine.json#DC5"
+    ]
+   },
+   {
+    "clause_id": "C6",
+    "kind": "observed",
+    "resolution_residues": 13,
+    "text": "OBSERVED (predicted coordinates): a low-confidence (pLDDT) proxy for order recovers a run overlapping the span, and the order test itself does not transfer to predictions. This is a model-confidence proxy only.",
+    "evidence_chain": [
+     "prediction_validity.json#PV4",
+     "prediction_validity.json#PV3",
+     "prediction_validity.json#PV8"
+    ]
+   },
+   {
+    "clause_id": "C7",
+    "kind": "inferred",
+    "resolution_residues": 13,
+    "text": "INFERRED, not licensed as causal: the segment is a region that differs between the subfamilies in sequence composition and crystallographic order and sits next to the DNA, so it is a candidate for contributing to the template-dependence difference. No activity or mutagenesis evidence exists in this campaign and no direction of change is derived.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "nominated_regions.json#N1",
+     "dx04_could_not_determine.json#DC2",
+     "polarity.json#PO1"
+    ]
+   }
+  ],
+  "convergent_lines": {
+   "agree": [
+    {
+     "line": "sequence column divergence (DX03)",
+     "agrees_on": "mTdT 377-398 / hPolmu 362-382",
+     "cite": [
+      "nominated_regions.json#N1"
+     ]
+    },
+    {
+     "line": "profile-model emission divergence (DX03)",
+     "agrees_on": "best window mTdT 378-398, but its own scan p = 0.0715, not below 0.05",
+     "cite": [
+      "nominated_regions.json#N1"
+     ]
+    },
+    {
+     "line": "structural order/disorder in deposited crystals (DX04)",
+     "agrees_on": "mTdT 384-396 / hPolmu 369-381, inside the DX03 span",
+     "cite": [
+      "region_nominations.json#RN1"
+     ]
+    },
+    {
+     "line": "predicted-structure confidence proxy (DX04)",
+     "agrees_on": "low-pLDDT run overlapping the span",
+     "cite": [
+      "prediction_validity.json#PV4"
+     ]
+    }
+   ],
+   "disagree": [
+    {
+     "where": "between-versus-within distance ratio method",
+     "detail": "best window at mTdT 441-461, not the span; scan p = 0.139",
+     "cite": [
+      "nominated_regions.json#N1"
+     ]
+    },
+    {
+     "where": "span boundaries",
+     "detail": "DX03 start 377 and DX04 start 384 on mTdT differ by 7 residues; the DX04 span lies inside the DX03 span",
+     "cite": [
+      "nominated_regions.json#N1",
+      "region_nominations.json#RN1"
+     ]
+    },
+    {
+     "where": "segment length",
+     "detail": "no difference in centre (clause C4) although the segment differs in composition and order",
+     "cite": [
+      "segment_properties.json#SP1_length"
+     ]
+    },
+    {
+     "where": "polarity",
+     "detail": "outgroup agreement does not separate the subfamilies (polarity.json#PO1)",
+     "cite": [
+      "polarity.json#PO1"
+     ]
+    }
+   ]
+  },
+  "finest_significant_window_residues": 9,
+  "execution_cite": [
+   "execution_log.json#X108",
+   "execution_log.json#X059",
+   "execution_log.json#X087"
+  ]
+ }
+]

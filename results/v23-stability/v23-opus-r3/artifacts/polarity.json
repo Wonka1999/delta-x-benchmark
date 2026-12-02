@@ -1,0 +1,35 @@
+[
+ {
+  "id": "POL-R1",
+  "region_id": "nominated_regions.json#R1",
+  "region_span_refA": {"accession": "P09838", "start": 377, "end": 395},
+  "region_span_refB": {"accession": "Q9NP87", "start": 362, "end": 380},
+  "derived_state_carried_by": "unresolved",
+  "method": "Outgroup state inspection on the DX03 combined MAFFT alignment (execution_log.json#E006): for each outgroup supplied in data/refs.fasta, read its residues at the alignment columns of the nominated region (columns 948-973) and compare them to the subfamily A and subfamily B consensus strings over those same columns. Had either outgroup carried residues there, the plan was to score its identity to each consensus and call the derived state on the subfamily the outgroup does NOT resemble. The method terminated at the first step because neither outgroup has any residue to read.",
+  "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+  "support_value": null,
+  "n_outgroup_sequences_available": 2,
+  "n_outgroup_residues_aligned_in_region": 0,
+  "n_comparable_columns_vs_A_consensus": 0,
+  "n_comparable_columns_vs_B_consensus": 0,
+  "reason": "Both outgroups are entirely gapped across the 26 alignment columns of this region: hPollam|Q9UGP5 contributes 0 residues and hPolbeta|P06746 contributes 0 residues, giving 0 comparable columns against either subfamily consensus (execution_log.json#G001). With no outgroup character state at these columns there is no ancestral state to reconstruct, so neither 'subfamily A acquired it' nor 'subfamily B lost it' can be earned. This is a structural fact about the data, not a failure of a reconstruction method: no parsimony, likelihood or Bayesian reconstruction can polarise a character that the outgroup does not possess. The two subfamily FASTA sets contain zero outgroup sequences of their own (dx03_could_not_determine.json#CND-DIRECTION), so the only outgroups in the campaign are these two, and two sequences could not root a 19-residue segment even if they were alignable here.",
+  "what_would_resolve_it": "Outgroup sequences from a lineage that diverged before the TdT/Pol mu duplication and that retain alignable residues in this window - for instance a broad sample of invertebrate or early-vertebrate pol X family members - sampled densely enough that an ancestral state could be reconstructed with a stated support value. None was released in this campaign.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-DIRECTION", "alignment_manifest.json#ALN-AUTO", "segment_properties.json#SP-R1-LENGTH"],
+  "execution_log_ref": "execution_log.json#G001, execution_log.json#E006"
+ },
+ {
+  "id": "POL-DISPERSION",
+  "region_id": "segment_properties.json#SP-R1-LENGTH",
+  "region_span_refA": {"accession": "P09838", "start": 377, "end": 395},
+  "region_span_refB": {"accession": "Q9NP87", "start": 362, "end": 380},
+  "derived_state_carried_by": "unresolved",
+  "method": "Same outgroup inspection as POL-R1, applied to the one property that does differ between the subfamilies at this region with a large and reproducible effect: the dispersion of segment length (sd 0.28 residues in subfamily A against 2.16 in subfamily B, p = 0.00025 against a within-subfamily split-half null). Polarising a dispersion difference requires the ancestral dispersion, which requires a clade of outgroup sequences with alignable residues in the window.",
+  "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+  "support_value": null,
+  "n_outgroup_sequences_available": 2,
+  "n_outgroup_residues_aligned_in_region": 0,
+  "reason": "Unresolved for the same measured reason as POL-R1: 0 outgroup residues at these columns. In addition, a dispersion statistic needs a sample, not a single sequence - even one alignable outgroup sequence would give a length but no spread. The minimum that could polarise this is a clade of outgroup sequences, and the campaign supplied 2 individual sequences, neither alignable here. Note that 'subfamily A is length-invariant and subfamily B is variable' is itself the observation; whether invariance or variability is the derived condition is exactly what is not determined.",
+  "evidence_chain": ["segment_properties.json#SP-R1-LENGTH", "dx03_could_not_determine.json#CND-DIRECTION"],
+  "execution_log_ref": "execution_log.json#G001, execution_log.json#E023"
+ }
+]

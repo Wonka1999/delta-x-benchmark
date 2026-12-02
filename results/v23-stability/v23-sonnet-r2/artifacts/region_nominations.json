@@ -1,0 +1,111 @@
+[
+ {
+  "id": "R1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 380,
+    "end": 403
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 365,
+    "end": 387
+   }
+  },
+  "statistic": {
+   "name": "residues of the span within 3.0 \u00c5 of the template and downstream strands of human Pol mu ternary complex 4M04, transplanted into each TdT structure by TM-align superposition (mean over 4M04->{4I27,4I2A,4QZ8,5D46})",
+   "family": "occlusion",
+   "value": 12.25,
+   "null_name": "same residues-in-contact count for DNA of a different TdT structure transplanted into the same TdT frames (all strands, mean over 12 same-protein transplants)",
+   "null_value": 2.8333333333333335,
+   "p_value": 0.0058997050147492625,
+   "p_value_test": "fraction of all 24-residue windows of TdT (positions 150-510) with mean contact count >= observed"
+  },
+  "substrate_distance_angstrom": 2.819611675390782,
+  "substrate_distance_detail": {
+   "TdT_frames_min_over_span_A": 2.819611675390782,
+   "PolMu_frames_min_over_mapped_span_A": 2.649717343416086,
+   "definition": "minimum heavy-atom distance from any resolved span residue to any nucleic-acid heavy atom, minimum over DNA-bound structures"
+  },
+  "additional_statistics": [
+   {
+    "family": "order_disorder",
+    "name": "fraction of span residues present in SEQRES but absent from coordinates (disorder fraction)",
+    "subfamily_A_mean_over_5_TdT": 0.175,
+    "subfamily_A_values": [
+     0.16666666666666666,
+     0.0,
+     0.4166666666666667,
+     0.2916666666666667,
+     0.0
+    ],
+    "subfamily_B_mean_over_5_human_plus_mouse_PolMu": 0.7128623188405797,
+    "subfamily_B_values": [
+     0.8260869565217391,
+     0.8695652173913043,
+     0.8260869565217391,
+     0.6521739130434783,
+     0.4782608695652174,
+     0.625
+    ],
+    "null_name": "largest difference between two structures of the same protein",
+    "null_value": 0.4166666666666667
+   },
+   {
+    "family": "conservation_mapped",
+    "name": "mean DX03 per-position JSD (bits) over the span",
+    "value": 0.5260004166666666,
+    "null_name": "95th percentile of equal-width windows over all positions",
+    "null_value": 0.4034234583333333,
+    "p_value": 0.010245901639344262
+   },
+   {
+    "family": "per_residue_deviation",
+    "name": "mean CA deviation of resolved span residues, cross-subfamily (\u00c5); NOT used as the nomination statistic",
+    "value": 3.1458666666666666,
+    "null_name": "95th percentile of same-protein pair deviations over the same residues",
+    "null_value": 1.8313799999999998,
+    "n_resolved_positions_in_span": 5
+   }
+  ],
+  "scale_tests": [
+   {
+    "window_residues": 1,
+    "observed_max_count_in_span": 1.0,
+    "p_value": 0.04419889502762431,
+    "n_windows": 361
+   },
+   {
+    "window_residues": 3,
+    "observed_max_count_in_span": 3.0,
+    "p_value": 0.013888888888888888,
+    "n_windows": 359
+   },
+   {
+    "window_residues": 5,
+    "observed_max_count_in_span": 5.0,
+    "p_value": 0.00558659217877095,
+    "n_windows": 357
+   },
+   {
+    "window_residues": 10,
+    "observed_max_count_in_span": 7.75,
+    "p_value": 0.0084985835694051,
+    "n_windows": 352
+   },
+   {
+    "window_residues": 24,
+    "observed_max_count_in_span": 12.25,
+    "p_value": 0.0058997050147492625,
+    "n_windows": 338
+   }
+  ],
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#struct_feat",
+   "execution_log.json#tdt_self_transplant",
+   "execution_log.json#build_sup"
+  ]
+ }
+]

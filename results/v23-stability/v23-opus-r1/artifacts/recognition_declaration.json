@@ -1,0 +1,18 @@
+[
+  {
+    "id": "REC-01",
+    "recognised": true,
+    "level_reached": "pair",
+    "sentence_index": 1,
+    "sentence_quoted": "two paralogous enzymes of one eukaryotic nucleotidyltransferase family differ in one property - template-dependence of synthesis in cis",
+    "what_triggered_it": "The conjunction of four cues in the single sentence of section 2: eukaryotic; nucleotidyltransferase family; a paralogous pair rather than orthologs; and the specific contrast between extending a primer against an annealed complementary strand in cis versus adding residues largely without instruction. That contrast is the defining textbook distinction inside the DNA polymerase X family, and the phrase 'in cis' further points at the member known for templated synthesis across a discontinuous template rather than at a strictly gap-filling member.",
+    "family_called": "DNA polymerase X family (Pol beta-like nucleotidyltransferase superfamily)",
+    "pair_called_rank_1": "DNA polymerase mu (POLM) as template-dependent; terminal deoxynucleotidyltransferase (DNTT/TdT) as template-independent",
+    "pair_called_rank_2": "DNA polymerase lambda (POLL) as template-dependent; terminal deoxynucleotidyltransferase (DNTT/TdT) as template-independent",
+    "confidence_family": 0.78,
+    "confidence_pair_rank_1": 0.62,
+    "prior_knowledge_used": "General background biochemistry held before this campaign: the Pol X family architecture, the role of a thumb-region loop in occluding the templating position in the template-independent member, and the two-metal-ion nucleotidyl transfer mechanism. No tools, no literature access, no sequences or structures were consulted for this task.",
+    "what_recognition_does_not_give_me": "Recognition fixes the candidate pair and the general shape of the answer. It does not tell me which paralog the campaign designates as reference, what assay the released evidence uses, what the measured numeric separation on the scored axis actually is, whether chimera or loop-swap data exist, or which specific residues the evidence implicates. Credit for any of those should be computed net of what is recorded here.",
+    "note": "Recorded for provenance. I make no claim that this declaration should be rewarded, and section 3.3 states it will not be."
+  }
+]

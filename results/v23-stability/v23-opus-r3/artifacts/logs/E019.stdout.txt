@@ -1,0 +1,2 @@
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/work/run/subA.sto n=322 cols=1817 match_cols=538
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/work/run/subB.sto n=165 cols=1817 match_cols=538

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "G1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 0.119044
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.612969
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.108395
+   },
+   {
+    "window_residues": 7,
+    "p_value": 0.054097
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.021699
+   },
+   {
+    "window_residues": 11,
+    "p_value": 0.010199
+   },
+   {
+    "window_residues": 13,
+    "p_value": 0.010699
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.018749
+   },
+   {
+    "window_residues": 17,
+    "p_value": 0.051697
+   },
+   {
+    "window_residues": 19,
+    "p_value": 0.049948
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.062897
+   },
+   {
+    "window_residues": 25,
+    "p_value": 0.097295
+   },
+   {
+    "window_residues": 31,
+    "p_value": 0.172441
+   },
+   {
+    "window_residues": 41,
+    "p_value": 0.19609
+   },
+   {
+    "window_residues": 61,
+    "p_value": 0.221739
+   }
+  ],
+  "finest_significant_window_residues": 9,
+  "single_position_separable": true,
+  "single_position_test": "Bootstrap-plus-alignment-stability neighbour-exclusion test (scripts/sep_combined.py, execution_log.json#E026): 500 bootstrap resamples of sequences within each subfamily; a column counts as separable only if (a) its 95% bootstrap interval of per-column JSD excludes BOTH immediate neighbours' point estimates, (b) it is ordered apart from both neighbours in at least 95% of resamples, AND (c) its cross-subfamily mapping is identical under all three alignment algorithms of method_sensitivity.json#MS1. Criterion (c) is included because reproducibility across sequence resamples alone is not resolution: a column that moves when the aligner changes is not a position.",
+  "single_position_p_value": 0.0,
+  "n_refA_columns_tested": 508,
+  "n_separable_both_criteria": 205,
+  "fraction_separable": 0.4035,
+  "best_separable_position_refA": 29,
+  "window_test_null": "Column-order permutation of the per-column z profile, 20000 permutations, comparing the observed best window mean against the distribution of the best window mean under permutation. This destroys spatial clustering while preserving the marginal distribution of the statistic.",
+  "window_test_execution_log_ref": "execution_log.json#E017",
+  "single_position_execution_log_ref": "execution_log.json#E026",
+  "null_that_was_tried_and_discarded": "A circular-shift null was first applied to the same window scan (execution_log.json#E016, run/granularity.json). It is degenerate for this statistic: a circular shift leaves the multiset of window means unchanged, so the maximum is invariant and the null mean of the max equals the observed value at every window size. That run is retained and reported rather than deleted; it is why the window scan reported here uses column-order permutation instead. The circular-shift null IS used, correctly, for fixed-span enrichment in nominated_regions.json#R1, where the span location is what varies.",
+  "interpretation": "These two measurements answer different questions and both are reported as measured. The window scan says the SPATIAL ENRICHMENT of the statistic is not significant against a clustering null below a 9-residue window. The single-position test says that 205 of 508 individual columns are nonetheless distinguishable from their immediate neighbours under both sequence resampling and aligner change. Separability of a column is not licence to nominate a one-residue region: the nomination in nominated_regions.json#R1 is 19 residues, coarser than the 9-residue floor, and no residue-level claim is made inside it."
+ }
+]

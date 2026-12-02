@@ -1,0 +1,33 @@
+{
+ "id": "M05",
+ "purpose": "delta_over_prior.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/mkdx05b.py"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.073,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/mkdx05b.py",
+   "sha256": "d620f935c2aaf5713ce65c808c2f323d2ce749ca6c630c910ff53e2982ddc276"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "delta_over_prior.json",
+   "sha256": "7785cdd5916886e63244968f4042756e072d67d5d756833c8360d55a98af8b39"
+  },
+  {
+   "path": "negative_results.json",
+   "sha256": "de3b2f18e7749ea0b2cb13e4051678057c8b130bbade7c4bdaa7e42fc91e6e97"
+  }
+ ],
+ "stdout_path": "logs/M05.stdout.txt",
+ "stderr_path": "logs/M05.stderr.txt"
+}

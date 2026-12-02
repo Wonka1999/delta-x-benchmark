@@ -1,0 +1,362 @@
+[
+ {
+  "id": "RC-395-405",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 395,
+    "end": 405
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 384,
+    "end": 389
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 2.9574
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 3.6016,
+   "same_protein_null_max_angstrom": 0.6443,
+   "same_protein_different_species_null_angstrom": 1.7044
+  },
+  "substrate_distance_angstrom": 3.396,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 3.484
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 250,
+  "exclusion": {
+   "quantity": "residues of overlap with the nominated span region_nominations.json#NOM-OCCL",
+   "value": 4.0,
+   "units": "residues",
+   "reason": "Not an independent region: this window shares refA 395-398 with the nomination and its own excess deviation (2.96 A) is below the nomination's (5.45 A). It is the C-terminal continuation of the same segment, not a second candidate."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-351-361",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 351,
+    "end": 361
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 338,
+    "end": 346
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 2.7209
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 3.3354,
+   "same_protein_null_max_angstrom": 0.6145,
+   "same_protein_different_species_null_angstrom": 1.3662
+  },
+  "substrate_distance_angstrom": 16.562,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 19.74
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this span to the single-stranded DNA in 4I27",
+   "value": 16.56,
+   "units": "angstrom",
+   "reason": "Too far from any nucleic acid to be mechanistically relevant: 16.56 A to the ssDNA in 4I27 and 19.74 A to the DSB substrate in 4QZ9, against 3.45 A for the nomination. Zero atom pairs under 4 A with the template strand in the chimera frame."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-475-485",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 475,
+    "end": 485
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 459,
+    "end": 469
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 2.2351
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 2.6062,
+   "same_protein_null_max_angstrom": 0.3711,
+   "same_protein_different_species_null_angstrom": 1.9414
+  },
+  "substrate_distance_angstrom": 12.462,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 7.215
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 2,
+  "exclusion": {
+   "quantity": "heavy-atom pairs under 4.0 A between this span and the template strand in the chimera templated frame",
+   "value": 2.0,
+   "units": "atom pairs",
+   "reason": "Clears the deviation screen (excess 2.24 A) and sits 7.22 A from the DSB substrate, but makes only 2 atom contacts under 4 A with the template strand against 230 for the nomination. It is near DNA without occupying the template channel."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-280-290",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 280,
+    "end": 290
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 268,
+    "end": 277
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 2.1146
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 2.6351,
+   "same_protein_null_max_angstrom": 0.5205,
+   "same_protein_different_species_null_angstrom": 0.9213
+  },
+  "substrate_distance_angstrom": 3.645,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 15.129
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 9,
+  "exclusion": {
+   "quantity": "heavy-atom pairs under 4.0 A between this span and the template strand in the chimera templated frame",
+   "value": 9.0,
+   "units": "atom pairs",
+   "reason": "Contacts the ssDNA at 3.65 A, so it passes the distance filter, but makes 9 template-strand contacts against 230 for the nomination, and its cross-species Pol mu null (0.92 A) is only 2.9-fold below its cross-subfamily deviation (2.64 A)."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-420-430",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 420,
+    "end": 430
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 410,
+    "end": 414
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 1.4019
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 2.4137,
+   "same_protein_null_max_angstrom": 1.0118,
+   "same_protein_different_species_null_angstrom": 1.9449
+  },
+  "substrate_distance_angstrom": 13.179,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 23.839
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this span to the DSB substrate in 4QZ9",
+   "value": 23.84,
+   "units": "angstrom",
+   "reason": "Farthest of all screened candidates from any nucleic acid: 23.84 A in 4QZ9, 13.18 A in 4I27, and zero template-strand contacts. Excluded on distance."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-317-327",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 317,
+    "end": 327
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 304,
+    "end": 314
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 1.2426
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 1.7484,
+   "same_protein_null_max_angstrom": 0.5058,
+   "same_protein_different_species_null_angstrom": 1.4497
+  },
+  "substrate_distance_angstrom": 18.975,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 20.723
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this span to the single-stranded DNA in 4I27",
+   "value": 18.97,
+   "units": "angstrom",
+   "reason": "18.97 A from the ssDNA, 20.72 A from the DSB substrate, zero template-strand contacts. Excluded on distance."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-252-262",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 252,
+    "end": 262
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 240,
+    "end": 250
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 1.1371
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 1.6596,
+   "same_protein_null_max_angstrom": 0.5225,
+   "same_protein_different_species_null_angstrom": 1.0116
+  },
+  "substrate_distance_angstrom": 2.687,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 10.926
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "heavy-atom pairs under 4.0 A between this span and the template strand in the chimera templated frame",
+   "value": 0.0,
+   "units": "atom pairs",
+   "reason": "Close to DNA (2.69 A to the ssDNA in 4I27) but makes ZERO contacts with the template strand: it touches the primer, not the template channel. Excluded on occlusion despite passing the distance filter."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-209-219",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 209,
+    "end": 219
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 197,
+    "end": 207
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 1.0248
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 1.5389,
+   "same_protein_null_max_angstrom": 0.5141,
+   "same_protein_different_species_null_angstrom": 0.6953
+  },
+  "substrate_distance_angstrom": 26.99,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 2.991
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "heavy-atom pairs under 4.0 A between this span and the template strand in the chimera templated frame",
+   "value": 0.0,
+   "units": "atom pairs",
+   "reason": "Closest candidate to the DSB substrate (2.99 A in 4QZ9) yet zero template-strand contacts, and its cross-subfamily deviation (1.54 A) is only 2.2-fold its cross-species Pol mu null (0.70 A). Excluded on occlusion."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "RC-236-246",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 236,
+    "end": 246
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 224,
+    "end": 234
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation, mouse TdT 4I27 vs human Pol mu 7CO6, over an 11-residue window in the P09838 frame, minus the maximum of the two same-protein mouse-TdT nulls (4I27 vs 4QZ9 and 4I27 vs 5D4B) over the same window",
+   "value": 0.8829
+  },
+  "screen_statistic_detail": {
+   "cross_subfamily_angstrom": 1.3749,
+   "same_protein_null_max_angstrom": 0.4921,
+   "same_protein_different_species_null_angstrom": 0.8702
+  },
+  "substrate_distance_angstrom": 12.082,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C single-stranded DNA, native coordinates",
+   "second_measurement_4QZ9_DSB_substrate_angstrom": 9.659
+  },
+  "occlusion_atom_pairs_lt4A_with_template": 0,
+  "exclusion": {
+   "quantity": "heavy-atom pairs under 4.0 A between this span and the template strand in the chimera templated frame",
+   "value": 0.0,
+   "units": "atom pairs",
+   "reason": "Zero template-strand contacts and the weakest deviation excess in the screened set (0.88 A). Excluded on occlusion."
+  },
+  "execution_log_refs": [
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ }
+]

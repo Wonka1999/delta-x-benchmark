@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work/scripts/struct4.py", line 86, in <module>
+    cA={p:contacts(p,ra) for p in ('4QZ9','5D49')};cB={p:contacts(p,rb) for p in ('4M04','5TWQ','7KTN','2IHM')}
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work/scripts/struct4.py", line 86, in <dictcomp>
+    cA={p:contacts(p,ra) for p in ('4QZ9','5D49')};cB={p:contacts(p,rb) for p in ('4M04','5TWQ','7KTN','2IHM')}
+                                                         ^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work/scripts/struct4.py", line 84, in contacts
+    P=[(r,x) for r,x in S[st]['prot'] if r in set(res)];X=np.array([x for r,x in P]);N=S[st]['nuc'];d=np.sqrt(((X[:,None,:]-N[None,:,:])**2).sum(-1)).min(1)
+                                                                                                                ~^^^^^^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed

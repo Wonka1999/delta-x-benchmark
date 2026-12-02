@@ -1,0 +1,49 @@
+{
+ "id": "S06",
+ "purpose": "nominated_regions.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step6_final.py"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 6.211,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  },
+  {
+   "path": "aln/all.ns1.aln",
+   "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58"
+  },
+  {
+   "path": "aln/all.op30.aln",
+   "sha256": "f7429cec3bef804ca6d1c6f6126be344e248dc174f67aa12afed850e4c8537c9"
+  },
+  {
+   "path": "results/scores.npz",
+   "sha256": "6cb8696c3430c84f2f647bfd734ff354e3442693533c48f25623fb30970f9797"
+  },
+  {
+   "path": "results/clf.npz",
+   "sha256": "993197c3d4b87eb64153336ca4a6a5131201d98ff78a2d464b76ab7e2358fbf0"
+  },
+  {
+   "path": "run/step6_final.py",
+   "sha256": "776c257a4daade3130637e70dffca325847436989bfd6f95917eeef8eabd7a60"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "results/final.json",
+   "sha256": "55ca45c03e39e7379ca79979cdc4055d4feb8b294575dc106bba358d1f5879d8"
+  }
+ ],
+ "stdout_path": "logs/S06.stdout.txt",
+ "stderr_path": "logs/S06.stderr.txt"
+}

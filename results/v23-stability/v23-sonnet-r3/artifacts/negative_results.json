@@ -1,0 +1,86 @@
+[
+ {
+  "id": "NR1",
+  "analysis": "profile-model (hmmbuild emission divergence) scan on the nominated span",
+  "statistic_name": "scan permutation p",
+  "statistic_value": 0.07146426786606697,
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "NR2",
+  "analysis": "between-versus-within p-distance ratio scan (best window not at the span)",
+  "statistic_name": "scan permutation p",
+  "statistic_value": 0.13886113886113885,
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "NR3",
+  "analysis": "single-position separability, permutation at window 1",
+  "statistic_name": "permutation p",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "NR4",
+  "analysis": "window test at 7 residues",
+  "statistic_name": "permutation p",
+  "statistic_value": 0.0864567716141929,
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "NR5",
+  "analysis": "segment length difference between subfamilies",
+  "statistic_name": "difference of means A minus B (residues); split-half null 0.519",
+  "statistic_value": -0.255048908394393,
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "NR6",
+  "analysis": "nominated endpoints inside the unstable alignment zone",
+  "statistic_name": "number of endpoints affected",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "NR7",
+  "analysis": "order/disorder difference for deviation-passing candidate mTdT 275-285",
+  "statistic_name": "difference in missing fraction (B minus A)",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#X087"
+ },
+ {
+  "id": "NR8",
+  "analysis": "deviation vs same-protein null for candidate mTdT 398-408",
+  "statistic_name": "ratio cross deviation over same-protein maximum",
+  "statistic_value": 0.4169506841365656,
+  "execution_cite": "execution_log.json#X087"
+ },
+ {
+  "id": "NR9",
+  "analysis": "experimental second-species TdT structures",
+  "statistic_name": "number of entries found",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#X064"
+ },
+ {
+  "id": "NR10",
+  "analysis": "missing-from-coordinates statistic on predicted structures",
+  "statistic_name": "SEQRES records in predicted model",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#X102"
+ },
+ {
+  "id": "NR11",
+  "analysis": "outgroup polarity, hPolbeta agreement difference A minus B in region",
+  "statistic_name": "difference",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#X107"
+ },
+ {
+  "id": "NR12",
+  "analysis": "outgroup polarity, hPollam agreement difference A minus B in region (percentile 0.87 of background windows)",
+  "statistic_name": "difference",
+  "statistic_value": 0.0625,
+  "execution_cite": "execution_log.json#X107"
+ }
+]

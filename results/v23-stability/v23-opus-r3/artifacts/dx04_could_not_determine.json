@@ -1,0 +1,83 @@
+[
+ {
+  "id": "CND4-DEVIATION-BLIND",
+  "limit": "The per-residue deviation statistic cannot evaluate the nominated region at all, because the region has no Pol mu coordinates to deviate from.",
+  "quantity": "number of the 19 nominated positions that are alignable between TdT 4QZ9 and Pol mu 4M04",
+  "value": 5,
+  "units": "positions out of 19",
+  "consequence": "superposition.tsv carries a deviation row for 5 of the 19 positions of the nomination and for none of refB 365-380. Any claim that this region is or is not structurally different, stated as a deviation, is a claim about a quarter of the span. This is why region_nominations.json#N1 is carried by an order_disorder statistic and not by deviation.",
+  "execution_log_ref": "execution_log.json#F302"
+ },
+ {
+  "id": "CND4-SAMEPROTEIN-NULL-NEARLY-FAILS",
+  "limit": "Per-residue deviation barely distinguishes two subfamilies from two structures of the same protein, so a deviation-ranked nomination cannot be defended on this input.",
+  "quantity": "global 95th-percentile CA deviation, same protein across species (human Pol mu 4M04 vs mouse Pol mu 2IHM) against cross-subfamily (TdT 4QZ9 vs Pol mu 4M04)",
+  "value": 2.119,
+  "units": "angstrom (same-protein cross-species value; the cross-subfamily value is 2.549 A)",
+  "consequence": "The cross-subfamily 95th percentile exceeds the same-protein cross-species 95th percentile by 0.43 A, about 20 percent. A region selected because it deviates is therefore about as likely to be reporting a species difference as a paralogue difference, and no deviation-only nomination is made anywhere in this submission.",
+  "execution_log_ref": "execution_log.json#F302"
+ },
+ {
+  "id": "CND4-DISORDER-NOT-SOLUTION",
+  "limit": "Absence from deposited coordinates is not a measurement of disorder in solution.",
+  "quantity": "number of independent Pol mu entries in which the nominated span is unresolved, and the number of solution-state measurements available",
+  "value": 0,
+  "units": "solution-state measurements available (the span is unresolved in 4 of 4 Pol mu entries, which is a statement about 4 crystals)",
+  "consequence": "The order/disorder statistic says these residues were not modelled in four crystal structures - two ternary complexes, one apo, and one from a different species. Crystal contacts, cryo-cooling and refinement practice all contribute to whether a loop is modelled. Reproducibility across four entries makes a crystallisation artefact less likely but does not make the claim a solution claim, and no NMR, HDX, SAXS or EPR measurement was consulted.",
+  "execution_log_ref": "execution_log.json#F304"
+ },
+ {
+  "id": "CND4-NO-DIRECTION",
+  "limit": "The structural axis cannot say that the nominated region causes the functional difference, nor which way any causal arrow runs.",
+  "quantity": "number of mutagenesis or activity measurements used",
+  "value": 0,
+  "units": "measurements",
+  "consequence": "The occlusion number says that TdT's segment and Pol mu's template strand cannot both occupy that volume in the superposed frame. Co-occurrence of an ordered segment in one paralogue and a template strand in the other is not a direction. A loop-swap or deletion experiment would be needed, and none was available.",
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "CND4-NO-RESIDUE-RESOLUTION",
+  "limit": "No test run here separates one residue of the nomination from its immediate neighbours.",
+  "quantity": "finest spatial scale any DX04 statistic resolves",
+  "value": 19,
+  "units": "residues",
+  "consequence": "The order/disorder statistic is defined on a run of residues and is identical for every residue inside the run; the occlusion statistic aggregates 95 heavy atoms across the whole span. Reporting a single catalytic or contact residue inside the span would be a precision no measurement in this task carries. This is consistent with granularity_report.json#G1 from DX03, which licensed 9 residues from the sequence axis.",
+  "execution_log_ref": "execution_log.json#F301, execution_log.json#F303"
+ },
+ {
+  "id": "CND4-ESMFOLD-UNAVAILABLE",
+  "limit": "ESMFold could not be run on this host. Reported as the error it returned.",
+  "quantity": "exit status of the ESMFold invocation",
+  "value": 1,
+  "units": "process exit code (ModuleNotFoundError: No module named 'openfold', raised from esm/esmfold/v1/pretrained.py)",
+  "consequence": "The ENVIRONMENT.md manifest lists ESMFold at /home/hew/anaconda3/envs/bioflow_esm/bin/python with torch 2.1.2+cu121 and CUDA available, and the torch hub cache does hold ESM-2 weights, but the esmfold entry point imports openfold, which is not installed in that environment. The prediction arm of this task therefore rests on Protenix alone, and prediction_validity.json records what that one predictor could and could not establish.",
+  "execution_log_ref": "execution_log.json#F401"
+ },
+ {
+  "id": "CND4-NO-HUMAN-TDT-CATALYTIC-STRUCTURE",
+  "limit": "The cross-species same-protein null could be computed for Pol mu but not for TdT.",
+  "quantity": "number of human TdT (P04053) PDB entries containing the polymerase catalytic domain",
+  "value": 0,
+  "units": "PDB entries",
+  "consequence": "The RCSB search for P04053 returns exactly 2 entries, 2COE and 5W4E. 2COE is an NMR structure of the BRCT domain and 5W4E is an importin complex with a TdT NLS peptide; neither contains the catalytic core this analysis is about. The cross-species arm of the same-protein null therefore rests entirely on Pol mu (human 4M04 against mouse 2IHM), and the TdT side of that null is within-species only.",
+  "execution_log_ref": "execution_log.json#F001, execution_log.json#F002"
+ },
+ {
+  "id": "CND4-ALIGNMENT-COUNT-MISMATCH",
+  "limit": "Two superposition pairs carry a one-residue bookkeeping discrepancy and their per-residue rows after the gap should not be read to the residue.",
+  "quantity": "difference between the residue count TMalign read and the residue count the coordinate file yields for 4YD1",
+  "value": 1,
+  "units": "residues",
+  "consequence": "For pdb/4YD1_A_prot.pdb TMalign reports 334 residues where the CA parse yields 333, so pairs TDT4I27_vs_POLM4YD1 and POLM4M04_vs_POLM4YD1 may carry a one-position index shift downstream of the discrepancy. Those two pairs are retained in superposition.tsv and are used for no number in region_nominations.json or null_report.json; the same-protein Pol mu null is taken from 4M04 against 4LZD and against 2IHM instead.",
+  "execution_log_ref": "execution_log.json#F232, execution_log.json#F236"
+ },
+ {
+  "id": "CND4-TITLE-DISCLOSURE",
+  "limit": "Public metadata discloses the answer, and this is recorded so the derivation can be read net of it.",
+  "quantity": "number of retrieved entries whose deposited title names the region and the experiment",
+  "value": 5,
+  "units": "PDB entries (6GO3, 6GO4, 6GO5, 6GO6, 6GO7)",
+  "consequence": "The RCSB metadata fetch returned titles for 6GO3 and 6GO4 that name a loop swap between the two paralogues. No statistic in this submission reads a title. The derivation used here is: a deviation screen, which ranked the region fourth and not first; an order/disorder statistic over eight entries; an occlusion measurement after superposition; and a substrate-distance filter. The independent construct signal I did measure on 6GO3 is that its SEQRES aligns to P09838 at 89.25 percent where four other mouse TdT entries align at 95.25 percent, which flags a substituted segment without reading the title.",
+  "execution_log_ref": "execution_log.json#F002, execution_log.json#F109"
+ }
+]

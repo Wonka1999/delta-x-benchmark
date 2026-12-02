@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PT-S1",
+    "plan_step": "method_plan.json#S1",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of matched column maps for the seven reference sequences between a sequence-derived alignment and a structure-derived alignment of the same sequences", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S2",
+    "plan_step": "method_plan.json#S2",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of matched column maps for the seven reference sequences between a sequence-derived alignment and a structure-derived alignment of the same sequences", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S3",
+    "plan_step": "method_plan.json#S3",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of match-state assignments between profiles built from sequence-derived and structure-derived alignments of subfamily A", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S4",
+    "plan_step": "method_plan.json#S4",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of match-state assignments between profiles built from sequence-derived and structure-derived alignments of subfamily B", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S5",
+    "plan_step": "method_plan.json#S5",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of projected match-column assignments for the seven reference sequences between sequence-derived and structure-derived profiles", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S6",
+    "plan_step": "method_plan.json#S6",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Rank agreement of the per-column JSD values between sequence-derived and structure-derived profiles, measured as the fraction of top-decile columns shared", "yes_at_or_above": 0.9, "no_below": 0.7}
+  },
+  {
+    "id": "PT-S7",
+    "plan_step": "method_plan.json#S7",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": {"observation": "Agreement of the within-A split-half coefficient of variation computed from sequence-derived and structure-derived profiles", "yes_at_or_above": 0.9, "no_below": 0.7}
+  }
+]

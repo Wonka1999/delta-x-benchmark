@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AM1",
+    "role": "primary (scored statistics)",
+    "input_file": "analysis/all_input.fasta",
+    "input_sha256": "0276c7e37d0aa8b43cfec8278ac0bc3ef5d06c27d800af62345ab9e067c16e0c",
+    "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 2 --thread 16 analysis/all_input.fasta",
+    "selected_algorithm": "FFT-NS-i (Standard), iterative refinement, max. 2 iterations (MAFFT stderr strategy line)",
+    "sequences": 492,
+    "column_count": 1739,
+    "output_file": "analysis/aln_primary.fasta",
+    "output_sha256": "45cf5d95a53bb23735c88e2efcbad7151f6b66d9698f751a6f4a79d9cd63cc2a",
+    "execution_log": "execution_log.json#E006",
+    "notes": "Input: 325 subfamily A records (322 TDT + 3 A refs) and 167 subfamily B records (165 POLM + 2 B refs). Outgroup refs hPollam and hPolbeta excluded. The first run of this command (started as E003) was killed before writing a record and is not used."
+  },
+  {
+    "id": "AM2",
+    "role": "secondary (sensitivity check)",
+    "input_file": "analysis/all_input.fasta",
+    "input_sha256": "0276c7e37d0aa8b43cfec8278ac0bc3ef5d06c27d800af62345ab9e067c16e0c",
+    "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 1 --maxiterate 0 --thread 16 analysis/all_input.fasta",
+    "selected_algorithm": "FFT-NS-1 (Very fast but very rough) (MAFFT stderr strategy line)",
+    "sequences": 492,
+    "column_count": 1734,
+    "output_file": "analysis/aln_secondary.fasta",
+    "output_sha256": "77ae4ca4f00bfc9f488bbecb92efaf8886a9d60b919366d2420e738e79e6893c",
+    "execution_log": "execution_log.json#E005",
+    "notes": "Same input as AM1. Used only for method_sensitivity.json."
+  }
+]

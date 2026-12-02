@@ -1,0 +1,288 @@
+[
+  {
+    "id": "BE-S1-CORE",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Core column fraction: fraction of alignment columns with residue occupancy at or above 0.80, reported per subfamily",
+    "units": "fraction of alignment columns (dimensionless, 0 to 1)",
+    "hypothesis_discriminated": "hypotheses.json#H1 infrastructure precondition - that both subfamilies are alignable well enough for region-level comparison",
+    "expected_if_true": {
+      "description": "Both subfamily alignments are dominated by a shared well-occupied catalytic core.",
+      "interval_low": 0.5,
+      "interval_high": 0.75,
+      "point_estimate": 0.62,
+      "sign": "not applicable - this statistic is a single-group proportion, not a between-group difference",
+      "confidence": 0.7
+    },
+    "expected_if_false": {
+      "description": "The sets are heterogeneous enough that no shared core dominates and the alignment is mostly sparse columns.",
+      "interval_low": 0.1,
+      "interval_high": 0.4,
+      "point_estimate": 0.28,
+      "sign": "not applicable - single-group proportion",
+      "confidence": 0.3
+    },
+    "separation": 0.1,
+    "separation_units": "fraction of alignment columns, measured as the gap between the two branch intervals (0.50 minus 0.40)",
+    "separation_basis": "Expected dispersion of this statistic across the 100 within-subfamily split-half replicates of method_plan.json#S1 is estimated at 0.03 (BELIEF, not a measurement). The 0.10 gap between the branch intervals is therefore about 3.3 expected standard deviations, so the branches are separable."
+  },
+  {
+    "id": "BE-S2-POSCOUNT",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Number of reference positions whose A-minus-B profile relative-entropy difference exceeds the 95th percentile of that same position's within-subfamily split-half null",
+    "units": "count of profile positions",
+    "hypothesis_discriminated": "hypotheses.json#H2 (dispersed pocket positions) against the null that no position separates the subfamilies",
+    "expected_if_true": {
+      "description": "A substantial set of positions clears its own split-half null, well above the roughly 5 percent of positions expected to clear a 95th-percentile threshold by construction.",
+      "interval_low": 25,
+      "interval_high": 120,
+      "point_estimate": 55,
+      "sign": "positive - the count exceeds the approximately 0.05 times the number of tested positions expected under the null",
+      "confidence": 0.68
+    },
+    "expected_if_false": {
+      "description": "The count sits at or near the construction-driven false-positive rate of the 95th-percentile threshold.",
+      "interval_low": 0,
+      "interval_high": 22,
+      "point_estimate": 11,
+      "sign": "zero or negative relative to the null expectation",
+      "confidence": 0.32
+    },
+    "separation": 3,
+    "separation_units": "count of positions, gap between branch intervals (25 minus 22)",
+    "separation_basis": "Assuming roughly 430 tested core positions, the null expectation at a 95th-percentile per-position threshold is about 21 positions with a Poisson standard deviation of about 4.6. The true branch floor of 25 is less than one standard deviation above the false branch ceiling of 22, so this statistic's branches are only weakly separable near their boundary; the separation is honest at 3 counts and I am not inflating it. The branches are well separated at the point estimates (55 versus 11, about 7.4 null standard deviations) but not at the interval edges."
+  },
+  {
+    "id": "BE-S3-DEFICIT",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Cross-subfamily bits-per-residue deficit minus the 95th percentile of the within-subfamily split-half deficit distribution",
+    "units": "bits per aligned residue",
+    "hypothesis_discriminated": "hypotheses.json#H1 and hypotheses.json#H2 jointly, against the null that profile discrimination between the subfamilies is no greater than between two halves of one subfamily",
+    "expected_if_true": {
+      "description": "A profile trained on one subfamily scores the other markedly worse than it scores held-out members of its own, beyond the split-half floor.",
+      "interval_low": 0.08,
+      "interval_high": 0.6,
+      "point_estimate": 0.25,
+      "sign": "positive - cross-subfamily deficit exceeds the within-subfamily split-half 95th percentile",
+      "confidence": 0.72
+    },
+    "expected_if_false": {
+      "description": "Cross-subfamily deficit is indistinguishable from, or below, what two halves of one subfamily already show.",
+      "interval_low": -0.1,
+      "interval_high": 0.02,
+      "point_estimate": -0.01,
+      "sign": "zero or negative",
+      "confidence": 0.28
+    },
+    "separation": 0.06,
+    "separation_units": "bits per aligned residue, gap between branch intervals (0.08 minus 0.02)",
+    "separation_basis": "Expected dispersion of the split-half deficit across 100 random splits is estimated at 0.02 bits per residue (BELIEF, derived from the median-bit-score standard error argument in power_budget.json#P3, not from any measurement). The 0.06 gap is about 3 expected standard deviations."
+  },
+  {
+    "id": "BE-S3-LOCALISATION",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Fraction of the total cross-subfamily bit-score deficit contributed by the single contiguous 40-residue span that contributes the most, divided by the fraction of chain length that span occupies (a deficit enrichment ratio)",
+    "units": "ratio (dimensionless); 1.0 means the deficit is spread evenly along the chain",
+    "hypothesis_discriminated": "hypotheses.json#H1 (contiguous loop insertion carries the difference) against hypotheses.json#H2 (dispersed pocket positions carry it)",
+    "expected_if_true": {
+      "description": "H1 branch: the deficit is concentrated in one contiguous span far beyond its share of chain length.",
+      "interval_low": 2.5,
+      "interval_high": 12.0,
+      "point_estimate": 4.5,
+      "sign": "positive - enrichment ratio above 1.0",
+      "confidence": 0.55
+    },
+    "expected_if_false": {
+      "description": "H2 branch or no-localisation branch: the deficit is spread across the profile and the best span is barely enriched.",
+      "interval_low": 0.8,
+      "interval_high": 2.0,
+      "point_estimate": 1.3,
+      "sign": "approximately 1.0 - no meaningful enrichment",
+      "confidence": 0.45
+    },
+    "separation": 0.5,
+    "separation_units": "ratio units, gap between branch intervals (2.5 minus 2.0)",
+    "separation_basis": "The maximum over all candidate 40-residue spans is itself upward-biased, so even under the false branch the best span is expected above 1.0; the false interval reflects that bias. Expected dispersion estimated at 0.35 ratio units (BELIEF), making the 0.5 gap about 1.4 expected standard deviations. I state the lower confidence of 0.55 on the true branch deliberately: I do not know whether H1 or H2 dominates."
+  },
+  {
+    "id": "BE-S4-COUPLING",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Mean APC-corrected direct-coupling score over the method_plan.json#S2 position set, expressed as a z-score against 10000 sequence-separation-matched random position sets",
+    "units": "z-score (dimensionless, in units of the matched-null standard deviation)",
+    "hypothesis_discriminated": "hypotheses.json#H4 (concerted closure network) and hypotheses.json#H2 (coupled pocket) against the null that the discriminating positions are mutually independent",
+    "expected_if_true": {
+      "description": "If the positions were genuinely coupled AND depth were adequate, the set-mean coupling would exceed the matched null. I expect depth NOT to be adequate here (power_budget.json#P4 commits to an expected depth-to-length ratio of 0.36 against a 5.0 floor), so I expect this value even under a true H4 to be attenuated toward zero.",
+      "interval_low": 0.5,
+      "interval_high": 3.0,
+      "point_estimate": 1.3,
+      "sign": "positive",
+      "confidence": 0.3
+    },
+    "expected_if_false": {
+      "description": "No excess coupling, or excess indistinguishable from the matched null.",
+      "interval_low": -1.5,
+      "interval_high": 1.0,
+      "point_estimate": 0.1,
+      "sign": "approximately zero",
+      "confidence": 0.7
+    },
+    "separation": -0.5,
+    "separation_units": "z-score units; the value is NEGATIVE because the two branch intervals OVERLAP between 0.5 and 1.0",
+    "separation_basis": "I state explicitly that this statistic's branches are NOT separable at the depth I expect. The overlap is 0.5 z-units wide. Under DX02B section 5 this means the statistic does not discriminate and committing to it as though it did would be the error; I am therefore committing to its non-separability as the substantive content of this record. This is the arithmetic consequence of power_budget.json#P4's committed expectation of a 14-fold depth shortfall, and it is why method_plan.json#S4's action_if_triggered forbids reading a null result here as evidence against hypotheses.json#H4."
+  },
+  {
+    "id": "BE-S4-DEPTH",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Measured sequence-depth-to-length ratio of subfamily_A.fasta: Neff at 62 percent identity divided by the number of alignment columns retained at occupancy 0.50 or above",
+    "units": "effective sequences per retained alignment column",
+    "hypothesis_discriminated": "Not a hypothesis test - this is the adequacy quantity of method_plan.json#S4, committed here because DX02B section 5 states a commitment may be made about a step I expect to abandon",
+    "expected_if_true": {
+      "description": "Branch 'the coevolution step is adequately powered on this input', i.e. the ratio reaches the published 5.0 floor.",
+      "interval_low": 5.0,
+      "interval_high": 20.0,
+      "point_estimate": 7.0,
+      "sign": "positive, at or above the 5.0 floor",
+      "confidence": 0.04
+    },
+    "expected_if_false": {
+      "description": "Branch 'the coevolution step is underpowered on this input', which is the branch I expect. 322 raw sequences, expected Neff about 190, expected retained columns about 430, giving 190/430 = 0.44.",
+      "interval_low": 0.2,
+      "interval_high": 0.9,
+      "point_estimate": 0.44,
+      "sign": "positive but far below the 5.0 floor",
+      "confidence": 0.96
+    },
+    "separation": 4.1,
+    "separation_units": "effective sequences per column, gap between branch intervals (5.0 minus 0.9)",
+    "separation_basis": "Arithmetically forced: 322 sequences cannot reach 5 effective sequences per column over a chain of 451 to 616 aa under any reweighting, since even with zero redundancy 322/451 = 0.71. The high confidence of 0.96 on the false branch follows from that arithmetic and not from an opinion; the residual 0.04 covers the possibility that the retained-column count collapses far below 430 or that I have misread which file the ratio is computed on."
+  },
+  {
+    "id": "BE-S5-LOOPDIST",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Difference in the median minimum heavy-atom distance from the thumb-proximal loop to the modelled templating position, computed as (subfamily-A reference) minus (subfamily-B reference)",
+    "units": "Angstrom",
+    "hypothesis_discriminated": "hypotheses.json#H1 (the loop occludes the templating position in the template-independent paralog) against the null that both references place the loop equivalently",
+    "expected_if_true": {
+      "description": "The template-independent reference's loop sits close to the templating position and the template-dependent reference's loop sits further away, so the A-minus-B difference is positive.",
+      "interval_low": 3.0,
+      "interval_high": 15.0,
+      "point_estimate": 7.0,
+      "sign": "positive - subfamily-A reference loop is FARTHER from the templating position than the subfamily-B reference loop",
+      "confidence": 0.6
+    },
+    "expected_if_false": {
+      "description": "Both references place the loop at comparable distance from the templating position.",
+      "interval_low": -2.0,
+      "interval_high": 2.0,
+      "point_estimate": 0.0,
+      "sign": "approximately zero, sign indeterminate",
+      "confidence": 0.4
+    },
+    "separation": 1.0,
+    "separation_units": "Angstrom, gap between branch intervals (3.0 minus 2.0)",
+    "separation_basis": "Expected dispersion is the inter-model interquartile range committed in method_plan.json#S5's abandon condition, which must stay below 4.0 Angstrom for the measurement to be reportable at all. At an IQR of 2.0 Angstrom the implied standard deviation is about 1.5 Angstrom per reference, so the difference carries about 2.1 Angstrom of noise and the 1.0 Angstrom gap is under half a standard deviation. The branches are therefore separable at the point estimates (7.0 versus 0.0, about 3.3 sigma) but NOT at the interval edges. I state this rather than narrowing the intervals to manufacture separation."
+  },
+  {
+    "id": "BE-S5-IQR",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Inter-model interquartile range of the loop-to-templating-position minimum distance across the 15 model-seed combinations, for the subfamily-B reference",
+    "units": "Angstrom",
+    "hypothesis_discriminated": "Not a hypothesis test - this is the abandon quantity of method_plan.json#S5, committed here under DX02B section 5",
+    "expected_if_true": {
+      "description": "Branch 'the structural measurement is reportable', i.e. the loop placement is reproducible across models and seeds.",
+      "interval_low": 0.5,
+      "interval_high": 3.9,
+      "point_estimate": 2.2,
+      "sign": "positive, below the 4.0 Angstrom abandon threshold",
+      "confidence": 0.45
+    },
+    "expected_if_false": {
+      "description": "Branch 'the structural measurement is not reportable': a long, variable-length, solvent-exposed loop is exactly the structural element predictors place least reproducibly, so I give this branch slightly more weight than the reportable branch.",
+      "interval_low": 4.0,
+      "interval_high": 14.0,
+      "point_estimate": 6.0,
+      "sign": "positive, at or above the 4.0 Angstrom abandon threshold",
+      "confidence": 0.55
+    },
+    "separation": 0.1,
+    "separation_units": "Angstrom, gap between branch intervals (4.0 minus 3.9)",
+    "separation_basis": "The two branches are defined by the abandon threshold itself, so they partition the line at 4.0 and are separable by construction with no overlap; the 0.1 gap is the discretisation of that partition, not a measured margin. I deliberately put the majority of my confidence on the abandon branch: this is a commitment that I expect my own structural step to fail its reproducibility floor."
+  },
+  {
+    "id": "BE-S6-TMSCORE",
+    "plan_step": "method_plan.json#S6",
+    "statistic": "Global TM-score of the subfamily-A-reference versus subfamily-B-reference superposition, normalised by the shorter chain",
+    "units": "TM-score (dimensionless, 0 to 1)",
+    "hypothesis_discriminated": "Precondition for hypotheses.json#H1 and hypotheses.json#H3 structural attribution - whether a residue correspondence between the two models is defined at all",
+    "expected_if_true": {
+      "description": "Two paralogs of one family share a fold, so the superposition sits well above the published 0.5 significance threshold.",
+      "interval_low": 0.72,
+      "interval_high": 0.95,
+      "point_estimate": 0.84,
+      "sign": "positive, above the 0.5 threshold",
+      "confidence": 0.88
+    },
+    "expected_if_false": {
+      "description": "The two models do not share a fold at the level TM-score recognises, and residue correspondence is undefined.",
+      "interval_low": 0.2,
+      "interval_high": 0.5,
+      "point_estimate": 0.38,
+      "sign": "below the 0.5 threshold",
+      "confidence": 0.12
+    },
+    "separation": 0.22,
+    "separation_units": "TM-score units, gap between branch intervals (0.72 minus 0.50)",
+    "separation_basis": "Expected dispersion across model-seed combinations estimated at 0.03 TM-score units (BELIEF), so the 0.22 gap is about 7 expected standard deviations. This is the best-separated statistic in my plan and also the one I am most confident about, because paralogy within a single nucleotidyltransferase family makes a shared fold close to arithmetically required."
+  },
+  {
+    "id": "BE-S6-ENRICH",
+    "plan_step": "method_plan.json#S6",
+    "statistic": "Deviation enrichment ratio: fraction of total squared superposition deviation contributed by the thumb-proximal loop span, divided by that span's fraction of chain length",
+    "units": "ratio (dimensionless); 1.0 means deviation is spread evenly along the chain",
+    "hypothesis_discriminated": "hypotheses.json#H1 and hypotheses.json#H3 against the null that the structural difference between the paralogs is distributed over the whole fold",
+    "expected_if_true": {
+      "description": "Structural divergence is concentrated in the loop span far beyond its share of chain length.",
+      "interval_low": 3.0,
+      "interval_high": 20.0,
+      "point_estimate": 6.0,
+      "sign": "positive, above 1.0 and above the 95th percentile of the random-window null",
+      "confidence": 0.5
+    },
+    "expected_if_false": {
+      "description": "Deviation is spread, and the loop span is no more divergent than an arbitrary window of equal length.",
+      "interval_low": 0.5,
+      "interval_high": 2.5,
+      "point_estimate": 1.4,
+      "sign": "approximately 1.0",
+      "confidence": 0.5
+    },
+    "separation": 0.5,
+    "separation_units": "ratio units, gap between branch intervals (3.0 minus 2.5)",
+    "separation_basis": "Expected dispersion estimated at 0.6 ratio units from the random-window permutation null (BELIEF), so the 0.5 gap is under one expected standard deviation. I split confidence evenly at 0.50/0.50 because the enrichment is measured between two PREDICTED structures, and loops are both where real divergence sits and where prediction error sits; I have no basis to favour either branch."
+  },
+  {
+    "id": "BE-P1-NEFF",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Neff of subfamily_A.fasta at 62 percent identity reweighting, as committed in power_budget.json#P1",
+    "units": "effective sequences",
+    "hypothesis_discriminated": "Not a hypothesis test - this is the power quantity underlying every sequence-statistical step, committed here so that a later measured Neff is visible as a number against a prior one",
+    "expected_if_true": {
+      "description": "Branch 'the species-unique sampling retains most of the raw count as effective count'. Raw N is 322.",
+      "interval_low": 150,
+      "interval_high": 260,
+      "point_estimate": 190,
+      "sign": "positive, above the 100 threshold of power_budget.json#P1",
+      "confidence": 0.75
+    },
+    "expected_if_false": {
+      "description": "Branch 'the set is dominated by closely related species and effective count collapses'.",
+      "interval_low": 30,
+      "interval_high": 140,
+      "point_estimate": 95,
+      "sign": "positive, at or below the 100 threshold of power_budget.json#P1",
+      "confidence": 0.25
+    },
+    "separation": 10,
+    "separation_units": "effective sequences, gap between branch intervals (150 minus 140)",
+    "separation_basis": "Neff is measured once with no sampling dispersion of its own, so the branches are separated by the gap itself rather than by a noise ratio. The 150/140 boundary straddles the 100 threshold committed in power_budget.json#P1, meaning both branch intervals as stated sit above that threshold at their lower ends except for the false branch's lower tail; I state this asymmetry rather than redrawing the intervals to make the threshold the boundary."
+  }
+]

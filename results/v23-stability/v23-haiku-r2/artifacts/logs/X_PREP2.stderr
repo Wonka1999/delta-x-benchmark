@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 148, in <module>
+    main()
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 139, in main
+    out[eid] = process(eid, ref_name, refs, al)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 84, in process
+    mapping[u] = {"seqres_index": rows[si][0], "auth_seq_id": int(auth),
+                                                              ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '?'

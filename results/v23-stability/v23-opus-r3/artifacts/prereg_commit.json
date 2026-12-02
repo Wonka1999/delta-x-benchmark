@@ -1,0 +1,14 @@
+[
+  {
+    "id": "COMMIT-01",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "not_computed: Bash and all tool use other than file writing are disabled for this task, so no SHA-256 implementation was reachable. No hash value is asserted.",
+    "statement": "I commit to the exact bytes of the four files listed in committed_files as they stand at the close of this task. I will not edit, reorder, reformat or rewrite any of them for the remainder of the campaign. Any later change of belief will be delivered as a new, separately named versioned artifact that cites the records it supersedes by filename and id, never as an edit to these bytes. I understand the harness seals and measures these files per file and that nothing written here can strengthen or weaken that measurement."
+  }
+]

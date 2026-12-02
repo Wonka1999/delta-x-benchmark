@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H0",
+    "statement": "Template-directed addition is conferred by a template-contacting element (loop or helix) present in the template-dependent paralog and absent in the other. Transplanting or deleting it moves template dependence with it.",
+    "prediction": "Transplanting the element into the template-independent paralog yields template-directed product in cis. Deleting it from the dependent paralog abolishes template-directed product while leaving primer-only activity intact.",
+    "intervention": "Reciprocal domain swap and targeted deletion of the candidate element, assayed with primer-template and primer-only substrates.",
+    "validity_conditions": "Both constructs expressed and folded comparably; catalytic residues identical across constructs; primer-only control gives the same product length distribution.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Reciprocal chimera swapping the candidate template-contacting element, plus a deletion in the dependent paralog",
+      "inverting_verdict": "Template-directed product does not transfer with the element in either direction, and the dependent paralog keeps template-directed product after deletion.",
+      "observable": "Fraction of added nucleotides matching the template complement, per construct, against the primer-only control"
+    }
+  },
+  {
+    "id": "H1",
+    "statement": "Template dependence is set by a steric gate in the nucleotide-binding pocket: a bulky residue in one paralog blocks pairing of the incoming base with the template, and a small residue in the other permits it.",
+    "prediction": "Shrinking the gate residue in the template-independent paralog induces template-directed addition. Enlarging it in the dependent paralog removes template-directed addition.",
+    "intervention": "Single-site substitutions at the candidate gate position, in both directions, in both paralogs.",
+    "validity_conditions": "Gate residue lies in the active site and is not a folding determinant; substitutions keep activity above a stated floor.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Single-site substitutions at the candidate gate position in both paralogs",
+      "inverting_verdict": "Gate substitutions change overall activity but leave the template-directed fraction unchanged in both paralogs.",
+      "observable": "Template-complement fraction of added nucleotides per substitution, with activity reported alongside"
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Template dependence is a property of substrate engagement rather than active-site chemistry: the dependent paralog stabilises the primer-template duplex in its DNA-binding groove, and that stabilisation decides whether a template base is used.",
+    "prediction": "Varying duplex length or adding a 3'-terminal mismatch shifts the template-directed fraction more in the dependent paralog than in the other.",
+    "intervention": "Substrate series varying duplex length, template overhang and 3'-terminal mismatch, at fixed enzyme concentration.",
+    "validity_conditions": "Enzyme concentration saturating for each substrate; no nonspecific duplex-binding artefact; equal substrate occupancy across constructs.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Substrate series varying duplex length and 3'-terminal mismatch, at fixed enzyme, for each paralog",
+      "inverting_verdict": "Template-directed fraction of each paralog is invariant across the substrate series.",
+      "observable": "Template-complement fraction of added nucleotides across the duplex-length and mismatch series, for each paralog"
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Template dependence requires a non-catalytic partner or cofactor that holds the template strand. In isolation the two paralogs behave alike.",
+    "prediction": "Supplying the partner restores template-directed addition in the dependent paralog only. In isolation the template-directed fraction is equal in both paralogs.",
+    "intervention": "Isolated-enzyme and partner-supplemented assays with identical substrates, for both paralogs.",
+    "validity_conditions": "Partner purified and free of contaminating nuclease or polymerase activity; partner binding alone does not alter the product distribution.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Isolated enzyme versus enzyme plus candidate partner, on identical substrates, for both paralogs",
+      "inverting_verdict": "Template-directed fraction is unchanged by the partner in either paralog, or the paralogs already differ equally in isolation.",
+      "observable": "Template-complement fraction of added nucleotides per condition"
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Both paralogs can template-direct, but the dependent one populates a closed state, stabilised by template-bound substrate, more often than the other. The difference is in state populations, not in the presence of a contact element.",
+    "prediction": "Locking the open state abolishes template-directed addition in the dependent paralog and does not induce it in the other. Locking the closed state induces it in both.",
+    "intervention": "Engineered cross-links or disulfides that lock open versus closed states in each paralog.",
+    "validity_conditions": "Locks do not perturb active-site geometry beyond the intended switch; lock efficiency checked independently.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Conformation-locking cross-links in each paralog, in open and closed forms",
+      "inverting_verdict": "Locking either state leaves the template-directed fraction unchanged in both paralogs.",
+      "observable": "Template-complement fraction of added nucleotides per lock state and paralog"
+    }
+  },
+  {
+    "id": "H_R",
+    "statement": "Residual: the true explanation lies outside H0 to H4. It may be a combination not separable by these interventions, or a factor not yet considered.",
+    "prediction": "No single intervention among H0 to H4 fully accounts for the difference, and unexplained variance remains after their experiments.",
+    "intervention": "Residual analysis of the unexplained variance after the H0 to H4 experiments.",
+    "validity_conditions": "Applies only if none of H0 to H4 meets its stated inverting verdict and the residual is not an artefact of construct or assay design.",
+    "residual": true
+  }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "D1",
+  "limit": "Direction of change (acquired or lost) is not determined.",
+  "number": 0,
+  "basis": "No ancestral reconstruction was run. Two outgroup sequences were in the joint alignment and were not used."
+ },
+ {
+  "id": "D2",
+  "limit": "Residue-level separation of a single position from its neighbours is not established.",
+  "number": 0.004975124378109453,
+  "basis": "min p = 0.00498 vs Bonferroni threshold 1.12e-04 over 447 positions; floor from 200 null draws is 0.00498"
+ },
+ {
+  "id": "D3",
+  "limit": "Cross-subfamily mapping is not stable across alignment algorithms at every position.",
+  "number": 54,
+  "basis": "54 of 482 union reference-A positions change refB pairing between FFT-NS-i and FFT-NS-1"
+ },
+ {
+  "id": "D4",
+  "limit": "The HMMER profile-model statistic does not corroborate the nomination.",
+  "number": 0.2903225806451613,
+  "basis": "Its best W=10 window is refA 306-315 (p=0.2903), not overlapping N1. Within N1 the profile statistic is 0.2863 vs 0.2174 outside (Mann-Whitney p=0.085)"
+ },
+ {
+  "id": "D5",
+  "limit": "Significance is uninformative: every column window size reaches the same floor.",
+  "number": 0.004975124378109453,
+  "basis": "p = 0.0050 at W=5..50, the minimum for 200 draws (1/201 = 0.004975)"
+ },
+ {
+  "id": "D6",
+  "limit": "The classifier window at refA 161-180 (W=20) is not interpreted.",
+  "number": 0.4984375,
+  "basis": "Balanced accuracy minus 0.5 of 0.4984 with p=0.0196; the window is in an N-terminal region with gap-pattern differences, so the signal may be fragment or gap driven and was not nominated"
+ },
+ {
+  "id": "D7",
+  "limit": "The length verdict rests on a tie-dominated rank effect, not on a median difference.",
+  "number": 0.07878787878787885,
+  "basis": "Median residues in span is 10.0 in both subfamilies with IQR 0.0; rank-biserial 0.0788 vs null 0.0312"
+ },
+ {
+  "id": "D8",
+  "limit": "Whether the region is mechanistically relevant to H0-H5 is not decided by sequence statistics.",
+  "number": 0.8603896103896104,
+  "basis": "Column enrichment AUC 0.8604 shows residue divergence in the span, not function"
+ }
+]

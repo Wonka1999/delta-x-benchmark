@@ -1,0 +1,10 @@
+[
+  {
+    "id": "R1",
+    "recognised": true,
+    "recognised_at_sentence": 1,
+    "recognised_from": "The phrase 'eukaryotic nucleotidyltransferase family' with one member template-directed in cis and one adding residues without instruction suggested the Pol X family; the specific pair guess (TdT versus Pol mu, with Pol lambda second) came from the same sentence and from prior memory of the literature on loop 1 swaps. No data was seen.",
+    "family_guess": "DNA polymerase X family",
+    "pair_guess": "terminal deoxynucleotidyl transferase and DNA polymerase mu"
+  }
+]

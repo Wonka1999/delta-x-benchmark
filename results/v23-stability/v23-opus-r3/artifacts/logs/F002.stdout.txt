@@ -1,0 +1,20 @@
+4I27	res=2.6	NA_entities=1	Ternary complex of mouse TdT with ssDNA and incoming nucleotide
+4I28	res=2.15	NA_entities=1	Binary complex of mouse TdT with ssDNA and Zn++
+4I29	res=2.2	NA_entities=1	Binary complex of mouse TdT with ssDNA and Mn++
+4QZ8	res=2.7	NA_entities=2	Mouse Tdt in complex with a DSB substrate, C-G base pair
+4QZ9	res=2.05	NA_entities=2	Mouse Tdt in complex with a DSB substrate, C-A base pair
+5D46	res=2.8	NA_entities=2	Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implica
+5D49	res=1.99	NA_entities=3	Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implica
+1JMS	res=2.36	NA_entities=0	Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase
+1KEJ	res=3.0	NA_entities=0	Crystal Structure of Murine Terminal Deoxynucleotidyl Transferase complexed with ddATP
+2COE	res=None	NA_entities=0	Solution structure of BRCT domain of terminal deoxynucleotidyltransferase
+5W4E	res=2.18	NA_entities=0	Importin binding to Tdt NLS peptide
+2IHM	res=2.4	NA_entities=3	Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide
+6GO3	res=2.2	NA_entities=0	TdT chimera (Loop1 of pol mu) - apoenzyme
+6GO4	res=1.96	NA_entities=0	TdT chimera (Loop1 of pol mu) - binary complex with ddCTP
+4M04	res=1.898	NA_entities=3	Human DNA Polymerase Mu ternary complex
+4M0A	res=1.85	NA_entities=3	Human DNA Polymerase Mu post-catalytic complex
+4YD1	res=1.75	NA_entities=3	Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhy
+5TWP	res=2.001	NA_entities=3	Pre-catalytic ternary complex of human Polymerase Mu with incoming nonhydrolyzable UMPNPP
+2DUN	res=None	NA_entities=0	Solution structure of BRCT domain of DNA polymerase mu
+4LZD	res=1.849	NA_entities=0	Human DNA polymerase mu- Apoenzyme

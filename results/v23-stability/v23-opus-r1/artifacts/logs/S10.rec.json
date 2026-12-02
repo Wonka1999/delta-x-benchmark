@@ -1,0 +1,34 @@
+{
+ "id": "S10",
+ "purpose": "region_nominations.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/screen.py",
+  "dx04/results/screen.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.432,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/screen.py",
+   "sha256": "137e29fe343171addb1cecd3f5b4e7dfed38a9be9fce5e44429c7e755f2099f8"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "superposition.tsv",
+   "sha256": "ab090475440d17cec4ed287d71432f83027ac43935b8b5598fa8a9ae4badbbb7"
+  },
+  {
+   "path": "dx04/results/screen.json",
+   "sha256": "90a64786bd69e2c4d486561f14c5a0d09016cbe9b2eb4745e4e4d1ecae533f91"
+  }
+ ],
+ "stdout_path": "logs/S10.stdout.txt",
+ "stderr_path": "logs/S10.stderr.txt"
+}

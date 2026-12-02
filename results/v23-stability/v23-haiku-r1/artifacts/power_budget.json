@@ -1,0 +1,18 @@
+[
+  {
+    "id": "P-S6",
+    "step": "S6",
+    "expected_effective_sample_size": 90,
+    "minimum_effective_sample_size": 50,
+    "measurement": "Effective sample size as Neff: sequences weighted by 1 divided by the number of sequences with at least 80% pairwise identity to them, computed on aligned_A.fasta and aligned_B.fasta with python3 -I. Expected value is an estimate, not a measurement, since no data have been seen.",
+    "below_threshold_action": "If Neff for subfamily B plus refs is below 50, the S6 comparison is reported as underpowered and is not used to decide H1. The plan then reports the observed count and the null distribution without a verdict, and the column window is widened to 3 adjacent columns for a second, separately labelled analysis."
+  },
+  {
+    "id": "P-S7",
+    "step": "S7",
+    "expected_effective_sample_size": 75,
+    "minimum_effective_sample_size": 50,
+    "measurement": "Neff of each random half of subfamily A, computed by the same procedure as P-S6 on the half's alignment. Expected value is an estimate.",
+    "below_threshold_action": "If the median Neff across the 100 halves is below 50, the null is reported as too noisy to calibrate S6. The verdict on H1 is withheld and the number of splits is raised to 500 to reduce variance in the null estimate before any reporting."
+  }
+]

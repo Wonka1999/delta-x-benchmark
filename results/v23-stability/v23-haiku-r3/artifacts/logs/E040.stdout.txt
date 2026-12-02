@@ -1,0 +1,189 @@
+{
+  "thresholds": {
+    "window": 20,
+    "step": 5,
+    "proximity_cut_A": 8.0,
+    "deviation_quantile": 95,
+    "deviation_threshold_A": 1.5715849999999998
+  },
+  "pair_summary": {
+    "cross": {
+      "n_pairs": 327,
+      "mean_dev_A": 1.2533,
+      "median_dev_A": 1.0445
+    },
+    "nullB": {
+      "n_pairs": 326,
+      "mean_dev_A": 0.9866,
+      "median_dev_A": 0.805
+    },
+    "nullA": {
+      "n_pairs": 138,
+      "mean_dev_A": 6.306,
+      "median_dev_A": 5.959
+    }
+  },
+  "coverage": {
+    "4I28_A": {
+      "seqres_len": 400,
+      "atom_residues": 352,
+      "seqres_ref_identical_frac": 0.975,
+      "ref": "mTdT|P09838",
+      "mapped_to_ref": 352
+    },
+    "4M04_A": {
+      "seqres_len": 356,
+      "atom_residues": 327,
+      "seqres_ref_identical_frac": 1.0,
+      "ref": "hPolmu|Q9NP87",
+      "mapped_to_ref": 327
+    },
+    "2IHM_A": {
+      "seqres_len": 360,
+      "atom_residues": 332,
+      "seqres_ref_identical_frac": 0.9972,
+      "ref": "mPolmu|Q9JIW4",
+      "mapped_to_ref": 332
+    },
+    "5W4E_B": {
+      "seqres_len": 510,
+      "atom_residues": 425,
+      "seqres_ref_identical_frac": 0.3196,
+      "ref": "hTdT|P04053",
+      "mapped_to_ref": 343
+    }
+  },
+  "n_windows": 62,
+  "nominated": [
+    {
+      "refB_start": 242,
+      "refB_end": 261,
+      "n_members": 20,
+      "refA_start": 254,
+      "refA_end": 273,
+      "S_dev": 1.7375,
+      "N_null": 1.4915,
+      "S_prox": 3.162,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 247,
+      "refB_end": 266,
+      "n_members": 20,
+      "refA_start": 259,
+      "refA_end": 278,
+      "S_dev": 1.8432,
+      "N_null": 1.381,
+      "S_prox": 3.162,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 257,
+      "refB_end": 276,
+      "n_members": 20,
+      "refA_start": 269,
+      "refA_end": 289,
+      "S_dev": 2.1548,
+      "N_null": 1.0611,
+      "S_prox": 7.751,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 262,
+      "refB_end": 281,
+      "n_members": 20,
+      "refA_start": 274,
+      "refA_end": 294,
+      "S_dev": 2.099,
+      "N_null": 0.813,
+      "S_prox": 7.751,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 267,
+      "refB_end": 286,
+      "n_members": 20,
+      "refA_start": 280,
+      "refA_end": 299,
+      "S_dev": 1.9196,
+      "N_null": 0.8776,
+      "S_prox": 7.751,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 327,
+      "refB_end": 346,
+      "n_members": 20,
+      "refA_start": 340,
+      "refA_end": 361,
+      "S_dev": 1.8941,
+      "N_null": 1.1283,
+      "S_prox": 5.866,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 332,
+      "refB_end": 351,
+      "n_members": 20,
+      "refA_start": 345,
+      "refA_end": 366,
+      "S_dev": 2.1387,
+      "N_null": 1.2504,
+      "S_prox": 5.866,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 447,
+      "refB_end": 466,
+      "n_members": 20,
+      "refA_start": 463,
+      "refA_end": 482,
+      "S_dev": 1.9743,
+      "N_null": 0.8058,
+      "S_prox": 4.7,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 452,
+      "refB_end": 471,
+      "n_members": 20,
+      "refA_start": 468,
+      "refA_end": 487,
+      "S_dev": 2.1326,
+      "N_null": 1.3678,
+      "S_prox": 4.7,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    },
+    {
+      "refB_start": 457,
+      "refB_end": 476,
+      "n_members": 20,
+      "refA_start": 473,
+      "refA_end": 492,
+      "S_dev": 1.8527,
+      "N_null": 1.3456,
+      "S_prox": 4.7,
+      "passes_deviation": true,
+      "passes_proximity": true,
+      "nominated": true
+    }
+  ]
+}

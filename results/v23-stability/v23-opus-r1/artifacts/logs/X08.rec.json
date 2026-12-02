@@ -1,0 +1,30 @@
+{
+ "id": "X08",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/chim_seq.py",
+  "dx04/results/chimseq.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.049,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/chim_seq.py",
+   "sha256": "afcec2e9144b23f80cf7cd2e6fcebc09dfc15859629948f82533841ebb9dbae3"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/chimseq.json",
+   "sha256": "2615f954bbd44efe96b388d2b17937b086ee2ea910d28d95bd88586759d1d3b8"
+  }
+ ],
+ "stdout_path": "logs/X08.stdout.txt",
+ "stderr_path": "logs/X08.stderr.txt"
+}

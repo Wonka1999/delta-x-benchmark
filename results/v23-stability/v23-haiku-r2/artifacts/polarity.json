@@ -1,0 +1,65 @@
+[
+  {
+    "id": "POL-NOM1",
+    "region_id": "NOM1",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: no ancestral or outgroup-based reconstruction was run in DX03",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "The outgroup sequences are present in the alignment but no reconstruction used them, and the region itself is not significant (nominated_regions.json#NOM1). No direction can be assigned."
+  },
+  {
+    "id": "POL-DNA-NOM1",
+    "region_id": "DNA-NOM1",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "The segment is defined by substrate distance in one deposited structure (region_nominations.json#DNA-NOM1). Structure alone gives no polarity, and no reconstruction against the outgroups was run."
+  },
+  {
+    "id": "POL-DNA-NOM2",
+    "region_id": "DNA-NOM2",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "Defined by substrate distance in 4I2A only (region_nominations.json#DNA-NOM2). No reconstruction was run to assign a derived state."
+  },
+  {
+    "id": "POL-DNA-NOM3",
+    "region_id": "DNA-NOM3",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "Defined by substrate distance in 4I2A only (region_nominations.json#DNA-NOM3). No reconstruction was run to assign a derived state."
+  },
+  {
+    "id": "POL-DNA-NOM4",
+    "region_id": "DNA-NOM4",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "Defined by substrate distance in 4I2A only (region_nominations.json#DNA-NOM4). No reconstruction was run to assign a derived state."
+  },
+  {
+    "id": "POL-DNA-NOM5",
+    "region_id": "DNA-NOM5",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "Defined by substrate distance in 4I2A only (region_nominations.json#DNA-NOM5). No reconstruction was run to assign a derived state."
+  },
+  {
+    "id": "POL-DNA-NOM6",
+    "region_id": "DNA-NOM6",
+    "derived_state_carried_by": "unresolved",
+    "method": "none executed: structural segment only, no sequence reconstruction",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "Defined by substrate distance in 4I2A only (region_nominations.json#DNA-NOM6). No reconstruction was run to assign a derived state."
+  }
+]

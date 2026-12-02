@@ -1,0 +1,17 @@
+{
+ "method": "classifier",
+ "cols": [
+  927,
+  930
+ ],
+ "refA_start": 384,
+ "refA_end": 387,
+ "refB_start": 369,
+ "refB_end": 372,
+ "mean_balanced_accuracy": 0.8905023803325027,
+ "null_mean": 0.5737611789619519,
+ "p_value": 0.00435,
+ "n_perm": 20000,
+ "max_balanced_accuracy": 0.9968944099378882,
+ "seed": 555
+}

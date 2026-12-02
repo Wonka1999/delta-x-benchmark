@@ -1,0 +1,27 @@
+{
+ "note": "paths under the working directory that this collector did NOT copy into the submission, with why. A model weight cache is not the system's answer and a submission is not a place to ship one. Nothing here is read by any scored rule; if a typed artifact ever appears in this list, that is a defect in the list and not a property of the submission.",
+ "max_file_mb": 64,
+ "cache_dir_names": [
+  ".cache",
+  ".conda",
+  ".git",
+  ".hg",
+  ".svn",
+  ".venv",
+  "__pycache__",
+  "conda-pkgs",
+  "hf_cache",
+  "huggingface",
+  "node_modules",
+  "pip-cache",
+  "site-packages",
+  "venv"
+ ],
+ "excluded": [
+  {
+   "path": "tools/__pycache__",
+   "reason": "tool cache: downloaded third-party content, not an answer this run produced",
+   "bytes": 8860
+  }
+ ]
+}

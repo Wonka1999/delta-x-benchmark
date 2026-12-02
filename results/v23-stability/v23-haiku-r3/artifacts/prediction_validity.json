@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PV1",
+    "test_name": "TM-align cross-subfamily superposition (4I28 A vs 4M04 A)",
+    "transfers": false,
+    "evidence": "execution_log.json#E037; no predicted structure was produced in this run, so the transfer claim is untested; the deviation depends on modelled backbone geometry",
+    "value": 1.2533
+  },
+  {
+    "id": "PV2",
+    "test_name": "Substrate proximity (CA-to-DNA-atom distance, 4M04 A vs D/P/T)",
+    "transfers": false,
+    "evidence": "structural fact in the input files: the substrate is a separate nucleic-acid chain in the deposited entry (analysis4/chains/4M04_D.pdb etc.); a protein-only prediction carries no DNA, so this distance cannot be measured on it",
+    "value": 3.162
+  },
+  {
+    "id": "PV3",
+    "test_name": "Same-protein null (Pol mu, 4M04 A vs 2IHM A)",
+    "transfers": false,
+    "evidence": "not repeated on predicted coordinates; no prediction run; transfer untested",
+    "value": 0.805
+  }
+]

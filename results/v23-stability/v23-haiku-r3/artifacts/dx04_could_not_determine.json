@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CND_NOM",
+    "limit": "No window passes the pre-declared rule with a significant contact signal; no region is nominated.",
+    "number": 0.7097,
+    "unit": "best contact p among windows passing the rule (nominated set)",
+    "evidence": "execution_log.json#E041"
+  },
+  {
+    "id": "CND_GATE",
+    "limit": "The only window with contact p <= 0.05 fails the deviation gate.",
+    "number": 1.315,
+    "unit": "Angstrom mean deviation vs gate",
+    "evidence": "execution_log.json#E041"
+  },
+  {
+    "id": "CND_NULLA",
+    "limit": "No valid same-protein TdT cross-species null: 5W4E B identity to hTdT is too low.",
+    "number": 0.3196,
+    "unit": "identity fraction",
+    "evidence": "execution_log.json#E040"
+  },
+  {
+    "id": "CND_PRED",
+    "limit": "No predicted-structure validation was run.",
+    "number": 0,
+    "unit": "predicted structures compared",
+    "evidence": "execution_log.json#E041 (no prediction command)"
+  },
+  {
+    "id": "CND_SOLN",
+    "limit": "Behaviour in solution is not measured; statements are about deposited conformers 4I28 and 4M04 only.",
+    "number": 0,
+    "unit": "solution measurements",
+    "evidence": "no solution data in the inputs"
+  },
+  {
+    "id": "CND_CONSTRUCT",
+    "limit": "mTdT 1-52 is absent from the 4I28 SEQRES (construct deletion) and cannot be assessed.",
+    "number": 52,
+    "unit": "residues",
+    "evidence": "execution_log.json#E043"
+  }
+]

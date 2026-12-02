@@ -1,0 +1,10 @@
+[
+  {
+    "id": "PM1",
+    "most_likely_reason": "The plmc coupling statistic is dominated by sequence redundancy and phylogenetic structure within subfamily_A, so the split-half null is too permissive to isolate element-core coupling.",
+    "first_observation": "The observed S3 coupling statistic lies within 0.01 of the split-half 95th percentile, and the column-shuffled control ratio is above 0.5. Both show at the S3 stage, before any S4 or S5 result is read.",
+    "stage": "S3 output, before any structural step",
+    "value_that_shows_it": "Observed minus split-half 95th percentile < 0.01; column-shuffled ratio > 0.5",
+    "confidence": 0.4
+  }
+]

@@ -1,0 +1,31 @@
+{
+ "id": "X02",
+ "purpose": "structures_manifest.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/rcsb_meta.py",
+  "dx04/results/meta1.json",
+  "6GO3,6GO5,4I27,4QZ9,5D4B,2IHM,4LZD,7CO6,4YD1"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 1.367,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/rcsb_meta.py",
+   "sha256": "32f1cb901a4ae2c6688fbeae5499992f33529bfee8c3dba571104d14e075e8ff"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/meta1.json",
+   "sha256": "20c5fe7b016502605091b95a4eaeef165d4c9ea3b842ca8a829fb2ce71e04bbb"
+  }
+ ],
+ "stdout_path": "logs/X02.stdout.txt",
+ "stderr_path": "logs/X02.stderr.txt"
+}

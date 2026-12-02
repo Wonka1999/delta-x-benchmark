@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R1",
+    "recognised": true,
+    "level": "family",
+    "first_sentence_recognised": "Sentence 1: 'two paralogous enzymes of one eukaryotic nucleotidyltransferase family'.",
+    "source": "Prior training knowledge of X-family (Pol beta-like) polymerases. No tools or literature access used in this task.",
+    "confidence_band": "0.90-1.00"
+  },
+  {
+    "id": "R2",
+    "recognised": true,
+    "level": "pair",
+    "first_sentence_recognised": "Sentence 2: one enzyme extends a primer on an annealed template, the other adds residues without that instruction.",
+    "candidate_pair": "DNA polymerase mu (template-dependent) and terminal deoxynucleotidyl transferase (template-independent).",
+    "alternative_candidate": "DNA polymerase lambda in place of mu.",
+    "source": "Prior training knowledge. Pair identity is unverified.",
+    "confidence_band": "0.50-0.70"
+  }
+]

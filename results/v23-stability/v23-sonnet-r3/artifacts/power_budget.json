@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PB1",
+    "step": "S1",
+    "expected_effective_sample_size": 200,
+    "expected_effective_sample_size_note": "ESTIMATE, not measured: about 200 for subfamily A (322 sequences) and about 100 for subfamily B (167 sequences), after clustering at 80 percent identity.",
+    "measurement": "Sequence weights by clustering at 80 percent identity of the combined alignment; effective number is the sum of weights, per subfamily.",
+    "threshold": 50,
+    "if_below_threshold": "Report column-level divergence as a region-level result only, widen the window, and report the measured effective number next to every result. The step is still run and the number is reported."
+  },
+  {
+    "id": "PB2",
+    "step": "S2",
+    "expected_effective_sample_size": 40,
+    "expected_effective_sample_size_note": "ESTIMATE, not measured: about 40 effective sequences per half-model for subfamily B, higher for A.",
+    "measurement": "The effective sequence number printed by hmmbuild for each model.",
+    "threshold": 10,
+    "if_below_threshold": "Report the S2 result as inconclusive with the measured number; use full-subfamily models only and no split-half calibration, and say so."
+  },
+  {
+    "id": "PB3",
+    "step": "S3",
+    "expected_effective_sample_size": 100,
+    "expected_effective_sample_size_note": "ESTIMATE, not measured: about 100 effective sequences for subfamily B at a median length near 530, which is about 0.2 per residue and well below the 5 per residue floor in S3.",
+    "measurement": "Effective number from 80 percent identity weighting divided by median length L, reported per subfamily and per half.",
+    "threshold": 5,
+    "if_below_threshold": "Run anyway, report the measured ratio and the split-half correlation, and report a negative if the S3 abandon condition is met. No residue-pair claim is made from this step."
+  }
+]

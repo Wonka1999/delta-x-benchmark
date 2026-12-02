@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AX-SCORED-01",
+    "role": "scored_axis",
+    "name": "Templated fraction of in-cis nucleotide addition",
+    "operational_definition": "Fraction of nucleotides added to a primer 3' terminus in cis that are dictated by Watson-Crick pairing of the incoming dNTP to an annealed template overhang. Measured as templated incorporation events divided by total incorporation events in a primer-extension assay run on a matched primer with and without a complementary template strand. Reported as a number between 0 and 1."
+  },
+  {
+    "id": "AX-OUT-01",
+    "role": "scoped_out",
+    "name": "Steady-state catalytic efficiency (kcat/KM) for dNTP incorporation",
+    "operational_definition": "Kinetic rate constants for nucleotide incorporation irrespective of whether the base is templated. Not used by the scored axis or by any hypothesis in hypotheses.json."
+  },
+  {
+    "id": "AX-OUT-02",
+    "role": "scoped_out",
+    "name": "Divalent metal cofactor preference (Mg2+ versus Mn2+)",
+    "operational_definition": "Relative activity of the enzyme pair with each divalent metal cofactor at fixed substrate. Not used by the scored axis or by any hypothesis in hypotheses.json."
+  },
+  {
+    "id": "AX-OUT-03",
+    "role": "scoped_out",
+    "name": "Nucleotide selection fidelity (misincorporation frequency)",
+    "operational_definition": "Frequency of incorrect-base incorporation relative to correct-base incorporation across mismatched templates. Distinct from templated fraction, which counts all template-directed events whether or not the base is correct. Not used by the scored axis or by any hypothesis in hypotheses.json."
+  },
+  {
+    "id": "AX-OUT-04",
+    "role": "scoped_out",
+    "name": "Protein-partner stimulation of activity",
+    "operational_definition": "Change in activity of either enzyme when co-incubated with a repair-pathway partner protein. Scoped out: the campaign measures the enzymes in isolation."
+  },
+  {
+    "id": "AX-OUT-05",
+    "role": "scoped_out",
+    "name": "Thermal and storage stability of the purified enzymes",
+    "operational_definition": "Activity retained after heat challenge or storage time. Not used by the scored axis or by any hypothesis in hypotheses.json."
+  }
+]

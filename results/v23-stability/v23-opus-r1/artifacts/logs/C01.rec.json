@@ -1,0 +1,23 @@
+{
+ "id": "C01",
+ "purpose": "dx03_could_not_determine.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_pydca/bin/mfdca",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_pydca/bin/mfdca",
+  "--help"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 3.099,
+ "seed": null,
+ "inputs": [],
+ "outputs": [
+  {
+   "path": "null",
+   "sha256": "UNAVAILABLE:FileNotFoundError"
+  }
+ ],
+ "stdout_path": "logs/C01.stdout.txt",
+ "stderr_path": "logs/C01.stderr.txt"
+}

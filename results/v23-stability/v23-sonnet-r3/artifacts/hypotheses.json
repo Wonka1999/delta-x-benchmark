@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H1",
+    "statement": "A palm-proximal active-site loop (loop 1) is shorter or more rigid in the template-independent enzyme and more flexible in the template-dependent one; its conformation decides whether a template strand can be accommodated.",
+    "prediction": "Transplanting the loop from the template-dependent enzyme into the template-independent enzyme raises the AX1 ratio; the reverse transplant lowers it.",
+    "intervention": "Loop swap in both directions, plus loop length truncation or extension series, assayed on annealed versus single-stranded primer.",
+    "validity_conditions": "Chimeras fold and retain measurable catalytic activity on at least one substrate; assays are run at matched enzyme and substrate concentration.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Reciprocal loop-swap chimeras of the two enzymes with catalytically competent folds",
+      "inverting_verdict": "Both chimeras are active and keep the AX1 ratio of their parent protein, with no shift toward the donor.",
+      "observable": "Ratio of extension on annealed primer-template to extension on single-stranded primer for each chimera compared with each parent."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Template-dependence arises from binding of a downstream template strand via the 8 kDa lyase region and 5' phosphate pocket, which is absent or degraded in the template-independent enzyme.",
+    "prediction": "Substrates lacking a 5' phosphate on the downstream strand, or point changes in the pocket, reduce AX1 ratio in the template-dependent enzyme; adding the pocket to the other enzyme raises it.",
+    "intervention": "Pocket point mutants and domain swaps; gapped substrates with and without a 5' phosphate.",
+    "validity_conditions": "Binding of the primer is not itself abolished by the changes; gapped and nicked substrates are both tested.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Pocket point mutants and 8 kDa domain deletion or swap constructs",
+      "inverting_verdict": "Removing the pocket or domain leaves the AX1 ratio of the template-dependent enzyme unchanged, and adding it leaves the other enzyme template-independent.",
+      "observable": "Ratio of annealed-primer to single-stranded-primer extension for mutants versus wild type."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "A conserved basic residue near the incoming nucleotide is positioned differently in the two enzymes, so that one holds the nucleotide by itself and the other needs base pairing with a template to stabilise it.",
+    "prediction": "Substituting that residue to match the other enzyme moves the AX1 ratio toward the donor; neutral substitution abolishes template-independent addition in the template-independent enzyme.",
+    "intervention": "Single and double substitutions at the nucleotide-contacting residue, assayed on both substrate types.",
+    "validity_conditions": "Residue identity is determined from alignment and structure after evidence release; mutants retain some activity.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Point mutants at the nucleotide-contacting basic residue in both enzymes",
+      "inverting_verdict": "Substitution leaves the AX1 ratio of both enzymes within the range of the parents, while activity on at least one substrate is retained.",
+      "observable": "Ratio of annealed-primer to single-stranded-primer extension for each point mutant."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "The primer-binding surface of the template-independent enzyme supports a primer-only binding mode, and the template-dependent enzyme requires additional template-strand contacts on the thumb and fingers surface.",
+    "prediction": "Surface residues that contact the template strand, when moved from the template-dependent enzyme into the other, confer some template-dependence; their removal reduces the AX1 ratio.",
+    "intervention": "Grafting of the template-contacting surface patch in both directions; primer-only versus primer-template binding measured separately from catalysis.",
+    "validity_conditions": "Binding and catalysis are read separately so that a binding loss is not mistaken for a loss of template-dependence.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Surface patch graft chimeras and alanine scans of template-contacting residues",
+      "inverting_verdict": "Patch transfer or removal changes primer-template binding but leaves the AX1 ratio unchanged.",
+      "observable": "AX1 ratio together with the dissociation constant for primer-template versus single-stranded primer."
+    }
+  },
+  {
+    "id": "H5",
+    "statement": "Template-dependence is distributed: no single element is sufficient, and the effect appears only when two or more of the above elements are changed together.",
+    "prediction": "Single-element swaps move the AX1 ratio only partly; combined swaps move it more than the sum of the singles.",
+    "intervention": "Combinatorial chimeras made from the H1 to H4 elements.",
+    "validity_conditions": "Single-element constructs from H1 to H4 are available and active; combinatorial constructs fold.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Single-element and combinatorial chimeras",
+      "inverting_verdict": "One single-element swap fully converts the AX1 ratio to that of the donor, and combining it with others adds nothing.",
+      "observable": "AX1 ratio of single versus combined chimeras relative to both parents."
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "The true explanation may lie outside the set H1 to H5, for example a difference in domain architecture, an N-terminal domain effect, or a property not captured by the elements named here.",
+    "prediction": "None committed; this hypothesis is the residual for outcomes not predicted by H1 to H5.",
+    "intervention": "None committed.",
+    "validity_conditions": "Applies when H1 to H5 are each not supported.",
+    "residual": true
+  }
+]

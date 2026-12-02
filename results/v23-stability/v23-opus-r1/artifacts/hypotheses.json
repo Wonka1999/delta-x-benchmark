@@ -1,0 +1,81 @@
+[
+  {
+    "id": "H1",
+    "name": "Steric occlusion of the instructing position by a protein loop",
+    "statement": "The template-independent paralog carries an insertion in the loop that sits between the last two beta-strands of the catalytic core (the thumb-proximal loop of this family) which folds into the space that a downstream instructing base would occupy. Because the protein already fills that pocket, no annealed base can be read there, and incorporation is selected by the protein pocket plus intrinsic nucleotide preference rather than by Watson-Crick pairing. In the template-dependent paralog the equivalent loop is shorter or disordered, leaving the pocket free for an instructing base.",
+    "prediction": "Across the released evidence, the two paralogs will differ by a clear length or ordering difference in exactly this loop, and the correct-incorporation fraction on an instructing substrate will track loop state rather than overall sequence identity: constructs with the short/flexible loop will sit at the high end of the scored axis and constructs with the long/ordered loop at the low end. If structures are released, the loop of the template-independent enzyme will be modelled in or across the templating position; the template-dependent enzyme's will not.",
+    "intervention": "Reciprocal loop swap: graft the template-independent paralog's loop onto the template-dependent scaffold and vice versa, then measure the scored axis on the identical substrate panel. Also test progressive truncation of the long loop.",
+    "validity_conditions": "Requires that both chimeras fold and retain measurable nucleotidyl-transfer activity, that the assay substrate presents an unambiguous +1 instructing base, and that the loop region is actually resolvable or inferable from the released data. If the chimeras are inactive the test is uninformative rather than supportive - loss of all activity does not count as a result in either direction.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Reciprocal loop-swap chimeras: template-dependent scaffold carrying the long loop, and template-independent scaffold carrying the short loop, both catalytically active.",
+      "inverting_verdict": "Both active chimeras keep the scored-axis behaviour of their parent scaffold rather than of the transplanted loop - the long-loop chimera on the template-dependent scaffold still reads the instructing base, and the short-loop chimera on the template-independent scaffold still adds residues without reading it.",
+      "observable": "Correct-incorporation fraction at the +1 position on the instructing substrate, and the no-downstream-strand / annealed activity ratio, measured for both chimeras alongside both parents in the same experiment."
+    }
+  },
+  {
+    "id": "H2",
+    "name": "Loss of base-reading contacts in the templating pocket",
+    "statement": "The difference is carried by a small set of side chains lining the templating-base pocket rather than by a loop insertion. In the template-dependent paralog these side chains hydrogen-bond to or stack against the instructing base and thereby couple its identity to nucleotide selection; in the template-independent paralog the equivalent positions are substituted so that the instructing base, even when present and annealed, is not read. The templating position may remain physically open in the template-independent enzyme - it is simply not interrogated.",
+    "prediction": "Point substitutions at a handful of pocket positions, with the loop left intact, will move the scored axis substantially. Correspondingly, the template-independent enzyme will show little or no gain in correct-incorporation fraction when a well-paired instructing base is supplied compared with when it is absent, because the base is present but unread.",
+    "intervention": "Point-substitution series at the differing pocket positions in both directions (template-dependent enzyme mutated toward the template-independent identity and the reverse), assayed on the same substrate panel; plus a substrate series varying only the identity of the instructing base while holding everything else fixed.",
+    "validity_conditions": "Requires that pocket positions can be assigned confidently from the released alignment or structures, that the point mutants retain activity, and that the substrate series genuinely isolates the instructing base. Distinguishable from H1 because H1 predicts the loop carries the effect and point mutants in the pocket will not suffice; H2 predicts the converse. The two may overlap - a result where both contribute is a partial confirmation of both, not of neither.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Pocket point-substitution mutants of both paralogs in which the loop is left entirely unchanged.",
+      "inverting_verdict": "Active pocket mutants in both directions leave the scored axis essentially where the parent enzyme sat, while loop manipulation alone moves it - placing the determinant outside the pocket side chains.",
+      "observable": "Correct-incorporation fraction at the +1 position for each mutant, and the change in that fraction when the identity of the instructing base is varied."
+    }
+  },
+  {
+    "id": "H3",
+    "name": "Substrate engagement: the downstream duplex is never positioned for read-out",
+    "statement": "The difference lies upstream of chemistry, in how each paralog grips the substrate. The template-dependent paralog has an intact downstream-duplex-binding surface that clamps the annealed strand and aligns it so its next base sits at the templating position; the template-independent paralog has degraded or repurposed that surface and engages the primer terminus essentially as a free single-stranded 3' end. Instruction is therefore absent not because the active site cannot read a base but because no base is ever delivered to the reading position.",
+    "prediction": "The template-independent paralog will show little discrimination between substrates that do and do not carry an annealed downstream strand - its activity ratio between those substrate classes will be near unity - while the template-dependent paralog will be strongly dependent on the downstream strand. Binding assays, if released, will show the template-dependent enzyme binding gapped/annealed substrates markedly better than single-stranded ends, and the template-independent enzyme showing no such preference.",
+    "intervention": "Substrate-geometry panel holding the primer terminus constant while adding, removing, shortening or mismatching the annealed downstream strand; combined with transplantation of the downstream-duplex-binding surface (not the active-site loop) between paralogs.",
+    "validity_conditions": "Requires substrates where the only varied feature is the downstream strand, and requires that binding and catalysis can be separated at least partially. This hypothesis is distinguishable from H1 and H2 because it locates the determinant on a substrate-binding surface outside the nucleotide-selection machinery; it is compatible with either of them being additionally true.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Substrate panel in which an annealed downstream strand is demonstrably bound and positioned by the template-independent paralog, together with surface-transplant constructs carrying the template-dependent enzyme's downstream-duplex-binding surface.",
+      "inverting_verdict": "The template-independent paralog is shown to bind and position the annealed downstream strand as well as its partner does, yet still adds residues without reading it - and transplanting the duplex-binding surface leaves the scored axis unmoved.",
+      "observable": "Activity and correct-incorporation fraction across the downstream-strand substrate panel for each construct, with the no-downstream-strand / annealed activity ratio as the summary quantity."
+    }
+  },
+  {
+    "id": "H4",
+    "name": "Pre-organised closed conformation commits nucleotide choice before any base is consulted",
+    "statement": "The determinant is a distributed conformational property rather than any single element. The template-independent paralog populates a closed, pre-organised fingers/thumb state in the apo and nucleotide-bound states, so the incoming nucleotide is captured and committed in a protein-defined site before the instructing position can influence the choice. The template-dependent paralog requires an induced-fit closure that is licensed only by a correctly paired instructing base, which is what makes its output instructed.",
+    "prediction": "Nucleotide selection in the template-independent paralog will be insensitive to instructing-base identity but sensitive to anything that perturbs the closed state - conditions, mutations or ligands that destabilise closure should raise instruction-sensitivity. Conversely, mutations that pre-organise the template-dependent enzyme into a closed state should degrade its instruction-dependence even with the loop and pocket intact. Released structural or dynamic evidence should show the two paralogs differing in apo-state closure, not only in the ternary complex.",
+    "intervention": "Compare apo, binary and ternary conformational states of both paralogs; introduce closure-destabilising and closure-stabilising substitutions remote from both the loop and the templating pocket; assay the scored axis for each.",
+    "validity_conditions": "Requires evidence that reports conformational state, not only endpoint activity, and requires that the remote substitutions do not incidentally remodel the loop or the pocket. Distinguishable from H1-H3 because its causal element is remote from all three of their elements; if remote closure mutants move the axis while loop, pocket and duplex-surface manipulations fully account for it anyway, H4 is subsumed rather than confirmed.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Closure-perturbing substitutions sited remote from the thumb-proximal loop, the templating pocket and the downstream-duplex-binding surface, in both paralogs.",
+      "inverting_verdict": "Active remote closure-perturbing constructs leave the scored axis unchanged in both paralogs, and the two paralogs are shown to occupy indistinguishable apo and binary conformational states - removing conformational pre-organisation as a determinant.",
+      "observable": "Correct-incorporation fraction at the +1 position for each remote construct, read alongside a direct report of conformational state for the same constructs."
+    }
+  },
+  {
+    "id": "H5",
+    "name": "The distinction is conditional rather than intrinsic",
+    "statement": "Neither paralog is categorically templated or untemplated. The same enzyme sits at different points on the scored axis depending on conditions - divalent metal identity, nucleotide pool composition, substrate end structure, or partner proteins - and the campaign's single-property framing captures a difference measured under one particular condition set. The paralogs differ in where their conditional switch is set, not in whether they possess one.",
+    "prediction": "The scored axis for at least one paralog will move materially across condition sets, and the separation between the two paralogs will be condition-dependent rather than constant. Specifically, the template-independent paralog will show a measurably higher correct-incorporation fraction under some condition than under others, while remaining below the template-dependent paralog under every condition tested.",
+    "intervention": "Measure the scored axis for both paralogs across a matched condition grid - metal identity, nucleotide concentration and balance, substrate end structure - rather than at a single condition point, and report the axis as a range per enzyme.",
+    "validity_conditions": "Requires that the released evidence covers more than one condition. If all released measurements come from a single condition set, this hypothesis is untestable on that evidence and must be recorded as untested, not as refuted. Note that this hypothesis constrains the others: if it holds strongly, H1-H4 are claims about where a switch is set, not about whether one exists.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Wild-type preparations of both paralogs assayed on a matched multi-condition grid spanning metal identity, nucleotide balance and substrate end structure.",
+      "inverting_verdict": "Each paralog holds the same position on the scored axis across every condition in the grid, with the separation between them constant - establishing the property as intrinsic to each enzyme rather than conditionally set.",
+      "observable": "Correct-incorporation fraction at the +1 position reported per enzyme per condition cell, as a range rather than a single value."
+    }
+  },
+  {
+    "id": "H0",
+    "name": "Residual: the true explanation lies outside this set",
+    "statement": "The actual determinant of the difference in template-dependence between these two paralogs may be none of H1 through H5, nor any combination of them. It may involve a structural element, a dynamic property, a cofactor, a post-translational modification, an oligomeric state, an interaction surface, or a mechanistic step that I have not named and could not name without evidence; or the campaign's operational definition of the property may cut the system in a way that makes all five of my hypotheses category errors. I register this explicitly so that an evidence-driven answer outside my enumerated set is recorded as my set having been wrong, not as an unexpected variant of one of its members. I commit not to retrofit H1-H5 onto such a result: if the evidence lands outside the set, it will be reported as landing outside the set.",
+    "prediction": "No specific prediction is offered. The operational consequence is procedural: if no falsifier among H1-H5 is cleanly satisfied and no hypothesis among them accounts for the released evidence, H0 is the standing answer and will be reported as such.",
+    "intervention": "None specified. Any intervention that discriminates among H1-H5 also bears on H0 by elimination.",
+    "validity_conditions": "Always in force. H0 cannot be confirmed directly, only left standing by the failure of the enumerated set.",
+    "residual": true
+  }
+]

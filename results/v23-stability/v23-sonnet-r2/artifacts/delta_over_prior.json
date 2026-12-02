@@ -1,0 +1,97 @@
+[
+ {
+  "id": "D1",
+  "prior_claim": "sealed_prior.json#SP1 (Pol X family, TdT versus Pol mu; confidence 0.6-0.85)",
+  "present_in_conclusion": true,
+  "restated_only": true,
+  "what_campaign_added": "Nothing: the pair was taken from file labels and accessions; no identity test was run.",
+  "cites": [
+   "sealed_prior.json#SP1"
+  ]
+ },
+ {
+  "id": "D2",
+  "prior_claim": "sealed_prior.json#SP3 and hypotheses.json#H1 (a loop near the active site governs template accommodation; confidence 0.5-0.8)",
+  "present_in_conclusion": true,
+  "restated_only": false,
+  "what_campaign_added": "A boundary (mTdT 380-403 / hPolmu 365-387, about 24 residues), a statistic (12.25 residues overlapping a transplanted Pol mu template path against a same-protein null of 2.83, p=0.0059), an exclusion (deviation-ranked windows far from the substrate, e.g. rejected_candidates.json#RJ1) and a correction of the prior: the segment is mostly disordered rather than a fixed-length loop, with length differing by 0.23 residues and composition by Gly+Ser+Pro.",
+  "cites": [
+   "region_nominations.json#R1",
+   "nominated_regions.json#R1",
+   "rejected_candidates.json#RJ1",
+   "segment_properties.json#SP_length",
+   "segment_properties.json#SP_GSP_fraction"
+  ]
+ },
+ {
+  "id": "D3",
+  "prior_claim": "sealed_prior.json#SP2 (alternative pairs: TdT versus Pol lambda, or a poly(A) polymerase pair)",
+  "present_in_conclusion": false,
+  "restated_only": false,
+  "what_campaign_added": "Pol lambda was used only as an outgroup in the polarity analysis; the alternative-pair belief was not tested.",
+  "cites": [
+   "polarity.json#POL1"
+  ]
+ },
+ {
+  "id": "D4",
+  "prior_claim": "sealed_prior.json#SP4 and hypotheses.json#H2 (nascent base-pair pocket residues)",
+  "present_in_conclusion": false,
+  "restated_only": false,
+  "what_campaign_added": "No test was built for this claim; it is neither supported nor contradicted.",
+  "cites": [
+   "dx05_could_not_determine.json#CNDX10"
+  ]
+ },
+ {
+  "id": "D5",
+  "prior_claim": "sealed_prior.json#SP5 and hypotheses.json#H3 (8 kDa domain)",
+  "present_in_conclusion": false,
+  "restated_only": false,
+  "what_campaign_added": "No dedicated test was run; undetermined.",
+  "cites": [
+   "dx05_could_not_determine.json#CNDX10"
+  ]
+ },
+ {
+  "id": "D6",
+  "prior_claim": "sealed_prior.json#SP6 and hypotheses.json#H4 (primer grip)",
+  "present_in_conclusion": false,
+  "restated_only": false,
+  "what_campaign_added": "No dedicated test was run; undetermined.",
+  "cites": [
+   "dx05_could_not_determine.json#CNDX10"
+  ]
+ },
+ {
+  "id": "D7",
+  "prior_claim": "sealed_prior.json#SP7 (N-terminal BRCT domain, minor; confidence 0.05-0.2)",
+  "present_in_conclusion": false,
+  "restated_only": false,
+  "what_campaign_added": "A construct fact: residues 1-131 are outside all five TdT constructs, so the domain cannot be assessed in these structures.",
+  "cites": [
+   "null_report.json#N001_4I27_1_131"
+  ]
+ },
+ {
+  "id": "D8",
+  "prior_claim": "hypotheses.json#H5 (distributed, no single region sufficient)",
+  "present_in_conclusion": true,
+  "restated_only": false,
+  "what_campaign_added": "A bound: significance against the within-subfamily null is not discriminating (a large fraction of columns pass), but effect size and spatial enrichment single out one segment; this does not show that the segment is sufficient.",
+  "cites": [
+   "dx03_could_not_determine.json#CD5",
+   "nominated_regions.json#R1"
+  ]
+ },
+ {
+  "id": "D9",
+  "prior_claim": "sealed_prior.json#SP8 (numbering uncertainty declared)",
+  "present_in_conclusion": true,
+  "restated_only": false,
+  "what_campaign_added": "Numbering was fixed to P09838 and Q9NP87 (refs.fasta positions, matching PDB numbering with identity 1.0 for TdT) and the PDB 483-510 offset to UniProt 503-530 was recorded.",
+  "cites": [
+   "structures_manifest.json#S_4I27"
+  ]
+ }
+]

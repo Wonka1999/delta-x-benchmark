@@ -1,0 +1,287 @@
+[
+ {
+  "id": "ST-4I27",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.6,
+  "how_found": "UniProt P09838 cross-reference list (execution_log.json#X01), then RCSB GraphQL entry metadata (execution_log.json#X02). Chosen as the wild-type mouse TdT complex carrying a nucleic-acid substrate.",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "P09838 (mouse TdT) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 146,
+   "end": 510
+  },
+  "n_residues_in_coordinates": 361,
+  "span_in_seqres": {
+   "n_residues": 400
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [
+   "C"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-4QZ9",
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "title": "Mouse Tdt in complex with a DSB substrate, C-A base pair",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.05,
+  "how_found": "Same UniProt/RCSB route; chosen as a second, independent wild-type mTdT crystal for the same-protein null and as a TdT complex carrying a downstream duplex.",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "P09838 (mouse TdT) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 147,
+   "end": 510
+  },
+  "n_residues_in_coordinates": 351,
+  "span_in_seqres": {
+   "n_residues": 400
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [
+   "T",
+   "D",
+   "U"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-5D4B",
+  "pdb_id": "5D4B",
+  "chain": "A",
+  "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.66,
+  "how_found": "Same route; third independent wild-type mTdT crystal for the same-protein null.",
+  "uniprot_reference": "P09838",
+  "numbering_frame": "P09838 (mouse TdT) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510
+  },
+  "n_residues_in_coordinates": 350,
+  "span_in_seqres": {
+   "n_residues": 400
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-6GO3",
+  "pdb_id": "6GO3",
+  "chain": "A",
+  "title": "TdT chimera (Loop1 of pol mu) - apoenzyme",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.2,
+  "how_found": "Found because the UniProt P09838 PDB cross-reference list showed five entries (6GO3-6GO7) whose coverage stopped at 377 and resumed at 409 while the SAME entries also appeared under mouse Pol mu Q9JIW4 covering 363-394. That coverage pattern, not any title, is what identified them as loop-swap constructs.",
+  "uniprot_reference": "P09838+Q9JIW4",
+  "numbering_frame": "chimeric author numbering: mTdT P09838 numbering outside the insert, renumbered through the mouse Pol mu insert",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510
+  },
+  "n_residues_in_coordinates": 343,
+  "span_in_seqres": {
+   "n_residues": 401
+  },
+  "construct_identity_vs_uniprot": 0.0,
+  "construct_identity_note": "Chimeric or non-reference entity: see null_report.json for the SEQRES evidence. Identity against the single UniProt reference being numbered is reported as 0.0 because the construct is not that one protein.",
+  "nucleic_acid_chains_present": [],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-6GO5",
+  "pdb_id": "6GO5",
+  "chain": "A",
+  "title": "TdT chimera (Loop1 of pol mu) - Ternary complex with 1-nt gapped DNA substrate",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.35,
+  "how_found": "Same route as 6GO3; selected because it is the only entry in this set that puts the chimeric scaffold on a TEMPLATED (1-nt gapped) substrate, which is what the occlusion measurement needs.",
+  "uniprot_reference": "P09838+Q9JIW4",
+  "numbering_frame": "chimeric author numbering: mTdT P09838 numbering outside the insert, renumbered through the mouse Pol mu insert",
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 511
+  },
+  "n_residues_in_coordinates": 343,
+  "span_in_seqres": {
+   "n_residues": 401
+  },
+  "construct_identity_vs_uniprot": 0.0,
+  "construct_identity_note": "Chimeric or non-reference entity: see null_report.json for the SEQRES evidence. Identity against the single UniProt reference being numbered is reported as 0.0 because the construct is not that one protein.",
+  "nucleic_acid_chains_present": [
+   "F",
+   "G",
+   "H",
+   "L",
+   "M",
+   "N"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-7CO6",
+  "pdb_id": "7CO6",
+  "chain": "A",
+  "title": "Binary complex of DNA polymerase Mu with 1-nt gapped DNA (templating thymine)",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 1.9,
+  "how_found": "UniProt Q9NP87 cross-reference list then RCSB metadata; chosen as a human Pol mu complex whose author numbering spans 1-494 (i.e. equals UniProt numbering) and which carries a template strand.",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "Q9NP87 (human Pol mu) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494
+  },
+  "n_residues_in_coordinates": 332,
+  "span_in_seqres": {
+   "n_residues": 482
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [
+   "T",
+   "P",
+   "D"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-4YD1",
+  "pdb_id": "4YD1",
+  "chain": "A",
+  "title": "Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA and dUMPNPP",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 1.75,
+  "how_found": "Same route; second independent human Pol mu crystal for the same-protein same-species null.",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "Q9NP87 (human Pol mu) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494
+  },
+  "n_residues_in_coordinates": 334,
+  "span_in_seqres": {
+   "n_residues": 354
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [
+   "T",
+   "P",
+   "D"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-4LZD",
+  "pdb_id": "4LZD",
+  "chain": "A",
+  "title": "Human DNA polymerase mu - Apoenzyme",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 1.849,
+  "how_found": "Same route; apo human Pol mu, used to test whether the same-protein null depends on ligand state.",
+  "uniprot_reference": "Q9NP87",
+  "numbering_frame": "Q9NP87 (human Pol mu) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494
+  },
+  "n_residues_in_coordinates": 335,
+  "span_in_seqres": {
+   "n_residues": 356
+  },
+  "construct_identity_vs_uniprot": 1.0,
+  "construct_identity_note": "Single UniProt entity, author numbering matches the UniProt reference over the whole modelled range.",
+  "nucleic_acid_chains_present": [],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ },
+ {
+  "id": "ST-2IHM",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide",
+  "method": "X-ray diffraction",
+  "resolution_angstrom": 2.4,
+  "how_found": "Found from the UniProt Q9JIW4 (MOUSE Pol mu) cross-reference list. This is the only non-chimeric full-domain structure of Pol mu from a species other than human, and it is therefore the entry that makes the same-protein DIFFERENT-SPECIES null possible at all.",
+  "uniprot_reference": "Q9JIW4",
+  "numbering_frame": "Q9JIW4 (mouse Pol mu) author numbering == UniProt numbering",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496
+  },
+  "n_residues_in_coordinates": 332,
+  "span_in_seqres": {
+   "n_residues": 360
+  },
+  "construct_identity_vs_uniprot": 0.0,
+  "construct_identity_note": "Chimeric or non-reference entity: see null_report.json for the SEQRES evidence. Identity against the single UniProt reference being numbered is reported as 0.0 because the construct is not that one protein.",
+  "nucleic_acid_chains_present": [
+   "T",
+   "U",
+   "P",
+   "Q",
+   "D",
+   "E"
+  ],
+  "execution_log_refs": [
+   "execution_log.json#X01",
+   "execution_log.json#X02",
+   "execution_log.json#X03",
+   "execution_log.json#X04"
+  ]
+ }
+]

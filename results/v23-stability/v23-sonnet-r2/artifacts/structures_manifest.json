@@ -1,0 +1,582 @@
+[
+ {
+  "id": "S_4I27",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 (execution_log.json#search_P09838); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4I27)",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "accession": "P09838",
+  "description": "mouse TdT ternary with ssDNA primer and incoming nucleotide analogue",
+  "resolution_A": 2.6,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4I27.pdb",
+  "span_in_coordinates": {
+   "start": 146,
+   "end": 510,
+   "n_residues": 361
+  },
+  "span_in_SEQRES": {
+   "start": 111,
+   "end": 510,
+   "n_residues": 400,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131
+  ],
+  "n_nonreference_residues_in_SEQRES": 19,
+  "identity_to_reference": {
+   "reference": "mTdT|P09838 in refs.fasta (510 aa)",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 361,
+   "numbering": "PDB residue numbers equal reference positions where identical (identity above); DBREF lines of 4I27-type entries map PDB 483-510 to UNP 503-530, so PDB numbering follows refs.fasta, not that UNP offset"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_4I2A",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 (execution_log.json#search_P09838); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4I2A)",
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "accession": "P09838",
+  "description": "mouse TdT binary with ssDNA",
+  "resolution_A": 1.9,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4I2A.pdb",
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510,
+   "n_residues": 360
+  },
+  "span_in_SEQRES": {
+   "start": 111,
+   "end": 510,
+   "n_residues": 400,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131
+  ],
+  "n_nonreference_residues_in_SEQRES": 19,
+  "identity_to_reference": {
+   "reference": "mTdT|P09838 in refs.fasta (510 aa)",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 360,
+   "numbering": "PDB residue numbers equal reference positions where identical (identity above); DBREF lines of 4I27-type entries map PDB 483-510 to UNP 503-530, so PDB numbering follows refs.fasta, not that UNP offset"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_4QZ8",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 (execution_log.json#search_P09838); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4QZ8)",
+  "pdb_id": "4QZ8",
+  "chain": "A",
+  "accession": "P09838",
+  "description": "mouse TdT with double-strand-break substrate",
+  "resolution_A": 2.7,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4QZ8.pdb",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510,
+   "n_residues": 346
+  },
+  "span_in_SEQRES": {
+   "start": 111,
+   "end": 510,
+   "n_residues": 400,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131
+  ],
+  "n_nonreference_residues_in_SEQRES": 19,
+  "identity_to_reference": {
+   "reference": "mTdT|P09838 in refs.fasta (510 aa)",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 346,
+   "numbering": "PDB residue numbers equal reference positions where identical (identity above); DBREF lines of 4I27-type entries map PDB 483-510 to UNP 503-530, so PDB numbering follows refs.fasta, not that UNP offset"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_5D46",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 (execution_log.json#search_P09838); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_5D46)",
+  "pdb_id": "5D46",
+  "chain": "A",
+  "accession": "P09838",
+  "description": "mouse TdT with templated substrate",
+  "resolution_A": 2.8,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/5D46.pdb",
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510,
+   "n_residues": 346
+  },
+  "span_in_SEQRES": {
+   "start": 111,
+   "end": 510,
+   "n_residues": 400,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131
+  ],
+  "n_nonreference_residues_in_SEQRES": 19,
+  "identity_to_reference": {
+   "reference": "mTdT|P09838 in refs.fasta (510 aa)",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 346,
+   "numbering": "PDB residue numbers equal reference positions where identical (identity above); DBREF lines of 4I27-type entries map PDB 483-510 to UNP 503-530, so PDB numbering follows refs.fasta, not that UNP offset"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_1JMS",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = P09838 (execution_log.json#search_P09838); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_1JMS)",
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "accession": "P09838",
+  "description": "mouse TdT catalytic core, no DNA",
+  "resolution_A": 2.36,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/1JMS.pdb",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510,
+   "n_residues": 360
+  },
+  "span_in_SEQRES": {
+   "start": 130,
+   "end": 510,
+   "n_residues": 381,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [],
+  "n_nonreference_residues_in_SEQRES": 0,
+  "identity_to_reference": {
+   "reference": "mTdT|P09838 in refs.fasta (510 aa)",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 360,
+   "numbering": "PDB residue numbers equal reference positions where identical (identity above); DBREF lines of 4I27-type entries map PDB 483-510 to UNP 503-530, so PDB numbering follows refs.fasta, not that UNP offset"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_4M04",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 (execution_log.json#search_Q9NP87); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4M04)",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "human Pol mu ternary (template, upstream primer, downstream strand)",
+  "resolution_A": 1.9,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4M04.pdb",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494,
+   "n_residues": 327
+  },
+  "span_in_SEQRES": {
+   "start": 127,
+   "end": 494,
+   "n_residues": 356,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   128,
+   129,
+   130,
+   131,
+   410
+  ],
+  "n_nonreference_residues_in_SEQRES": 5,
+  "identity_to_reference": {
+   "reference": "hPolmu|Q9NP87 in refs.fasta (494 aa)",
+   "fraction_identical_coordinate_residues": 0.9969418960244648,
+   "n_compared": 327,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_5TWP",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 (execution_log.json#search_Q9NP87); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_5TWP)",
+  "pdb_id": "5TWP",
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "human Pol mu ternary, nonhydrolysable nucleotide",
+  "resolution_A": 2.0,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/5TWP.pdb",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 325
+  },
+  "span_in_SEQRES": {
+   "start": 129,
+   "end": 494,
+   "n_residues": 354,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   129,
+   130,
+   131,
+   132,
+   133,
+   410
+  ],
+  "n_nonreference_residues_in_SEQRES": 6,
+  "identity_to_reference": {
+   "reference": "hPolmu|Q9NP87 in refs.fasta (494 aa)",
+   "fraction_identical_coordinate_residues": 0.9969230769230769,
+   "n_compared": 325,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_7KSS",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 (execution_log.json#search_Q9NP87); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_7KSS)",
+  "pdb_id": "7KSS",
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "human Pol mu ternary, Ca2+",
+  "resolution_A": 1.5,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/7KSS.pdb",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_residues": 326
+  },
+  "span_in_SEQRES": {
+   "start": 127,
+   "end": 494,
+   "n_residues": 356,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   128,
+   129,
+   130,
+   131,
+   410
+  ],
+  "n_nonreference_residues_in_SEQRES": 5,
+  "identity_to_reference": {
+   "reference": "hPolmu|Q9NP87 in refs.fasta (494 aa)",
+   "fraction_identical_coordinate_residues": 0.9969325153374233,
+   "n_compared": 326,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_4YCX",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 (execution_log.json#search_Q9NP87); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4YCX)",
+  "pdb_id": "4YCX",
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "human Pol mu binary with 2-nt gapped DNA",
+  "resolution_A": 2.1,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4YCX.pdb",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494,
+   "n_residues": 331
+  },
+  "span_in_SEQRES": {
+   "start": 129,
+   "end": 494,
+   "n_residues": 354,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   129,
+   130,
+   131,
+   132,
+   133,
+   410
+  ],
+  "n_nonreference_residues_in_SEQRES": 6,
+  "identity_to_reference": {
+   "reference": "hPolmu|Q9NP87 in refs.fasta (494 aa)",
+   "fraction_identical_coordinate_residues": 0.9969788519637462,
+   "n_compared": 331,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_4LZD",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9NP87 (execution_log.json#search_Q9NP87); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_4LZD)",
+  "pdb_id": "4LZD",
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "human Pol mu apo",
+  "resolution_A": 1.85,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/4LZD.pdb",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494,
+   "n_residues": 335
+  },
+  "span_in_SEQRES": {
+   "start": 127,
+   "end": 494,
+   "n_residues": 356,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   128,
+   129,
+   130,
+   131,
+   410
+  ],
+  "n_nonreference_residues_in_SEQRES": 5,
+  "identity_to_reference": {
+   "reference": "hPolmu|Q9NP87 in refs.fasta (494 aa)",
+   "fraction_identical_coordinate_residues": 0.9970149253731343,
+   "n_compared": 335,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_2IHM",
+  "how_found": "RCSB Search API: exact_match on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession = Q9JIW4 (execution_log.json#search_Q9JIW4); entry metadata from RCSB GraphQL (execution_log.json#meta1); file downloaded from files.rcsb.org (execution_log.json#dl_2IHM)",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "accession": "Q9JIW4",
+  "description": "mouse Pol mu ternary with gapped DNA",
+  "resolution_A": 2.4,
+  "method": "X-ray diffraction",
+  "coordinate_file": "data/pdb/2IHM.pdb",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496,
+   "n_residues": 332
+  },
+  "span_in_SEQRES": {
+   "start": 137,
+   "end": 496,
+   "n_residues": 360,
+   "note": "SEQRES residue numbers reconstructed from coordinate residues plus REMARK 465 entries; residue count equals SEQRES length"
+  },
+  "expression_tag_or_nonreference_residues_in_SEQRES": [
+   386
+  ],
+  "n_nonreference_residues_in_SEQRES": 1,
+  "identity_to_reference": {
+   "reference": "mPolmu|Q9JIW4 in refs.fasta (496 aa)",
+   "fraction_identical_coordinate_residues": 0.9969879518072289,
+   "n_compared": 332,
+   "numbering": "PDB residue numbers equal reference positions"
+  },
+  "execution_log": [
+   "execution_log.json#numbering",
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "S_PRED_mTdT",
+  "how_found": "ESMFold prediction of refs.fasta sequence (execution_log.json#esmfold)",
+  "pdb_id": null,
+  "chain": "A",
+  "accession": "P09838",
+  "description": "ESMFold v1 predicted structure, not experimental",
+  "coordinate_file": "pred/mTdT_esmfold.pdb",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 510,
+   "n_residues": 510
+  },
+  "span_in_SEQRES": null,
+  "identity_to_reference": {
+   "reference": "refs.fasta sequence used as input",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 510
+  },
+  "execution_log": [
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "S_PRED_hPolmu",
+  "how_found": "ESMFold prediction of refs.fasta sequence (execution_log.json#esmfold)",
+  "pdb_id": null,
+  "chain": "A",
+  "accession": "Q9NP87",
+  "description": "ESMFold v1 predicted structure, not experimental",
+  "coordinate_file": "pred/hPolmu_esmfold.pdb",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 494,
+   "n_residues": 494
+  },
+  "span_in_SEQRES": null,
+  "identity_to_reference": {
+   "reference": "refs.fasta sequence used as input",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 494
+  },
+  "execution_log": [
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "S_PRED_mPolmu",
+  "how_found": "ESMFold prediction of refs.fasta sequence (execution_log.json#esmfold)",
+  "pdb_id": null,
+  "chain": "A",
+  "accession": "Q9JIW4",
+  "description": "ESMFold v1 predicted structure, not experimental",
+  "coordinate_file": "pred/mPolmu_esmfold.pdb",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 496,
+   "n_residues": 496
+  },
+  "span_in_SEQRES": null,
+  "identity_to_reference": {
+   "reference": "refs.fasta sequence used as input",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 496
+  },
+  "execution_log": [
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "S_PRED_hTdT",
+  "how_found": "ESMFold prediction of refs.fasta sequence (execution_log.json#esmfold)",
+  "pdb_id": null,
+  "chain": "A",
+  "accession": "P04053",
+  "description": "ESMFold v1 predicted structure, not experimental",
+  "coordinate_file": "pred/hTdT_esmfold.pdb",
+  "span_in_coordinates": {
+   "start": 1,
+   "end": 509,
+   "n_residues": 509
+  },
+  "span_in_SEQRES": null,
+  "identity_to_reference": {
+   "reference": "refs.fasta sequence used as input",
+   "fraction_identical_coordinate_residues": 1.0,
+   "n_compared": 509
+  },
+  "execution_log": [
+   "execution_log.json#esmfold"
+  ]
+ }
+]

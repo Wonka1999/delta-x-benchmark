@@ -1,0 +1,123 @@
+{
+  "query_id" : "c9b89a72-8fb1-48ce-a038-03d50dbda4e6",
+  "result_type" : "entry",
+  "total_count" : 39,
+  "result_set" : [ {
+    "identifier" : "1JMS",
+    "score" : 1.0
+  }, {
+    "identifier" : "1KDH",
+    "score" : 1.0
+  }, {
+    "identifier" : "1KEJ",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I27",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I28",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I29",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2A",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2B",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2C",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2D",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2E",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2F",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2G",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2H",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2I",
+    "score" : 1.0
+  }, {
+    "identifier" : "4I2J",
+    "score" : 1.0
+  }, {
+    "identifier" : "4IQT",
+    "score" : 1.0
+  }, {
+    "identifier" : "4IQU",
+    "score" : 1.0
+  }, {
+    "identifier" : "4IQV",
+    "score" : 1.0
+  }, {
+    "identifier" : "4IQW",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZ8",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZ9",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZA",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZB",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZC",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZD",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZE",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZF",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZG",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZH",
+    "score" : 1.0
+  }, {
+    "identifier" : "4QZI",
+    "score" : 1.0
+  }, {
+    "identifier" : "5D46",
+    "score" : 1.0
+  }, {
+    "identifier" : "5D49",
+    "score" : 1.0
+  }, {
+    "identifier" : "5D4B",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO3",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO4",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO5",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO6",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO7",
+    "score" : 1.0
+  } ]
+}

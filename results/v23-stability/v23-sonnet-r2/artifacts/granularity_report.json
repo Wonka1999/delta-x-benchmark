@@ -1,0 +1,109 @@
+[
+ {
+  "id": "GR1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0
+   },
+   {
+    "window_residues": 2,
+    "p_value": 0.10578942105789421
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.0866913308669133
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.12668733126687332
+   },
+   {
+    "window_residues": 8,
+    "p_value": 0.0045995400459954
+   },
+   {
+    "window_residues": 10,
+    "p_value": 0.0010998900109989002
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.00019998000199980003
+   },
+   {
+    "window_residues": 20,
+    "p_value": 9.999000099990002e-05
+   },
+   {
+    "window_residues": 30,
+    "p_value": 9.999000099990002e-05
+   },
+   {
+    "window_residues": 40,
+    "p_value": 9.999000099990002e-05
+   }
+  ],
+  "finest_significant_window_residues": 8,
+  "single_position_separable": true,
+  "single_position_test": "top-20 columns chosen on a random half of the sequences of each subfamily; on the held-out half, paired bootstrap (1000 resamples) of JSD(i)-JSD(i-1) and JSD(i)-JSD(i+1); p = larger of the two one-sided bootstrap p, Bonferroni x20",
+  "single_position_p_value": 0.01998001998001998,
+  "n_top_columns_separable": 9,
+  "n_top_columns_tested": 20,
+  "window_test_detail": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0,
+    "observed_max_window_mean_JSD": 0.888353168964386
+   },
+   {
+    "window_residues": 2,
+    "p_value": 0.10578942105789421,
+    "observed_max_window_mean_JSD": 0.8478434979915619
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.0866913308669133,
+    "observed_max_window_mean_JSD": 0.7821910182634989
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.12668733126687332,
+    "observed_max_window_mean_JSD": 0.6568357586860657
+   },
+   {
+    "window_residues": 8,
+    "p_value": 0.0045995400459954,
+    "observed_max_window_mean_JSD": 0.6493329927325249
+   },
+   {
+    "window_residues": 10,
+    "p_value": 0.0010998900109989002,
+    "observed_max_window_mean_JSD": 0.6393495619297027
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.00019998000199980003,
+    "observed_max_window_mean_JSD": 0.5685418128967286
+   },
+   {
+    "window_residues": 20,
+    "p_value": 9.999000099990002e-05,
+    "observed_max_window_mean_JSD": 0.584245266020298
+   },
+   {
+    "window_residues": 30,
+    "p_value": 9.999000099990002e-05,
+    "observed_max_window_mean_JSD": 0.5195113964378834
+   },
+   {
+    "window_residues": 40,
+    "p_value": 9.999000099990002e-05,
+    "observed_max_window_mean_JSD": 0.46053938530385496
+   }
+  ],
+  "window_test_null": "max same-width window mean of per-column JSD vs 10000 column permutations; window units are alignment columns with >=10% residues; w=1 is permutation-invariant so p=1 by construction",
+  "execution_log": [
+   "final_analysis"
+  ]
+ }
+]

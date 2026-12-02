@@ -1,0 +1,32 @@
+[
+  {
+    "id": "PB1",
+    "step_id": "M1",
+    "expected_neff_subfamily_A": 150,
+    "expected_neff_subfamily_B": 80,
+    "expected_neff_note": "Estimates, uncertain: roughly 45 to 50 percent of raw counts (322 and 165) after 80 percent identity clustering.",
+    "measurement": "Meff computed as the sum over sequences of 1 divided by the number of sequences at 80 percent or more identity (gap-excluded identity over aligned columns) in the M1 alignment, for each subfamily and for each split half.",
+    "threshold_neff_per_half": 40,
+    "if_below_threshold": "Report the M1 result as underpowered, widen the null by subsampling the larger subfamily to the smaller one's Meff, report at region level only, and keep the step's result in the report as a negative or inconclusive finding."
+  },
+  {
+    "id": "PB2",
+    "step_id": "M2",
+    "expected_neff_subfamily_A": 150,
+    "expected_neff_subfamily_B": 80,
+    "expected_neff_note": "Estimates, uncertain; the same sequences as M1.",
+    "measurement": "Effective sequence number reported by hmmbuild for each model (the eff_nseq value in the model file and log), for every split-half and full model.",
+    "threshold_neff_per_half": 20,
+    "if_below_threshold": "Lower the number of split-half repeats' resolution by using full-subfamily models with a bootstrap null in place of split halves, mark the step underpowered, and report states as regions only."
+  },
+  {
+    "id": "PB3",
+    "step_id": "M3",
+    "expected_neff_subfamily_A": 150,
+    "expected_neff_subfamily_B": 80,
+    "expected_neff_note": "Estimates, uncertain: I expect Meff/L about 0.3 for subfamily_A and about 0.15 for subfamily_B, using L near 520.",
+    "measurement": "Meff from the coevolution package's own weighting at 80 percent identity (reported in its log) divided by the number of aligned columns after removing columns with more than 50 percent gaps.",
+    "threshold_neff_per_half": 260,
+    "if_below_threshold": "Report that couplings are underpowered with the measured Meff/L, retain the step only as a reproducibility test (half-to-half overlap), do not report region-pair couplings as evidence, and count the result as negative for H5 under the declared abandon condition."
+  }
+]

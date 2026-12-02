@@ -1,0 +1,1 @@
+350 pairs; mean dev 0.519

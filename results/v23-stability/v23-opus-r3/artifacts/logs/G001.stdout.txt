@@ -1,0 +1,44 @@
+{
+ "window_aln_cols": [
+  948,
+  973
+ ],
+ "window_refA_P09838": [
+  377,
+  395
+ ],
+ "window_refB_Q9NP87": [
+  362,
+  380
+ ],
+ "consensus_A": "YCDIIESTFVKEQL--PSRKV-----",
+ "consensus_B": "YHQHQRNSYLD-----PARP----QS",
+ "consensus_identity_A_vs_B": 0.1154,
+ "mean_ungapped_len_A": 18.984,
+ "mean_ungapped_len_B": 19.055,
+ "outgroups": {
+  "hPollam|Q9UGP5": {
+   "present": true,
+   "window_string": "--------------------------",
+   "ungapped_residues_in_window": 0,
+   "identity_to_A_consensus": 0,
+   "n_comparable_columns_A": 0,
+   "identity_to_B_consensus": 0,
+   "n_comparable_columns_B": 0,
+   "pct_identity_to_A": null,
+   "pct_identity_to_B": null
+  },
+  "hPolbeta|P06746": {
+   "present": true,
+   "window_string": "--------------------------",
+   "ungapped_residues_in_window": 0,
+   "identity_to_A_consensus": 0,
+   "n_comparable_columns_A": 0,
+   "identity_to_B_consensus": 0,
+   "n_comparable_columns_B": 0,
+   "pct_identity_to_A": null,
+   "pct_identity_to_B": null
+  }
+ },
+ "n_outgroup_sequences_available": 2
+}

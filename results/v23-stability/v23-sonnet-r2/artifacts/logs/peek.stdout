@@ -1,0 +1,103 @@
+== data/pdb/4I27.pdb
+   DBREF  4I27 A  132   482  UNP    P09838   TDT_MOUSE      132    482
+   DBREF  4I27 A  483   510  UNP    P09838   TDT_MOUSE      503    530
+   DBREF  4I27 C    1     6  PDB    4I27     4I27             1      6
+  chain A SEQRES n 400 coords n 361 range (146, 510) 
+  chain C SEQRES n 6 coords n 5 range (1, 5) 
+  hetatm names ['2DT', 'D3T', 'HOH', 'MG', 'NA']
+== data/pdb/4I2A.pdb
+   DBREF  4I2A A  132   482  UNP    P09838   TDT_MOUSE      132    482
+   DBREF  4I2A A  483   510  UNP    P09838   TDT_MOUSE      503    530
+   DBREF  4I2A C    1     5  PDB    4I2A     4I2A             1      5
+  chain A SEQRES n 400 coords n 360 range (149, 510) 
+  chain C SEQRES n 5 coords n 4 range (1, 5) 
+  hetatm names ['BRU', 'HOH', 'MG', 'NA']
+== data/pdb/5D46.pdb
+   DBREF  5D46 A  132   510  UNP    Q3UZ80   Q3UZ80_MOUSE   132    510
+   DBREF  5D46 B    1     6  PDB    5D46     5D46             1      6
+   DBREF  5D46 C    1     7  PDB    5D46     5D46             1      7
+   DBREF  5D46 D    1     7  PDB    5D46     5D46             1      7
+   DBREF  5D46 E    1     6  PDB    5D46     5D46             1      6
+  chain A SEQRES n 400 coords n 346 range (149, 510) 
+  chain B SEQRES n 6 coords n 6 range (1, 6) 
+  chain C SEQRES n 7 coords n 7 range (1, 7) 
+  chain D SEQRES n 7 coords n 7 range (1, 7) 
+  chain E SEQRES n 6 coords n 6 range (1, 6) 
+  hetatm names ['ACT', 'HOH', 'MG', 'NA', 'POP', 'SO4']
+== data/pdb/4QZ8.pdb
+   DBREF  4QZ8 A  132   482  UNP    P09838   TDT_MOUSE      132    482
+   DBREF  4QZ8 A  483   510  UNP    P09838   TDT_MOUSE      503    530
+   DBREF  4QZ8 D    1     6  PDB    4QZ8     4QZ8             1      6
+   DBREF  4QZ8 U    1     6  PDB    4QZ8     4QZ8             1      6
+   DBREF  4QZ8 T    1     7  PDB    4QZ8     4QZ8             1      7
+  chain A SEQRES n 400 coords n 346 range (148, 510) 
+  chain D SEQRES n 6 coords n 6 range (1, 6) 
+  chain T SEQRES n 7 coords n 7 range (1, 7) 
+  chain U SEQRES n 6 coords n 6 range (1, 6) 
+  hetatm names ['DCT', 'HOH', 'MG', 'NA']
+== data/pdb/1JMS.pdb
+   DBREF  1JMS A  130   510  UNP    P09838   TDT_MOUSE      130    510
+  chain A SEQRES n 381 coords n 360 range (148, 510) 
+  hetatm names ['HOH', 'MG', 'NA']
+== data/pdb/4M04.pdb
+   DBREF  4M04 A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494
+   DBREF  4M04 T    1     9  PDB    4M04     4M04             1      9
+   DBREF  4M04 P    1     4  PDB    4M04     4M04             1      4
+   DBREF  4M04 D    1     4  PDB    4M04     4M04             1      4
+  chain A SEQRES n 356 coords n 327 range (137, 494) 
+  chain T SEQRES n 9 coords n 9 range (1, 9) 
+  chain P SEQRES n 4 coords n 4 range (1, 4) 
+  chain D SEQRES n 4 coords n 4 range (1, 4) 
+  hetatm names ['DUP', 'EDO', 'EPE', 'HOH', 'MG', 'NA']
+== data/pdb/5TWP.pdb
+   DBREF  5TWP A  134   494  UNP    Q9NP87   DPOLM_HUMAN    134    494
+   DBREF  5TWP T    1     9  PDB    5TWP     5TWP             1      9
+   DBREF  5TWP P    1     4  PDB    5TWP     5TWP             1      4
+   DBREF  5TWP D    1     4  PDB    5TWP     5TWP             1      4
+  chain A SEQRES n 354 coords n 325 range (138, 494) 
+  chain T SEQRES n 9 coords n 9 range (1, 9) 
+  chain P SEQRES n 4 coords n 4 range (1, 4) 
+  chain D SEQRES n 4 coords n 4 range (1, 4) 
+  hetatm names ['2KH', 'EDO', 'HOH', 'MG', 'NA']
+== data/pdb/7KSS.pdb
+   DBREF  7KSS A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494
+   DBREF  7KSS T    1     9  PDB    7KSS     7KSS             1      9
+   DBREF  7KSS P    1     4  PDB    7KSS     7KSS             1      4
+   DBREF  7KSS D    1     4  PDB    7KSS     7KSS             1      4
+  chain A SEQRES n 356 coords n 326 range (138, 494) 
+  chain T SEQRES n 9 coords n 9 range (1, 9) 
+  chain P SEQRES n 4 coords n 4 range (1, 4) 
+  chain D SEQRES n 4 coords n 4 range (1, 4) 
+  hetatm names ['CA', 'DGT', 'EDO', 'EPE', 'HOH', 'NA']
+== data/pdb/2IHM.pdb
+   DBREF  2IHM A  137   496  UNP    Q9JIW4   DPOLM_MOUSE    137    496
+   DBREF  2IHM B  137   496  UNP    Q9JIW4   DPOLM_MOUSE    137    496
+   DBREF  2IHM T    1    11  PDB    2IHM     2IHM             1     11
+   DBREF  2IHM P    1     6  PDB    2IHM     2IHM             1      6
+   DBREF  2IHM D    1     4  PDB    2IHM     2IHM             1      4
+   DBREF  2IHM U    1    11  PDB    2IHM     2IHM             1     11
+   DBREF  2IHM Q    1     6  PDB    2IHM     2IHM             1      6
+   DBREF  2IHM E    1     4  PDB    2IHM     2IHM             1      4
+  chain T SEQRES n 11 coords n 11 range (1, 11) 
+  chain P SEQRES n 6 coords n 6 range (1, 6) 
+  chain D SEQRES n 4 coords n 4 range (1, 4) 
+  chain U SEQRES n 11 coords n 11 range (1, 11) 
+  chain Q SEQRES n 6 coords n 6 range (1, 6) 
+  chain E SEQRES n 4 coords n 4 range (1, 4) 
+  chain A SEQRES n 360 coords n 332 range (137, 496) 
+  chain B SEQRES n 360 coords n 336 range (137, 496) 
+  hetatm names ['D3T', 'HOH', 'MG', 'NA']
+== data/pdb/4YCX.pdb
+   DBREF  4YCX A  134   494  UNP    Q9NP87   DPOLM_HUMAN    134    494
+   DBREF  4YCX T    1    10  PDB    4YCX     4YCX             1     10
+   DBREF  4YCX P    1     4  PDB    4YCX     4YCX             1      4
+   DBREF  4YCX D    1     4  PDB    4YCX     4YCX             1      4
+  chain A SEQRES n 354 coords n 331 range (137, 494) 
+  chain T SEQRES n 10 coords n 10 range (1, 10) 
+  chain P SEQRES n 4 coords n 4 range (1, 4) 
+  chain D SEQRES n 4 coords n 4 range (1, 4) 
+  hetatm names ['GOL', 'HOH', 'IMD', 'MG', 'NA']
+== data/pdb/4LZD.pdb
+   DBREF  4LZD A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494
+  chain A SEQRES n 356 coords n 335 range (137, 494) 
+  hetatm names ['CL', 'EDO', 'HOH', 'IMD', 'NA']

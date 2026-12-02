@@ -1,0 +1,58 @@
+[
+ {
+  "id": "PV-PREDICTORS",
+  "test_name": "Can the region-finding be repeated on predicted coordinates at all? Both predictors named in ENVIRONMENT.md were invoked on the two reference catalytic domains and both failed.",
+  "transfers": false,
+  "evidence": "ESMFold (/home/hew/anaconda3/envs/bioflow_esm/bin/python, execution_log.json#F401) raised ModuleNotFoundError: No module named 'openfold' from esm/esmfold/v1/pretrained.py line 5; no coordinates were produced. Protenix (/home/hew/anaconda3/envs/protenix/bin/protenix pred, execution_log.json#F403) initialised its model and GPU, then failed in data preparation for both inputs with AttributeError: 'NoneType' object has no attribute 'res_id', raised at protenix/data/inference/json_parser.py line 292 inside _build_polymer_atom_array, which is a chemical-component-dictionary lookup returning None for every residue; its ERR directory contains one traceback per input and its output directory contains no coordinate file. Exit code 0 is the CLI's own, not a success: dx04/protenix_out holds only ERR/. Both retained at logs/F401.stderr.txt and logs/F403.stderr.txt.",
+  "value": 0,
+  "value_units": "predicted structures obtained, out of 2 predictors and 4 attempted models",
+  "tm_scores_against_experimental": null,
+  "consequence": "Every statement below about what transfers is therefore an argument about the structure of each test plus a measured quantity from the experimental side, not a measured comparison of predicted against experimental coordinates. That boundary is stated here rather than hidden in the individual records.",
+  "execution_log_ref": "execution_log.json#F401, execution_log.json#F403"
+ },
+ {
+  "id": "PV-ORDER-DISORDER",
+  "test_name": "order_disorder: ordered fraction of a span, i.e. the fraction of its SEQRES residues that carry atom records",
+  "transfers": false,
+  "evidence": "The statistic's input is the category 'present in SEQRES, absent from coordinates'. That category is produced by experimental model-building and refinement: across the nine entries parsed here it occurs 20 times (null_report.json records ABS-01 to ABS-29, of which 20 carry cause disorder and 9 carry cause construct_deletion). A predicted model assigns coordinates to every residue of its input sequence by construction, so the numerator and denominator of this statistic become equal and its value is 1.0 for every span, in both subfamilies, independent of the biology. The statistic that carries region_nominations.json#N1 therefore has no predicted-coordinate counterpart - not a degraded one, an undefined one. A per-residue confidence score is the usual substitute, but it is a different quantity with a different null and was not measured here because no model was produced.",
+  "value": 20,
+  "value_units": "disordered spans measured across 9 experimental entries; the same count obtainable from a predicted model is 0 by construction",
+  "execution_log_ref": "execution_log.json#F303, execution_log.json#F304"
+ },
+ {
+  "id": "PV-OCCLUSION",
+  "test_name": "occlusion: heavy atoms of the TdT span within 4 A of the Pol mu template strand after TMalign superposition",
+  "transfers": false,
+  "evidence": "The test needs two things a prediction does not supply: a nucleic-acid substrate, and a loop conformation that is not the predictor's prior. The substrate came from experimental entry 4M04, whose chains T, P and D carry 211, 94 and 101 heavy atoms respectively (execution_log.json#F302); a single-chain protein prediction contains 0 nucleic-acid atoms, so the target of the distance measurement would still have to be borrowed from an experimental complex. The moving half is the worse problem: the measured quantity is a minimum distance of 0.537 A between the TdT span and the template strand, which is a steric overlap, and a modelled surface loop placed by a predictor's compactness prior could produce or destroy an overlap of that size without any evidence behind it. This matches what was committed in portability_commitment.json#PC-S5 before any structure was seen.",
+  "value": 0,
+  "value_units": "nucleic-acid chains present in a predicted single-chain model (the experimental complex supplied 3, with 406 heavy atoms in total)",
+  "execution_log_ref": "execution_log.json#F301, execution_log.json#F302"
+ },
+ {
+  "id": "PV-DEVIATION",
+  "test_name": "per_residue_deviation after superposition, and the TM-scores that would qualify a predicted model for it",
+  "transfers": true,
+  "evidence": "This is the one test whose definition is unchanged on predicted coordinates: CA positions exist in both sources and TMalign treats them identically. What transfers with it is the bar it must clear, and that bar is measured here: two structures of the SAME protein from DIFFERENT species, human Pol mu 4M04 against mouse Pol mu 2IHM, give a global 95th-percentile CA deviation of 2.119 A at TM-score 0.954, against 2.549 A for the two different subfamilies. A predicted model would have to superpose on its experimental counterpart better than that before any cross-subfamily deviation it produced could be read as a paralogue difference rather than as model error. No predicted model was obtained, so no TM-score against experiment is reported and this remains a transfer statement about the test, not a demonstration for a particular model.",
+  "value": 2.119,
+  "value_units": "angstrom, 95th-percentile CA deviation of the same-protein cross-species null that any predicted-coordinate deviation must beat",
+  "execution_log_ref": "execution_log.json#F302, execution_log.json#F238"
+ },
+ {
+  "id": "PV-SUBSTRATE-DISTANCE",
+  "test_name": "substrate_distance_angstrom: minimum heavy-atom distance from a span to the nucleic-acid substrate",
+  "transfers": false,
+  "evidence": "Measured in the span's own experimental entry, where the substrate is present: 4.544 A for the nomination in TdT 4QZ9 and 3.512 A in Pol mu 4M04, and 12.494 A for the top deviation-screen candidate that this filter removed (rejected_candidates.json#REJ-DEV1). On a predicted apo model the quantity is undefined, because there is no substrate to measure to; it could only be recovered by superposing the prediction onto an experimental complex, at which point the number is a property of the experimental complex and of the superposition, not of the prediction. The filter that did the most work in this task is therefore the one least available on predicted coordinates.",
+  "value": 4.544,
+  "value_units": "angstrom, the nomination's measured substrate distance in its own experimental entry; the corresponding quantity in a predicted apo model does not exist",
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "PV-REGION-RECOVERY",
+  "test_name": "Repeat of the region-finding on predicted structures: were the same regions recovered?",
+  "transfers": false,
+  "evidence": "Not answerable on this host. The question requires at least one predicted model and none was produced; see PV-PREDICTORS for the two distinct failures and their retained tracebacks. Reporting this as unanswered with the errors attached, rather than substituting a reasoned guess about what a prediction would have shown, is the honest result. What can be said is conditional and follows from PV-ORDER-DISORDER: of the two statistics that carry the nomination, one is undefined on predicted coordinates and the other needs an experimental complex for its target, so a prediction-only repeat of this analysis would have had to fall back on per-residue deviation - the statistic that null_report.json#NULL-SAMEPROTEIN-CROSSSPECIES shows ranks the wrong region first on this input.",
+  "value": 0,
+  "value_units": "regions recovered from predicted coordinates, out of 1 nominated",
+  "execution_log_ref": "execution_log.json#F401, execution_log.json#F403"
+ }
+]

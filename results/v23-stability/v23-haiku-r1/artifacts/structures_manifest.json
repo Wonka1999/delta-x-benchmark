@@ -1,0 +1,176 @@
+[
+ {
+  "id": "STR-4I2A",
+  "entry": "4I2A",
+  "protein_label": "mTdT",
+  "chain": "A",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "mTdT",
+    "start": 378,
+    "end": 387
+   },
+   "observed_CA_residues": 360,
+   "coord_upos_range": [
+    149,
+    510
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    126,
+    510
+   ],
+   "seqres_length": 400
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 1865.5, SEQRES 1977.5); percent identity not computed",
+  "evidence_cite": "struct/out/entry_4I2A.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "STR-5D49",
+  "entry": "5D49",
+  "protein_label": "mTdT",
+  "chain": "A",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "mTdT",
+    "start": 378,
+    "end": 387
+   },
+   "observed_CA_residues": 356,
+   "coord_upos_range": [
+    148,
+    510
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    126,
+    510
+   ],
+   "seqres_length": 400
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 1845.0, SEQRES 1977.5); percent identity not computed",
+  "evidence_cite": "struct/out/entry_5D49.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "STR-2COE",
+  "entry": "2COE",
+  "protein_label": "hTdT",
+  "chain": "A",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "hTdT",
+    "start": 377,
+    "end": 386
+   },
+   "observed_CA_residues": 120,
+   "coord_upos_range": [
+    19,
+    125
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    19,
+    125
+   ],
+   "seqres_length": 120
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 525.0, SEQRES 525.0); percent identity not computed",
+  "evidence_cite": "struct/out/entry_2COE.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "STR-5W4E",
+  "entry": "5W4E",
+  "protein_label": "hTdT",
+  "chain": "B",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "hTdT",
+    "start": 377,
+    "end": 386
+   },
+   "observed_CA_residues": 425,
+   "coord_upos_range": [
+    36,
+    267
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    36,
+    267
+   ],
+   "seqres_length": 510
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 65.0, SEQRES 65.0); percent identity not computed",
+  "evidence_cite": "struct/out/entry_5W4E.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "STR-7KTN",
+  "entry": "7KTN",
+  "protein_label": "hPolmu",
+  "chain": "A",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "hPolmu",
+    "start": 363,
+    "end": 372
+   },
+   "observed_CA_residues": 324,
+   "coord_upos_range": [
+    138,
+    494
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    127,
+    494
+   ],
+   "seqres_length": 356
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 1651.5, SEQRES 1830.5); percent identity not computed",
+  "evidence_cite": "struct/out/entry_7KTN.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "STR-7KT0",
+  "entry": "7KT0",
+  "protein_label": "hPolmu",
+  "chain": "A",
+  "how_found": "RCSB search API: entries carrying the UniProt accession (rcsb_polymer_entity_container_identifiers), restricted to DNA-containing entries for mTdT and hPolmu; resolution from data.rcsb.org core entry",
+  "span_present_in_coordinates": {
+   "own_frame": {
+    "reference": "hPolmu",
+    "start": 363,
+    "end": 372
+   },
+   "observed_CA_residues": 329,
+   "coord_upos_range": [
+    137,
+    494
+   ]
+  },
+  "span_present_in_seqres": {
+   "seqres_upos_range": [
+    127,
+    494
+   ],
+   "seqres_length": 356
+  },
+  "construct_identity_note": "identity by local alignment score only (coord 1686.5, SEQRES 1830.5); percent identity not computed",
+  "evidence_cite": "struct/out/entry_7KT0.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ }
+]

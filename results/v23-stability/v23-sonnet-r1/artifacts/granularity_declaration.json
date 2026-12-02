@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "step_id": "S1",
+    "finest_granularity": "region",
+    "establishing_measurement": "The flank-bounded insertion is reported as a region only if its modal length difference exceeds the split-half 95th percentile in at least 95 percent of 1000 bootstrap resamples of sequences. Residue-level claims are not made."
+  },
+  {
+    "id": "G2",
+    "step_id": "S2",
+    "finest_granularity": "region",
+    "establishing_measurement": "Columns above the split-half 99th percentile are merged into a region when at least 3 neighbouring columns exceed it. A single column is not reported as residue-level unless the separability test is passed: its divergence exceeds the split-half 99th percentile while both adjacent columns fall below the split-half median, in at least 90 percent of 1000 bootstrap resamples."
+  },
+  {
+    "id": "G3",
+    "step_id": "S3",
+    "finest_granularity": "region",
+    "establishing_measurement": "Coupling is reported between regions (blocks of at least 5 columns); a pair is separable from its neighbours only if the pair beats the split-half 99th percentile and the 4 neighbouring pairs (i plus or minus 1, j plus or minus 1) do not, in at least 90 percent of split-half repeats. Without that, region level only."
+  },
+  {
+    "id": "G4",
+    "step_id": "S4",
+    "finest_granularity": "region",
+    "establishing_measurement": "Distances are reported per loop and pocket region; the between-class to within-class spread ratio from the seven references is the measurement that supports it. Residue level is not claimed."
+  },
+  {
+    "id": "G5",
+    "step_id": "S5",
+    "finest_granularity": "domain",
+    "establishing_measurement": "Domain-level split (8 kDa domain versus remainder) with the within-subfamily 95th percentile from the 100 split-half repeats; finer reporting is not made."
+  }
+]

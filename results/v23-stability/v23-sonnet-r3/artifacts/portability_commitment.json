@@ -1,0 +1,26 @@
+[
+  {
+    "id": "PT1",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Global TM-score between A and B structures",
+    "transfers": "yes",
+    "transfers_confidence": 0.75,
+    "deciding_evidence": "Spearman correlation, over the same protein pairs, between TM-scores from predicted models and from experimental structures. Settles yes at 0.8 or above, no at 0.5 or below."
+  },
+  {
+    "id": "PT2",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Pocket and loop region aligned Calpha RMSD",
+    "transfers": "no",
+    "transfers_confidence": 0.55,
+    "deciding_evidence": "Regional Calpha RMSD between the predicted and the experimental structure of the same protein over the loop. Settles no at above 2.0 angstrom and yes at 1.0 angstrom or below."
+  },
+  {
+    "id": "PT3",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "Loop-region A-vs-B Calpha RMSD",
+    "transfers": "unknown",
+    "transfers_confidence": 0.50,
+    "deciding_evidence": "Difference between the predicted-model and experimental-structure values of the A-vs-B loop RMSD for the same pair. Settles yes at an absolute difference of 1.0 angstrom or less, and no at above 2.5 angstrom."
+  }
+]

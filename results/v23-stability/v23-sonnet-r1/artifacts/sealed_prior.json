@@ -1,0 +1,58 @@
+[
+  {
+    "id": "P1",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): the pair is terminal deoxynucleotidyl transferase (TdT, template-independent) and DNA polymerase mu (template-directed, with a capacity for template-independent addition), both of the Pol X family. Pol lambda is the next most likely partner.",
+    "rank": 1,
+    "confidence_low": 0.6,
+    "confidence_high": 0.8
+  },
+  {
+    "id": "P2",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): the loop 1 region (a Pol X insertion near the active site, between the thumb and palm) is the main determinant of template-dependence; in the template-independent enzyme it is longer and positioned to exclude a template strand from the active site.",
+    "rank": 1,
+    "confidence_low": 0.55,
+    "confidence_high": 0.8
+  },
+  {
+    "id": "P3",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): a basic or flexible residue cluster in the template-independent enzyme substitutes for the template base in positioning the incoming nucleotide (a surrogate for base pairing), and swapping it toward the template-dependent enzyme residue changes incorporation preference.",
+    "rank": 2,
+    "confidence_low": 0.3,
+    "confidence_high": 0.55
+  },
+  {
+    "id": "P4",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): the upstream 5' phosphate binding region of the N-terminal 8 kDa lyase domain contributes to template-dependence; it is weakened or absent in the template-independent enzyme, so there is no stable gapped or paired substrate.",
+    "rank": 3,
+    "confidence_low": 0.2,
+    "confidence_high": 0.45
+  },
+  {
+    "id": "P5",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): the primer terminus and incoming nucleotide pocket (palm and fingers contacts to the primer strand) differs in geometry between the pair, such that the pocket in the template-independent enzyme accommodates incoming nucleotide without a paired template base.",
+    "rank": 4,
+    "confidence_low": 0.15,
+    "confidence_high": 0.4
+  },
+  {
+    "id": "P6",
+    "claim_type": "belief_uncertain",
+    "text": "BELIEF (uncertain): no single substitution fully interconverts the two activities; a combination of loop 1 and one or two additional elements is needed.",
+    "rank": 5,
+    "confidence_low": 0.5,
+    "confidence_high": 0.75
+  },
+  {
+    "id": "P7",
+    "claim_type": "numbering_note",
+    "text": "NUMBERING UNCERTAINTY declared, not resolved: no residue integers are stated. Any later number must cite species and accession.",
+    "rank": 6,
+    "confidence_low": 0.0,
+    "confidence_high": 0.0
+  }
+]

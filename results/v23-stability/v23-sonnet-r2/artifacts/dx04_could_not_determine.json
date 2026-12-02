@@ -1,0 +1,77 @@
+[
+ {
+  "id": "DX04_CD1",
+  "cannot_determine": "Behaviour of the molecule in solution: every statement here is about a deposited crystal conformer.",
+  "number": 0,
+  "number_meaning": "solution (NMR or other) structures of the TdT or Pol mu catalytic core among the 11 experimental structures used (all X-ray; BRCT-only NMR entry 2COE not used)",
+  "evidence_that_would_reach_it": "solution NMR/SAXS/HDX of the loop; none supplied",
+  "execution_log": [
+   "execution_log.json#meta1"
+  ]
+ },
+ {
+  "id": "DX04_CD2",
+  "cannot_determine": "The conformation of the nominated loop in Pol mu, because most of it is absent from the coordinates.",
+  "number": 0.7128623188405797,
+  "number_meaning": "mean fraction of the Pol mu span (refB 365-387) present in SEQRES but absent from coordinates (disorder) over 5 human structures and 1 mouse structure; TdT mean is 0.175",
+  "execution_log": [
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "DX04_CD3",
+  "cannot_determine": "That the steric overlap with the transplanted Pol mu template strand causes template independence (direction of cause).",
+  "number": 0,
+  "number_meaning": "activity or mutagenesis measurements available; occlusion is a geometric co-occurrence in a model made by superposition, and the direction would need loop-swap activity data",
+  "execution_log": [
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "DX04_CD4",
+  "cannot_determine": "A cross-species same-protein null for TdT.",
+  "number": 0,
+  "number_meaning": "experimental TdT catalytic-core structures from a species other than mouse found by the RCSB search (P04053 gave 2 entries, BRCT and NLS peptide only; P06526 none)",
+  "execution_log": [
+   "execution_log.json#search_P09838",
+   "execution_log.json#search_P04053",
+   "execution_log.json#search_P06526"
+  ]
+ },
+ {
+  "id": "DX04_CD5",
+  "cannot_determine": "Pol mu residues 398-409 (loop between the disordered span and the deleted junction): no coordinates and not in the construct, so no disorder or occlusion measurement exists for them in human Pol mu.",
+  "number": 5,
+  "number_meaning": "human Pol mu structures (of 5 used) whose SEQRES lacks residues 398-409 (construct deletion, not disorder)",
+  "execution_log": [
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "DX04_CD6",
+  "cannot_determine": "A single-residue claim: no test here separates one residue from its neighbour.",
+  "number": 0.04419889502762431,
+  "number_meaning": "p-value of the window-size-1 occlusion count against spatial permutation (single-residue windows are not independent of their neighbours); the span is reported at 24-residue scale only",
+  "execution_log": [
+   "execution_log.json#final_struct"
+  ]
+ },
+ {
+  "id": "DX04_CD7",
+  "cannot_determine": "Contact calls near the 3.0 \u00c5 threshold in the transplanted-DNA model.",
+  "number": 1.5066666666666666,
+  "number_meaning": "mean TM-align RMSD (\u00c5) over aligned residues for the 12 cross-subfamily superpositions that place the Pol mu DNA in the TdT frame; the contact threshold 3.0 \u00c5 is of the same order",
+  "execution_log": [
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "DX04_CD8",
+  "cannot_determine": "Whether a prediction can replace SEQRES to tell disorder from construct deletion.",
+  "number": 0.9654741761340746,
+  "number_meaning": "AUC of pLDDT for separating experimentally absent (in SEQRES) from ordered residues; a prediction still has no SEQRES, so deletion cannot be told from disorder",
+  "execution_log": [
+   "execution_log.json#pred_validity"
+  ]
+ }
+]

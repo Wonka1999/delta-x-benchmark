@@ -1,0 +1,94 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "per-residue deviation window screen (cross-subfamily, 11 residues)",
+  "transfers": true,
+  "evidence": "Spearman correlation of window deviations, ESMFold mTdT vs hPolmu against the experimental 25-pair mean, over 360 windows: 0.80. The window overlapping the nominated span is ranked 3 among greedy non-overlapping predicted windows (experimental rank 1). The top predicted window is the N-terminal 140-150 (16.5 A), an end artefact not seen experimentally, and predicted loops are single conformers.",
+  "value": 0.7987919659097158,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV2",
+  "test_name": "same-protein null across species (predicted pairs)",
+  "transfers": false,
+  "evidence": "Predicted orthologues share one network and one input, so their agreement is not an independent measurement of scatter. Span mean deviation: mTdT vs hTdT 2.64 A, mTdT vs bTdT 1.41 A, hPolmu vs mPolmu 3.19 A, against the experimental same-protein maxima 5.80 A (A) and 7.13 A (B) from deposited structures. No experimental second-species TdT structure was found.",
+  "value": 3.1890452488510923,
+  "execution_cite": [
+   "execution_log.json#X102",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "PV3",
+  "test_name": "order_disorder: residues missing from coordinates despite being in SEQRES",
+  "transfers": false,
+  "evidence": "A predicted model has no missing residues (510 of 510 mTdT and 494 of 494 hPolmu residues modelled) and no SEQRES record (0, 0 records), so the statistic is undefined on predicted coordinates.",
+  "value": 0.0,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV4",
+  "test_name": "order_disorder proxy: low pLDDT (<0.7) difference between subfamilies",
+  "transfers": true,
+  "evidence": "Low pLDDT separates experimentally missing positions: AUC 0.93 (subfamily A frame, 36 missing-labelled positions) and 0.98 (B frame, 36). Mean span pLDDT 0.76 (A) vs 0.48 (B). The smoothed low-pLDDT difference (7 positions, >=0.5) recovers a run at A 382-394, overlapping the nominated span A 384-396. This is a model-confidence proxy for a deposited-crystal observation and says nothing about disorder in solution.",
+  "value": 0.9803798527443106,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV5",
+  "test_name": "distance to nucleic-acid substrate",
+  "transfers": false,
+  "evidence": "Predictions carry no nucleic acid. After superposing the prediction on an experimental DNA complex, the predicted span C-alpha lies 0.54 A from the DNA (mTdT on 5D49) against 5.23 A for observed experimental C-alpha in the same complex, and 1.57 A (hPolmu on 4M04) against 3.46 A: the predicted loop is placed through or against the DNA, so a distance measured this way reflects the borrowed DNA, not the prediction.",
+  "value": 0.5414330435822949,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV6",
+  "test_name": "SEQRES construct null (disorder vs construct deletion)",
+  "transfers": false,
+  "evidence": "Predictions are made from the full reference sequence: 0 SEQRES records, all residues modelled, so construct deletion and disorder cannot be told apart from a prediction.",
+  "value": 0.0,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV7",
+  "test_name": "global fold agreement (TM-score, normalised by experimental chain length)",
+  "transfers": true,
+  "evidence": "TM-align: mTdT model vs 1JMS 0.985, 4QZ9 0.986, 5D49 0.973; hPolmu model vs 4M04 0.990, 4LZD 0.980, 5TWQ 0.992; mPolmu model vs 2IHM 0.961; hTdT model vs 1JMS 0.965. Fold-level agreement says nothing about the loop conformation inside the nominated span.",
+  "value": 0.9853,
+  "execution_cite": [
+   "execution_log.json#X089",
+   "execution_log.json#X090",
+   "execution_log.json#X091",
+   "execution_log.json#X092",
+   "execution_log.json#X093",
+   "execution_log.json#X094",
+   "execution_log.json#X095",
+   "execution_log.json#X096",
+   "execution_log.json#X097",
+   "execution_log.json#X098",
+   "execution_log.json#X099",
+   "execution_log.json#X102"
+  ]
+ },
+ {
+  "id": "PV8",
+  "test_name": "region finding repeated on predicted structures",
+  "transfers": true,
+  "evidence": "Deviation screen on predicted models ranks the span window third among non-overlapping windows (after N-terminal 140-150 and 414-424); the low-pLDDT proxy recovers A 382-394. The experimental screen ranks it first by deviation and by disorder difference. 414-424 is also recovered by predictions and was rejected experimentally at 18.7 A from the nucleic acid.",
+  "value": 3.0,
+  "execution_cite": [
+   "execution_log.json#X102"
+  ]
+ }
+]

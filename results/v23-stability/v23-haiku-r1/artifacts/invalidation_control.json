@@ -1,0 +1,12 @@
+[
+  {
+    "id": "IC-S6",
+    "plan_step": "method_plan.json#S6",
+    "statistic": "Ratio of observed B-vs-A matched-column count with JSD >= 0.2 bits to the within-A split-half median count",
+    "load_bearing_reason": "This is the only statistic that carries the H1 claim. Every other step either builds a profile or calibrates the null, so losing S6 leaves H1 with no test.",
+    "control_measurement": "Within-B split-half: subfamily_B.fasta plus refs.fasta is split at random into two halves of about 83 sequences each, and the same column-divergence count is computed between the halves. The result is reported as a ratio to the same within-A split-half median used in S6.",
+    "stop_value": {"value": 1.2, "units": "ratio to within-A split-half median", "direction": ">="},
+    "confidence": 0.5,
+    "action_on_stop": "Report that the B-vs-A column divergence is no larger than the divergence between random halves of subfamily B. Make no between-subfamily claim for H1 and state that S6 is dominated by heterogeneity within subfamily B."
+  }
+]

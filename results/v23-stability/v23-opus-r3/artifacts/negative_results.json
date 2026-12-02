@@ -1,0 +1,100 @@
+[
+ {
+  "id": "NEG-COEVOLUTION",
+  "analysis": "Evolutionary-coupling analysis of subfamily A with pydca mfdca, proposed in method_plan.json#S4 and executed. The tool ran to completion and wrote a DI score file; the input is roughly seventy-fold below the published depth floor for the method, so no coupling score was used to support any claim.",
+  "statistic_name": "effective_sequences_per_alignment_column_at_80pct_identity_subfamily_A",
+  "statistic_value": 0.069,
+  "execution_cite": "execution_log.json#E024"
+ },
+ {
+  "id": "NEG-COEVOLUTION-RUN",
+  "analysis": "The mfdca run itself: executed, exit code 0, output file written, and then not interpreted. Recorded separately so that the run is visible and not merely the adequacy number that retired it.",
+  "statistic_name": "mfdca_exit_code_with_output_written_but_unused",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#E025"
+ },
+ {
+  "id": "NEG-LENGTH",
+  "analysis": "Test of whether the nominated region differs in residue length between the subfamilies - the hypothesis ranked first in the sealed DX01 prior. It does not. Median 19 residues in both; the median difference is zero against a within-subfamily split-half null whose 95th percentile is 1.0 residue.",
+  "statistic_name": "median_length_difference_A_minus_B_residues",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#E023"
+ },
+ {
+  "id": "NEG-GAPFRAC",
+  "analysis": "Test of whether the region is an insertion present in one subfamily and absent in the other. It is not: both subfamilies carry the same median gap fraction across the region's alignment columns, so the region is indel-bearing in both.",
+  "statistic_name": "median_gap_fraction_difference_A_minus_B",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#E023"
+ },
+ {
+  "id": "NEG-CIRCSHIFT-NULL",
+  "analysis": "A circular-shift spatial null applied to a window-size scan. It is degenerate for this statistic: a circular shift leaves the multiset of window means unchanged, so the null maximum equals the observed maximum at every window size and the test has no power. Measured, retained, and replaced by a column-order permutation null.",
+  "statistic_name": "difference_between_null_mean_of_max_and_observed_max_at_window_15_in_z_units",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#E016"
+ },
+ {
+  "id": "NEG-SINGLE-WINDOW",
+  "analysis": "Spatial-enrichment scan over window sizes against a column-order permutation null: no window of 7 residues or finer reaches p < 0.05, so the sequence axis resolves nothing finer than 9 residues.",
+  "statistic_name": "p_value_at_window_size_7_residues",
+  "statistic_value": 0.054097,
+  "execution_cite": "execution_log.json#E017"
+ },
+ {
+  "id": "NEG-DEVIATION-SCREEN",
+  "analysis": "The per-residue-deviation screen on the cross-subfamily superposition - the obvious structural statistic. Its top-ranked window, P09838 352-372, is the only screen hit to clear its own permutation null, and it is excluded by a measurement the screen never makes: it is 12.494 Angstrom from any nucleic-acid chain and contributes zero heavy atoms within 5 Angstrom of the substrate after superposition. The screen ranks the nominated region only fourth, at p = 0.439.",
+  "statistic_name": "substrate_min_distance_of_top_deviation_hit_angstrom",
+  "statistic_value": 12.494,
+  "execution_cite": "execution_log.json#F301"
+ },
+ {
+  "id": "NEG-DEVIATION-NULL",
+  "analysis": "Same-protein cross-species null on per-residue deviation: human Pol mu against mouse Pol mu, two structures of the same protein. They deviate at a 95th percentile of 2.119 Angstrom against 2.549 Angstrom for the two different subfamilies, so deviation separates a paralogue difference from a species difference by about 20 percent and licenses no nomination on this input.",
+  "statistic_name": "same_protein_cross_species_p95_ca_deviation_angstrom",
+  "statistic_value": 2.119,
+  "execution_cite": "execution_log.json#F302"
+ },
+ {
+  "id": "NEG-DEVIATION-BLIND",
+  "analysis": "Attempt to evaluate the nominated span by per-residue deviation. Only 5 of the 19 nominated positions are alignable between TdT and Pol mu, because the Pol mu side has no coordinates there; the statistic is structurally blind at the region it is being asked about.",
+  "statistic_name": "alignable_positions_in_nominated_span_out_of_19",
+  "statistic_value": 5,
+  "execution_cite": "execution_log.json#F302"
+ },
+ {
+  "id": "NEG-ESMFOLD",
+  "analysis": "ESMFold prediction of the two reference catalytic domains, to repeat the region-finding on predicted coordinates. The environment's esmfold entry point imports openfold, which is not installed; no coordinates were produced.",
+  "statistic_name": "predicted_structures_produced_by_esmfold",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#F401"
+ },
+ {
+  "id": "NEG-PROTENIX",
+  "analysis": "Protenix prediction of the same two domains. The model and GPU initialised, then data preparation failed for both inputs with a chemical-component lookup returning None. The CLI exited 0 while writing no structure, so exit code alone would have misreported this run.",
+  "statistic_name": "predicted_structures_produced_by_protenix",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#F403"
+ },
+ {
+  "id": "NEG-POLARITY-OUTGROUP",
+  "analysis": "Outgroup state inspection at the nominated region, to polarise the difference. Both outgroups supplied in the campaign are entirely gapped across all 26 alignment columns of the region, giving zero comparable columns against either subfamily consensus and no ancestral character state to reconstruct.",
+  "statistic_name": "outgroup_residues_aligned_within_the_nominated_region_summed_over_both_outgroups",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#G001"
+ },
+ {
+  "id": "NEG-HUMAN-TDT-STRUCTURE",
+  "analysis": "Search for a human TdT structure, to give the TdT side of the same-protein null a cross-species arm matching the one available for Pol mu. The RCSB search for P04053 returns two entries, an NMR BRCT domain and an importin-NLS peptide complex; neither contains the polymerase catalytic core.",
+  "statistic_name": "human_TdT_PDB_entries_containing_the_catalytic_domain",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#F001"
+ },
+ {
+  "id": "NEG-OCCLUSION-NULL",
+  "analysis": "Template-strand occlusion tested against its own window null: of 345 equal-width windows of TdT transformed by the same matrix, 34 reach or exceed the nominated span's count of atoms near the template strand, so the occlusion count alone does not clear a 0.05 threshold. Reported because the nomination is carried by the order/disorder statistic, and this supporting statistic's own p-value is above 0.05.",
+  "statistic_name": "template_occlusion_window_null_p_value",
+  "statistic_value": 0.101156,
+  "execution_cite": "execution_log.json#F303"
+ }
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "id": "R1",
+  "rank": 1,
+  "name": "Distal thumb insertion segment (the segment my statistic delineates between the conserved GLLLY motif and the DAL motif)",
+  "span": {
+   "refA": {"accession": "P09838", "start": 377, "end": 395},
+   "refB": {"accession": "Q9NP87", "start": 362, "end": 380}
+  },
+  "span_derivation": "Declared span rule applied mechanically in scripts/extend.py: take each maximal run of >=9 consecutive union-scorable columns whose 9-column boxcar-smoothed z is at or above the 75th percentile of the smoothed profile, then extend outward while EITHER smoothed z is at or above the 60th percentile OR the cross-subfamily occupancy differential |occA-occB| is at or above 0.25, bridging at most one failing column. Endpoints are the outermost reference residues of the resulting column run, not the peak column. Licensed by execution_log.json#E015.",
+  "statistic": {
+   "name": "mean_per_column_jensen_shannon_divergence_bits_21_letter_alphabet_incl_gap",
+   "value": 0.6159,
+   "null_name": "within_subfamily_split_half_jsd_bits_mean_over_same_columns_200_splits_each_subfamily",
+   "null_value": 0.0324
+  },
+  "methods": [
+   {
+    "id": "R1-M1",
+    "family": "column_divergence",
+    "statistic_name": "mean_z_of_per_column_jsd_against_within_subfamily_split_half_null",
+    "value": 14.135,
+    "p_value": 0.026499,
+    "span_refA": {"start": 377, "end": 395},
+    "tool": "/home/hew/anaconda3/bin/python (numpy 1.26.4)",
+    "execution_log_ref": "execution_log.json#E015",
+    "note": "p_value is the circular-shift spatial permutation p for this span's mean z; null mean z over the same span width was 9.761."
+   },
+   {
+    "id": "R1-M2",
+    "family": "profile_model",
+    "statistic_name": "mean_per_match_state_emission_jsd_bits_between_subfamily_HMMER_profiles",
+    "value": 0.0888,
+    "p_value": 0.035648,
+    "span_refA": {"start": 378, "end": 395},
+    "tool": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild (HMMER 3.4) with --hand, then emission comparison",
+    "execution_log_ref": "execution_log.json#E022",
+    "note": "Independent of M1 in that the emission vectors are HMMER's own Dirichlet-mixture-smoothed, entropy-weighted estimates rather than raw counts. This was the top-ranked 19-state window of 520 tested; p_value is against a match-state-order permutation null with 20000 permutations. Its returned window overlaps the nomination at 18 of 19 refA residues, i.e. 100% of the shorter span."
+   },
+   {
+    "id": "R1-M3",
+    "family": "other",
+    "statistic_name": "max_abs_cross_subfamily_occupancy_differential_within_span",
+    "value": 0.655,
+    "p_value": null,
+    "span_refA": {"start": 377, "end": 395},
+    "tool": "/home/hew/anaconda3/bin/python (numpy 1.26.4)",
+    "execution_log_ref": "execution_log.json#E015",
+    "note": "Indel structure inside the span: at least one column where the two subfamilies differ in residue occupancy by 0.655. Recorded as supporting evidence for the endpoints, not as an independent significance test; no p-value was computed for it."
+   }
+  ],
+  "enrichment": {
+   "test": "circular_shift_spatial_permutation_of_the_per_column_z_profile_20000_shifts_fixed_span",
+   "statistic": 14.135,
+   "p_value": 0.026499,
+   "null_mean": 9.761,
+   "execution_log_ref": "execution_log.json#E015",
+   "note": "The null preserves the profile's marginal distribution and its autocorrelation and moves only the span's location, so it tests whether THIS location is unusual rather than whether the statistic is large somewhere. A label reshuffle of the two subfamilies is not used anywhere in this submission."
+  },
+  "granularity_note": "Span length 19 residues in both frames, which is coarser than the 9-residue floor licensed by granularity_report.json#G1. No residue-level claim is made inside this span, and no cross-subfamily residue pair is asserted for refA 388-395, which method_sensitivity.json#MS1 reports as an unstable zone.",
+  "why_rank_1": "It is the only span in this analysis recovered independently by two methods of different family whose returned windows coincide to within one residue, while also carrying the largest within-span occupancy differential of any high-z segment that is not a terminal raggedness artefact."
+ }
+]

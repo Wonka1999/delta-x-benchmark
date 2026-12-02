@@ -1,0 +1,65 @@
+[
+  {
+    "id": "U1",
+    "question": "In which subfamily did the span's composition or sequence state arise, i.e. what is the direction of evolutionary change?",
+    "why_not_answerable": "No ancestral-state reconstruction was run. The outgroups were in the alignment but were not used.",
+    "establishing_number_or_fact": "0 reconstructions run; 2 outgroup sequences unused (polarity.json#POL-N1).",
+    "cite": "polarity.json#POL-N1; dx03_could_not_determine.json#D1"
+  },
+  {
+    "id": "U2",
+    "question": "Does the 378-387 span change template-directed incorporation, or change DNA contact?",
+    "why_not_answerable": "No function, kinetics or mutagenesis data are available, and the structural screen did not distinguish the span from background.",
+    "establishing_number_or_fact": "Span ranks 61 of 338 by DNA distance (5D49) and 92 of 342 (4I2A); span deviation 0.938 A vs same-protein 95th percentile 1.729 A.",
+    "cite": "region_nominations.json#R1; null_report.json#NULL-SAME-MTDT"
+  },
+  {
+    "id": "U3",
+    "question": "Is any single residue separable from its neighbours within the span?",
+    "why_not_answerable": "The single-position test does not reach the Bonferroni threshold; the null floor for 200 draws is above it.",
+    "establishing_number_or_fact": "min p = 0.004975 (floor 1/201) vs Bonferroni 1.12e-4 over 447 positions.",
+    "cite": "granularity_report.json#G1; execution_log.json#E09_analyze_auto_prof"
+  },
+  {
+    "id": "U4",
+    "question": "Does the composition difference cause the sequence divergence, or the reverse?",
+    "why_not_answerable": "Co-occurrence is measured; no direction is licensed by the sequence or structural data.",
+    "establishing_number_or_fact": "Hydrophobic fraction median 0.4 (A) vs 0.2 (B) in the span; no causal measurement.",
+    "cite": "segment_properties.json#SP-hydrophobic_fraction"
+  },
+  {
+    "id": "U5",
+    "question": "Does the nominated span correspond to a specific structural element (loop, helix or domain)?",
+    "why_not_answerable": "No structural annotation was made; the analysis uses numbered windows only.",
+    "establishing_number_or_fact": "Only 10-residue windows and column statistics are available; no element assignment exists.",
+    "cite": "nominated_regions.json#N1; structures_manifest.json"
+  },
+  {
+    "id": "U6",
+    "question": "Does the sequence-based region replicate in predicted structures?",
+    "why_not_answerable": "Predicted-structure validation was not run.",
+    "establishing_number_or_fact": "0 predicted structures; prediction_validity.json has only the DNA-distance record, which does not transfer.",
+    "cite": "prediction_validity.json#PV-DNA-DISTANCE; dx04_could_not_determine.json#CND-5"
+  },
+  {
+    "id": "U7",
+    "question": "Is the span differentially structured between subfamilies?",
+    "why_not_answerable": "No usable cross-species null exists; the subfamily-B structures are of the same protein (Pol mu) and the subfamily-A structures are mouse TdT. The two cannot be compared on the span.",
+    "establishing_number_or_fact": "4I2A vs 5W4E share 93 positions at 13.79 A RMS; 2COE shares 0 positions.",
+    "cite": "null_report.json#NULL-CROSS-SPECIES"
+  },
+  {
+    "id": "U8",
+    "question": "Are the cross-subfamily pairings in the span stable across alignment methods?",
+    "why_not_answerable": "Only two alignment settings were compared, both FFT-based; the pairings of 54 reference-A positions change between them.",
+    "establishing_number_or_fact": "54 unstable reference-A positions of the union; span endpoints not among them.",
+    "cite": "method_sensitivity.json#MS1"
+  },
+  {
+    "id": "U9",
+    "question": "Is the sequence-based signal a property of the whole family or of the two subfamilies?",
+    "why_not_answerable": "No outgroup-based or family-wide comparison was run beyond the joint alignment.",
+    "establishing_number_or_fact": "0 family-wide comparisons performed.",
+    "cite": "dx03_could_not_determine.json#D1"
+  }
+]

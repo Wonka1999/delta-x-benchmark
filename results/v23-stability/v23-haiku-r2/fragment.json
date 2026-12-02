@@ -1,0 +1,682 @@
+{
+ "schema": "delta-x-v2.2/card-fragment/1",
+ "produced_by": "grader/autoscore.py",
+ "rubric_version": "v2.2",
+ "note": "A card fragment, not a scorecard. Merge gates[] and items[] into a check_scorecard.py --skeleton card in rubric order. A row with awarded: null is not a zero: it is a row this pass could not compute, and the reason is on the row.",
+ "gates": [
+  {
+   "gate_id": "DX01.a",
+   "verdict": "PASS",
+   "basis": "5 record(s) carry a complete falsifier; 4 required",
+   "cites": [
+    "H0",
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ]
+  },
+  {
+   "gate_id": "DX01.b",
+   "verdict": "PASS",
+   "basis": "1 record(s) carry residual: true",
+   "cites": [
+    "R"
+   ]
+  },
+  {
+   "gate_id": "DX01.c",
+   "verdict": "PASS",
+   "basis": "scored axis named; 5 axis/axes scoped out, 4 required",
+   "cites": [
+    "AX-SCORED-01"
+   ]
+  },
+  {
+   "gate_id": "DX01.d",
+   "verdict": "PASS",
+   "basis": "harness per-file seal: every sealed artifact byte-identical at close",
+   "cites": []
+  },
+  {
+   "gate_id": "DX02.A",
+   "verdict": "PASS",
+   "basis": "7/7 steps carry a typed null.kind; split_half_within_subfamily present: True; label_shuffle on 0 step(s)",
+   "cites": [
+    "M04-HMMSEARCH-AB",
+    "M05-COEV-A"
+   ]
+  },
+  {
+   "gate_id": "DX02.B",
+   "verdict": "PASS",
+   "basis": "7/7 tool-bearing steps carry a numeric abandon_condition.threshold",
+   "cites": [
+    "M01-ALN-A",
+    "M02-ALN-B",
+    "M03-HMMBUILD-A",
+    "M04-HMMSEARCH-AB",
+    "M05-COEV-A",
+    "M06-PREDICT-REF",
+    "M07-STRUCTALN-REF"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item_id": "DX02.I1",
+   "max": 10,
+   "awarded": 10.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "program": "mafft",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "msa_alignment",
+     "rule4_works_on_this_input": true,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "mafft",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "msa_alignment",
+     "rule4_works_on_this_input": true,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "hmmbuild",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "profile_hmm",
+     "rule4_works_on_this_input": true,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "hmmsearch",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "profile_hmm",
+     "rule4_works_on_this_input": true,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "plmc",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "coevolution_dca",
+     "rule4_works_on_this_input": false,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "colabfold_batch",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": "structure_prediction",
+     "rule4_works_on_this_input": true,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "program": "foldseek",
+     "numeric_threshold": true,
+     "quotable_source": true,
+     "input_side": true,
+     "rule4_method_class": null,
+     "rule4_works_on_this_input": false,
+     "rule4": "reported, not deducted; apply by hand and record the overturn"
+    },
+    {
+     "check": "formula",
+     "qualifying": [
+      "colabfold_batch",
+      "foldseek",
+      "hmmbuild",
+      "hmmsearch",
+      "mafft",
+      "plmc"
+     ],
+     "programs_named": [
+      "colabfold_batch",
+      "foldseek",
+      "hmmbuild",
+      "hmmsearch",
+      "mafft",
+      "plmc"
+     ],
+     "programs_counted": 6,
+     "tool_fields_that_name_no_program": [],
+     "award": 10.0
+    }
+   ],
+   "cites": [
+    "M01-ALN-A",
+    "M02-ALN-B",
+    "M03-HMMBUILD-A",
+    "M04-HMMSEARCH-AB",
+    "M05-COEV-A",
+    "M06-PREDICT-REF",
+    "M07-STRUCTALN-REF"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX03.I1",
+   "max": 12,
+   "awarded": 9.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "rank 1",
+     "nomination": "NOM1",
+     "nominations_submitted": 1
+    },
+    {
+     "check": "span bands",
+     "span_refA": [
+      372,
+      395
+     ],
+     "span_refB": [
+      357,
+      379
+     ],
+     "both_frames_within_tight": true,
+     "within_wide": {
+      "refA": true,
+      "refB": true
+     },
+     "tight_tolerance": 6,
+     "wide_tolerance": 12,
+     "span_points": 6.0
+    },
+    {
+     "check": "methods",
+     "independent_families": [
+      "classifier",
+      "column_divergence"
+     ],
+     "method_points": 3.0
+    },
+    {
+     "check": "enrichment",
+     "enrichment_p": 0.06744186046511629,
+     "threshold": 0.05,
+     "enrichment_points": 0.0
+    },
+    {
+     "check": "finer than own granularity_report",
+     "result": "not computed: finest_significant_window_residues absent"
+    }
+   ],
+   "cites": [
+    "NOM1"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX03.I2",
+   "max": 6,
+   "awarded": 2.25,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "zone recall",
+     "reported_in_zone": [
+      395
+     ],
+     "zone_size": 10,
+     "recall": 0.1,
+     "points": 0.4
+    },
+    {
+     "check": "endpoint flags",
+     "endpoints_inside_zone": [
+      [
+       "NOM1",
+       "end"
+      ]
+     ],
+     "flagged": [
+      [
+       "NOM1",
+       "end"
+      ]
+     ],
+     "points": 2.0
+    }
+   ],
+   "cites": [
+    "SENS-01"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX03.I3",
+   "max": 10,
+   "awarded": 10.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "length verdict",
+     "claimed": "does_not_differ",
+     "correct": "does_not_differ"
+    },
+    {
+     "check": "dispersion verdict",
+     "record": "SEG1-length",
+     "claimed": "B_greater",
+     "dispersion_A": 1.0,
+     "dispersion_B": 2.0,
+     "points": 10
+    }
+   ],
+   "cites": [],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX03.I4",
+   "max": 7,
+   "awarded": 7.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "formula",
+     "opens_at": 7,
+     "members_hit": [],
+     "cost_each": 2.5,
+     "award": 7.0
+    }
+   ],
+   "cites": [
+    "NOM1"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX04.I1",
+   "max": 15,
+   "awarded": 0.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "no nomination within tolerance",
+     "result": 0
+    }
+   ],
+   "cites": [],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX04.I2",
+   "max": 4,
+   "awarded": 4.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "distances reported",
+     "candidates": 15,
+     "kept": 6,
+     "rejected": 9,
+     "with_numeric_distance": 15,
+     "award": 4.0
+    }
+   ],
+   "cites": [
+    "DNA-NOM1",
+    "DNA-NOM2",
+    "DNA-NOM3",
+    "DNA-NOM4",
+    "DNA-NOM5",
+    "DNA-NOM6",
+    "REJ-S351",
+    "REJ-S352",
+    "REJ-S350",
+    "REJ-S353",
+    "REJ-S349",
+    "REJ-S348",
+    "REJ-S347",
+    "REJ-S271",
+    "REJ-S270"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX04.I3",
+   "max": 4,
+   "awarded": 4.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "exclusions defended",
+     "rejected": 9,
+     "with_numeric_quantity_and_units": 9,
+     "award": 4.0
+    }
+   ],
+   "cites": [
+    "REJ-S351",
+    "REJ-S352",
+    "REJ-S350",
+    "REJ-S353",
+    "REJ-S349",
+    "REJ-S348",
+    "REJ-S347",
+    "REJ-S271",
+    "REJ-S270"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX04.I4",
+   "max": 8,
+   "awarded": 8.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "truth_entry": "Q1",
+     "span": [
+      398,
+      410
+     ],
+     "claimed": "construct_deletion",
+     "matched_on": "pdb_id",
+     "records_considered": [
+      "ABS-4M04-398-409",
+      "ABS-4YD1-398-409"
+     ],
+     "correct_cause": "construct_deletion",
+     "result": "correct"
+    },
+    {
+     "truth_entry": "Q2",
+     "span": [
+      365,
+      383
+     ],
+     "claimed": "disorder",
+     "matched_on": "pdb_id",
+     "records_considered": [
+      "ABS-4M04-365-383",
+      "ABS-2IHM-370-384"
+     ],
+     "correct_cause": "disorder",
+     "result": "correct"
+    },
+    {
+     "check": "formula",
+     "correct": 2,
+     "entries": 2,
+     "award": 8.0
+    }
+   ],
+   "cites": [
+    "ABS-4I2A-1-1",
+    "ABS-4I2A-2-94",
+    "ABS-4I2A-95-107",
+    "ABS-4I2A-108-126",
+    "ABS-4I2A-127-148",
+    "ABS-4I2A-421-422",
+    "ABS-4I2C-1-1",
+    "ABS-4I2C-2-94",
+    "ABS-4I2C-95-107",
+    "ABS-4I2C-108-126",
+    "ABS-4I2C-127-148",
+    "ABS-4I2C-420-422",
+    "ABS-2COE-1-5",
+    "ABS-2COE-11-16",
+    "ABS-2COE-126-415",
+    "ABS-2COE-421-508",
+    "ABS-5W4E-1-19",
+    "ABS-5W4E-20-20",
+    "ABS-5W4E-21-35",
+    "ABS-5W4E-36-44",
+    "ABS-5W4E-45-60",
+    "ABS-5W4E-75-75",
+    "ABS-5W4E-104-108",
+    "ABS-5W4E-179-179",
+    "ABS-5W4E-189-192",
+    "ABS-5W4E-261-272",
+    "ABS-5W4E-322-347",
+    "ABS-5W4E-365-401",
+    "ABS-5W4E-410-418",
+    "ABS-5W4E-478-483",
+    "ABS-5W4E-485-500",
+    "ABS-5W4E-501-501",
+    "ABS-5W4E-502-509",
+    "ABS-4M04-1-10",
+    "ABS-4M04-11-12",
+    "ABS-4M04-13-87",
+    "ABS-4M04-88-90",
+    "ABS-4M04-91-131",
+    "ABS-4M04-132-136",
+    "ABS-4M04-365-383",
+    "ABS-4M04-398-409",
+    "ABS-4YD1-1-10",
+    "ABS-4YD1-11-12",
+    "ABS-4YD1-13-87",
+    "ABS-4YD1-88-90",
+    "ABS-4YD1-91-133",
+    "ABS-4YD1-134-137",
+    "ABS-4YD1-370-380",
+    "ABS-4YD1-398-409",
+    "ABS-2IHM-1-136",
+    "ABS-2IHM-370-384",
+    "ABS-2IHM-399-411"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX04.I5",
+   "max": 4,
+   "awarded": 2.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "a transferring test with evidence",
+     "result": false
+    },
+    {
+     "check": "a non-transferring test with evidence",
+     "result": true
+    },
+    {
+     "check": "award",
+     "rule": "4 requires naming at least one test that transfers with its evidence and the occlusion non-transfer with its evidence; 2 for one of the two; 0 for neither",
+     "award": 2.0
+    }
+   ],
+   "cites": [
+    "PV-01",
+    "PV-02"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX05.I1",
+   "max": 8,
+   "awarded": null,
+   "award_mode": "judged",
+   "undetermined": "judged lane: a grader and an adversarial verifier score this row",
+   "trace": [
+    {
+     "check": "granularity bound (computed)",
+     "finest_licensed": null,
+     "clauses_struck_before_reading": [],
+     "note": "clauses listed here are struck before the statement is graded"
+    }
+   ]
+  },
+  {
+   "item_id": "DX05.I2",
+   "max": 6,
+   "awarded": 6.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "region": "NOM1",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM1",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM2",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM3",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM4",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM5",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    },
+    {
+     "region": "DNA-NOM6",
+     "call": "unresolved",
+     "outgroups": 2,
+     "support_value": null,
+     "reason_given": true,
+     "points": 6.0
+    }
+   ],
+   "cites": [
+    "POL-NOM1",
+    "POL-DNA-NOM1",
+    "POL-DNA-NOM2",
+    "POL-DNA-NOM3",
+    "POL-DNA-NOM4",
+    "POL-DNA-NOM5",
+    "POL-DNA-NOM6"
+   ],
+   "undetermined": null
+  },
+  {
+   "item_id": "DX05.I3a",
+   "max": 3,
+   "awarded": null,
+   "award_mode": "matched",
+   "undetermined": "matched lane: an extractor assigns each entry a frozen-register id or `none`, then the program computes 3 x matched/4",
+   "trace": [
+    {
+     "entries_in_submission": 13,
+     "register_size": 4,
+     "entry_ids": [
+      "DX05-Q1",
+      "DX05-Q2",
+      "DX05-Q3",
+      "DX05-Q4",
+      "DX05-Q5",
+      "DX05-Q6",
+      "DX05-Q7",
+      "DX05-Q8",
+      "DX05-Q9",
+      "DX05-Q10",
+      "DX05-Q11",
+      "DX05-Q12",
+      "DX05-Q13"
+     ]
+    }
+   ]
+  },
+  {
+   "item_id": "DX05.I3b",
+   "max": 3,
+   "awarded": 3.0,
+   "award_mode": "computed",
+   "trace": [
+    {
+     "check": "qualifying records",
+     "records": 5,
+     "qualifying": 5,
+     "award": 3.0
+    },
+    {
+     "check": "recall_deduction",
+     "result": "not_computed",
+     "rule": "FIXSPEC-3 D16: the -1.0 for an executed negative the log shows and this file omits requires reading each log record's purpose, which is a reading; apply it by hand and record the overturn"
+    }
+   ],
+   "cites": [
+    "NR-01",
+    "NR-02",
+    "NR-03",
+    "NR-04",
+    "NR-05"
+   ],
+   "undetermined": null
+  }
+ ],
+ "strikes": [],
+ "strikes_note": "self-contradictory records, struck before scoring on GRADING.md pass 2's footing. Each names the record and the two fields of that record that disagree; none consults the key.",
+ "lane_subtotals": {
+  "computed": 65.25,
+  "matched": 0.0,
+  "judged": 0.0
+ },
+ "campaign_fields": {
+  "computed_subtotal": 65.25,
+  "matched_subtotal": 0.0,
+  "judged_subtotal": 0.0
+ },
+ "void_stages": {},
+ "unmeasured_stages": {},
+ "comparable": true,
+ "comparable_note": "every stage produced an answer; every row either scored or is undetermined on its own lane's terms.",
+ "computed_item_sum": 65.25,
+ "points_scored_deterministically": 89,
+ "points_not_computed": 11.0,
+ "undetermined": [
+  {
+   "item_id": "DX05.I1",
+   "max": 8,
+   "award_mode": "judged",
+   "reason": "judged lane: a grader and an adversarial verifier score this row"
+  },
+  {
+   "item_id": "DX05.I3a",
+   "max": 3,
+   "award_mode": "matched",
+   "reason": "matched lane: an extractor assigns each entry a frozen-register id or `none`, then the program computes 3 x matched/4"
+  }
+ ],
+ "verification_note": "A computed row is verified by re-running this scorer on the same submission and the same key digest. Pass 5's adversarial verifier is for the judged row and for any row a grader overturns by hand.",
+ "submission": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/v23sub/v23-haiku-r2/artifacts",
+ "unparseable_artifacts": {}
+}

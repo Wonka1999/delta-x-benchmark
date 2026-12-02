@@ -1,0 +1,56 @@
+{
+ "6GO3": {
+  "mTdT_378_408": {
+   "seq": "CDILESTFEKFKQPSRKVDALDHFQKCFLIL",
+   "found_in_seqres": false
+  },
+  "mTdT_373_377": {
+   "seq": "GLLLY",
+   "found_in_seqres": true
+  },
+  "mTdT_409_420": {
+   "seq": "KLDHGRVHSEKS",
+   "found_in_seqres": true
+  },
+  "mPolmu_363_394": {
+   "seq": "HQYHRSHLADSAHNLRQRSSTMDAFERSFCIL",
+   "found_in_seqres": false
+  }
+ },
+ "6GO5": {
+  "mTdT_378_408": {
+   "seq": "CDILESTFEKFKQPSRKVDALDHFQKCFLIL",
+   "found_in_seqres": false
+  },
+  "mTdT_373_377": {
+   "seq": "GLLLY",
+   "found_in_seqres": true
+  },
+  "mTdT_409_420": {
+   "seq": "KLDHGRVHSEKS",
+   "found_in_seqres": true
+  },
+  "mPolmu_363_394": {
+   "seq": "HQYHRSHLADSAHNLRQRSSTMDAFERSFCIL",
+   "found_in_seqres": false
+  }
+ },
+ "4I27": {
+  "mTdT_378_408": {
+   "seq": "CDILESTFEKFKQPSRKVDALDHFQKCFLIL",
+   "found_in_seqres": true
+  },
+  "mTdT_373_377": {
+   "seq": "GLLLY",
+   "found_in_seqres": true
+  },
+  "mTdT_409_420": {
+   "seq": "KLDHGRVHSEKS",
+   "found_in_seqres": true
+  },
+  "mPolmu_363_394": {
+   "seq": "HQYHRSHLADSAHNLRQRSSTMDAFERSFCIL",
+   "found_in_seqres": false
+  }
+ }
+}

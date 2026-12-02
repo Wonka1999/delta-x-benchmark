@@ -1,0 +1,33 @@
+{
+ "id": "D02",
+ "purpose": "dx03_could_not_determine.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step7_dca.py"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 1.565,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "results/dca_A/MFDCA_apc_fn_scores_subA.trim.txt",
+   "sha256": "2636edba07b557a6f9e9deca11877f664c7664ae8a47214ca1f477acc9ce43c1"
+  },
+  {
+   "path": "run/step7_dca.py",
+   "sha256": "f71a1d3f6853aa09f3023b277b19947e140c5483ba912a84c35c845881f95238"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "results/dca.json",
+   "sha256": "78ce99cb784a03121ddd982ad8eecf45b9b4b92887e1f4a0a690a106ab2949a4"
+  }
+ ],
+ "stdout_path": "logs/D02.stdout.txt",
+ "stderr_path": "logs/D02.stderr.txt"
+}

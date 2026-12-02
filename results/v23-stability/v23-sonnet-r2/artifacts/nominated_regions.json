@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 375,
+    "end": 404
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 360,
+    "end": 388
+   }
+  },
+  "statistic": {
+   "name": "mean per-column JSD (bits) between subfamilies over scorable columns of the span (gap counted as a state)",
+   "value": 0.4823138117790222,
+   "null_name": "99th percentile of the maximum same-width window mean under spatial column permutation (10000 permutations)",
+   "null_value": 0.43364655022779786
+  },
+  "methods": [
+   {
+    "id": "R1_M1",
+    "family": "column_divergence",
+    "statistic_name": "mean per-column JSD over span (w=10 windows, 99th-percentile contiguous run)",
+    "value": 0.4823138117790222,
+    "p_value": 0.0011997600479904018,
+    "span_refA": {
+     "start": 375,
+     "end": 404
+    }
+   },
+   {
+    "id": "R1_M2",
+    "family": "classifier",
+    "statistic_name": "mean held-out naive-Bayes log-odds margin (nats/column), 5-fold CV",
+    "value": 2.5425660512496107,
+    "p_value": 0.01979604079184163,
+    "span_refA": {
+     "start": 376,
+     "end": 392
+    }
+   },
+   {
+    "id": "R1_M3",
+    "family": "profile_model",
+    "statistic_name": "mean per-state JSD between subfamily HMM emissions; its top window did NOT fall in this span",
+    "value": 0.22494042199171843,
+    "p_value": 0.020395920815836834,
+    "span_refA": {
+     "start": 214,
+     "end": 230
+    }
+   }
+  ],
+  "enrichment": {
+   "test": "max same-width window mean JSD vs spatial column permutation (selection-corrected), width=31 scorable columns",
+   "statistic": 0.4823138117790222,
+   "p_value": 9.999000099990002e-05
+  },
+  "alignment_columns_1based": [
+   946,
+   994
+  ],
+  "execution_log": [
+   "analyze_q0.99",
+   "colstats_linsi",
+   "final_analysis",
+   "mafft_linsi"
+  ]
+ }
+]

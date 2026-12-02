@@ -1,0 +1,35 @@
+{
+ "id": "A02",
+ "purpose": "method_sensitivity.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "--retree",
+  "1",
+  "--maxiterate",
+  "0",
+  "--anysymbol",
+  "--thread",
+  "8",
+  "aln/all.fasta"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 1.416,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/all.fasta",
+   "sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "aln/all.ns1.aln",
+   "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58"
+  }
+ ],
+ "stdout_path": "aln/all.ns1.aln",
+ "stderr_path": "logs/A02.stderr.txt"
+}

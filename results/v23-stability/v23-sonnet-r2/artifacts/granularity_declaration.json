@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "step_id": "M1",
+    "finest_granularity": "residue",
+    "establishing_measurement": "Adjacent-column separability test: for a column i reported at residue level, a paired bootstrap over sequences (1000 resamples) of JSD(i) minus JSD(i+1) and JSD(i) minus JSD(i-1); residue level is allowed only if both 95 percent intervals exclude zero and JSD(i) exceeds the split-half 99th percentile. Otherwise report at region level."
+  },
+  {
+    "id": "G2",
+    "step_id": "M2",
+    "finest_granularity": "region",
+    "establishing_measurement": "Per-state KL divergence exceeding the split-half 95th percentile for at least 3 consecutive match states, which sets a region; no neighbour-separability test is run for HMM states, so residue level is not claimed."
+  },
+  {
+    "id": "G3",
+    "step_id": "M3",
+    "finest_granularity": "region",
+    "establishing_measurement": "Coupling pairs are aggregated to the four candidate regions; reproducibility of region-pair assignments between split halves (overlap of the top-L/2 pairs) must be above 0.3. Coupling cannot separate one residue from its neighbour here, so residue level is not claimed."
+  },
+  {
+    "id": "G4",
+    "step_id": "M4",
+    "finest_granularity": "region",
+    "establishing_measurement": "Loop RMSD is computed per loop segment and compared with the between-seed spread; the segment must exceed the 95th percentile of within-subfamily and seed RMSD. Predicted per-residue coordinates are not tested for separability, so only the loop region is reported."
+  },
+  {
+    "id": "G5",
+    "step_id": "M5",
+    "finest_granularity": "domain",
+    "establishing_measurement": "TM-score of the domain segment against the within-subfamily reference distribution from refs.fasta pairs; the result is reported for the whole 8 kDa domain only."
+  }
+]

@@ -1,0 +1,17 @@
+mTdT 4I28 A 1 148 148 None mixed
+mTdT 4I28 A 393 397 5 True disorder
+mTdT 4I28 A 420 424 5 True disorder
+hPolmu 4M04 A 1 136 136 None mixed
+hPolmu 4M04 A 363 366 4 True disorder
+hPolmu 4M04 A 368 378 11 True disorder
+hPolmu 4M04 A 380 383 4 True disorder
+hPolmu 4M04 A 397 397 1 False construct_deletion
+hPolmu 4M04 A 399 403 5 False construct_deletion
+hPolmu 4M04 A 405 410 6 False construct_deletion
+mPolmu 2IHM A 1 136 136 False construct_deletion
+mPolmu 2IHM A 368 372 5 True disorder
+mPolmu 2IHM A 374 374 1 True disorder
+mPolmu 2IHM A 376 384 9 True disorder
+mPolmu 2IHM A 397 398 2 True disorder
+mPolmu 2IHM A 400 400 1 True disorder
+mPolmu 2IHM A 402 411 10 True disorder

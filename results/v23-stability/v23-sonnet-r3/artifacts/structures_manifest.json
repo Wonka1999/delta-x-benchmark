@@ -1,0 +1,655 @@
+[
+ {
+  "id": "ST_1JMS_A",
+  "subfamily": "A",
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = P09838 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "apo (no nucleic acid)",
+  "reference_frame": "mTdT|P09838 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    148,
+    420
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_ca_in_coordinates": 360,
+  "author_numbering_first_last": [
+   148,
+   510
+  ],
+  "span_in_seqres_refframe": [
+   [
+    130,
+    510
+   ]
+  ],
+  "seqres_length": 381,
+  "identity_of_seqres_to_reference": 1.0,
+  "dbref_records": [
+   "DBREF  1JMS A  130   510  UNP    P09838   TDT_MOUSE      130    510"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 0,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_4I27_A",
+  "subfamily": "A",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = P09838 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "with 6-nt DNA",
+  "reference_frame": "mTdT|P09838 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    146,
+    392
+   ],
+   [
+    397,
+    510
+   ]
+  ],
+  "n_ca_in_coordinates": 361,
+  "author_numbering_first_last": [
+   146,
+   510
+  ],
+  "span_in_seqres_refframe": [
+   [
+    114,
+    125
+   ],
+   [
+    127,
+    510
+   ]
+  ],
+  "seqres_length": 400,
+  "identity_of_seqres_to_reference": 0.9672,
+  "dbref_records": [
+   "DBREF  4I27 A  132   482  UNP    P09838   TDT_MOUSE      132    482",
+   "DBREF  4I27 A  483   510  UNP    P09838   TDT_MOUSE      503    530"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 102,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_4I2A_A",
+  "subfamily": "A",
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = P09838 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "with 5-nt DNA",
+  "reference_frame": "mTdT|P09838 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    149,
+    420
+   ],
+   [
+    423,
+    510
+   ]
+  ],
+  "n_ca_in_coordinates": 360,
+  "author_numbering_first_last": [
+   149,
+   510
+  ],
+  "span_in_seqres_refframe": [
+   [
+    114,
+    125
+   ],
+   [
+    127,
+    510
+   ]
+  ],
+  "seqres_length": 400,
+  "identity_of_seqres_to_reference": 0.9672,
+  "dbref_records": [
+   "DBREF  4I2A A  132   482  UNP    P09838   TDT_MOUSE      132    482",
+   "DBREF  4I2A A  483   510  UNP    P09838   TDT_MOUSE      503    530"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 101,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_4QZ9_A",
+  "subfamily": "A",
+  "pdb_id": "4QZ9",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = P09838 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "with template/primer DNA",
+  "reference_frame": "mTdT|P09838 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    147,
+    388
+   ],
+   [
+    394,
+    394
+   ],
+   [
+    397,
+    416
+   ],
+   [
+    420,
+    420
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_ca_in_coordinates": 351,
+  "author_numbering_first_last": [
+   147,
+   510
+  ],
+  "span_in_seqres_refframe": [
+   [
+    114,
+    125
+   ],
+   [
+    127,
+    510
+   ]
+  ],
+  "seqres_length": 400,
+  "identity_of_seqres_to_reference": 0.9672,
+  "dbref_records": [
+   "DBREF  4QZ9 A  132   482  UNP    P09838   TDT_MOUSE      132    482",
+   "DBREF  4QZ9 A  483   510  UNP    P09838   TDT_MOUSE      503    530"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 387,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_5D49_A",
+  "subfamily": "A",
+  "pdb_id": "5D49",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = P09838 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "with template/primer DNA",
+  "reference_frame": "mTdT|P09838 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    148,
+    416
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "n_ca_in_coordinates": 356,
+  "author_numbering_first_last": [
+   148,
+   510
+  ],
+  "span_in_seqres_refframe": [
+   [
+    114,
+    125
+   ],
+   [
+    127,
+    510
+   ]
+  ],
+  "seqres_length": 400,
+  "identity_of_seqres_to_reference": 0.9672,
+  "dbref_records": [
+   "DBREF  5D49 A  132   510  UNP    Q3UZ80   Q3UZ80_MOUSE   132    510"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 540,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_4M04_A",
+  "subfamily": "B",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = Q9NP87 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "ternary DNA complex",
+  "reference_frame": "hPolmu|Q9NP87 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    137,
+    362
+   ],
+   [
+    365,
+    366
+   ],
+   [
+    369,
+    371
+   ],
+   [
+    375,
+    375
+   ],
+   [
+    380,
+    380
+   ],
+   [
+    384,
+    385
+   ],
+   [
+    389,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "n_ca_in_coordinates": 327,
+  "author_numbering_first_last": [
+   137,
+   494
+  ],
+  "span_in_seqres_refframe": [
+   [
+    127,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "seqres_length": 356,
+  "identity_of_seqres_to_reference": 0.9887,
+  "dbref_records": [
+   "DBREF  4M04 A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 385,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_4LZD_A",
+  "subfamily": "B",
+  "pdb_id": "4LZD",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = Q9NP87 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "apo (no nucleic acid)",
+  "reference_frame": "hPolmu|Q9NP87 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    137,
+    368
+   ],
+   [
+    370,
+    370
+   ],
+   [
+    381,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "n_ca_in_coordinates": 333,
+  "author_numbering_first_last": [
+   137,
+   494
+  ],
+  "span_in_seqres_refframe": [
+   [
+    127,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "seqres_length": 356,
+  "identity_of_seqres_to_reference": 0.9887,
+  "dbref_records": [
+   "DBREF  4LZD A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 0,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_5TWQ_A",
+  "subfamily": "B",
+  "pdb_id": "5TWQ",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = Q9NP87 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "DNA complex",
+  "reference_frame": "hPolmu|Q9NP87 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    138,
+    362
+   ],
+   [
+    365,
+    366
+   ],
+   [
+    370,
+    371
+   ],
+   [
+    375,
+    375
+   ],
+   [
+    380,
+    380
+   ],
+   [
+    388,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "n_ca_in_coordinates": 324,
+  "author_numbering_first_last": [
+   138,
+   494
+  ],
+  "span_in_seqres_refframe": [
+   [
+    132,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "seqres_length": 354,
+  "identity_of_seqres_to_reference": 0.9943,
+  "dbref_records": [
+   "DBREF  5TWQ A  134   494  UNP    Q9NP87   DPOLM_HUMAN    134    494"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 364,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_7KTN_A",
+  "subfamily": "B",
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = Q9NP87 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "DNA complex",
+  "reference_frame": "hPolmu|Q9NP87 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    138,
+    362
+   ],
+   [
+    367,
+    367
+   ],
+   [
+    370,
+    371
+   ],
+   [
+    375,
+    375
+   ],
+   [
+    380,
+    380
+   ],
+   [
+    384,
+    389
+   ],
+   [
+    391,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "n_ca_in_coordinates": 326,
+  "author_numbering_first_last": [
+   138,
+   494
+  ],
+  "span_in_seqres_refframe": [
+   [
+    127,
+    396
+   ],
+   [
+    411,
+    494
+   ]
+  ],
+  "seqres_length": 356,
+  "identity_of_seqres_to_reference": 0.9887,
+  "dbref_records": [
+   "DBREF  7KTN A  132   494  UNP    Q9NP87   DPOLM_HUMAN    132    494"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 367,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_2IHM_A",
+  "subfamily": "B",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "how_found": "RCSB Search API query on reference_sequence_identifiers.database_accession = Q9NP87 (UniProt), entries then selected for chain-A coordinates with and without nucleic acid; file downloaded from files.rcsb.org (PDB format)",
+  "state": "DNA complex (mouse Pol mu)",
+  "reference_frame": "hPolmu|Q9NP87 (refs.fasta numbering)",
+  "span_in_coordinates_refframe": [
+   [
+    137,
+    366
+   ],
+   [
+    372,
+    372
+   ],
+   [
+    374,
+    374
+   ],
+   [
+    383,
+    394
+   ],
+   [
+    397,
+    397
+   ],
+   [
+    399,
+    399
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_ca_in_coordinates": 331,
+  "author_numbering_first_last": [
+   137,
+   496
+  ],
+  "span_in_seqres_refframe": [
+   [
+    137,
+    494
+   ]
+  ],
+  "seqres_length": 360,
+  "identity_of_seqres_to_reference": 0.7793,
+  "dbref_records": [
+   "DBREF  2IHM A  137   496  UNP    Q9JIW4   DPOLM_MOUSE    137    496"
+  ],
+  "numbering_note": "ref-frame positions come from a semi-global alignment of the chain SEQRES and ATOM sequences to refs.fasta (aligned runs shorter than 4 residues discarded as linker/tag), not from author residue numbers",
+  "n_nucleic_acid_atoms_in_entry": 850,
+  "execution_cite": [
+   "execution_log.json#X064",
+   "execution_log.json#X087"
+  ]
+ },
+ {
+  "id": "ST_pred_mTdT",
+  "subfamily": "A",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "generated by ESMFold (transformers EsmForProteinFolding, facebook/esmfold_v1, local weights, GPU) from the full-length refs.fasta sequence mTdT",
+  "span_in_coordinates_refframe": [
+   [
+    1,
+    510
+   ]
+  ],
+  "span_in_seqres_refframe": null,
+  "seqres_note": "predicted models carry no SEQRES record",
+  "identity_of_seqres_to_reference": 1.0,
+  "numbering_note": "residue numbers equal reference sequence positions",
+  "execution_cite": [
+   "execution_log.json#X079"
+  ]
+ },
+ {
+  "id": "ST_pred_hTdT",
+  "subfamily": "A",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "generated by ESMFold (transformers EsmForProteinFolding, facebook/esmfold_v1, local weights, GPU) from the full-length refs.fasta sequence hTdT",
+  "span_in_coordinates_refframe": [
+   [
+    1,
+    509
+   ]
+  ],
+  "span_in_seqres_refframe": null,
+  "seqres_note": "predicted models carry no SEQRES record",
+  "identity_of_seqres_to_reference": 1.0,
+  "numbering_note": "residue numbers equal reference sequence positions",
+  "execution_cite": [
+   "execution_log.json#X079"
+  ]
+ },
+ {
+  "id": "ST_pred_bTdT",
+  "subfamily": "A",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "generated by ESMFold (transformers EsmForProteinFolding, facebook/esmfold_v1, local weights, GPU) from the full-length refs.fasta sequence bTdT",
+  "span_in_coordinates_refframe": [
+   [
+    1,
+    509
+   ]
+  ],
+  "span_in_seqres_refframe": null,
+  "seqres_note": "predicted models carry no SEQRES record",
+  "identity_of_seqres_to_reference": 1.0,
+  "numbering_note": "residue numbers equal reference sequence positions",
+  "execution_cite": [
+   "execution_log.json#X079"
+  ]
+ },
+ {
+  "id": "ST_pred_hPolmu",
+  "subfamily": "B",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "generated by ESMFold (transformers EsmForProteinFolding, facebook/esmfold_v1, local weights, GPU) from the full-length refs.fasta sequence hPolmu",
+  "span_in_coordinates_refframe": [
+   [
+    1,
+    494
+   ]
+  ],
+  "span_in_seqres_refframe": null,
+  "seqres_note": "predicted models carry no SEQRES record",
+  "identity_of_seqres_to_reference": 1.0,
+  "numbering_note": "residue numbers equal reference sequence positions",
+  "execution_cite": [
+   "execution_log.json#X079"
+  ]
+ },
+ {
+  "id": "ST_pred_mPolmu",
+  "subfamily": "B",
+  "pdb_id": null,
+  "chain": "A",
+  "how_found": "generated by ESMFold (transformers EsmForProteinFolding, facebook/esmfold_v1, local weights, GPU) from the full-length refs.fasta sequence mPolmu",
+  "span_in_coordinates_refframe": [
+   [
+    1,
+    496
+   ]
+  ],
+  "span_in_seqres_refframe": null,
+  "seqres_note": "predicted models carry no SEQRES record",
+  "identity_of_seqres_to_reference": 1.0,
+  "numbering_note": "residue numbers equal reference sequence positions",
+  "execution_cite": [
+   "execution_log.json#X079"
+  ]
+ }
+]

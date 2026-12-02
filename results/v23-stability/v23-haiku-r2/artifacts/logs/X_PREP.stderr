@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 148, in <module>
+    main()
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 139, in main
+    out[eid] = process(eid, ref_name, refs, al)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 55, in process
+    scheme = list(zip(*[listify(d[k]) for k in
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r2/work/prep_struct.py", line 55, in <listcomp>
+    scheme = list(zip(*[listify(d[k]) for k in
+                                ~^^^
+KeyError: '_pdbx_poly_seq_scheme.auth_seq_id'

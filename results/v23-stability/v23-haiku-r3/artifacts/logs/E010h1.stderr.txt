@@ -1,0 +1,4 @@
+Alignment input parse error:
+   #=GC line missing annotation?
+   while reading Stockholm file analysis/split_1_h1.sto
+   at or near line 165

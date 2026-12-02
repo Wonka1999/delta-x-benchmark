@@ -1,0 +1,6 @@
+[{"id":"F01","label":"mTdT_4I27_A_vs_hPolmu_4M04_A","pdb1":"struct/4I27_A_prot.pdb","pdb2":"struct/4M04_A_prot.pdb","sup":"struct/F01.sup","mat":"struct/F01.mat","frame1":"P09838","frame2":"Q9NP87"},
+ {"id":"F02","label":"mTdT_4I27_A_vs_mTdT_4QZ8_A","pdb1":"struct/4I27_A_prot.pdb","pdb2":"struct/4QZ8_A_prot.pdb","sup":"struct/F02.sup","mat":"struct/F02.mat","frame1":"P09838","frame2":"P09838"},
+ {"id":"F03","label":"hPolmu_4M04_A_vs_hPolmu_5TWP_A","pdb1":"struct/4M04_A_prot.pdb","pdb2":"struct/5TWP_A_prot.pdb","sup":"struct/F03.sup","mat":"struct/F03.mat","frame1":"Q9NP87","frame2":"Q9NP87"},
+ {"id":"F04","label":"hPolmu_4M04_A_vs_mPolmu_2IHM_A_CROSS_SPECIES","pdb1":"struct/4M04_A_prot.pdb","pdb2":"struct/2IHM_A_prot.pdb","sup":"struct/F04.sup","mat":"struct/F04.mat","frame1":"Q9NP87","frame2":"Q9JIW4"},
+ {"id":"F05","label":"mTdT_4I27_A_vs_mTdT_5D46_A","pdb1":"struct/4I27_A_prot.pdb","pdb2":"struct/5D46_A_prot.pdb","sup":"struct/F05.sup","mat":"struct/F05.mat","frame1":"P09838","frame2":"P09838"},
+ {"id":"F06","label":"mTdT_4I27_A_vs_hPolmu_5TWP_A","pdb1":"struct/4I27_A_prot.pdb","pdb2":"struct/5TWP_A_prot.pdb","sup":"struct/F06.sup","mat":"struct/F06.mat","frame1":"P09838","frame2":"Q9NP87"}]

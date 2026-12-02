@@ -1,0 +1,11 @@
+scorable cols 536
+1 max window mean 0.9130 at scorable idx 401-401 (aln cols 888-888) p=0.4419
+2 max window mean 0.8438 at scorable idx 498-499 (aln cols 1282-1283) p=0.1461
+3 max window mean 0.7212 at scorable idx 251-253 (aln cols 627-629) p=0.3842
+5 max window mean 0.6509 at scorable idx 389-393 (aln cols 876-880) p=0.1355
+8 max window mean 0.6472 at scorable idx 390-397 (aln cols 877-884) p=0.0026
+10 max window mean 0.6393 at scorable idx 389-398 (aln cols 876-885) p=0.0007
+15 max window mean 0.5739 at scorable idx 389-403 (aln cols 876-891) p=0.0003
+20 max window mean 0.5545 at scorable idx 389-408 (aln cols 876-897) p=0.0001
+30 max window mean 0.4895 at scorable idx 390-419 (aln cols 877-910) p=0.0001
+40 max window mean 0.4392 at scorable idx 389-428 (aln cols 876-919) p=0.0003

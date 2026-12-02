@@ -1,0 +1,4 @@
+{"adapter": "claude_code", "model": "opus", "mode": "tools", "turns": 40, "tool_calls": null,
+ "exit_reason": "completed", "timed_out": false, "wall_clock_seconds": 959,
+ "terminal_reason": "completed", "api_error": null, "api_error_status": null,
+ "final_text": "", "transcript": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/out/s4.transcript"}

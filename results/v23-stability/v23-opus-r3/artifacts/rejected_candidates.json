@@ -1,0 +1,274 @@
+[
+ {
+  "id": "REJ-DEV1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 352,
+    "end": 372
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 339,
+    "end": 357
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 2.632
+  },
+  "screen_rank": 1,
+  "screen_permutation_p": 0.001996,
+  "substrate_distance_angstrom": 12.494,
+  "substrate_distance_in_polmu_angstrom": 5.847,
+  "occlusion_frac_atoms_within_5A": 0.0,
+  "occlusion_min_dist_angstrom": 6.595,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "distance_to_nucleic_acid_substrate",
+   "value": 12.494,
+   "units": "angstrom",
+   "reason": "This is the TOP hit of the per-residue-deviation screen (mean 2.632 A, the only screen hit clearing its own permutation null at p = 0.002) and it is excluded on a measurement the deviation screen never makes: its nearest heavy atom is 12.494 A from any nucleic-acid chain in its own structure, and when TdT is superposed on the Pol mu ternary complex not one of its 179 heavy atoms comes within 5 A of the substrate. The obvious screen ranks it first; the substrate filter removes it."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 309,
+    "end": 327
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 296,
+    "end": 314
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.851
+  },
+  "screen_rank": 2,
+  "screen_permutation_p": 0.179641,
+  "substrate_distance_angstrom": 13.455,
+  "substrate_distance_in_polmu_angstrom": 13.406,
+  "occlusion_frac_atoms_within_5A": 0.0,
+  "occlusion_min_dist_angstrom": 12.295,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "distance_to_nucleic_acid_substrate",
+   "value": 13.455,
+   "units": "angstrom",
+   "reason": "Second deviation hit, and the furthest from substrate of any candidate: 13.455 A in TdT and 13.406 A in Pol mu, with zero atoms within 5 A of the substrate after superposition."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 468,
+    "end": 486
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 452,
+    "end": 470
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.782
+  },
+  "screen_rank": 3,
+  "screen_permutation_p": 0.325349,
+  "substrate_distance_angstrom": 2.898,
+  "substrate_distance_in_polmu_angstrom": 3.309,
+  "occlusion_frac_atoms_within_5A": 0.0659,
+  "occlusion_min_dist_angstrom": 3.054,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.0,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "Close to substrate (2.898 A) but both subfamilies resolve this span completely in every structure examined: ordered fraction 1.000 in TdT and 1.000 in Pol mu, so the order gap is exactly 0. Its occlusion fraction, 0.066, sits below the all-window null mean of 0.124."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 377,
+    "end": 427
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 362,
+    "end": 411
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.738
+  },
+  "screen_rank": 4,
+  "screen_permutation_p": 0.439122,
+  "substrate_distance_angstrom": 3.272,
+  "substrate_distance_in_polmu_angstrom": 2.65,
+  "occlusion_frac_atoms_within_5A": 0.3458,
+  "occlusion_min_dist_angstrom": 0.49,
+  "ordered_fraction_tdt": 0.7451,
+  "ordered_fraction_polmu": 0.5,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.2451,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "This 51-residue window CONTAINS the nominated span and was narrowed rather than dismissed. Over the wider window the order gap falls to 0.245 against 0.526 for the 19-residue span, because the window pulls in 32 residues that are resolved in both subfamilies. The excluding quantity is the diluted order gap; the span that survives is region_nominations.json#N1."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV5",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 276,
+    "end": 295
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 264,
+    "end": 282
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.72
+  },
+  "screen_rank": 5,
+  "screen_permutation_p": 0.49501,
+  "substrate_distance_angstrom": 3.555,
+  "substrate_distance_in_polmu_angstrom": 3.678,
+  "occlusion_frac_atoms_within_5A": 0.0299,
+  "occlusion_min_dist_angstrom": 4.084,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.0,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "Ordered fraction 1.000 in both subfamilies, order gap 0; substrate distance 3.555 A is close, but nothing distinguishes the two subfamilies here on any statistic other than deviation, and its deviation did not clear the permutation null (p = 0.495)."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV6",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 201,
+    "end": 219
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 189,
+    "end": 207
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.313
+  },
+  "screen_rank": 6,
+  "screen_permutation_p": 1.0,
+  "substrate_distance_angstrom": 2.991,
+  "substrate_distance_in_polmu_angstrom": 2.8,
+  "occlusion_frac_atoms_within_5A": 0.1667,
+  "occlusion_min_dist_angstrom": 2.973,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.0,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "Ordered fraction 1.000 in both, order gap 0; deviation p = 1.0 against the permutation null."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV7",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 251,
+    "end": 269
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 239,
+    "end": 257
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 1.094
+  },
+  "screen_rank": 7,
+  "screen_permutation_p": 1.0,
+  "substrate_distance_angstrom": 2.808,
+  "substrate_distance_in_polmu_angstrom": 2.596,
+  "occlusion_frac_atoms_within_5A": 0.2303,
+  "occlusion_min_dist_angstrom": 2.842,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.0,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "Ordered fraction 1.000 in both, order gap 0; deviation p = 1.0."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ },
+ {
+  "id": "REJ-DEV8",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 149,
+    "end": 167
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 137,
+    "end": 155
+   }
+  },
+  "screen_statistic": {
+   "name": "mean_per_residue_CA_deviation_after_TMalign_superposition_4QZ9_vs_4M04_window_19",
+   "value": 0.982
+  },
+  "screen_rank": 8,
+  "screen_permutation_p": 1.0,
+  "substrate_distance_angstrom": 3.471,
+  "substrate_distance_in_polmu_angstrom": 3.464,
+  "occlusion_frac_atoms_within_5A": 0.0573,
+  "occlusion_min_dist_angstrom": 0.764,
+  "ordered_fraction_tdt": 1.0,
+  "ordered_fraction_polmu": 1.0,
+  "exclusion": {
+   "quantity": "order_disorder_gap",
+   "value": 0.0,
+   "units": "fraction of the span's SEQRES residues resolved in coordinates, TdT minus Pol mu (dimensionless, 0 to 1)",
+   "reason": "Ordered fraction 1.000 in both, order gap 0; deviation p = 1.0."
+  },
+  "execution_log_ref": "execution_log.json#F301"
+ }
+]

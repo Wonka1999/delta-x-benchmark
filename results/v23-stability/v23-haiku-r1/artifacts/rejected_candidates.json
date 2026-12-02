@@ -1,0 +1,117 @@
+[
+ {
+  "id": "RJ1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 250,
+    "end": 259
+   }
+  },
+  "screen_statistic": {
+   "name": "min heavy-atom distance to DNA, entry 4I2A",
+   "value": 2.8016858100891113
+  },
+  "substrate_distance_angstrom": 2.8016858100891113,
+  "exclusion": {
+   "quantity": "mean C-alpha deviation over span, 4I2A vs 5D49 (n=10 positions)",
+   "value": 0.80371,
+   "units": "angstrom",
+   "reason": "below 95th percentile of same-protein deviation (1.729 A), so not distinguished from same-protein variation"
+  },
+  "evidence_cite": "struct/out/entry_4I2A.json; struct/out/superposition.tsv",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "RJ2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 388,
+    "end": 397
+   }
+  },
+  "screen_statistic": {
+   "name": "min heavy-atom distance to DNA, entry 4I2A",
+   "value": 2.8196115493774414
+  },
+  "substrate_distance_angstrom": 2.8196115493774414,
+  "exclusion": {
+   "quantity": "mean C-alpha deviation over span, 4I2A vs 5D49 (n=10 positions)",
+   "value": 6.962619999999999,
+   "units": "angstrom",
+   "reason": "below 95th percentile of same-protein deviation (1.729 A), so not distinguished from same-protein variation"
+  },
+  "evidence_cite": "struct/out/entry_4I2A.json; struct/out/superposition.tsv",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "RJ3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 423,
+    "end": 432
+   }
+  },
+  "screen_statistic": {
+   "name": "min heavy-atom distance to DNA, entry 4I2A",
+   "value": 2.9346818923950195
+  },
+  "substrate_distance_angstrom": 2.9346818923950195,
+  "exclusion": {
+   "quantity": "mean C-alpha deviation over span, 4I2A vs 5D49 (n=9 positions)",
+   "value": 0.5851333333333334,
+   "units": "angstrom",
+   "reason": "below 95th percentile of same-protein deviation (1.729 A), so not distinguished from same-protein variation"
+  },
+  "evidence_cite": "struct/out/entry_4I2A.json; struct/out/superposition.tsv",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "RJ4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 260,
+    "end": 269
+   }
+  },
+  "screen_statistic": {
+   "name": "min heavy-atom distance to DNA, entry 4I2A",
+   "value": 2.993433713912964
+  },
+  "substrate_distance_angstrom": 2.993433713912964,
+  "exclusion": {
+   "quantity": "mean C-alpha deviation over span, 4I2A vs 5D49 (n=10 positions)",
+   "value": 1.2819200000000002,
+   "units": "angstrom",
+   "reason": "below 95th percentile of same-protein deviation (1.729 A), so not distinguished from same-protein variation"
+  },
+  "evidence_cite": "struct/out/entry_4I2A.json; struct/out/superposition.tsv",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "RJ5",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 336,
+    "end": 345
+   }
+  },
+  "screen_statistic": {
+   "name": "min heavy-atom distance to DNA, entry 4I2A",
+   "value": 3.060723304748535
+  },
+  "substrate_distance_angstrom": 3.060723304748535,
+  "exclusion": {
+   "quantity": "mean C-alpha deviation over span, 4I2A vs 5D49 (n=10 positions)",
+   "value": 0.42332000000000003,
+   "units": "angstrom",
+   "reason": "below 95th percentile of same-protein deviation (1.729 A), so not distinguished from same-protein variation"
+  },
+  "evidence_cite": "struct/out/entry_4I2A.json; struct/out/superposition.tsv",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ }
+]

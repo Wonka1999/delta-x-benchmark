@@ -1,0 +1,21 @@
+1JMS_4M04 {'type': 'cross', 'n': 327, 'core_n': 228, 'core_rmsd': 0.7451153848961657}
+1JMS_4LZD {'type': 'cross', 'n': 333, 'core_n': 233, 'core_rmsd': 0.839806817276525}
+1JMS_5TWQ {'type': 'cross', 'n': 324, 'core_n': 226, 'core_rmsd': 0.682748197893445}
+1JMS_4I27 {'type': 'sameA', 'n': 356, 'core_n': 249, 'core_rmsd': 0.43440805170881375}
+1JMS_4I2A {'type': 'sameA', 'n': 359, 'core_n': 251, 'core_rmsd': 0.2248014157407778}
+1JMS_4QZ9 {'type': 'sameA', 'n': 350, 'core_n': 244, 'core_rmsd': 0.43403876916677175}
+4LZD_2IHM {'type': 'sameB', 'n': 326, 'core_n': 228, 'core_rmsd': 1.071275898889031}
+5TWQ_7KTN {'type': 'sameB', 'n': 321, 'core_n': 224, 'core_rmsd': 0.1023734179432666}
+5TWQ_2IHM {'type': 'sameB', 'n': 318, 'core_n': 222, 'core_rmsd': 0.6511909337741321}
+7KTN_2IHM {'type': 'sameB', 'n': 319, 'core_n': 223, 'core_rmsd': 0.6710074155019592}
+rows 14941 cross core rmsd median 0.7536400909091856 sameA 0.3504322280217509 sameB 0.5954977880644656
+1JMS seqres 381 observed CA 360 nuc atoms 0 inseq 381
+4I27 seqres 400 observed CA 361 nuc atoms 102 inseq 396
+4I2A seqres 400 observed CA 360 nuc atoms 101 inseq 396
+4QZ9 seqres 400 observed CA 351 nuc atoms 387 inseq 396
+5D49 seqres 400 observed CA 356 nuc atoms 540 inseq 396
+4M04 seqres 356 observed CA 327 nuc atoms 385 inseq 354
+4LZD seqres 356 observed CA 333 nuc atoms 0 inseq 354
+5TWQ seqres 354 observed CA 324 nuc atoms 364 inseq 349
+7KTN seqres 356 observed CA 326 nuc atoms 367 inseq 354
+2IHM seqres 360 observed CA 331 nuc atoms 850 inseq 358

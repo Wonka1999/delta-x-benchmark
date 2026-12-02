@@ -1,0 +1,107 @@
+{
+ "T1": {
+  "pred_cross_core_rmsd": 1.4042192820350827,
+  "n_pairs": 483,
+  "spearman_window_dev_pred_vs_exp": 0.7987919659097158,
+  "spearman_p": 5.196129257227536e-81,
+  "n_windows": 360,
+  "top5_nonoverlapping_pred_windows_A": [
+   [
+    140,
+    150,
+    16.47209472085573
+   ],
+   [
+    414,
+    424,
+    11.349112985301126
+   ],
+   [
+    387,
+    397,
+    7.481953736352851
+   ],
+   [
+    351,
+    361,
+    3.796153343625236
+   ],
+   [
+    276,
+    286,
+    2.656649653443284
+   ]
+  ],
+  "best_rank_of_window_overlapping_nominated_span_all_windows": 12,
+  "rank_among_greedy_nonoverlapping_windows": 3,
+  "pred_span_mean_dev": 6.83007639062743,
+  "median_window_dev_pred": 0.9322337539529559
+ },
+ "T2": {
+  "mTdT_vs_hTdT": {
+   "span_mean_dev": 2.6385722711979627,
+   "core_rmsd": 0.22375793689304135
+  },
+  "mTdT_vs_bTdT": {
+   "span_mean_dev": 1.412859146343394,
+   "core_rmsd": 0.1939654564961583
+  },
+  "hTdT_vs_bTdT": {
+   "span_mean_dev": 1.5739004491000492,
+   "core_rmsd": 0.1454531399811068
+  },
+  "hPolmu_vs_mPolmu": {
+   "span_mean_dev": 3.1890452488510923,
+   "core_rmsd": 0.2978853312424044
+  }
+ },
+ "T3": {
+  "auc_pLDDT_low_predicts_experimental_missing_A": [
+   0.9324845679012346,
+   36,
+   360
+  ],
+  "auc_B": [
+   0.9803798527443106,
+   36,
+   332
+  ],
+  "mean_pLDDT_span_A": 0.7638461538461538,
+  "mean_pLDDT_span_B": 0.4807692307692308,
+  "low_pLDDT_difference_runs_ge_0.5": [
+   [
+    145,
+    145
+   ],
+   [
+    382,
+    394
+   ]
+  ],
+  "n_labelled_A": 396,
+  "n_labelled_B": 368
+ },
+ "T4": {
+  "pred_mTdT_on_5D49": [
+   0.5414330435822949,
+   5.233432812217997,
+   0.5204502571730559
+  ],
+  "pred_hPolmu_on_4M04": [
+   1.5657840042745816,
+   3.4613192571619282,
+   0.3883238325354603
+  ],
+  "pred_mTdT_on_4QZ9": [
+   0.5522433647188669,
+   11.003847554378423,
+   0.4647414431023091
+  ]
+ },
+ "T5": {
+  "seqres_records_in_pred_mTdT": 0,
+  "seqres_records_in_pred_hPolmu": 0,
+  "pred_residues_mTdT": 510,
+  "pred_residues_hPolmu": 494
+ }
+}

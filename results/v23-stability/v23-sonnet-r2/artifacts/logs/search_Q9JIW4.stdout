@@ -1,0 +1,24 @@
+{
+  "query_id" : "8d96fed5-7a94-415f-b5d6-440f6ca24fb7",
+  "result_type" : "entry",
+  "total_count" : 6,
+  "result_set" : [ {
+    "identifier" : "2IHM",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO3",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO4",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO5",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO6",
+    "score" : 1.0
+  }, {
+    "identifier" : "6GO7",
+    "score" : 1.0
+  } ]
+}

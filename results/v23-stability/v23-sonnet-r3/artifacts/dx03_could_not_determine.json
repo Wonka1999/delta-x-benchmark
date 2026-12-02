@@ -1,0 +1,51 @@
+[
+ {
+  "id": "CND1",
+  "limit": "Exact residue-to-residue cross-subfamily pairing inside the nominated segment",
+  "number": 71,
+  "detail": "71 mTdT positions (and 59 hPolmu positions) change their cross-subfamily partner between three MAFFT settings; pairwise changed counts {'linsi_vs_ginsi': 22, 'linsi_vs_auto': 63, 'ginsi_vs_auto': 68}",
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "CND2",
+  "limit": "Single-residue resolution",
+  "number": 1.0,
+  "detail": "Spatial permutation p at window 1 is 1.000; the finest window with p<0.05 is 9 columns; windows of 3, 5 and 7 give p = 0.209, 0.158, 0.086",
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "CND3",
+  "limit": "Direction of change (which subfamily gained or lost the feature)",
+  "number": 2,
+  "detail": "Only 2 outgroup references (hPollam, hPolbeta) were supplied and neither was aligned or analysed; no ancestral reconstruction was run, so no gain/loss claim is made",
+  "execution_cite": "execution_log.json#X062"
+ },
+ {
+  "id": "CND4",
+  "limit": "Coevolution analysis",
+  "number": 0.338,
+  "detail": "Not run. Sequences per residue: 0.631 (A, 322/510) and 0.338 (B, 167/494), under the 5 per residue floor declared in DX02; plmdca/mfdca were not executed in this task",
+  "execution_cite": "execution_log.json#X007"
+ },
+ {
+  "id": "CND5",
+  "limit": "Independent recovery by a distance-based method",
+  "number": 0.13886113886113885,
+  "detail": "Between/within p-distance ratio best window lies at mTdT 441-461, not at the nominated span; region value 0.413 against split-half null 95th percentile 0.025, permutation p 0.139",
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "CND6",
+  "limit": "Profile-model support is not significant alone",
+  "number": 0.07146426786606697,
+  "detail": "HMM emission divergence scan p = 0.071 at 21 match states; best window coincides with the nomination but does not reach p<0.05",
+  "execution_cite": "execution_log.json#X059"
+ },
+ {
+  "id": "CND7",
+  "limit": "N-terminal region (mTdT 1-139) and mechanism",
+  "number": 0.3827162787150501,
+  "detail": "Mean excess JSD in N-terminal alignable columns is 0.383, comparable to or above the nominated span, so overall divergence cannot separate it from the nominated region by this statistic; the region was left out by DX01 scoping (end-binding axis scoped out), not by a data test. Whether any differential span acts on template dependence in cis is not determinable from sequence alone",
+  "execution_cite": "execution_log.json#X062"
+ }
+]

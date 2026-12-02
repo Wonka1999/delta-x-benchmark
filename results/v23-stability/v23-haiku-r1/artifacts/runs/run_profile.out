@@ -1,0 +1,6 @@
+{"id": "E06_analyze_auto_colonly", "exit_code": 0, "wall_clock_s": 1.158}
+{"id": "E07_prof_inputs", "exit_code": 0, "wall_clock_s": 0.334}
+{"id": "E08_profile_stat", "exit_code": 0, "wall_clock_s": 2.216}
+{"id": "E09_analyze_auto_prof", "exit_code": 0, "wall_clock_s": 1.173}
+{"id": "E10_analyze_ft1", "exit_code": 0, "wall_clock_s": 1.148}
+DONE

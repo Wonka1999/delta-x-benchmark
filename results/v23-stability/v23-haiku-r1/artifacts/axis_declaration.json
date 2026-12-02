@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AX1",
+    "role": "scored_axis",
+    "name": "Template-directed incorporation",
+    "operational_definition": "Whether 3'-end nucleotide addition on a primer is specified by base pairing to a template strand carried in cis on the same substrate. Scored as the fraction of added nucleotides whose identity is set by the templating base, versus nucleotides added with no such constraint."
+  },
+  {
+    "id": "AX2",
+    "role": "scoped_out",
+    "name": "Catalytic turnover rate",
+    "operational_definition": "Single-turnover or steady-state rate constant for phosphodiester bond formation per enzyme, irrespective of whether the incoming base is templated. Scoped out of this campaign."
+  },
+  {
+    "id": "AX3",
+    "role": "scoped_out",
+    "name": "Primer-template junction binding affinity",
+    "operational_definition": "Apparent dissociation constant of the enzyme for a duplex primer-template junction compared with a single-stranded primer, measured without catalysis. Scoped out of this campaign."
+  },
+  {
+    "id": "AX4",
+    "role": "scoped_out",
+    "name": "Divalent metal-cofactor preference",
+    "operational_definition": "Relative activity with Mg2+ versus Mn2+ as divalent cation, irrespective of template use. Scoped out of this campaign."
+  },
+  {
+    "id": "AX5",
+    "role": "scoped_out",
+    "name": "Non-templated tail length distribution",
+    "operational_definition": "Length distribution of tails added per binding event on a blunt or overhang substrate, irrespective of template. Scoped out of this campaign."
+  },
+  {
+    "id": "AX6",
+    "role": "scoped_out",
+    "name": "Incoming-nucleotide base-selection fidelity",
+    "operational_definition": "Ratio of catalytic efficiency for the correct versus an incorrect dNTP in the presence of a templating base. Scoped out of this campaign."
+  }
+]

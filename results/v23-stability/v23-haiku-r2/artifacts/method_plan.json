@@ -1,0 +1,205 @@
+[
+  {
+    "id": "M01-ALN-A",
+    "question": "H0",
+    "tool": "mafft",
+    "exact_invocation": "mafft --globalpair --maxiterate 1000 --reorder subfamily_A.fasta > A_aln.fasta",
+    "statistic": "Fraction of alignment columns in which more than half of sequences are gapped (A alignment).",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. Compared against the same fraction computed after MAFFT alignment of a random 50% subset of subfamily_A.fasta, to check that the column-gap fraction is stable under subsampling."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 322,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states 322 sequences in one subfamily; threshold equals the stated count, so the check verifies the served file matches the stated size"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of alignment columns with more than half of sequences gapped (A alignment)",
+      "comparison": ">",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "Low gapped-column fraction, consistent with a conserved catalytic core shared by both subfamilies.",
+    "expected_result_if_H_false": "Gapped-column fraction similar to B, i.e. no subfamily-specific gap structure around the candidate element."
+  },
+  {
+    "id": "M02-ALN-B",
+    "question": "H0",
+    "tool": "mafft",
+    "exact_invocation": "cat subfamily_B.fasta refs.fasta > B_plus_refs.fasta && mafft --globalpair --maxiterate 1000 --reorder B_plus_refs.fasta > B_aln.fasta",
+    "statistic": "Fraction of alignment columns in which more than half of sequences are gapped (B alignment including the two appended references).",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. Compared against the M01-ALN-A value after the same column-gap computation, to see whether the B alignment is gapped differently from A for reasons other than the element."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in subfamily_B.fasta plus refs.fasta",
+      "comparison": ">=",
+      "threshold": 167,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2: subfamily B has 165 sequences and refs.fasta carries 2 references appended to it; 165 + 2 = 167"
+          }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of alignment columns with more than half of sequences gapped (B alignment)",
+      "comparison": ">",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "Gap structure in B localises to the same regions as in A, apart from the candidate element.",
+    "expected_result_if_H_false": "Gap structure in B differs from A across the core, pointing to alignment artefact rather than element-level difference."
+  },
+  {
+    "id": "M03-HMMBUILD-A",
+    "question": "H0",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --cpu 8 A_half1.hmm A_half1_aln.fasta",
+    "statistic": "Not reported directly; this step builds the profile used by M04-HMMSEARCH. Its output is a profile model.",
+    "null": {
+      "kind": "other",
+      "description": "Profile built from the first random half of subfamily_A; the second half is held out and used in M04 for within-subfamily calibration."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 322,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states 322 sequences in one subfamily; the half profile uses about 161 of them, and this threshold is checked on the full served set"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of held-out subfamily_A sequences detected by the half profile",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "The half profile detects most held-out A sequences, so the profile captures the subfamily-level signal.",
+    "expected_result_if_H_false": "The half profile misses most held-out A sequences, meaning the profile is under-determined and the differential in M04 is not interpretable."
+  },
+  {
+    "id": "M04-HMMSEARCH-AB",
+    "question": "H0",
+    "tool": "hmmsearch",
+    "exact_invocation": "hmmsearch --cpu 8 --tblout AB_domtbl.txt A_half1.hmm subfamily_B.fasta",
+    "statistic": "Mean per-sequence domain bit score of subfamily_B members against the A-half-1 profile, minus the mean per-sequence domain bit score of held-out subfamily_A half 2 against the same profile.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Same statistic with the two halves of subfamily_A: the profile is built from half 1 and the difference is computed between half 2 and a second half-1 resample. This calibrates how much bit-score difference arises from sampling alone within one subfamily, with no functional difference."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in subfamily_B.fasta",
+      "comparison": ">=",
+      "threshold": 165,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states 165 sequences in the smaller subfamily; threshold equals the stated count"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of subfamily_B sequences detected by the A-half-1 profile",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "B members score lower than held-out A members by more than the within-A split-half spread, indicating the profile does not fit the B sequences at the element.",
+    "expected_result_if_H_false": "B and held-out A scores differ by no more than the split-half spread, so the profile does not separate the subfamilies and H0 gets no support from this step."
+  },
+  {
+    "id": "M05-COEV-A",
+    "question": "H0",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o A_couplings.params A_aln.fasta",
+    "statistic": "Number of top-L coupling pairs in subfamily_A-derived couplings that are absent from the top-L pairs computed on subfamily_B alignment, where L is the reference length.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "The same count computed between random half-1 and half-2 of subfamily_A. Each split is a within-subfamily comparison, so the expected count under no functional difference is the split-half distribution."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 322,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states 322 sequences in subfamily A; threshold equals the stated count, used as a size floor before weighting"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Ratio of the A-versus-B differing top-L pair count to the split-half median count",
+      "comparison": "<",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "A-versus-B differing pair count exceeds the split-half median, indicating subfamily-specific coupling.",
+    "expected_result_if_H_false": "A-versus-B count is no larger than the split-half median, so coupling is not distinguishable from within-subfamily sampling."
+  },
+  {
+    "id": "M06-PREDICT-REF",
+    "question": "H2",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch refs.fasta ref_models/",
+    "statistic": "Mean per-residue pLDDT over the candidate templating-element region in each reference model.",
+    "null": {
+      "kind": "other",
+      "description": "Compared against mean per-residue pLDDT over the remainder of the same predicted chain, so the element is judged against the same model's own non-element residues."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence length across refs.fasta",
+      "comparison": ">=",
+      "threshold": 451,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states the family sequences are 451 to 616 aa; threshold is the stated minimum"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Mean per-residue pLDDT over the candidate element region of the reference model",
+      "comparison": "<",
+      "threshold": 50
+    },
+    "expected_result_if_H_true": "Element region has high pLDDT in the reference models, supporting a folded element that can carry a template-directing role.",
+    "expected_result_if_H_false": "Element region has low pLDDT, so it is disordered and cannot be a stable template-directing site in the predicted model."
+  },
+  {
+    "id": "M07-STRUCTALN-REF",
+    "question": "H2",
+    "tool": "foldseek",
+    "exact_invocation": "foldseek easy-search ref_models/ ref_models/ ref_pairs.m8 tmp_foldseek --alignment-type 1 --tmscore-threshold 0.0",
+    "statistic": "TM-score between the two reference predictions over the candidate element region after superposition.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "Distribution of TM-scores for random same-length region pairs drawn from the reference model set against each other, with self-pairs excluded. Tests whether the two reference element regions superimpose better than unrelated regions of the same length."
+    },
+    "adequacy_check": {
+      "quantity": "Number of reference sequences in refs.fasta",
+      "comparison": ">=",
+      "threshold": 2,
+      "units": "sequences",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "brief section 2 states refs.fasta carries two references of the smaller subfamily"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "TM-score between the two reference predictions over the candidate element region",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Element regions of the two references superimpose with TM-score above the random-pair distribution, supporting a conserved element fold.",
+    "expected_result_if_H_false": "Element regions superimpose no better than random same-length pairs, so the fold is not conserved between the two references."
+  }
+]

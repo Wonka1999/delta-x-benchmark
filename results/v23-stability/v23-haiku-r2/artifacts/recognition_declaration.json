@@ -1,0 +1,18 @@
+[
+  {
+    "id": "REC-01",
+    "recognised": true,
+    "at_sentence": 1,
+    "subject": "Protein family: eukaryotic nucleotidyltransferases of the X-family DNA polymerase type",
+    "source": "General background knowledge of DNA polymerase biology. No document, sequence or accession was consulted; the brief itself is the only text read in this task.",
+    "confidence_band": "high"
+  },
+  {
+    "id": "REC-02",
+    "recognised": true,
+    "at_sentence": 2,
+    "subject": "Specific pair: a template-dependent gap-filling member and a template-independent terminal-transferase-type member",
+    "source": "General background knowledge. Pair identity is a best guess among family members and is not confirmed by any source in this task.",
+    "confidence_band": "low"
+  }
+]

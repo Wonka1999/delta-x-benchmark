@@ -1,0 +1,15 @@
+deviation screen (TdT frame), window=9:
+  {"center": 212, "span_refA": [208, 216], "mean_dev": 1.8106666666666666, "same_protein_null_4QZ8": 0.21933333333333332, "same_protein_null_5D46": 0.4942222222222223, "ratio_to_null": 8.25531914893617, "min_dist_own_ssDNA": 26.989920896512462, "min_dist_superposed_template": 9.856097053205518}
+  {"center": 280, "span_refA": [276, 285], "mean_dev": 2.511777777777778, "same_protein_null_4QZ8": 0.5605, "same_protein_null_5D46": 0.46980000000000005, "ratio_to_null": 4.48131628506294, "min_dist_own_ssDNA": 9.307596359963188, "min_dist_superposed_template": 13.039930154024855}
+  {"center": 324, "span_refA": [320, 328], "mean_dev": 1.9578888888888892, "same_protein_null_4QZ8": 0.4696666666666667, "same_protein_null_5D46": 0.4518888888888889, "ratio_to_null": 4.168677549089189, "min_dist_own_ssDNA": 18.341954339709826, "min_dist_superposed_template": 15.504134495942987}
+  {"center": 357, "span_refA": [351, 361], "mean_dev": 3.5929999999999995, "same_protein_null_4QZ8": 0.3451818181818182, "same_protein_null_5D46": 0.6657, "ratio_to_null": 10.409007110877006, "min_dist_own_ssDNA": 16.56226596815786, "min_dist_superposed_template": 9.315841585749645}
+  {"center": 370, "span_refA": [366, 374], "mean_dev": 1.724777777777778, "same_protein_null_4QZ8": 0.5256666666666667, "same_protein_null_5D46": 0.42833333333333334, "ratio_to_null": 3.281124497991968, "min_dist_own_ssDNA": 14.194932722630282, "min_dist_superposed_template": 10.461471418353032}
+  {"center": 411, "span_refA": [407, 427], "mean_dev": 1.7795555555555553, "same_protein_null_4QZ8": 0.43392857142857144, "same_protein_null_5D46": 0.45415384615384613, "ratio_to_null": 4.1010333790580695, "min_dist_own_ssDNA": 8.73432985408726, "min_dist_superposed_template": 11.848238453600388}
+  {"center": 427, "span_refA": [411, 431], "mean_dev": 1.824, "same_protein_null_4QZ8": 0.44385714285714284, "same_protein_null_5D46": 0.4928461538461538, "ratio_to_null": 4.10943031863534, "min_dist_own_ssDNA": 10.659410161917966, "min_dist_superposed_template": 15.371561188210434}
+  {"center": 482, "span_refA": [478, 486], "mean_dev": 2.7438888888888884, "same_protein_null_4QZ8": 0.3764444444444444, "same_protein_null_5D46": 0.331, "ratio_to_null": 7.288961038961038, "min_dist_own_ssDNA": 22.058126303020394, "min_dist_superposed_template": 8.424404277847708}
+TdT_4I27_vs_4QZ8 n 346 median 0.379 mean 0.442 q95 0.858 max 5.633
+TdT_4I27_vs_5D46 n 344 median 0.371 mean 0.438 q95 0.862 max 2.511
+Polmu_4M04_vs_5TWP n 325 median 0.092 mean 0.123 q95 0.295 max 1.332
+Polmu_human_vs_mouse_4M04_2IHM n 326 median 0.810 mean 0.985 q95 2.119 max 6.313
+CROSS-SUBFAMILY TdT_vs_Polmu n 327 median 0.915 q95 2.716 max 6.529
+aligned positions inside nominated span 378-397 present in F01: [378, 379, 382, 383]

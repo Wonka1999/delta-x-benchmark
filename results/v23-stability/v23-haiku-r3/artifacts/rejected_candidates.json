@@ -1,0 +1,92 @@
+[
+  {
+    "id": "REJ_refB_337_356",
+    "span": {
+      "refA": {
+        "accession": "P09838",
+        "start": 350,
+        "end": 371
+      },
+      "refB": {
+        "accession": "Q9NP87",
+        "start": 337,
+        "end": 356
+      }
+    },
+    "screen_statistic": {
+      "name": "S_dev",
+      "value": 2.4049,
+      "units": "Angstrom"
+    },
+    "substrate_distance_angstrom": 8.513,
+    "contact_count_le_8A": 0,
+    "contact_p": 1.0,
+    "exclusion": {
+      "quantity": "S_prox (min CA-to-DNA distance, Angstrom)",
+      "value": 8.513,
+      "units": "Angstrom",
+      "reason": "exceeds proximity cut 8.0 Angstrom"
+    },
+    "execution_log": "execution_log.json#E041"
+  },
+  {
+    "id": "REJ_refB_252_271",
+    "span": {
+      "refA": {
+        "accession": "P09838",
+        "start": 264,
+        "end": 284
+      },
+      "refB": {
+        "accession": "Q9NP87",
+        "start": 252,
+        "end": 271
+      }
+    },
+    "screen_statistic": {
+      "name": "S_dev",
+      "value": 2.3115,
+      "units": "Angstrom"
+    },
+    "substrate_distance_angstrom": 8.219,
+    "contact_count_le_8A": 0,
+    "contact_p": 1.0,
+    "exclusion": {
+      "quantity": "S_prox (min CA-to-DNA distance, Angstrom)",
+      "value": 8.219,
+      "units": "Angstrom",
+      "reason": "exceeds proximity cut 8.0 Angstrom"
+    },
+    "execution_log": "execution_log.json#E041"
+  },
+  {
+    "id": "REJ_refB_437_456",
+    "span": {
+      "refA": {
+        "accession": "P09838",
+        "start": 453,
+        "end": 472
+      },
+      "refB": {
+        "accession": "Q9NP87",
+        "start": 437,
+        "end": 456
+      }
+    },
+    "screen_statistic": {
+      "name": "S_dev",
+      "value": 1.315,
+      "units": "Angstrom"
+    },
+    "substrate_distance_angstrom": 3.609,
+    "contact_count_le_8A": 15,
+    "contact_p": 0.0323,
+    "exclusion": {
+      "quantity": "S_dev (mean CA deviation after superposition)",
+      "value": 1.315,
+      "units": "Angstrom",
+      "reason": "below deviation gate 1.5716 Angstrom (95th percentile of same-protein window null)"
+    },
+    "execution_log": "execution_log.json#E041"
+  }
+]

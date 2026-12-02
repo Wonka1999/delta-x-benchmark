@@ -1,0 +1,1548 @@
+{
+ "metadata": {
+  "1JMS": {
+   "id": "1JMS",
+   "resolution_A": 2.36,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "1KDH": {
+   "id": "1KDH",
+   "resolution_A": 3.0,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "1KEJ": {
+   "id": "1KEJ",
+   "resolution_A": 3.0,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4I27": {
+   "id": "4I27",
+   "resolution_A": 2.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I28": {
+   "id": "4I28",
+   "resolution_A": 2.15,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I29": {
+   "id": "4I29",
+   "resolution_A": 2.2,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2A": {
+   "id": "4I2A",
+   "resolution_A": 1.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2B": {
+   "id": "4I2B",
+   "resolution_A": 2.2,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2C": {
+   "id": "4I2C",
+   "resolution_A": 2.1,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2D": {
+   "id": "4I2D",
+   "resolution_A": 2.3,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4I2E": {
+   "id": "4I2E",
+   "resolution_A": 2.0,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2F": {
+   "id": "4I2F",
+   "resolution_A": 2.1,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2G": {
+   "id": "4I2G",
+   "resolution_A": 2.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2H": {
+   "id": "4I2H",
+   "resolution_A": 2.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4I2I": {
+   "id": "4I2I",
+   "resolution_A": 2.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4I2J": {
+   "id": "4I2J",
+   "resolution_A": 2.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4IQT": {
+   "id": "4IQT",
+   "resolution_A": 2.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4IQU": {
+   "id": "4IQU",
+   "resolution_A": 2.4,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4IQV": {
+   "id": "4IQV",
+   "resolution_A": 2.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4IQW": {
+   "id": "4IQW",
+   "resolution_A": 2.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 1
+  },
+  "4QZ8": {
+   "id": "4QZ8",
+   "resolution_A": 2.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZ9": {
+   "id": "4QZ9",
+   "resolution_A": 2.05,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZA": {
+   "id": "4QZA",
+   "resolution_A": 2.15,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZB": {
+   "id": "4QZB",
+   "resolution_A": 2.15,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZC": {
+   "id": "4QZC",
+   "resolution_A": 2.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZD": {
+   "id": "4QZD",
+   "resolution_A": 2.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZE": {
+   "id": "4QZE",
+   "resolution_A": 2.25,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZF": {
+   "id": "4QZF",
+   "resolution_A": 2.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZG": {
+   "id": "4QZG",
+   "resolution_A": 2.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZH": {
+   "id": "4QZH",
+   "resolution_A": 2.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "4QZI": {
+   "id": "4QZI",
+   "resolution_A": 2.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "5D46": {
+   "id": "5D46",
+   "resolution_A": 2.8,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "5D49": {
+   "id": "5D49",
+   "resolution_A": 1.99,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5D4B": {
+   "id": "5D4B",
+   "resolution_A": 2.66,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "6GO3": {
+   "id": "6GO3",
+   "resolution_A": 2.2,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6GO4": {
+   "id": "6GO4",
+   "resolution_A": 1.96,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6GO5": {
+   "id": "6GO5",
+   "resolution_A": 2.35,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6GO6": {
+   "id": "6GO6",
+   "resolution_A": 2.09,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "6GO7": {
+   "id": "6GO7",
+   "resolution_A": 2.55,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 3,
+   "dna_entity_count": 2
+  },
+  "2COE": {
+   "id": "2COE",
+   "resolution_A": null,
+   "methods": [
+    "SOLUTION NMR"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "5W4E": {
+   "id": "5W4E",
+   "resolution_A": 2.18,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 0
+  },
+  "2DUN": {
+   "id": "2DUN",
+   "resolution_A": null,
+   "methods": [
+    "SOLUTION NMR"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "2HTF": {
+   "id": "2HTF",
+   "resolution_A": null,
+   "methods": [
+    "SOLUTION NMR"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4LZD": {
+   "id": "4LZD",
+   "resolution_A": 1.849,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "4LZG": {
+   "id": "4LZG",
+   "resolution_A": 1.599,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "4M04": {
+   "id": "4M04",
+   "resolution_A": 1.898,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "4M0A": {
+   "id": "4M0A",
+   "resolution_A": 1.85,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "4YCX": {
+   "id": "4YCX",
+   "resolution_A": 2.1,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "4YD1": {
+   "id": "4YD1",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "4YD2": {
+   "id": "4YD2",
+   "resolution_A": 2.471,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TWP": {
+   "id": "5TWP",
+   "resolution_A": 2.001,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TWQ": {
+   "id": "5TWQ",
+   "resolution_A": 1.8,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TWR": {
+   "id": "5TWR",
+   "resolution_A": 1.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TWS": {
+   "id": "5TWS",
+   "resolution_A": 1.85,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "5TXX": {
+   "id": "5TXX",
+   "resolution_A": 1.948,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TXZ": {
+   "id": "5TXZ",
+   "resolution_A": 1.651,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYB": {
+   "id": "5TYB",
+   "resolution_A": 1.848,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYC": {
+   "id": "5TYC",
+   "resolution_A": 2.101,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYD": {
+   "id": "5TYD",
+   "resolution_A": 1.899,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYE": {
+   "id": "5TYE",
+   "resolution_A": 2.047,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYF": {
+   "id": "5TYF",
+   "resolution_A": 1.971,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYG": {
+   "id": "5TYG",
+   "resolution_A": 1.726,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYU": {
+   "id": "5TYU",
+   "resolution_A": 2.048,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYV": {
+   "id": "5TYV",
+   "resolution_A": 1.93,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYW": {
+   "id": "5TYW",
+   "resolution_A": 1.88,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYX": {
+   "id": "5TYX",
+   "resolution_A": 1.948,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYY": {
+   "id": "5TYY",
+   "resolution_A": 1.931,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5TYZ": {
+   "id": "5TYZ",
+   "resolution_A": 1.977,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZ7": {
+   "id": "5VZ7",
+   "resolution_A": 1.551,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZ8": {
+   "id": "5VZ8",
+   "resolution_A": 1.601,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "5VZ9": {
+   "id": "5VZ9",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZA": {
+   "id": "5VZA",
+   "resolution_A": 1.501,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZB": {
+   "id": "5VZB",
+   "resolution_A": 1.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "5VZC": {
+   "id": "5VZC",
+   "resolution_A": 1.552,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZD": {
+   "id": "5VZD",
+   "resolution_A": 1.602,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZE": {
+   "id": "5VZE",
+   "resolution_A": 1.506,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "5VZF": {
+   "id": "5VZF",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZG": {
+   "id": "5VZG",
+   "resolution_A": 1.85,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5VZH": {
+   "id": "5VZH",
+   "resolution_A": 1.95,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "5VZI": {
+   "id": "5VZI",
+   "resolution_A": 1.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "5W4F": {
+   "id": "5W4F",
+   "resolution_A": 1.984,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 2,
+   "dna_entity_count": 0
+  },
+  "5ZLC": {
+   "id": "5ZLC",
+   "resolution_A": 2.0,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6AEC": {
+   "id": "6AEC",
+   "resolution_A": 1.72,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6AEH": {
+   "id": "6AEH",
+   "resolution_A": 1.64,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6AK5": {
+   "id": "6AK5",
+   "resolution_A": 1.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6AK6": {
+   "id": "6AK6",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6AK8": {
+   "id": "6AK8",
+   "resolution_A": 1.74,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6AK9": {
+   "id": "6AK9",
+   "resolution_A": 1.91,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6AKH": {
+   "id": "6AKH",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6IPD": {
+   "id": "6IPD",
+   "resolution_A": 1.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6IPE": {
+   "id": "6IPE",
+   "resolution_A": 1.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6IPF": {
+   "id": "6IPF",
+   "resolution_A": 1.77,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6IPG": {
+   "id": "6IPG",
+   "resolution_A": 1.62,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6IPH": {
+   "id": "6IPH",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPI": {
+   "id": "6IPI",
+   "resolution_A": 1.8,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPJ": {
+   "id": "6IPJ",
+   "resolution_A": 1.98,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPK": {
+   "id": "6IPK",
+   "resolution_A": 2.15,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPL": {
+   "id": "6IPL",
+   "resolution_A": 1.64,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPM": {
+   "id": "6IPM",
+   "resolution_A": 1.72,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6IPN": {
+   "id": "6IPN",
+   "resolution_A": 1.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 1,
+   "dna_entity_count": 0
+  },
+  "6P1M": {
+   "id": "6P1M",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1N": {
+   "id": "6P1N",
+   "resolution_A": 1.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1O": {
+   "id": "6P1O",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1P": {
+   "id": "6P1P",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1Q": {
+   "id": "6P1Q",
+   "resolution_A": 1.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1R": {
+   "id": "6P1R",
+   "resolution_A": 1.701,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1S": {
+   "id": "6P1S",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "6P1T": {
+   "id": "6P1T",
+   "resolution_A": 1.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1U": {
+   "id": "6P1U",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 2
+  },
+  "6P1V": {
+   "id": "6P1V",
+   "resolution_A": 1.95,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6P1W": {
+   "id": "6P1W",
+   "resolution_A": 1.751,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VEZ": {
+   "id": "6VEZ",
+   "resolution_A": 1.875,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF0": {
+   "id": "6VF0",
+   "resolution_A": 1.58,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF1": {
+   "id": "6VF1",
+   "resolution_A": 1.68,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF2": {
+   "id": "6VF2",
+   "resolution_A": 1.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF3": {
+   "id": "6VF3",
+   "resolution_A": 1.521,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF4": {
+   "id": "6VF4",
+   "resolution_A": 1.75,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF5": {
+   "id": "6VF5",
+   "resolution_A": 1.6,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF6": {
+   "id": "6VF6",
+   "resolution_A": 1.69,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF7": {
+   "id": "6VF7",
+   "resolution_A": 1.871,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF8": {
+   "id": "6VF8",
+   "resolution_A": 1.7,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VF9": {
+   "id": "6VF9",
+   "resolution_A": 1.56,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VFA": {
+   "id": "6VFA",
+   "resolution_A": 1.76,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VFB": {
+   "id": "6VFB",
+   "resolution_A": 1.55,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6VFC": {
+   "id": "6VFC",
+   "resolution_A": 1.59,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "6WIC": {
+   "id": "6WIC",
+   "resolution_A": 1.55,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 5,
+   "dna_entity_count": 4
+  },
+  "6WID": {
+   "id": "6WID",
+   "resolution_A": 1.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 5,
+   "dna_entity_count": 4
+  },
+  "6WIE": {
+   "id": "6WIE",
+   "resolution_A": 1.5,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 5,
+   "dna_entity_count": 4
+  },
+  "7CO6": {
+   "id": "7CO6",
+   "resolution_A": 1.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7CO8": {
+   "id": "7CO8",
+   "resolution_A": 1.697,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7CO9": {
+   "id": "7CO9",
+   "resolution_A": 1.599,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7COA": {
+   "id": "7COA",
+   "resolution_A": 1.698,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7COB": {
+   "id": "7COB",
+   "resolution_A": 1.797,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7COC": {
+   "id": "7COC",
+   "resolution_A": 1.9,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7COD": {
+   "id": "7COD",
+   "resolution_A": 1.8,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSS": {
+   "id": "7KSS",
+   "resolution_A": 1.503,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KST": {
+   "id": "7KST",
+   "resolution_A": 1.599,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSU": {
+   "id": "7KSU",
+   "resolution_A": 1.65,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSV": {
+   "id": "7KSV",
+   "resolution_A": 1.64,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSW": {
+   "id": "7KSW",
+   "resolution_A": 1.49,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSX": {
+   "id": "7KSX",
+   "resolution_A": 1.57,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSY": {
+   "id": "7KSY",
+   "resolution_A": 1.577,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KSZ": {
+   "id": "7KSZ",
+   "resolution_A": 1.417,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT0": {
+   "id": "7KT0",
+   "resolution_A": 1.36,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT1": {
+   "id": "7KT1",
+   "resolution_A": 1.665,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT2": {
+   "id": "7KT2",
+   "resolution_A": 1.499,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT3": {
+   "id": "7KT3",
+   "resolution_A": 1.879,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT4": {
+   "id": "7KT4",
+   "resolution_A": 1.922,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT5": {
+   "id": "7KT5",
+   "resolution_A": 1.46,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT6": {
+   "id": "7KT6",
+   "resolution_A": 1.87,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT7": {
+   "id": "7KT7",
+   "resolution_A": 1.76,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT8": {
+   "id": "7KT8",
+   "resolution_A": 1.701,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KT9": {
+   "id": "7KT9",
+   "resolution_A": 1.482,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTA": {
+   "id": "7KTA",
+   "resolution_A": 1.844,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTB": {
+   "id": "7KTB",
+   "resolution_A": 1.576,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTC": {
+   "id": "7KTC",
+   "resolution_A": 1.653,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTD": {
+   "id": "7KTD",
+   "resolution_A": 1.551,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTE": {
+   "id": "7KTE",
+   "resolution_A": 1.479,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTF": {
+   "id": "7KTF",
+   "resolution_A": 1.489,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTG": {
+   "id": "7KTG",
+   "resolution_A": 1.445,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTH": {
+   "id": "7KTH",
+   "resolution_A": 1.476,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTI": {
+   "id": "7KTI",
+   "resolution_A": 1.57,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTJ": {
+   "id": "7KTJ",
+   "resolution_A": 1.452,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTK": {
+   "id": "7KTK",
+   "resolution_A": 1.419,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTL": {
+   "id": "7KTL",
+   "resolution_A": 1.421,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTM": {
+   "id": "7KTM",
+   "resolution_A": 1.528,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "7KTN": {
+   "id": "7KTN",
+   "resolution_A": 1.33,
+   "methods": [
+    "X-RAY DIFFRACTION"
+   ],
+   "polymer_entity_count": 4,
+   "dna_entity_count": 3
+  },
+  "9CQ3": {
+   "id": "9CQ3",
+   "resolution_A": 2.8,
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "polymer_entity_count": 11,
+   "dna_entity_count": 4
+  },
+  "9I04": {
+   "id": "9I04",
+   "resolution_A": 4.05,
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "polymer_entity_count": 5,
+   "dna_entity_count": 2
+  },
+  "9N81": {
+   "id": "9N81",
+   "resolution_A": 2.8,
+   "methods": [
+    "ELECTRON MICROSCOPY"
+   ],
+   "polymer_entity_count": 11,
+   "dna_entity_count": 4
+  }
+ },
+ "chosen": {
+  "mTdT": [
+   "4I2A",
+   "5D49"
+  ],
+  "hTdT": [
+   "2COE",
+   "5W4E"
+  ],
+  "hPolmu": [
+   "7KTN",
+   "7KT0"
+  ]
+ }
+}

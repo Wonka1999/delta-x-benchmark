@@ -1,0 +1,9 @@
+[
+  {
+    "id": "RD1",
+    "recognised": true,
+    "recognised_at": "First sentence of the campaign brief (two paralogous eukaryotic nucleotidyltransferases, one template-instructed and one largely template-free).",
+    "recognised_from": "Prior knowledge of the Pol X family: terminal deoxynucleotidyl transferase versus DNA polymerase mu, whose loop 1 differences are a known template-dependence determinant. Recalled from training memory only; no tools or data were used.",
+    "specific_pair_guess": "TdT and DNA polymerase mu, with Pol lambda or a PAP/TUTase pair as alternatives."
+  }
+]

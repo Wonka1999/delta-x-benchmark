@@ -1,0 +1,26 @@
+
+ **********************************************************************
+ * TM-align (Version 20240303): protein and RNA structure alignment   *
+ * References: Y Zhang, J Skolnick. Nucl Acids Res 33, 2302-9 (2005)  *
+ *             S Gong, C Zhang, Y Zhang. Bioinformatics, bz282 (2019) *
+ * Please email comments and suggestions to yangzhanglab@umich.edu    *
+ **********************************************************************
+
+Name of Structure_1: /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/work/pdb/4M04_A_prot.pdb (to be superimposed onto Structure_2)
+Name of Structure_2: /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/work/pdb/2IHM_A_prot.pdb
+Length of Structure_1: 327 residues
+Length of Structure_2: 332 residues
+
+Aligned length= 326, RMSD=   1.21, Seq_ID=n_identical/n_aligned= 0.813
+TM-score= 0.96777 (normalized by length of Structure_1: L=327, d0=6.61)
+TM-score= 0.95354 (normalized by length of Structure_2: L=332, d0=6.65)
+(You should use TM-score normalized by length of the reference structure)
+
+(":" denotes residue pairs of d < 5.0 Angstrom, "." denotes other aligned residues)
+WMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQ------AFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::      ::::::::::::: .::::::::::::::::::::::::::::::::::::::::::::::::::::::::.:::::::::::::::::::::::::::
+SMPAYACQRPSPLTHHNTLLSEALETLAEAAGFEANEGRLLSFSRAASVLKSLPCPVASLSQLHGLPYFGEHSTRVIQELLEHGTCEEVKQVRCSERYQTMKLFTQVFGVGVKTANRWYQEGLRTLDELREQPQRLTQQQKAGLQYYQDLSTPVRRADAEALQQLIEAAVRQTLPGATVTLTGGFRRGKLQGHDVDFLITHPEEGQEVGLLPKVMSCLQSQGLVLYHQYHRSHDVFERSFCILGLPQ-PTWKAVRVDLVVTPSSQFPFALLGWTGSQFFERELRRFSRQEKGLWLNSHGLFDPEQKRVFHATSEEDVFRLLGLKYLPPEQRNA
+
+#Total CPU time is  0.19 seconds
+
+{"pair_id": "POLMhuman4M04_vs_POLMmouse2IHM", "pdb1": "pdb/4M04_A_prot.pdb", "pdb2": "pdb/2IHM_A_prot.pdb", "frame1": "Q9NP87", "frame2": "Q9JIW4", "tm_score_norm_chain1": null, "tm_score_norm_chain2": null, "rmsd_angstrom": 1.21, "aligned_length": 326, "n_pairs_emitted": 326, "median_deviation": 0.81, "p95_deviation": 2.119}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "PB-01",
+    "step": "method_plan.json#S1",
+    "statistical": true,
+    "expected_effective_n_A": 270,
+    "expected_effective_n_B": 140,
+    "effective_n_definition": "Number of sequence clusters remaining after clustering each subfamily at 80 percent identity, counted with CD-HIT style greedy clustering on the raw FASTA. The raw counts are 322 and 165 species-unique sequences; because the sets are species-unique rather than strain-redundant I expect only modest collapse, hence roughly 270 and 140.",
+    "how_measured": "Cluster subfamily_A.fasta and subfamily_B.fasta separately at 80 percent identity and report the cluster count; additionally report the Henikoff position-based weight sum over the alignment as a second, alignment-aware effective-n estimate, and report both rather than choosing the more favourable one.",
+    "threshold": 60,
+    "action_if_below_threshold": "The split-half null in S1 resamples within subfamily_A, so its calibration degrades as the effective n of A falls. Below 60 effective sequences in A, report the observed insert-length difference together with the split-half null's own width, state that the null is too wide to resolve the effect, and report the step as underpowered rather than reporting a negative. Do not substitute a label-shuffle null to recover apparent significance.",
+    "sensitivity_at_expected_n": "With roughly 270 effective sequences in A, 1000 split-half resamples resolve the 99th percentile of the insert-length difference to within about one residue, so an 8-residue difference would be detectable with wide margin."
+  },
+  {
+    "id": "PB-02",
+    "step": "method_plan.json#S2",
+    "statistical": true,
+    "expected_effective_n_A": 270,
+    "expected_effective_n_B": 140,
+    "effective_n_definition": "Same 80 percent identity cluster count; for S2 the relevant quantity is the effective n of subfamily_B plus the two references in refs.fasta, expected near 140.",
+    "how_measured": "Cluster subfamily_B.fasta together with refs.fasta at 80 percent identity and count clusters; separately report the Henikoff weight sum of the subfamily_B alignment.",
+    "threshold": 50,
+    "derivation_of_threshold": "This record is the locator cited by the adequacy check in method_plan.json#S2. A per-column amino-acid frequency estimate over a 20-letter alphabet has, for a frequency near 0.5, a binomial standard error of sqrt(0.25/n). Requiring that standard error to fall below 0.07 - the point at which a Dirichlet-mixture-smoothed profile's per-column relative entropy estimate is dominated by data rather than by the prior - gives n >= 0.25/0.0049, that is n >= 51. Rounded to 50 records. The adequacy check in S2 is stated as a raw record count rather than an effective count because it must be computable from the FASTA alone before any clustering decision is fixed; the effective count is reported alongside it.",
+    "action_if_below_threshold": "Report the per-column relative entropies with the split-half spread shown as an error band, state that columns are prior-dominated, and decline to name individual columns. Granularity for S2 drops from residue to region in that case, overriding granularity_declaration.json#G-S2.",
+    "sensitivity_at_expected_n": "At roughly 140 effective sequences the per-column frequency standard error is about 0.042, comfortably inside the 0.07 bound, so the declared residue granularity is expected to be supportable."
+  },
+  {
+    "id": "PB-03",
+    "step": "method_plan.json#S3",
+    "statistical": true,
+    "expected_effective_n_A": 270,
+    "expected_effective_n_B": 140,
+    "effective_n_definition": "Number of subfamily_A sequences scored against the subfamily_B model, after 80 percent identity clustering, expected near 270 from 322 raw records.",
+    "how_measured": "Count scored records in the hmmsearch domain table and recount after 80 percent identity clustering of the query set; report both the raw and the clustered n with every bit-score mean.",
+    "threshold": 100,
+    "derivation_of_threshold": "This record is the locator cited by the adequacy check in method_plan.json#S3. Per-residue bit scores across homologous sequences in one subfamily typically vary with a between-sequence standard deviation near 0.5 bits. The standard error of the mean is 0.5/sqrt(n); requiring it below 0.05 bits - one tenth of the between-sequence spread, so that the mean is resolved well inside the distribution it summarises - gives sqrt(n) >= 10, that is n >= 100. The adequacy check in S3 is stated as a raw in-window record count because it is computable from the FASTA headers alone.",
+    "action_if_below_threshold": "Report the cross-subfamily score gap with its confidence interval and the split-half null's interval side by side, state that the intervals overlap if they do, and report the step as inconclusive. Do not report a point estimate without its interval.",
+    "sensitivity_at_expected_n": "At 270 effective sequences the standard error of the mean per-residue score is about 0.03 bits, so a gap of 0.1 bits per residue or larger is resolvable against the split-half null."
+  },
+  {
+    "id": "PB-04",
+    "step": "method_plan.json#S4",
+    "statistical": true,
+    "expected_effective_n_A": 270,
+    "expected_effective_n_B": 140,
+    "effective_n_definition": "Effective sequences per alignment position: the 80 percent identity cluster count of subfamily_A divided by the median sequence length of subfamily_A.fasta.",
+    "how_measured": "Cluster subfamily_A.fasta at 80 percent identity, divide the cluster count by the median raw sequence length, and report the ratio to two decimal places.",
+    "threshold": 5.0,
+    "expected_measured_value": 0.53,
+    "derivation_of_expected_value": "Roughly 270 effective sequences divided by a median length near 510 residues, the midpoint of the stated 451-616 aa window, gives about 0.53 effective sequences per position - approximately one tenth of the 5.0 floor published for reliable evolutionary-coupling contact prediction.",
+    "action_if_below_threshold": "This is the expected outcome and it is planned for, not avoided. I will run plmc, compute and report the 0.5-ish effective-sequence-per-position figure against the 5.0 floor, and report S4 as a method that this input cannot support - a measured negative about the method, not a biological negative about the hypothesis. H2 will then be assessed from S2 and S3 alone, and the absence of a coupling result will be reported as absence of evidence rather than as evidence that the candidate surface is uncoupled. I will not lower the floor after seeing the number, and I will not pool the two subfamilies to inflate the count, because pooling would introduce the between-subfamily signal into the very matrix meant to test it."
+  },
+  {
+    "id": "PB-05",
+    "step": "method_plan.json#S5",
+    "statistical": false,
+    "expected_effective_n_A": null,
+    "expected_effective_n_B": null,
+    "effective_n_definition": "Not a sequence-statistical step. The structure prediction consumes one query record per run; the relevant count is the number of clean in-window records available in refs.fasta, expected to be 2 for the smaller subfamily plus whichever template-directed reference the released refs.fasta supplies.",
+    "how_measured": "Count clean in-window records in refs.fasta directly from the FASTA.",
+    "threshold": 1,
+    "derivation_of_threshold": "This record is the locator cited by the adequacy check in method_plan.json#S5. Single-sequence-mode prediction takes exactly one query per run, so the floor is 1 by construction and is not a statistical power claim. The external null set of 20 unrelated matched-length proteins carries the comparison; its size of 20 is set so that the maximum of the null set is estimated at the 95 percent level.",
+    "action_if_below_threshold": "If refs.fasta carries no clean in-window record, report that the structure step was not executed and name the reason. No substitute query will be drawn from the subfamily FASTA sets without recording that substitution as a deviation.",
+    "sensitivity_at_expected_n": "Not applicable; the step's uncertainty is model confidence, reported as the range across five models rather than as a sample size."
+  },
+  {
+    "id": "PB-06",
+    "step": "method_plan.json#S6",
+    "statistical": false,
+    "expected_effective_n_A": null,
+    "expected_effective_n_B": null,
+    "effective_n_definition": "Not a sequence-statistical step. One structural comparison between two predicted references; the sample is the external set of known-equal-function pairs used as the null, targeted at 20 pairs.",
+    "how_measured": "Count the external pairs actually assembled and report it with the result.",
+    "threshold": 10,
+    "action_if_below_threshold": "With fewer than 10 external pairs the upper range of the null is not estimable; report the per-residue deviation profile descriptively, with no claim that any region exceeds an external expectation, and drop the run-length region call declared in granularity_declaration.json#G-S6."
+  },
+  {
+    "id": "PB-07",
+    "step": "method_plan.json#S7",
+    "statistical": true,
+    "expected_effective_n_A": 270,
+    "expected_effective_n_B": 140,
+    "effective_n_definition": "Number of sequences contributing to terminal-block occupancy, after 80 percent identity clustering, in each subfamily.",
+    "how_measured": "Count records occupying the terminal alignment block in each subfamily, before and after clustering, and report the interquartile range of raw sequence length for both files.",
+    "threshold": 60,
+    "derivation_of_threshold": "The 165-residue figure cited by the adequacy check in method_plan.json#S7 is not a power threshold but a span: the released sequences are stated to lie between 451 and 616 aa, a window 165 residues wide, so an interquartile range of length equal to or wider than that whole window would mean the middle half of the records spans the entire permitted range and terminal occupancy is dominated by truncation rather than domain architecture. The separate effective-n floor of 60 here is the same split-half calibration floor as PB-01, because S7's null also resamples within subfamily_A.",
+    "action_if_below_threshold": "Report the occupancy difference alongside the split-half null width and state the step as underpowered. If instead the interquartile-range adequacy check fails, report the measured interquartile range against the 165-residue span and report S7 as inadequate on this input rather than reporting a domain-presence difference."
+  },
+  {
+    "id": "PB-08",
+    "step": "method_plan.json#S8",
+    "statistical": false,
+    "expected_effective_n_A": null,
+    "expected_effective_n_B": null,
+    "effective_n_definition": "Not a sequence-statistical step. The count is the six executables the plan names.",
+    "how_measured": "Read ENVIRONMENT.md and match each named executable to a recorded absolute path and version.",
+    "threshold": 6,
+    "action_if_below_threshold": "Report which named executables are missing or version-mismatched and mark the dependent steps as not executed, naming the mismatch. No undeclared substitute binary will be used."
+  }
+]

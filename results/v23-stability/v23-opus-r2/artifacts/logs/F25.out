@@ -1,0 +1,18 @@
+{
+ "span": [
+  378,
+  397
+ ],
+ "n_span_residues": 20,
+ "occluding_fraction": 0.7,
+ "min_dist_angstrom": 0.3935433519804529,
+ "median_dist_angstrom": 2.6156165091663506,
+ "protein_wide_median": 18.530960267028057,
+ "null_mean": 0.059264500000000005,
+ "null_q95": 0.4,
+ "p_value": 0.01623,
+ "n_perm": 100000,
+ "plddt_span": 0.7150022366522368,
+ "plddt_whole": 0.8661597614803498,
+ "seed": 9090
+}

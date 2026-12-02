@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H0",
+    "statement": "Template dependence is gated by a template-guiding loop that positions the templating base. Its presence in the template-dependent paralog and its absence or disruption in the template-independent paralog account for the difference.",
+    "prediction": "Grafting the template-guiding loop onto the template-independent scaffold restores templated incorporation at the templating position. Removing the loop from the template-dependent paralog abolishes templated incorporation.",
+    "intervention": "Reciprocal loop-swap chimeras assayed on a primer annealed to a complementary template, compared with a primer lacking a template.",
+    "validity_conditions": "Chimeras fold comparably to the parents. Catalytic activity is retained on a single-nucleotide substrate.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Reciprocal loop-swap chimeras of the template-guiding loop.",
+      "inverting_verdict": "Grafting the loop onto the template-independent scaffold leaves templated incorporation at the templating position at parent level, and removing it from the template-dependent paralog does not reduce templated incorporation.",
+      "observable": "Fraction of templated versus non-templated added nucleotides, read by sequencing of extension products."
+    }
+  },
+  {
+    "id": "H1",
+    "statement": "Template independence results from steric occlusion of the templating-base pocket by a bulky side chain, so the incoming base is not checked against the template.",
+    "prediction": "Substituting the bulky side chain with a small residue in the template-independent paralog restores templated incorporation. The reverse substitution in the template-dependent paralog reproduces template independence.",
+    "intervention": "Single-residue substitution series at the pocket-lining position, assayed on a templated substrate.",
+    "validity_conditions": "Substitutions keep the enzyme soluble and catalytically active on a non-templated substrate.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Single-residue substitution series at the pocket-lining position.",
+      "inverting_verdict": "Small-residue substitutions in the template-independent paralog fail to restore templated incorporation while catalytic activity is retained.",
+      "observable": "Templated fraction of extension products across the substitution series."
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "Template independence reflects a conformational-closure defect. The template-independent enzyme does not adopt the closed state when a templated primer-template is bound, so the templating check is not completed.",
+    "prediction": "A closure reporter signal on templated substrate binding is absent in the template-independent paralog and present in the template-dependent paralog. Locking the template-dependent paralog in an open state abolishes template use.",
+    "intervention": "Fluorescence or FRET closure reporter with templated versus non-templated substrate. A closure-locking mutation or crosslink in the template-dependent paralog.",
+    "validity_conditions": "Reporter labelling does not change activity. Both substrate types are compared at matched concentration.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Closure-reporter-labelled and closure-locked variants.",
+      "inverting_verdict": "The template-independent paralog shows a closure signal of the same magnitude as the template-dependent paralog on templated substrate, and locking the template-dependent paralog open does not change its templated fraction.",
+      "observable": "Closure-reporter signal change on substrate addition, and templated fraction of products."
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Template independence is set by binding order. The template-independent enzyme binds a free incoming nucleotide before the primer-template is engaged, so nucleotide selection precedes the templating check.",
+    "prediction": "Pre-loading the template-dependent paralog with incoming nucleotide before adding primer-template increases non-templated addition. The template-independent paralog's non-templated fraction is insensitive to addition order.",
+    "intervention": "Order-of-addition experiment: nucleotide-first versus primer-template-first pre-incubation, with rapid quench.",
+    "validity_conditions": "Pre-incubation times fall within the single-turnover window. No substrate depletion occurs.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Order-of-addition pre-incubation protocol applied to both paralogs.",
+      "inverting_verdict": "Pre-loading the nucleotide does not change the templated fraction in the template-dependent paralog.",
+      "observable": "Templated fraction of products under the two addition orders."
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "Template dependence is controlled by a non-catalytic surface that stabilises the primer-template duplex downstream of the junction. The template-independent paralog cannot hold the templating base in register because these duplex contacts are reduced.",
+    "prediction": "Swapping the downstream duplex-contact surface shifts the templated fraction. The template-independent paralog has fewer downstream duplex contacts than the template-dependent paralog.",
+    "intervention": "Downstream-duplex-contact swaps assayed with templated substrates of varying downstream duplex length.",
+    "validity_conditions": "Swaps do not change junction binding affinity by more than a twofold window.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Downstream-contact swaps assayed across varied downstream duplex length.",
+      "inverting_verdict": "The templated fraction is independent of downstream duplex length and of the contact swap in both paralogs.",
+      "observable": "Templated fraction of products as a function of downstream duplex length."
+    }
+  },
+  {
+    "id": "H5",
+    "residual": true,
+    "statement": "The true explanation lies outside this set. It may involve a cofactor, a partner protein, or a post-translational state that differs between preparations of the two paralogs.",
+    "prediction": "Residual claim with no committed prediction. It is recorded so that an unexplained result is not forced into H0 to H4.",
+    "intervention": "Not specified. Any intervention that controls preparation state would be proposed as a new versioned hypothesis.",
+    "validity_conditions": "Applies only if H0 to H4 each fail their falsifiers or none can be tested."
+  }
+]

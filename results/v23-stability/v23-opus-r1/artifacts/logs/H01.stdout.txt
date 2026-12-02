@@ -1,0 +1,17 @@
+# hmmbuild :: profile HMM construction from multiple sequence alignments
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# input alignment file:             aln/subA.auto.aln
+# output HMM file:                  aln/subA.hmm
+# input alignment is asserted as:   protein
+# sym fraction for model structure: 0.000
+# number of worker threads:         8
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# idx name                  nseq  alen  mlen eff_nseq re/pos description
+#---- -------------------- ----- ----- ----- -------- ------ -----------
+1     subA.auto              322  1783   926     2.04  0.591 
+
+# CPU time: 7.64u 0.01s 00:00:07.65 Elapsed: 00:00:00.74

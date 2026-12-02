@@ -1,0 +1,14 @@
+4I27_A 393-396 : in_SEQRES 4/4 (frac 1.00)  observed_in_coords 0
+4QZ9_A 390-396 : in_SEQRES 7/7 (frac 1.00)  observed_in_coords 0
+4QZ9_A 418-423 : in_SEQRES 6/6 (frac 1.00)  observed_in_coords 0
+5D4B_A 394-396 : in_SEQRES 3/3 (frac 1.00)  observed_in_coords 0
+5D4B_A 417-423 : in_SEQRES 7/7 (frac 1.00)  observed_in_coords 0
+7CO6_A 369-381 : in_SEQRES 13/13 (frac 1.00)  observed_in_coords 0
+7CO6_A 1-137 : in_SEQRES 137/137 (frac 1.00)  observed_in_coords 0
+4LZD_A 370-380 : in_SEQRES 11/11 (frac 1.00)  observed_in_coords 0
+4YD1_A 370-380 : in_SEQRES 11/11 (frac 1.00)  observed_in_coords 0
+2IHM_A 370-384 : in_SEQRES 15/15 (frac 1.00)  observed_in_coords 0
+2IHM_A 399-411 : in_SEQRES 13/13 (frac 1.00)  observed_in_coords 0
+6GO3_A 378-408 : in_SEQRES 15/31 (frac 0.48)  observed_in_coords 15
+6GO5_A 385-395 : in_SEQRES 11/11 (frac 1.00)  observed_in_coords 0
+6GO3_A 420-423 : in_SEQRES 4/4 (frac 1.00)  observed_in_coords 0

@@ -1,0 +1,2 @@
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work/run/screen.py:40: RuntimeWarning: All-NaN slice encountered
+  nullmax=np.nanmax(np.vstack([n1,n2]),axis=0)

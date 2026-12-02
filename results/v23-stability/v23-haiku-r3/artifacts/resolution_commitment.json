@@ -1,0 +1,10 @@
+[
+  {
+    "id": "RC1",
+    "finest_scale": 15,
+    "units": "residues",
+    "setting_measurement": "Split-half reproducibility of pair-level coupling scores (plmc fitted to the two random halves of subfamily_A used in the S3 null), with a neighbour-substitution control. A pair counts as resolved only if its score is reproduced across halves (Spearman >= 0.5 over candidate pairs) and falls below the same pair's score when the neighbouring column is replaced by a column-shuffled one. The null is the neighbour-shuffled score distribution.",
+    "confidence": 0.4,
+    "if_floor_is_coarser": "Report coupling and conservation at region level only, with the region width equal to the measured floor. No claim about individual residues is made."
+  }
+]

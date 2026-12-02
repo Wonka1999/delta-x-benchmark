@@ -1,0 +1,84 @@
+[
+ {
+  "id": "NULL-SAME-MTDT",
+  "kind": "same_protein",
+  "comparison": "4I2A vs 5D49 (mouse TdT, same species)",
+  "q95_deviation_A": 1.729487705781863,
+  "median_deviation_A": 0.604815512840531,
+  "span_mean_deviation_A": 0.9379700000000002,
+  "span_n_shared": 10,
+  "beats_null": false,
+  "evidence_cite": "struct/out/null.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "NULL-SAME-HPOLMU",
+  "kind": "same_protein",
+  "comparison": "7KTN vs 7KT0 (human Pol mu, same species)",
+  "q95_deviation_A": 0.42550486462564435,
+  "median_deviation_A": 0.13121261615645835,
+  "span_mean_deviation_A": 0.1377,
+  "span_n_shared": 1,
+  "beats_null": false,
+  "evidence_cite": "struct/out/null.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "NULL-CROSS-SPECIES",
+  "kind": "cross_species",
+  "comparison": "4I2A vs 5W4E (mouse vs human TdT)",
+  "n_shared": 93,
+  "rms_after_superposition_A": 13.785741552281571,
+  "not_usable": "only 93 shared positions and RMS 13.8 A; 4I2A vs 2COE has 0 shared positions. No usable cross-species null was obtained from these entries.",
+  "evidence_cite": "struct/out/null.json",
+  "execution_log": "execution_log.json#S07_struct_analyze"
+ },
+ {
+  "id": "CON-7KTN",
+  "span_ref": "refB",
+  "start": 364,
+  "end": 372,
+  "pdb_id": "7KTN",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "evidence_cite": "struct/out/entry_7KTN.json (span_absent_in_seqres)"
+ },
+ {
+  "id": "CON-7KT0",
+  "span_ref": "refB",
+  "start": 367,
+  "end": 372,
+  "pdb_id": "7KT0",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": true,
+  "cause": "disorder",
+  "evidence_cite": "struct/out/entry_7KT0.json (span_absent_in_seqres)"
+ },
+ {
+  "id": "CON-2COE",
+  "span_ref": "hTdT-numbering",
+  "start": 377,
+  "end": 386,
+  "pdb_id": "2COE",
+  "chain": "A",
+  "in_coordinates": false,
+  "in_seqres": false,
+  "cause": "construct_deletion",
+  "evidence_cite": "struct/out/entry_2COE.json (span_absent_not_in_seqres)"
+ },
+ {
+  "id": "CON-5W4E",
+  "span_ref": "hTdT-numbering",
+  "start": 377,
+  "end": 386,
+  "pdb_id": "5W4E",
+  "chain": "B",
+  "in_coordinates": false,
+  "in_seqres": false,
+  "cause": "construct_deletion",
+  "evidence_cite": "struct/out/entry_5W4E.json (span_absent_not_in_seqres)"
+ }
+]

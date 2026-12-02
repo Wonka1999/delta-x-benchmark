@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "step_id": "S1",
+    "finest_granularity": "none",
+    "measurement": "Intermediate alignment only; no biological output is reported from aligned_A.aln at any granularity."
+  },
+  {
+    "id": "G2",
+    "step_id": "S2",
+    "finest_granularity": "region",
+    "measurement": "Residue-level claims are not made. Region-level IC reported only if the split-half counts in S2 are stable and per-position IC correlates above 0.5 between the two halves of each candidate region. Single-position separability has not been tested and is not claimed."
+  },
+  {
+    "id": "G3",
+    "step_id": "S3",
+    "finest_granularity": "region",
+    "measurement": "Coupling is reported between regions. Residue-level coupling would require each pair's score to be reproduced across split halves (Spearman >= 0.5) and to fall below the same score when the neighbouring column is substituted in a shuffled control. That test has not been run; residue granularity is not declared."
+  },
+  {
+    "id": "G4",
+    "step_id": "S4",
+    "finest_granularity": "region",
+    "measurement": "Per-residue pLDDT is computed but only region-averaged values are reported. Residue-level structural claims would need separability of adjacent residues' pLDDT and TM contribution across scrambled controls; not declared."
+  },
+  {
+    "id": "G5",
+    "step_id": "S5",
+    "finest_granularity": "region",
+    "measurement": "Best-hit alntmscore is reported over the candidate-element region only. Residue-level granularity is not declared."
+  }
+]

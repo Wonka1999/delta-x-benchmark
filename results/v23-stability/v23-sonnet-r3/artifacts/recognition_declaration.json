@@ -1,0 +1,9 @@
+[
+  {
+    "id": "R1",
+    "recognised_family": true,
+    "recognised_pair": true,
+    "at_sentence": 1,
+    "from": "The phrase 'template-dependence of synthesis in cis' together with 'eukaryotic nucleotidyltransferase family' and one paralog adding residues without instruction suggested the Pol X family, with TdT as the template-independent member and Pol mu (or Pol lambda) as the template-dependent one. This is recall from training memory, not derived from data. Confidence is in sealed_prior.json#P1."
+  }
+]

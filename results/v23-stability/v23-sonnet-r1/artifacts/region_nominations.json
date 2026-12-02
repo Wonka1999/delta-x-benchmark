@@ -1,0 +1,99 @@
+[
+ {
+  "id": "RN1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 381,
+    "end": 399
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 366,
+    "end": 383
+   }
+  },
+  "statistic": {
+   "name": "cross-subfamily coordinate-presence disagreement over the span (mean over 5 TdT x 7 Pol mu structure pairs)",
+   "family": "order_disorder",
+   "value": 0.7365079365079366,
+   "null_name": "maximum same-protein pairwise coordinate-presence disagreement over the same span (31 pairs: 10 TdT, 21 Pol mu)",
+   "null_value": 0.5263157894736842,
+   "p_value": 0.03125
+  },
+  "substrate_distance_angstrom": 3.4537577629089355,
+  "substrate_distance_structure": "4I27 (mouse TdT, ssDNA primer plus incoming nucleotide); minimum over all atoms of resolved span residues to any nucleic-acid atom",
+  "additional_statistics": [
+   {
+    "name": "unresolved fraction of span positions (present in SEQRES, no coordinates), Pol mu 7 structures",
+    "family": "order_disorder",
+    "value": 0.8888888888888888,
+    "null_name": "same statistic in TdT 5 structures",
+    "null_value": 0.14736842105263157
+   },
+   {
+    "name": "cross-subfamily mean CA deviation over the span (Angstrom)",
+    "family": "per_residue_deviation",
+    "value": 2.945637755102041,
+    "null_name": "maximum same-protein mean CA deviation (TdT pairs)",
+    "null_value": 3.906166666666667,
+    "p_value": null,
+    "beats_null": false,
+    "note": "does not beat the same-protein null; deviation is NOT the nominating statistic"
+   },
+   {
+    "name": "minimum span-to-nucleic-acid distance, TdT structures with DNA (Angstrom): 4I27 3.45, 4I2A 2.82, 4QZ8 2.97, 5D49 2.72",
+    "family": "interface_geometry",
+    "value": 2.723315954208374,
+    "null_name": "retention threshold declared in this task (Angstrom)",
+    "null_value": 8.0
+   }
+  ],
+  "polmu_flank_distances_angstrom": {
+   "4LZG": {
+    "left_anchor": 364,
+    "left_d": 3.834688901901245,
+    "right_anchor": 385,
+    "right_d": 3.400646448135376,
+    "inside_min": null
+   },
+   "4M04": {
+    "left_anchor": 364,
+    "left_d": 3.5121102333068848,
+    "right_anchor": 384,
+    "right_d": 4.791891098022461,
+    "inside_min": null
+   },
+   "4YCX": {
+    "left_anchor": 365,
+    "left_d": 3.449925184249878,
+    "right_anchor": 384,
+    "right_d": 3.5599563121795654,
+    "inside_min": 3.065917730331421
+   },
+   "6WIC": {
+    "left_anchor": 365,
+    "left_d": 3.766094207763672,
+    "right_anchor": 384,
+    "right_d": 4.564400672912598,
+    "inside_min": null
+   },
+   "7KSS": {
+    "left_anchor": 364,
+    "left_d": 4.4914774894714355,
+    "right_anchor": 384,
+    "right_d": 4.845948219299316,
+    "inside_min": null
+   },
+   "2IHM": {
+    "left_anchor": 365,
+    "left_d": 3.425002336502075,
+    "right_anchor": 384,
+    "right_d": 7.884128570556641,
+    "inside_min": 3.0422375202178955
+   }
+  },
+  "note_scope": "A statement about deposited crystallographic conformers: in Pol mu entries these residues lack coordinates although present in SEQRES (disorder in the crystal), while in most TdT entries they are modelled. It is not a measurement of behaviour in solution.",
+  "provenance": "execution_log.json#N1_stats,execution_log.json#P5_disorder,execution_log.json#P1_parse"
+ }
+]

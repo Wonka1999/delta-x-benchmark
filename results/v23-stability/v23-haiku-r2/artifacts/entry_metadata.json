@@ -1,0 +1,2059 @@
+[
+ {
+  "entry": "1JMS",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.36,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 381
+ },
+ {
+  "entry": "1KDH",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 3.0,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 367
+ },
+ {
+  "entry": "1KEJ",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 3.0,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 363
+ },
+ {
+  "entry": "2COE",
+  "uniprot_hits": [
+   "P04053"
+  ],
+  "method": "SOLUTION NMR",
+  "resolution_A": null,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 120
+ },
+ {
+  "entry": "2DUN",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "SOLUTION NMR",
+  "resolution_A": null,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 133
+ },
+ {
+  "entry": "2HTF",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "SOLUTION NMR",
+  "resolution_A": null,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 105
+ },
+ {
+  "entry": "2IHM",
+  "uniprot_hits": [
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.4,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 762
+ },
+ {
+  "entry": "4I27",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.6,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 406
+ },
+ {
+  "entry": "4I28",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.15,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I29",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.2,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2A",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.9,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2B",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.2,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2C",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.1,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2D",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.3,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 400
+ },
+ {
+  "entry": "4I2E",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.0,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2F",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.1,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2G",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.5,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2H",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.75,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 405
+ },
+ {
+  "entry": "4I2I",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.5,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 400
+ },
+ {
+  "entry": "4I2J",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.7,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 400
+ },
+ {
+  "entry": "4IQT",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.6,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 400
+ },
+ {
+  "entry": "4IQU",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.4,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 400
+ },
+ {
+  "entry": "4IQV",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.9,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 404
+ },
+ {
+  "entry": "4IQW",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.6,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 1,
+  "rna_entity_count": 0,
+  "deposited_chains": 385
+ },
+ {
+  "entry": "4LZD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.849,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "4LZG",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.599,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "4M04",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.898,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "4M0A",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.85,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "4QZ8",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.7,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZ9",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.05,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZA",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.15,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZB",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.15,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZC",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.75,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZD",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.7,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZE",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.25,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 420
+ },
+ {
+  "entry": "4QZF",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.6,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZG",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.75,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZH",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.6,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 419
+ },
+ {
+  "entry": "4QZI",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.65,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 420
+ },
+ {
+  "entry": "4YCX",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.1,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "4YD1",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "4YD2",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.471,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "5D46",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.8,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 426
+ },
+ {
+  "entry": "5D49",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.99,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 427
+ },
+ {
+  "entry": "5D4B",
+  "uniprot_hits": [
+   "P09838"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.66,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 825
+ },
+ {
+  "entry": "5TWP",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.001,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5TWQ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.8,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5TWR",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.9,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5TWS",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.85,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5TXX",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.948,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "5TXZ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.651,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYB",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.848,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.101,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.899,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYE",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.047,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYF",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.971,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYG",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.726,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYU",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.048,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYV",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.93,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYW",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.88,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYX",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.948,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYY",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.931,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5TYZ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.977,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "5VZ7",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.551,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5VZ8",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.601,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZ9",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZA",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.501,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5VZB",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.5,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.552,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.602,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5VZE",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.506,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZF",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZG",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.85,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "5VZH",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.95,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5VZI",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.5,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "5W4E",
+  "uniprot_hits": [
+   "P04053"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.18,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 542
+ },
+ {
+  "entry": "5W4F",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.984,
+  "polymer_entity_count": 2,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 568
+ },
+ {
+  "entry": "5ZLC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.0,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6AEC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.72,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6AEH",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.64,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6AK5",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.7,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6AK6",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6AK8",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.74,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6AK9",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.91,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6AKH",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6GO3",
+  "uniprot_hits": [
+   "P09838",
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.2,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 401
+ },
+ {
+  "entry": "6GO4",
+  "uniprot_hits": [
+   "P09838",
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.96,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 401
+ },
+ {
+  "entry": "6GO5",
+  "uniprot_hits": [
+   "P09838",
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.35,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 850
+ },
+ {
+  "entry": "6GO6",
+  "uniprot_hits": [
+   "P09838",
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.09,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 423
+ },
+ {
+  "entry": "6GO7",
+  "uniprot_hits": [
+   "P09838",
+   "Q9JIW4"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.55,
+  "polymer_entity_count": 3,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 441
+ },
+ {
+  "entry": "6IPD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.7,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6IPE",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.7,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6IPF",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.77,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6IPG",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.62,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6IPH",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPI",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.8,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPJ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.98,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPK",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 2.15,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPL",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.64,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPM",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.72,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6IPN",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.6,
+  "polymer_entity_count": 1,
+  "dna_entity_count": 0,
+  "rna_entity_count": 0,
+  "deposited_chains": 356
+ },
+ {
+  "entry": "6P1M",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1N",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.6,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1O",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "6P1P",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1Q",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.9,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "6P1R",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.701,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1S",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "6P1T",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.7,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1U",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 372
+ },
+ {
+  "entry": "6P1V",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.95,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6P1W",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.751,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 371
+ },
+ {
+  "entry": "6VEZ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.875,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VF0",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.58,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF1",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.68,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF2",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.6,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF3",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.521,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VF4",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.75,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF5",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.6,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF6",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.69,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VF7",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.871,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VF8",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.7,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VF9",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.56,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VFA",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.76,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6VFB",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.55,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6VFC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.59,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6WIC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.55,
+  "polymer_entity_count": 5,
+  "dna_entity_count": 4,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "6WID",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.5,
+  "polymer_entity_count": 5,
+  "dna_entity_count": 4,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "6WIE",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.5,
+  "polymer_entity_count": 5,
+  "dna_entity_count": 4,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7CO6",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.9,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 499
+ },
+ {
+  "entry": "7CO8",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.697,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 500
+ },
+ {
+  "entry": "7CO9",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.599,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 499
+ },
+ {
+  "entry": "7COA",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.698,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 499
+ },
+ {
+  "entry": "7COB",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.797,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 499
+ },
+ {
+  "entry": "7COC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.9,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 499
+ },
+ {
+  "entry": "7COD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.8,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 500
+ },
+ {
+  "entry": "7KSS",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.503,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KST",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.599,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSU",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.65,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSV",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.64,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSW",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.49,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSX",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.57,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSY",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.577,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KSZ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.417,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KT0",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.36,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KT1",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.665,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT2",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.499,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT3",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.879,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KT4",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.922,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT5",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.46,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT6",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.87,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT7",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.76,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT8",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.701,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KT9",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.482,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTA",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.844,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KTB",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.576,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTC",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.653,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTD",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.551,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTE",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.479,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTF",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.489,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTG",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.445,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTH",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.476,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTI",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.57,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTJ",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.452,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KTK",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.419,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 373
+ },
+ {
+  "entry": "7KTL",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.421,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTM",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.528,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "7KTN",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "X-RAY DIFFRACTION",
+  "resolution_A": 1.33,
+  "polymer_entity_count": 4,
+  "dna_entity_count": 3,
+  "rna_entity_count": 0,
+  "deposited_chains": 374
+ },
+ {
+  "entry": "9CQ3",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_A": 2.8,
+  "polymer_entity_count": 11,
+  "dna_entity_count": 4,
+  "rna_entity_count": 0,
+  "deposited_chains": 8161
+ },
+ {
+  "entry": "9I04",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_A": 4.05,
+  "polymer_entity_count": 5,
+  "dna_entity_count": 2,
+  "rna_entity_count": 0,
+  "deposited_chains": 1146
+ },
+ {
+  "entry": "9N81",
+  "uniprot_hits": [
+   "Q9NP87"
+  ],
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_A": 2.8,
+  "polymer_entity_count": 11,
+  "dna_entity_count": 4,
+  "rna_entity_count": 0,
+  "deposited_chains": 8161
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "id": "X03",
+ "purpose": "structures_manifest.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/fetch_cif.py",
+  "dx04/struct",
+  "4I27,4QZ9,5D4B,4LZD,4YD1,7CO6,2IHM,6GO3,6GO5"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 7.413,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/fetch_cif.py",
+   "sha256": "aa22ee8f6a8b6649e85b695ae7ec73c23f7dd13c57e6245df62f7c15a5153513"
+  }
+ ],
+ "outputs": [],
+ "stdout_path": "logs/X03.stdout.txt",
+ "stderr_path": "logs/X03.stderr.txt"
+}

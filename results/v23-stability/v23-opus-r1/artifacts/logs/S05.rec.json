@@ -1,0 +1,36 @@
+{
+ "id": "S05",
+ "purpose": "nominated_regions.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step5_clf.py",
+  "aln/all.auto.aln",
+  "20261201",
+  "results/clf.npz"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 8.82,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  },
+  {
+   "path": "run/step5_clf.py",
+   "sha256": "021540f326fe402ff8ec358d630bb50d562de122dfd4fe970898b946e0ab9588"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "results/clf.npz",
+   "sha256": "993197c3d4b87eb64153336ca4a6a5131201d98ff78a2d464b76ab7e2358fbf0"
+  }
+ ],
+ "stdout_path": "logs/S05.stdout.txt",
+ "stderr_path": "logs/S05.stderr.txt"
+}

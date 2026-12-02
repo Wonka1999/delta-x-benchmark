@@ -1,0 +1,47 @@
+[
+ {
+  "id": "CD1",
+  "limit": "Behaviour in solution",
+  "statement": "The nomination is a statement about deposited crystallographic conformers. The span (mTdT 381-399) has no coordinates in 7 of 7 Pol mu entries (unresolved fraction per entry: 4LZD 0.61, 4LZG 1.00, 4M04 1.00, 4YCX 0.83, 6WIC 1.00, 7KSS 1.00, 2IHM 0.78) and in 1 of 5 TdT entries. Missing density shows the residues are not ordered in the crystal lattice; the structural data in hand do not reach flexibility, ensemble or occupancy in solution (that needs NMR, HDX, SAXS or similar, none of which was analysed).",
+  "number": 0.8888888888888888,
+  "provenance": "execution_log.json#N1_stats"
+ },
+ {
+  "id": "CD2",
+  "limit": "Causation and direction",
+  "statement": "No claim is made that the disorder or the loop difference causes template dependence or independence. Nothing was perturbed: 0 mutant or chimeric structures were analysed (a loop-swap chimera entry, 6GO5, was downloaded to pdb/ and parsed but not used in any statistic), and no activity data exist in this task, so the observed association between an unresolved loop and a subfamily has no direction.",
+  "number": 0,
+  "provenance": "execution_log.json#D_6GO5,execution_log.json#P1_parse"
+ },
+ {
+  "id": "CD3",
+  "limit": "Single-residue resolution",
+  "statement": "No claim is made at single residue scale. The order/disorder boundary is not fixed between entries: the first unresolved position in the mTdT frame ranges 380-385 and the last 395-400 across the 7 Pol mu entries, so a span edge is uncertain by about 5 residues. Smallest span reported is 19 residues; per-residue deviation was not tested for separability from adjacent positions.",
+  "number": 5.0,
+  "provenance": "execution_log.json#P5_disorder,execution_log.json#N1_stats"
+ },
+ {
+  "id": "CD4",
+  "limit": "Deviation is not a sufficient statistic",
+  "statement": "Over the nominated span the cross-subfamily mean CA deviation is 2.95 A, below the same-protein maxima (3.91 A TdT pairs, 4.02 A Pol mu pairs). The deviation screen ranked the span's neighbourhood second and mTdT 412-426 first; the latter is 19.6 A from the nucleic acid in 4I27.",
+  "number": 2.945637755102041,
+  "provenance": "execution_log.json#N1_stats,execution_log.json#P4_screen"
+ },
+ {
+  "id": "CD5",
+  "limit": "Same-protein null across species for TdT",
+  "statement": "No experimental TdT structure from a second species was available among search results (human P04053: 2COE NMR BRCT domain and 5W4E NLS peptide complex; bovine P06526 search returned an error), so the TdT null is mouse-only (n=10 pairs). The different-species null exists for Pol mu only (human versus mouse 2IHM; 2 aligned pairs at the span).",
+  "number": 0,
+  "provenance": "execution_log.json#Q_P04053,execution_log.json#Q_P06526"
+ },
+ {
+  "id": "CD6",
+  "limit": "Distance to substrate for unresolved residues",
+  "statement": "Residues without coordinates have no distance. In Pol mu entries 4LZG, 4M04, 6WIC and 7KSS 0 span residues are resolved; the distances reported for Pol mu are from the nearest resolved flank residues (3.40-7.88 A) and bound the span only loosely. The nominated distance (3.45 A) is from the TdT entry 4I27, where 0.79 of span positions are resolved.",
+  "number": 3.400646448135376,
+  "provenance": "execution_log.json#N1_stats"
+ },
+ {
+  "id": "CD7",
+  "limit": "Threshold dependence of the candidate screen",
+  "statement": "The 8 A distance retention threshold was set after the distances were seen. At 10 A, 1

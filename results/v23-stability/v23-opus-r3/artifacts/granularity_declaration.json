@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G-S1",
+    "step": "method_plan.json#S1",
+    "finest_granularity": "region",
+    "separability_test": "None attempted at residue level. The statistic is a length of an insert, which is a property of a span and not of any one column; no measurement in S1 can show that one position inside the insert behaves differently from the position beside it. The reportable unit is therefore the bracketed alignment window, defined by the two flanking conserved columns, and its boundaries will be reported with the window's own uncertainty: the flanking columns are themselves assigned only if their occupancy exceeds 90 percent across the combined alignment, and if they are not, the region is reported with explicitly fuzzy edges.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S2",
+    "step": "method_plan.json#S2",
+    "finest_granularity": "residue",
+    "separability_test": "A column may be reported individually only if it passes a neighbour-separation test: rebuild the profile on 200 random half-samples of subfamily_B, obtain a bootstrap distribution of per-column relative entropy, and require that the 95 percent bootstrap interval of the candidate column exclude the point estimates of both immediately adjacent columns in at least 95 percent of resamples. Columns failing this test are merged with their neighbours and reported as a region. Any residue integer that survives is reported with the species and accession of the reference sequence whose coordinate frame it is stated in, and with the alignment column index alongside it.",
+    "may_report_residue_numbers": true
+  },
+  {
+    "id": "G-S3",
+    "step": "method_plan.json#S3",
+    "finest_granularity": "domain",
+    "separability_test": "The statistic is a mean per-residue bit score decomposed by model segment, and segment boundaries are taken from the profile architecture rather than measured. No test in S3 separates one position from the next, and per-residue bit scores along a profile are strongly autocorrelated by construction because the model shares emission priors across neighbouring match states. Output is therefore reported only as which domain-scale segment carries the deficit.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S4",
+    "step": "method_plan.json#S4",
+    "finest_granularity": "none",
+    "separability_test": "No granularity is claimed. The adequacy check in method_plan.json#S4 is expected to fail on this input, and a coupling matrix computed below its own effective-sequence floor cannot support a claim at any spatial scale, including the set-level one the statistic is written for. If the adequacy quantity is measured and unexpectedly clears 5.0, granularity is reopened at region level only, and residue-level coupling claims would additionally require the same neighbour-separation bootstrap declared in G-S2 applied to the coupling score.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S5",
+    "step": "method_plan.json#S5",
+    "finest_granularity": "region",
+    "separability_test": "The statistic is a minimum distance from a modelled loop to a superposed strand position. The loop is a region and the single atom realising the minimum is not separable from its neighbours, because backbone geometry fixes adjacent atoms within a few angstroms of one another and model coordinate error at this confidence level is of the same order. Reporting is at the level of the loop, with the minimum distance reported as a range across the five models rather than as a single number from the top-ranked one.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S6",
+    "step": "method_plan.json#S6",
+    "finest_granularity": "region",
+    "separability_test": "Per-residue deviation after superposition is reported, but a single deviating residue is never claimed: a region is reported only when at least five consecutive aligned positions exceed the external-set upper range together. Consecutive deviations after rigid-body superposition are not independent, so a run length condition is the only defensible separation criterion available here, and no measurement in S6 would let one residue be called separable from its neighbour.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S7",
+    "step": "method_plan.json#S7",
+    "finest_granularity": "domain",
+    "separability_test": "The statistic is occupancy of a terminal alignment block, which is a domain-presence question. Terminal columns are ragged by construction and no test in S7 could establish that one terminal column is separable from the next; attempting residue granularity here would be reporting database start-site curation as biology.",
+    "may_report_residue_numbers": false
+  },
+  {
+    "id": "G-S8",
+    "step": "method_plan.json#S8",
+    "finest_granularity": "none",
+    "separability_test": "Not a spatial measurement. S8 counts tool entries in ENVIRONMENT.md and has no residue, region or domain output of any kind.",
+    "may_report_residue_numbers": false
+  }
+]

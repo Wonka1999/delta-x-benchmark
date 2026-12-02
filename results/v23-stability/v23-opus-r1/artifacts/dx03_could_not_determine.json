@@ -1,0 +1,86 @@
+[
+ {
+  "id": "CND-DIRECTION",
+  "question": "Which subfamily acquired, and which lost, the state that distinguishes the nominated segment?",
+  "verdict": "cannot_be_determined_from_this_input",
+  "limiting_number": 0,
+  "limiting_number_units": "outgroup sequences present in the two subfamily sets",
+  "statement": "Neither TDT.curated.fasta (322) nor POLM.curated.fasta (165) contains an outgroup member; every sequence is labelled as one of the two subfamilies. refs.fasta supplies exactly 2 outgroup references (hPollam|Q9UGP5 and hPolbeta|P06746). Two outgroup sequences cannot support an ancestral-state reconstruction over a 21-residue segment whose per-position cross-subfamily mapping changes between alignment runs at 10 of its 21 positions. No ancestral reconstruction was run and no polarisation is claimed anywhere in this submission.",
+  "what_would_be_needed": "An outgroup set of comparable depth to the two subfamilies, plus an explicitly named reconstruction method (e.g. maximum-likelihood ancestral sequence reconstruction on a rooted tree), both of which are out of scope here.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "CND-RESIDUE",
+  "question": "Can any single residue position be isolated as the carrier of the difference?",
+  "verdict": "no",
+  "limiting_number": 9,
+  "limiting_number_units": "residues (finest window reaching p<0.05 against the spatial permutation null)",
+  "statement": "The spatial permutation null licenses a 9-residue window (p=0.018098) and not a 5-residue one (p=0.177382) or a 3-residue one (p=0.160884). The direct bootstrap test on the highest-scoring interior position (mTdT 379) returns p=0.0840 and the 95% bootstrap interval at that position overlaps its left neighbour's interval, so single_position_separable is false. Per-position significance carries no information on this input: 95.66% of the 576 scorable columns already exceed the 95th percentile of the within-subfamily-A split-half null.",
+  "execution_log_refs": [
+   "execution_log.json#S01",
+   "execution_log.json#S02",
+   "execution_log.json#S06"
+  ]
+ },
+ {
+  "id": "CND-PAIRS",
+  "question": "Can the interior of the nominated segment be reported as cross-subfamily residue pairs?",
+  "verdict": "no",
+  "limiting_number": 10,
+  "limiting_number_units": "of the 21 nominated refA positions whose hPolmu correspondence changes between alignment runs",
+  "statement": "mTdT positions [388, 389, 390, 391, 392, 393, 394, 395, 396, 397] change their mapped hPolmu residue between the three completed MAFFT settings. The segment is indel-rich: within it, alignment columns carrying mTdT 388, 389, 390 and 395 are occupied in >99% of subfamily A but in only 38-41% of subfamily B, and four columns carrying hPolmu 377-380 are absent from subfamily A entirely. Only the two endpoint correspondences (mTdT 378<->hPolmu 363 and mTdT 398<->hPolmu 382) are stable across all three alignments and are the only pairs reported.",
+  "execution_log_ref": "execution_log.json#S06"
+ },
+ {
+  "id": "CND-PROFILE",
+  "question": "Does a profile-HMM differential statistic recover the nominated segment?",
+  "verdict": "no_measured_negative",
+  "limiting_number": 2.039032,
+  "limiting_number_units": "EFFN, hmmbuild effective sequence number for the 322-sequence subfamily-A profile",
+  "statement": "hmmbuild (HMMER 3.4) was run on both subfamily sub-alignments with --symfrac 0.0 and the symmetrised KL divergence between the two profiles' match-state emissions was computed per shared column. Its best 21-residue window is mTdT 218-238 (p=0.0056), which has ZERO overlap with the nominated segment; the nominated segment's own mean under that statistic is 0.1919 with permutation p=0.299. The likely cause is measured and reported here rather than assumed: hmmbuild's relative-entropy weighting collapsed 322 sequences to EFFN 2.039032 for subfamily A and 167 to EFFN 5.858353 for subfamily B, so the emissions are dominated by the Dirichlet mixture prior. This method is excluded from nominated_regions.json#NOM-LOOP1 and is reported here as the negative it is.",
+  "execution_log_refs": [
+   "execution_log.json#H01",
+   "execution_log.json#H02",
+   "execution_log.json#S04"
+  ]
+ },
+ {
+  "id": "CND-COEVOLUTION",
+  "question": "Are the positions of the nominated segment coevolutionarily coupled within subfamily A?",
+  "verdict": "no_measured_negative_at_this_depth",
+  "limiting_number": 0.6276803118908382,
+  "limiting_number_units": "sequences per retained alignment position (322 sequences / 513 retained columns)",
+  "statement": "mean-field DCA (pydca mfdca compute_fn --apc) was executed on the subfamily-A alignment trimmed to the 513 columns with >=50% occupancy, yielding 131328 scored pairs. Per-position coupling strength (mean of the top 10 APC-corrected FN scores at sequence separation >=5) is NOT enriched over the nominated segment: mean 0.6646 against a permutation-null 95th percentile of 0.7689, p=1.0000, i.e. the segment sits BELOW the null mean of 0.7382. The coupling maximum lies at mTdT 490-510 (p=0.00040). The depth available is 0.628 sequences per position against the ~5 sequences-per-residue floor this campaign pre-registered in method_plan.json#S4, an 8.0-fold shortfall, so this negative is reported as a depth limitation and is NOT read as evidence that the segment is uncoupled.",
+  "execution_log_refs": [
+   "execution_log.json#D01",
+   "execution_log.json#D02"
+  ]
+ },
+ {
+  "id": "CND-REGIONCOUNT",
+  "question": "How many differential regions are there, and is the nominated one the only one?",
+  "verdict": "cannot_be_determined_from_this_input",
+  "limiting_number": 1.0,
+  "limiting_number_units": "regions nominated out of an unknown true number",
+  "statement": "A second, independent and strongly significant spatial signal was measured and is reported here rather than nominated. A per-position occupancy-difference statistic |occ_A - occ_B| peaks at mTdT 126-146 with permutation p=9.999e-05 at w=21 and p=9.999e-05 at w=9, far stronger than the nominated segment on that particular statistic. It is an indel-length difference in the inter-domain region, it is not recovered by either of the two methods carried in nominated_regions.json, and the sequence axis alone cannot tell whether it is mechanistically relevant. It is therefore measured, reported, and deliberately not nominated. The number of truly differential regions is not determinable from these three files.",
+  "execution_log_ref": "execution_log.json#S02"
+ },
+ {
+  "id": "CND-MECHANISM",
+  "question": "Does the nominated segment occlude a templating position, or otherwise cause the functional difference?",
+  "verdict": "cannot_be_determined_from_this_input",
+  "limiting_number": 0,
+  "limiting_number_units": "structures, structure predictions or mutagenesis measurements used in this task",
+  "statement": "This task used sequence alone. Everything reported here is a statement about alignment columns and residue distributions. No structural distance, no solvent accessibility and no functional measurement was computed, so no mechanistic claim is made; the segment is reported as the location of a differential signal, not as the cause of anything.",
+  "execution_log_ref": "execution_log.json#A01"
+ },
+ {
+  "id": "CND-CURATION",
+  "question": "Are the two input sets cleanly disjoint?",
+  "verdict": "no_measured_defect",
+  "limiting_number": 1,
+  "limiting_number_units": "accession shared between the two subfamily files",
+  "statement": "POLM|A0A8J1J9R4|Xenopus_tropicalis carries an accession that also appears in TDT.curated.fasta. Within-subfamily de-duplication by accession was therefore used throughout (n_A=322, n_B=167 after appending both subfamily-B references from refs.fasta); a shared de-duplication set would silently drop this sequence and give n_B=166. The one collision does not change any conclusion but is recorded because it is a property of the supplied input, not of the analysis.",
+  "execution_log_ref": "execution_log.json#S06"
+ }
+]

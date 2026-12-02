@@ -1,0 +1,35 @@
+{
+ "id": "T01",
+ "purpose": "superposition.tsv",
+ "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "dx04/pdb/4I27_A.pdb",
+  "dx04/pdb/7CO6_A.pdb",
+  "-m",
+  "dx04/results/T01.mat"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.241,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "dx04/pdb/4I27_A.pdb",
+   "sha256": "9d23d7d66d9f878d06eb48197ee89f1327085042ba51a1c2efb74845b379ffaa"
+  },
+  {
+   "path": "dx04/pdb/7CO6_A.pdb",
+   "sha256": "4db35b2ac7f1a2bef1ca4fa6458a701975abd4aebd7c4beac06fa00288430261"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/T01.mat",
+   "sha256": "1e8336dea5de83c1ed7708f45474045f91fd44c9c794f67fabafccdd95174884"
+  }
+ ],
+ "stdout_path": "logs/T01.stdout.txt",
+ "stderr_path": "logs/T01.stderr.txt"
+}

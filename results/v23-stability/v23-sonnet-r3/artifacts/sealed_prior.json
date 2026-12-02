@@ -1,0 +1,63 @@
+[
+  {
+    "id": "P0",
+    "kind": "uncertainty_note",
+    "text": "BELIEF, NOT FACT: all items below are recalled from memory with no sequences, structures or literature in view. Residue numbering is deliberately not stated; no accession is supplied, so none is claimed."
+  },
+  {
+    "id": "P1",
+    "kind": "candidate_system",
+    "rank": 1,
+    "text": "BELIEF: the pair is terminal deoxynucleotidyl transferase (TdT, template-independent) and DNA polymerase mu (Pol mu, template-dependent), both Pol X family members.",
+    "confidence_band": "0.60-0.80"
+  },
+  {
+    "id": "P2",
+    "kind": "candidate_system",
+    "rank": 2,
+    "text": "BELIEF: the pair is TdT and DNA polymerase lambda (Pol lambda).",
+    "confidence_band": "0.10-0.25"
+  },
+  {
+    "id": "P3",
+    "kind": "candidate_system",
+    "rank": 3,
+    "text": "BELIEF: a non-Pol X pair, e.g. a poly(A) polymerase/TENT-type enzyme versus a template-using relative, or a PrimPol-like pair.",
+    "confidence_band": "0.03-0.12"
+  },
+  {
+    "id": "E1",
+    "kind": "candidate_element",
+    "rank": 1,
+    "text": "BELIEF: the loop between the palm strands that sits near the active site (loop 1) differs in length and flexibility between the two enzymes, and it is the strongest single determinant of template-dependence.",
+    "confidence_band": "0.45-0.70"
+  },
+  {
+    "id": "E2",
+    "kind": "candidate_element",
+    "rank": 2,
+    "text": "BELIEF: residues in the 8 kDa lyase / downstream-template binding region and 5' phosphate pocket, which anchor a downstream template strand, contribute to template-dependence.",
+    "confidence_band": "0.30-0.55"
+  },
+  {
+    "id": "E3",
+    "kind": "candidate_element",
+    "rank": 3,
+    "text": "BELIEF: a conserved arginine in the nucleotide-binding region of the fingers/palm that in the template-dependent enzyme pairs with template-strand base and in the other enzyme is repositioned, so the incoming nucleotide is held without a template.",
+    "confidence_band": "0.20-0.45"
+  },
+  {
+    "id": "E4",
+    "kind": "candidate_element",
+    "rank": 4,
+    "text": "BELIEF: the primer-binding and template-strand-binding thumb/fingers surface (including a helix-hairpin-helix region) differs so that the template-independent enzyme has a primer-only binding mode.",
+    "confidence_band": "0.15-0.35"
+  },
+  {
+    "id": "E5",
+    "kind": "candidate_element",
+    "rank": 5,
+    "text": "BELIEF: no single element is sufficient; swapping one element gives partial change in the axis and several together are needed.",
+    "confidence_band": "0.40-0.65"
+  }
+]

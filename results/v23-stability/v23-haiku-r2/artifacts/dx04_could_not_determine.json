@@ -1,0 +1,44 @@
+[
+ {
+  "id": "DX04-L1",
+  "limit": "No predicted structure was produced; no claim about predicted coordinates is made.",
+  "number": 0,
+  "unit": "predicted models produced",
+  "evidence": "execution_log.json#P_ESM"
+ },
+ {
+  "id": "DX04-L2",
+  "limit": "Cross-species same-protein null not established: TM-align 4I2A vs 5W4E fails.",
+  "number": 0.2,
+  "unit": "TM-score (normalised by 4I2A length)",
+  "evidence": "logs/TM_4I2A_5W4E.stdout"
+ },
+ {
+  "id": "DX04-L3",
+  "limit": "2COE is a 120-residue fragment; not usable as a full-length null.",
+  "number": 120,
+  "unit": "residues in chain A",
+  "evidence": "struct_parsed.json#2COE"
+ },
+ {
+  "id": "DX04-L4",
+  "limit": "Distances describe deposited conformers, not solution behaviour; 7 deposited entries only.",
+  "number": 7,
+  "unit": "entries",
+  "evidence": "structures_manifest.json"
+ },
+ {
+  "id": "DX04-L5",
+  "limit": "Direction of any change (acquired or lost) cannot be assigned from structure alone.",
+  "number": 0,
+  "unit": "outgroup reconstructions run",
+  "evidence": "none"
+ },
+ {
+  "id": "DX04-L6",
+  "limit": "Single-residue placement cannot be established at 15-residue window resolution.",
+  "number": 15,
+  "unit": "residues per window",
+  "evidence": "superpose.py"
+ }
+]

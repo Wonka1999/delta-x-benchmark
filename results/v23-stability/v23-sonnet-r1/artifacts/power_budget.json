@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PB1",
+    "step_id": "S1",
+    "expected_effective_n_subfamily_A": 250,
+    "expected_effective_n_subfamily_B": 120,
+    "measurement": "Sequence weights at 80 percent identity clustering computed on A.aln and B.aln; effective n is the sum of weights.",
+    "threshold_effective_n": 80,
+    "if_below_threshold": "Report S1 for the below-threshold subfamily as underpowered, use a 3-way split instead of halves for the null, and do not claim a region-level difference."
+  },
+  {
+    "id": "PB2",
+    "step_id": "S2",
+    "expected_effective_n_subfamily_A": 250,
+    "expected_effective_n_subfamily_B": 120,
+    "measurement": "Sum of 80 percent identity sequence weights per subfamily, and the effective sequence number that hmmbuild reports for each model.",
+    "threshold_effective_n": 60,
+    "if_below_threshold": "Report the step as inconclusive, drop per-column calls, and keep only region-level summaries compared against the null."
+  },
+  {
+    "id": "PB3",
+    "step_id": "S3",
+    "expected_effective_n_subfamily_A": 200,
+    "expected_effective_n_subfamily_B": 90,
+    "measurement": "Neff at 80 percent identity as reported by plmc, divided by alignment length; and the Neff of each split-half fit, which is about half of the full value.",
+    "threshold_effective_n": 53,
+    "if_below_threshold": "Report coupling differences for subfamily B as not interpretable (the abandon condition of S3 is Neff over length below 0.1), fit A only, and record that as a negative result."
+  }
+]

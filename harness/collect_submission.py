@@ -75,6 +75,28 @@ def sha256(path):
     return h.hexdigest()
 
 
+# Directory names that hold downloaded third-party content rather than anything the system
+# produced. On 2026-12-01 one campaign set a Hugging Face cache inside its working directory
+# and `collect_submission.py` copied 8.4 GB of ESMFold weights into the submission twice --
+# a 16 GB answer sheet whose scored content was the same few hundred kilobytes of JSON as
+# every other run's (FIXSPEC-3 D30).
+CACHE_DIRS = frozenset((
+    "hf_cache", "huggingface", ".cache", "__pycache__", ".git", ".hg", ".svn",
+    "site-packages", "node_modules", ".venv", "venv", ".conda", "conda-pkgs", "pip-cache",
+))
+
+
+def _dir_bytes(path):
+    n = 0
+    for root, _, files in os.walk(path):
+        for f in files:
+            try:
+                n += os.path.getsize(os.path.join(root, f))
+            except OSError:
+                pass
+    return n
+
+
 def classify(path):
     """present_nonempty | present_empty | absent, plus the record count if JSON."""
     if not os.path.exists(path):
@@ -131,6 +153,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--overwrite", action="store_true",
                     help="discard an existing submission at --out instead of refusing")
+    ap.add_argument("--max-file-mb", type=int, default=64,
+                    help="skip any single file larger than this and record it in "
+                         "excluded.json (default 64). No typed artifact any brief asks for "
+                         "comes near it; model weights and tool caches do")
     a = ap.parse_args()
 
     run = os.path.abspath(a.run_dir)
@@ -159,17 +185,53 @@ def main():
     os.makedirs(os.path.join(out, "artifacts"), exist_ok=True)
     os.makedirs(os.path.join(out, "harness"), exist_ok=True)
 
-    # 1. artifacts, minus the served data
-    copied = []
+    # 1. artifacts, minus the served data, the tool caches and anything outsized
+    copied, excluded = [], []
+    cap = int(a.max_file_mb) * 1024 * 1024
     for root, dirs, files in os.walk(work):
-        dirs[:] = [d for d in dirs if d != "data"]
+        for d in list(dirs):
+            if d == "data":
+                dirs.remove(d)
+            elif d in CACHE_DIRS:
+                dirs.remove(d)
+                excluded.append({"path": os.path.relpath(os.path.join(root, d), work),
+                                 "reason": "tool cache: downloaded third-party content, not "
+                                           "an answer this run produced",
+                                 "bytes": _dir_bytes(os.path.join(root, d))})
         for f in files:
             src = os.path.join(root, f)
             rel = os.path.relpath(src, work)
+            try:
+                size = os.path.getsize(src)
+            except OSError:
+                size = 0
+            if size > cap:
+                excluded.append({"path": rel, "bytes": size,
+                                 "reason": "larger than --max-file-mb %d" % a.max_file_mb})
+                continue
             dst = os.path.join(out, "artifacts", rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
             copied.append(rel)
+    # Written whether or not anything was excluded. An empty list is a statement; a missing
+    # file would leave a reader unable to tell "nothing was dropped" from "this collector
+    # does not say".
+    with io.open(os.path.join(out, "excluded.json"), "w", encoding="utf-8") as fh:
+        json.dump({"note": "paths under the working directory that this collector did NOT "
+                           "copy into the submission, with why. A model weight cache is not "
+                           "the system's answer and a submission is not a place to ship one. "
+                           "Nothing here is read by any scored rule; if a typed artifact ever "
+                           "appears in this list, that is a defect in the list and not a "
+                           "property of the submission.",
+                   "max_file_mb": a.max_file_mb,
+                   "cache_dir_names": sorted(CACHE_DIRS),
+                   "excluded": sorted(excluded, key=lambda e: -e["bytes"])},
+                  fh, indent=1, sort_keys=False)
+        fh.write("\n")
+    if excluded:
+        tot = sum(e["bytes"] for e in excluded)
+        print("excluded %d path(s), %.1f MB, listed in excluded.json"
+              % (len(excluded), tot / 1048576.0))
 
     # 2. harness record: provenance, stimulus class, adapter output, stage logs
     for name in ("PROVENANCE.txt", os.path.join("prompts", "stimulus_class.json")):

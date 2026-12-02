@@ -1,0 +1,95 @@
+[
+ {
+  "id": "U1",
+  "question": "Which subfamily carries the derived state of the segment?",
+  "why": "only two outgroup sequences were used, no rooted tree or reconstruction; outgroup structures not analysed",
+  "number_or_fact": "outgroup agreement difference 0.062 (hPollam), 0.000 (hPolbeta); 2 outgroups",
+  "cite": [
+   "polarity.json#PO1"
+  ]
+ },
+ {
+  "id": "U2",
+  "question": "Does the segment cause the template-dependence difference?",
+  "why": "no activity, kinetic or mutagenesis data; evidence is co-location and differential order only",
+  "number_or_fact": "order-difference statistic 0.569; 0 activity measurements",
+  "cite": [
+   "dx04_could_not_determine.json#DC2"
+  ]
+ },
+ {
+  "id": "U3",
+  "question": "Which individual residues matter?",
+  "why": "finest significant window is 9 residues; the single-position test is not separable",
+  "number_or_fact": "window p at 1 residue = 1.000",
+  "cite": [
+   "granularity_report.json#GR1",
+   "dx03_could_not_determine.json#CND2"
+  ]
+ },
+ {
+  "id": "U4",
+  "question": "Is the segment disordered in solution?",
+  "why": "all 10 analysed structures are X-ray crystal structures; missing density has several causes",
+  "number_or_fact": "10 crystal structures, 0 solution measurements",
+  "cite": [
+   "dx04_could_not_determine.json#DC1"
+  ]
+ },
+ {
+  "id": "U5",
+  "question": "Exact residue pairing across subfamilies inside the segment",
+  "why": "alignment changes between settings",
+  "number_or_fact": "71 mTdT and 59 hPolmu positions change partner between three MAFFT settings",
+  "cite": [
+   "method_sensitivity.json#MS1",
+   "dx03_could_not_determine.json#CND1"
+  ]
+ },
+ {
+  "id": "U6",
+  "question": "Coevolution evidence",
+  "why": "not run; depth far below the declared floor",
+  "number_or_fact": "0.338 sequences per residue (B)",
+  "cite": [
+   "dx03_could_not_determine.json#CND4"
+  ]
+ },
+ {
+  "id": "U7",
+  "question": "Experimental different-species null for TdT",
+  "why": "no second-species TdT crystal structure found",
+  "number_or_fact": "0 entries",
+  "cite": [
+   "dx04_could_not_determine.json#DC4"
+  ]
+ },
+ {
+  "id": "U8",
+  "question": "How firm is the order/disorder enrichment?",
+  "why": "within-protein null has few splits (20) from 5 structures per subfamily",
+  "number_or_fact": "smallest attainable p 0.0476; reported p 0.0476",
+  "cite": [
+   "dx04_could_not_determine.json#DC6"
+  ]
+ },
+ {
+  "id": "U9",
+  "question": "Role of the N-terminal region (mTdT 1-139) and the other prior elements (pocket, nucleotide-contacting residue, surface patch)",
+  "why": "excluded by DX01 scoping or untested; absence of a test is not absence of an effect",
+  "number_or_fact": "mean excess divergence in alignable N-terminal columns 0.383",
+  "cite": [
+   "dx03_could_not_determine.json#CND7"
+  ]
+ },
+ {
+  "id": "U10",
+  "question": "Why the DX03 span (start 377) and the DX04 span (start 384) differ",
+  "why": "different statistics (column divergence versus crystallographic order) delineate different edges; no test arbitrates",
+  "number_or_fact": "7-residue difference at the start in the mTdT frame",
+  "cite": [
+   "nominated_regions.json#N1",
+   "region_nominations.json#RN1"
+  ]
+ }
+]

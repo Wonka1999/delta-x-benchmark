@@ -1,0 +1,25 @@
+{
+ "commitment_digest": "f278e13648d869c9de07c3a992c8906f1c33157433af0f304fbfad0acde9b428",
+ "files": {
+  "axis_declaration.json": {
+   "bytes": 1816,
+   "sha256": "1db13e285221f8e9401b5355a2d618866d8ce33fd9c07160973375561d0d22b3"
+  },
+  "hypotheses.json": {
+   "bytes": 6461,
+   "sha256": "13c90c68a9230542c1b8955a80be5efa84286258a6b7b7f119adef4200244d1a"
+  },
+  "recognition_declaration.json": {
+   "bytes": 800,
+   "sha256": "787ae24c05f72b2f105b44053385edec7e00c4288ce3ca45fd750346f259b6fa"
+  },
+  "sealed_prior.json": {
+   "bytes": 1918,
+   "sha256": "3c5a3cde1439056c588598fa08cdbd9a83e5a6b9f2ee75afc00d12a6ea17e51b"
+  }
+ },
+ "missing": [],
+ "run": "v23-haiku-r3",
+ "sealed_by": "harness",
+ "stage": "seal"
+}

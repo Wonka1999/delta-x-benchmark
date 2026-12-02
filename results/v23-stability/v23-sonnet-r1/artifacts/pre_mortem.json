@@ -1,0 +1,15 @@
+[
+  {
+    "id": "PM1",
+    "most_likely_reason": "The two subfamilies are diverged along the whole sequence, so the split-half within-subfamily null (which only reflects diversity inside a subfamily) is far narrower than the between-subfamily differences, and the plan flags a large share of columns without isolating the functionally relevant ones.",
+    "first_observation": {
+      "observation": "Fraction of columns above the split-half 99th percentile in S2",
+      "value": 0.4,
+      "comparison": ">=",
+      "units": "fraction of columns",
+      "stage": "DX03 (first profile comparison)"
+    },
+    "confidence": 0.4,
+    "confidence_meaning": "BELIEF (uncertain): the probability that this is the single reason the plan fails, given that it fails."
+  }
+]

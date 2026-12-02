@@ -1,0 +1,11 @@
+1JMS None ['MUS MUSCULUS'] {'A': ('protein', 381)}
+1KDH None ['MUS MUSCULUS'] {'A': ('protein', 363), 'D': ('protein', 4)}
+4I27 None ['MUS MUSCULUS'] {'A': ('protein', 400), 'C': ('protein', 6)}
+4I28 None ['MUS MUSCULUS'] {'A': ('protein', 400), 'C': ('nucleic', 5)}
+2COE None ['HOMO SAPIENS'] {'A': ('protein', 120)}
+5W4E None ['GLACIOZYMA ANTARCTICA, MUS MUSCULUS', 'HOMO SAPIENS'] {'A': ('protein', 16), 'B': ('protein', 510), 'D': ('protein', 16)}
+2IHM None ['MUS MUSCULUS'] {'A': ('protein', 360), 'B': ('protein', 360), 'D': ('nucleic', 4), 'E': ('nucleic', 4), 'P': ('nucleic', 6), 'Q': ('nucleic', 6), 'T': ('nucleic', 11), 'U': ('nucleic', 11)}
+2DUN None ['HOMO SAPIENS'] {'A': ('protein', 133)}
+2HTF None ['HOMO SAPIENS'] {'A': ('protein', 105)}
+6P1M None ['HOMO SAPIENS'] {'A': ('protein', 354), 'D': ('nucleic', 4), 'P': ('nucleic', 4), 'T': ('protein', 9)}
+4M04 None ['HOMO SAPIENS'] {'A': ('protein', 356), 'D': ('nucleic', 4), 'P': ('nucleic', 4), 'T': ('nucleic', 9)}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "BE1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Fraction of alignment columns in aligned_A.aln with gap fraction <= 0.5",
+    "units": "fraction (0 to 1)",
+    "expected_if_true": {"point": 0.88, "low": 0.80, "high": 0.95},
+    "expected_if_false": {"point": 0.55, "low": 0.40, "high": 0.70},
+    "sign_of_difference": "not_a_difference",
+    "confidence_if_true": 0.5,
+    "confidence_if_false": 0.4,
+    "separation": 2.0
+  },
+  {
+    "id": "BE2",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Number of match positions in subfamily_A.hmm with per-position information content >= 1.0 bit",
+    "units": "positions",
+    "expected_if_true": {"point": 40, "low": 28, "high": 60},
+    "expected_if_false": {"point": 14, "low": 5, "high": 22},
+    "sign_of_difference": "not_a_difference",
+    "confidence_if_true": 0.3,
+    "confidence_if_false": 0.3,
+    "separation": 1.5
+  },
+  {
+    "id": "BE3",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Mean APC-corrected coupling score between candidate-element columns and core columns, minus the 95th percentile of the split-half distribution is the decision value; expected here is the observed mean coupling score",
+    "units": "APC-corrected coupling score (dimensionless)",
+    "expected_if_true": {"point": 0.12, "low": 0.08, "high": 0.18},
+    "expected_if_false": {"point": 0.03, "low": 0.00, "high": 0.06},
+    "sign_of_difference": "positive",
+    "confidence_if_true": 0.45,
+    "confidence_if_false": 0.5,
+    "separation": 1.5
+  },
+  {
+    "id": "BE4",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Median across structures_A of the per-model mean pLDDT over residues",
+    "units": "pLDDT (0 to 100)",
+    "expected_if_true": {"point": 85, "low": 78, "high": 92},
+    "expected_if_false": {"point": 52, "low": 40, "high": 66},
+    "sign_of_difference": "positive",
+    "confidence_if_true": 0.55,
+    "confidence_if_false": 0.5,
+    "separation": 3.0
+  },
+  {
+    "id": "BE5",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Median across structures_B of the best-hit alntmscore against structures_A, restricted to the candidate-element region",
+    "units": "TM-score (0 to 1)",
+    "expected_if_true": {"point": 0.65, "low": 0.55, "high": 0.80},
+    "expected_if_false": {"point": 0.35, "low": 0.20, "high": 0.45},
+    "sign_of_difference": "positive",
+    "confidence_if_true": 0.45,
+    "confidence_if_false": 0.45,
+    "separation": 2.0
+  }
+]

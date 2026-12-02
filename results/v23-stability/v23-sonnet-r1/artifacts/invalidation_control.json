@@ -1,0 +1,13 @@
+[
+  {
+    "id": "IC1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Modal loop-1 insertion length difference between subfamilies",
+    "why_load_bearing": "It is the only step that tests H1, my top-ranked hypothesis, and it feeds the alignment used by S2 and S3.",
+    "control_measurement": "Absolute disagreement between the modal loop-length difference from the --localpair alignment and the same difference recomputed from an alignment of the same merged input made with mafft --globalpair, both from subfamily_A.fasta and subfamily_B.fasta",
+    "stop_value": {"value": 3.0, "comparison": ">=", "units": "residues"},
+    "confidence": 0.3,
+    "confidence_meaning": "BELIEF (uncertain): the probability that the stop value is reached, i.e. that the loop length is alignment-dependent.",
+    "action_on_stop": "Report S1 as alignment-dependent and withdraw any loop-length claim; keep H1 open and fall back to the region-level S2 columns for loop 1 only."
+  }
+]

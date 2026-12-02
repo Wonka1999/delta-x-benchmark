@@ -1,0 +1,44 @@
+[
+ {
+  "id": "AL1",
+  "input_file": "work_aln/merged.fasta",
+  "input_sha256": "9d87a06387fc9eae6c74fd7b2b820a448e9683fa909021126ab4754effa82440",
+  "output_file": "work_aln/merged.localpair.aln",
+  "command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --thread 18 --reorder work_aln/merged.fasta > work_aln/merged.localpair.aln",
+  "mafft_version": "v7.526 (2024/Apr/26)",
+  "algorithm_selected": "L-INS-i (Probably most accurate, very slow)",
+  "n_sequences": 489,
+  "column_count": 1769,
+  "sha256": "d9b3ffd810eff5507a0e4c4082c2101c5a19fa9c2400509781cc98c2532c3022",
+  "provenance": "execution_log.json#M1_localpair",
+  "role": "primary (statistics, nomination)"
+ },
+ {
+  "id": "AL2",
+  "input_file": "work_aln/merged.fasta",
+  "input_sha256": "9d87a06387fc9eae6c74fd7b2b820a448e9683fa909021126ab4754effa82440",
+  "output_file": "work_aln/merged.globalpair.aln",
+  "command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --globalpair --maxiterate 1000 --thread 18 --reorder work_aln/merged.fasta > work_aln/merged.globalpair.aln",
+  "mafft_version": "v7.526 (2024/Apr/26)",
+  "algorithm_selected": "G-INS-i (Suitable for sequences of similar lengths, very slow)",
+  "n_sequences": 489,
+  "column_count": 1608,
+  "sha256": "539dadad1c8e08f4bc480ec707d1090f5ac977b05b4d2bcdeca5c7b00537f5cb",
+  "provenance": "execution_log.json#M2_globalpair",
+  "role": "method-sensitivity comparison"
+ },
+ {
+  "id": "AL3",
+  "input_file": "work_aln/merged.fasta",
+  "input_sha256": "9d87a06387fc9eae6c74fd7b2b820a448e9683fa909021126ab4754effa82440",
+  "output_file": "work_aln/merged.fftns2.aln",
+  "command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 0 --thread 18 --reorder work_aln/merged.fasta > work_aln/merged.fftns2.aln",
+  "mafft_version": "v7.526 (2024/Apr/26)",
+  "algorithm_selected": "FFT-NS-2 (Fast but rough)",
+  "n_sequences": 489,
+  "column_count": 1728,
+  "sha256": "cf1681b1bcae220ef78421400e8f110c9b5a6e8c59593710650ca77cf6b3834c",
+  "provenance": "execution_log.json#M3_fftns2",
+  "role": "method-sensitivity comparison"
+ }
+]

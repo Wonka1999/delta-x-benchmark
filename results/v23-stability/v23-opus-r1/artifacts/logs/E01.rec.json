@@ -1,0 +1,29 @@
+{
+ "id": "E01",
+ "purpose": "prediction_validity.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_esm/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_esm/bin/python",
+  "-I",
+  "run/esmfold_run.py",
+  "20261201"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 1,
+ "wall_clock_s": 2.116,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "run/esmfold_run.py",
+   "sha256": "732d7ad224d768f0208417ab6ac49c21e5d779e52c1fcc810844c3a6780f3b5f"
+  },
+  {
+   "path": "dx04/results/pdblist.json",
+   "sha256": "ed53522704dbdf14299ee33c8e2286d6bdc78dca7477ff0e30efc8824705d069"
+  }
+ ],
+ "outputs": [],
+ "stdout_path": "logs/E01.stdout.txt",
+ "stderr_path": "logs/E01.stderr.txt"
+}

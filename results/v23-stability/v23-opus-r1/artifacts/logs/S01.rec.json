@@ -1,0 +1,41 @@
+{
+ "id": "S01",
+ "purpose": "column_scores.tsv",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step1_columns.py",
+  "aln/all.auto.aln",
+  "column_scores.tsv",
+  "results/scores.npz",
+  "20261201"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 3.316,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  },
+  {
+   "path": "run/step1_columns.py",
+   "sha256": "a068ddc1157809f72d23971d4dc8285993d6ccf26f92205feb7c7d7facf1376c"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "column_scores.tsv",
+   "sha256": "7f0e7a961532aad21a18ab85188bf54c980224194496caa38c2ff959fcb87d6d"
+  },
+  {
+   "path": "results/scores.npz",
+   "sha256": "6cb8696c3430c84f2f647bfd734ff354e3442693533c48f25623fb30970f9797"
+  }
+ ],
+ "stdout_path": "logs/S01.stdout.txt",
+ "stderr_path": "logs/S01.stderr.txt"
+}

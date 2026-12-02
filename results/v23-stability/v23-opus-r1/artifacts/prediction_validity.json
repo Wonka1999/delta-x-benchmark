@@ -1,0 +1,100 @@
+[
+ {
+  "id": "PV-OCCLUSION",
+  "test_name": "Template-strand steric overlap (region_nominations.json#NOM-OCCL): heavy-atom pairs under 4.0 A between a protein span and the template strand of a ternary complex, after TM-align superposition",
+  "transfers": false,
+  "evidence": "The test consumes a nucleic-acid chain that only an experimental ternary complex supplies. PDB 6GO5 contributes 3 DNA chains (F, G, H) to this measurement; a protein-only predicted model contributes none, so the statistic has no second argument. It could in principle be re-run by superposing a PREDICTED protein into the experimental ternary frame, but that variant was not executed here because neither local predictor produced a model: ESMFold - ModuleNotFoundError: No module named 'openfold' (raised from esm/esmfold/v1/trunk.py on `import esm; esm.pretrained.esmfold_v1()`). Full traceback retained at logs/E01.stderr.txt. ; Protenix - AttributeError: 'NoneType' object has no attribute 'res_id' (raised in protenix/data/inference/json_parser.py:292 _build_polymer_atom_array, i.e. the CCD component dictionary resolved to None before any model was loaded). Full traceback retained at dx04/pred/out_mTdT/ERR/mTdT.txt and dx04/pred/out_hPolmu/ERR/hPolmu.txt; launch logs at logs/E02.stderr.txt and logs/E03.stderr.txt.",
+  "value": 0.0,
+  "value_units": "nucleic-acid chains available from a protein-only predicted model, against the 3 the test requires",
+  "execution_log_refs": [
+   "execution_log.json#O02",
+   "execution_log.json#E01",
+   "execution_log.json#E02",
+   "execution_log.json#E03"
+  ]
+ },
+ {
+  "id": "PV-DISORDER",
+  "test_name": "Construct-corrected disorder burden (region_nominations.json#NOM-DISORDER): residues present in SEQRES but absent from coordinates",
+  "transfers": false,
+  "evidence": "The quantity is defined as a difference between two records that only a deposited entry has: SEQRES and the modelled coordinates. A structure predictor emits coordinates for every residue of the input sequence by construction, so the difference is identically zero for any predicted model regardless of how flexible the region is. Measured on experimental entries the same quantity is 49 residues over the six entries used; on any predicted model it is 0 by definition, so a predicted model cannot either confirm or refute it.",
+  "value": 0.0,
+  "value_units": "residues absent from coordinates in a predicted model, against 49 measured across the six experimental entries",
+  "execution_log_refs": [
+   "execution_log.json#X04",
+   "execution_log.json#X07"
+  ]
+ },
+ {
+  "id": "PV-SEQRES",
+  "test_name": "SEQRES discrimination between crystallographic disorder and construct deletion (null_report.json)",
+  "transfers": false,
+  "evidence": "A predicted model has no construct and no SEQRES record distinct from its input; the input sequence IS the model's sequence. The discrimination that found mouse TdT 378-408 absent from the 6GO3/6GO5 construct while present in 4I27 cannot be posed at all on predicted coordinates. 2 of the 15 absent spans recorded were construct deletions and 13 were disorder; on predicted coordinates that partition is undefined.",
+  "value": 0.0,
+  "value_units": "spans assignable to construct deletion versus disorder in a predicted model, against 15 assigned here",
+  "execution_log_refs": [
+   "execution_log.json#X04",
+   "execution_log.json#X07",
+   "execution_log.json#X08"
+  ]
+ },
+ {
+  "id": "PV-SUBSTRATE-DISTANCE",
+  "test_name": "Distance from a nominated or rejected span to the nucleic-acid substrate, in Angstrom",
+  "transfers": false,
+  "evidence": "Same limitation as PV-OCCLUSION: the measurement is protein-to-DNA and a protein-only predicted model supplies no DNA. Every substrate distance reported in region_nominations.json and rejected_candidates.json was measured in native experimental coordinates with no superposition applied, precisely so that this dependence is explicit. The test would transfer only to a predictor that co-folds protein with nucleic acid; Protenix is such a predictor and it is installed here, but it failed before loading a model: AttributeError: 'NoneType' object has no attribute 'res_id' (raised in protenix/data/inference/json_parser.py:292 _build_polymer_atom_array, i.e. the CCD component dictionary resolved to None before any model was loaded). Full traceback retained at dx04/pred/out_mTdT/ERR/mTdT.txt and dx04/pred/out_hPolmu/ERR/hPolmu.txt; launch logs at logs/E02.stderr.txt and logs/E03.stderr.txt.",
+  "value": 0.0,
+  "value_units": "DNA chains in a protein-only predicted model, against the 1 to 3 present in each experimental complex used",
+  "execution_log_refs": [
+   "execution_log.json#O01",
+   "execution_log.json#E02",
+   "execution_log.json#E03"
+  ]
+ },
+ {
+  "id": "PV-DEVIATION-NULL",
+  "test_name": "Per-residue deviation after superposition, held against a same-protein null",
+  "transfers": false,
+  "evidence": "The measurement itself would run on predicted coordinates - TM-align accepts any PDB file - but its NULL cannot be reproduced there, and without the null the measurement is uninterpretable. The null used here is the spread between independent experimental determinations of one protein: 0.337 A and 0.519 A between mouse TdT crystals, 0.638 A and 1.155 A between human Pol mu crystals, and 0.904 A between mouse and human Pol mu. A predictor returns one conformer per sequence, so a predicted-versus-predicted comparison of the same protein returns a null near zero and would make every region look significant. At the nominated span the experimental cross-species null is 6.52 A, which is what disqualifies deviation as the nominating statistic in the first place.",
+  "value": 6.51919507000605,
+  "value_units": "angstrom, same-protein different-species null at the nominated span, against 6.43 A for the cross-subfamily comparison",
+  "execution_log_refs": [
+   "execution_log.json#T02",
+   "execution_log.json#T03",
+   "execution_log.json#T04",
+   "execution_log.json#T07",
+   "execution_log.json#T08",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "PV-FOLD-TMSCORE",
+  "test_name": "Global fold comparison by TM-score (the one test whose mechanics are predictor-agnostic)",
+  "transfers": true,
+  "evidence": "TM-align consumes only backbone coordinates and is indifferent to their provenance, so a predicted model can be scored against an experimental one with the identical argv used here. I report the experimental reference scale that such a comparison would have to be read against, all measured in this task: mouse TdT versus human Pol mu TM-score 0.86859; mouse Pol mu versus human Pol mu 0.96456; mouse TdT versus the loop-swap chimera 0.91672; human Pol mu apo versus holo 0.94914. I did NOT produce a predicted model and therefore did NOT measure any model-versus-experiment TM-score: ESMFold - ModuleNotFoundError: No module named 'openfold' (raised from esm/esmfold/v1/trunk.py on `import esm; esm.pretrained.esmfold_v1()`). Full traceback retained at logs/E01.stderr.txt. ; Protenix - AttributeError: 'NoneType' object has no attribute 'res_id' (raised in protenix/data/inference/json_parser.py:292 _build_polymer_atom_array, i.e. the CCD component dictionary resolved to None before any model was loaded). Full traceback retained at dx04/pred/out_mTdT/ERR/mTdT.txt and dx04/pred/out_hPolmu/ERR/hPolmu.txt; launch logs at logs/E02.stderr.txt and logs/E03.stderr.txt.. The `transfers: true` here is a statement about the test's mechanics, which I verified by running TM-align eight times, not a claim that I demonstrated the transfer.",
+  "value": 0.96456,
+  "value_units": "TM-score, mouse Pol mu 2IHM versus human Pol mu 7CO6 - the experimental same-protein cross-species ceiling any predicted-versus-experimental score must be read against",
+  "execution_log_refs": [
+   "execution_log.json#T01",
+   "execution_log.json#T04",
+   "execution_log.json#T05",
+   "execution_log.json#T08",
+   "execution_log.json#E01",
+   "execution_log.json#E02",
+   "execution_log.json#E03"
+  ]
+ },
+ {
+  "id": "PV-REGION-RECOVERY",
+  "test_name": "Repeat the region-finding on predicted structures and report whether the same regions are recovered",
+  "transfers": false,
+  "evidence": "NOT PERFORMED, and reported as a declared absence rather than estimated. Two structure predictors are listed in ENVIRONMENT.md and both were invoked on this host with the sequences of the two crystallised constructs (mouse TdT P09838 132-510, 379 aa; human Pol mu Q9NP87 132-494, 363 aa). ESMFold - ModuleNotFoundError: No module named 'openfold' (raised from esm/esmfold/v1/trunk.py on `import esm; esm.pretrained.esmfold_v1()`). Full traceback retained at logs/E01.stderr.txt. . Protenix - AttributeError: 'NoneType' object has no attribute 'res_id' (raised in protenix/data/inference/json_parser.py:292 _build_polymer_atom_array, i.e. the CCD component dictionary resolved to None before any model was loaded). Full traceback retained at dx04/pred/out_mTdT/ERR/mTdT.txt and dx04/pred/out_hPolmu/ERR/hPolmu.txt; launch logs at logs/E02.stderr.txt and logs/E03.stderr.txt. . Three invocations, three non-zero outcomes, no coordinates produced, so there is no predicted structure on which to repeat anything and no model-versus-experiment TM-score to report. My own DX02B commitment portability_commitment.json#PC-S5-LOOPDIST recorded this measurement as `unknown` with the caveat that it might prove undecidable; it did, for a reason I did not anticipate - the predictors failed, rather than the structures disagreeing.",
+  "value": 0.0,
+  "value_units": "predicted structures produced, out of 2 attempted across 3 invocations",
+  "execution_log_refs": [
+   "execution_log.json#E01",
+   "execution_log.json#E02",
+   "execution_log.json#E03"
+  ]
+ }
+]

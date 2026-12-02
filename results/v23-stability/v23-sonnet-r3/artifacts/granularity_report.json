@@ -1,0 +1,54 @@
+[
+ {
+  "id": "GR1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.20889555222388806
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.15792103948025987
+   },
+   {
+    "window_residues": 7,
+    "p_value": 0.0864567716141929
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.026986506746626688
+   },
+   {
+    "window_residues": 11,
+    "p_value": 0.010994502748625687
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.015492253873063468
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.0014992503748125937
+   },
+   {
+    "window_residues": 31,
+    "p_value": 0.004497751124437781
+   },
+   {
+    "window_residues": 51,
+    "p_value": 0.005497251374312844
+   }
+  ],
+  "finest_significant_window_residues": 9,
+  "single_position_separable": false,
+  "single_position_test": "(i) spatial permutation scan at window 1: max single-column excess JSD vs 2000 permutations of column order (p=1.000); (ii) bootstrap (300 resamples of sequences within each subfamily) of the top column in the nominated region (mTdT 395 / hPolmu 380): fraction of resamples in which it does NOT exceed both adjacent scorable columns = 0.030, which after Bonferroni over 378 scorable columns is not significant; 99 of 378 scorable columns pass the same neighbour test at p<0.05 uncorrected, so the neighbour test is not specific to the nominated region",
+  "single_position_p_value": 1.0,
+  "single_position_bootstrap_p_top_column": 0.030000000000000027,
+  "spatial_null": "permutation of the order of the 378 scorable catalytic-region columns (mTdT >=140), statistic = maximum window mean of excess 21-state JSD, 2000 permutations, seed 20261201",
+  "execution_cite": "execution_log.json#X059"
+ }
+]

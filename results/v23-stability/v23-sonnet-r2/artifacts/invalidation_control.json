@@ -1,0 +1,13 @@
+[
+  {
+    "id": "IC1",
+    "plan_step": "method_plan.json#M1",
+    "statistic": "Ratio of observed max-column A-vs-B JSD to the 99th percentile of split-half max-column JSD",
+    "why_load_bearing": "It is the only statistic that needs no predicted structure and carries a within-subfamily null, so losing it leaves the plan with predictor-dependent evidence only.",
+    "control_measurement": "Spearman correlation, across alignment columns of the M1 alignment built from subfamily_A.fasta, subfamily_B.fasta and refs.fasta, between per-column A-vs-B JSD and per-column gap fraction.",
+    "stop_value": {"value": 0.5, "comparison": ">=", "units": "Spearman rho (dimensionless)"},
+    "confidence": 0.5,
+    "confidence_note": "Probability, on my own calibration, that the control stays below the stop value, so the statistic is trusted.",
+    "action_on_stop": "Report the M1 statistic as dominated by gap and alignment artefacts, give no pocket-specific claim from it, and report the rho value and the number of columns affected."
+  }
+]

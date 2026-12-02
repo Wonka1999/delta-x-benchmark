@@ -1,0 +1,3 @@
+train scheduler 16.0
+inference scheduler 16.0
+Diffusion Module has 16.0

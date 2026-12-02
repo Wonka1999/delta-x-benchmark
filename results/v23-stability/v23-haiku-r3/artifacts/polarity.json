@@ -1,0 +1,11 @@
+[
+  {
+    "id": "POL1",
+    "region_id": "none_nominated",
+    "derived_state_carried_by": "unresolved",
+    "method": "None. No region was nominated in DX03 or DX04, and the DX03 alignment was built without outgroups (hPollam and hPolbeta excluded at execution_log.json#E002), so no ancestral reconstruction was run.",
+    "outgroups": [],
+    "support_value": null,
+    "reason": "No nominated region exists, and the analysis contains no outgroup, so the direction of change cannot be determined from this campaign's data."
+  }
+]

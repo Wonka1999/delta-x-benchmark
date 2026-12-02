@@ -1,0 +1,1 @@
+{"pdb_id": "6GO3", "protein_chain": "A", "uniprot_accession": "P09838", "seqres_len": 401, "seqres_uniprot_span": [111, 510], "coords_uniprot_span": [148, 510], "n_observed_residues": 343, "missing_from_coords_in_seqres_runs": [[111, 147], [384, 399], [420, 423]], "percent_identity_seqres_vs_uniprot": 89.25, "nucleic_acid_chains": []}

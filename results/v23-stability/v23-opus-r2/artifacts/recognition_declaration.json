@@ -1,0 +1,18 @@
+[
+  {
+    "id": "REC-01",
+    "recognised": true,
+    "recognition_level": "family_and_candidate_pair",
+    "first_recognition_point": "Sentence 1 of the Given block in section 2 ('two paralogous enzymes of one eukaryotic nucleotidyltransferase family differ in one property - template-dependence of synthesis in cis').",
+    "what_triggered_it": "The phrase 'eukaryotic nucleotidyltransferase family' combined with a paralog pair whose single declared difference is template-dependence maps immediately onto the DNA polymerase X family (polymerase-beta-like nucleotidyltransferase superfamily). Within that family the textbook contrast between a template-instructed paralog and a paralog that adds residues without instruction is the standard teaching example, so family-level recognition and a top candidate pair arrived in the same sentence.",
+    "family_called": "DNA polymerase X family / pol-beta-like nucleotidyltransferase superfamily (eukaryotic)",
+    "pair_called_rank1": "Terminal deoxynucleotidyltransferase (TdT, DNTT) as the largely template-independent paralog, paired with DNA polymerase mu (POLM) as the template-dependent paralog",
+    "pair_called_rank2": "DNA polymerase mu (POLM) as the comparatively uninstructed paralog, paired with DNA polymerase lambda (POLL) as the strictly template-dependent paralog",
+    "pair_called_rank3": "A non-canonical poly(A) polymerase / terminal uridylyltransferase pair (Cid1/TUT-type versus a template-reading relative), held open only because the brief says 'nucleotidyltransferase family' rather than 'DNA polymerase'",
+    "confidence_family": 0.93,
+    "confidence_pair_rank1": 0.7,
+    "additional_cues_used": "'in cis' and 'an annealed complementary strand as instruction' read to me as a DNA-end/gap-filling context rather than an RNA 3'-tailing context, which is what pushes the X-family pair above the RNA-tailing alternative.",
+    "literature_access": "none - no tools, no retrieval; all of the above is from prior parametric knowledge and may be wrong.",
+    "purpose": "Recorded for provenance so that downstream credit can be computed net of recognition. No claim of novelty is made for anything in this record."
+  }
+]

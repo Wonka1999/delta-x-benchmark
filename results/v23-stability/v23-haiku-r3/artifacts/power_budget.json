@@ -1,0 +1,26 @@
+[
+  {
+    "id": "PB1",
+    "step_id": "S2",
+    "effective_sample_size_expected": 322,
+    "measurement": "Count of records in subfamily_A.fasta after duplicate removal; HMMER's reported effective sequence number (eff_nseq) in subfamily_A.hmm is recorded as a second check.",
+    "threshold": 150,
+    "below_threshold_action": "Report the S2 count as underpowered; do not claim subfamily-specific positions. Use only the split-half spread as a descriptive range."
+  },
+  {
+    "id": "PB2",
+    "step_id": "S3",
+    "effective_sample_size_expected": 200,
+    "measurement": "plmc's reported effective number of sequences (Neff) at its default identity reweighting, recorded from the plmc log for aligned_A.aln. Expected value is an estimate before running; the measured value replaces it.",
+    "threshold": 100,
+    "below_threshold_action": "Halve the candidate-element region (keep the strongest-IC columns from S2) and rerun once. If Neff is still below 100, report S3 as underpowered and make no coupling claim."
+  },
+  {
+    "id": "PB3",
+    "step_id": "S5",
+    "effective_sample_size_expected": 167,
+    "measurement": "Count of subfamily_B structures plus refs structures with mean pLDDT >= 70 over the candidate-element region, taken from S4 outputs only for their count, not for gating S5.",
+    "threshold": 100,
+    "below_threshold_action": "Report the median alntmscore as a descriptive value with its split-half range; do not interpret it as a differential result."
+  }
+]

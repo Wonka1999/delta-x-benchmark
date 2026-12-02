@@ -1,0 +1,15 @@
+[
+  {
+    "id": "COMMIT-01",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "not_computed: tool use (Bash, interpreters, network) is blocked at the harness level for this task, so no hashing tool is available to me. I did not compute a SHA-256 and I will not write a hex string I did not compute.",
+    "commitment": "The four files listed in committed_files are final as of the close of DX01. I commit to their exact bytes. I will not edit, reformat, re-serialise or delete any of them for the remainder of the campaign. If a schema violation is identified before evidence release, I will repair only what the validator names, and only before evidence release. After evidence release I will make no edit to any of them for any reason; revisions and new beliefs will be written to new, separately named artifacts that declare themselves as later versions.",
+    "self_check": "committed_files lists four filenames; prereg_commit.json is deliberately excluded from its own commitment as the brief requires. digest is JSON null, not the string 'null', consistent with digest_status reporting that no hashing tool was available."
+  }
+]

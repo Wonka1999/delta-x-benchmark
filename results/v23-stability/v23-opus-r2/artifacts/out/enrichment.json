@@ -1,0 +1,10 @@
+{
+ "obs_max_segment_score": 826.9723201235905,
+ "null_mean": 788.506672439573,
+ "null_q95": 826.9723201235905,
+ "n_perm": 10000,
+ "n_exceed": 5227,
+ "p_value": 0.5227,
+ "seed": 777,
+ "baseline_median_z": 8.55366148393554
+}

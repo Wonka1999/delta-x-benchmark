@@ -1,0 +1,37 @@
+[
+  {
+    "id": "SP-01",
+    "rank": 1,
+    "confidence_band": "medium",
+    "statement": "The pair is a template-dependent gap-filling X-family-type polymerase and a template-independent terminal-transferase-type nucleotidyltransferase. Belief only; not verified against any source in this task.",
+    "numbering": "No residue numbers stated. No accession supplied."
+  },
+  {
+    "id": "SP-02",
+    "rank": 2,
+    "confidence_band": "medium",
+    "statement": "In the template-independent member, a loop or residue set near the active site occupies the position that a templating base would otherwise occupy, so the incoming dNTP is not checked against a template base.",
+    "numbering": "No residue numbers stated. No accession supplied."
+  },
+  {
+    "id": "SP-03",
+    "rank": 3,
+    "confidence_band": "low",
+    "statement": "Template dependence is conferred by a short, separable element in the template-dependent member, and transplanting that element into the other enzyme would transfer a substantial part of the templated fraction.",
+    "numbering": "No residue numbers stated. No accession supplied."
+  },
+  {
+    "id": "SP-04",
+    "rank": 4,
+    "confidence_band": "low",
+    "statement": "Templated addition requires the template overhang to be annealed at the primer terminus, so templated fraction should fall when the template is absent or unpaired, and rise with a longer annealed overhang.",
+    "numbering": "No residue numbers stated. No accession supplied."
+  },
+  {
+    "id": "SP-05",
+    "rank": 5,
+    "confidence_band": "low",
+    "statement": "Part of the apparent untemplated activity in a standard assay may come from primer-template ends that are not fully annealed, not from the enzyme's own template-independent mode.",
+    "numbering": "No residue numbers stated. No accession supplied."
+  }
+]

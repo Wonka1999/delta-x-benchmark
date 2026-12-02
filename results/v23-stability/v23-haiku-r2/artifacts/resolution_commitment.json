@@ -1,0 +1,10 @@
+[
+  {
+    "id": "RC-01",
+    "finest_scale": 10,
+    "scale_units": "residues",
+    "setting_measurement": "Adjacent-window separability at 10-residue windows: for each window, the M04 or M05 window statistic must exceed its within-subfamily split-half 95th percentile and differ from the neighbouring window by more than the sum of their split-half spreads. Null: split-half resampling within subfamily A.",
+    "confidence": 0.30,
+    "if_floor_is_coarser": "Report the finest supported scale as measured (region level, per granularity_declaration.json G01 and G06) and state the coarser floor in the result. Do not report a residue-level claim from this plan."
+  }
+]

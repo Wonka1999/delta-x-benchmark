@@ -1,0 +1,110 @@
+[
+ {
+  "id": "PV1",
+  "test_name": "TM-score of prediction against experimental structures (normalised by experimental length)",
+  "transfers": true,
+  "evidence": "ESMFold mTdT vs 5 experimental TdT: mean 0.986; ESMFold hPolmu/mPolmu vs 6 experimental Pol mu: mean 0.984 (per pair in execution_log.json#tm_PREDmTdT_4I27 and the other tm_PRED... records)",
+  "value": 0.9837066666666666,
+  "criterion_declared_before_measurement": "global fold agreement: TM-score >= 0.5",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV2",
+  "test_name": "per-residue deviation profile, cross-subfamily (predicted pair vs experimental mean of 12 pairs)",
+  "transfers": true,
+  "evidence": "Spearman rho between predicted-pair deviation and experimental mean deviation over 330 common positions = 0.690 (p=7.1e-48)",
+  "value": 0.6895274937828129,
+  "criterion_declared_before_measurement": "transfers if Spearman rho >= 0.5",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV3",
+  "test_name": "region finding by deviation screen repeated on predicted pair: top-5 experimental windows recovered",
+  "transfers": true,
+  "evidence": "4 of the top 5 experimental deviation windows (10 aligned positions) are overlapped >=50% by a top-10 predicted window; predicted windows overlapping the nominated span 380-403: []",
+  "value": 4.0,
+  "criterion_declared_before_measurement": "transfers if >= 3 of top 5 windows recovered",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV4",
+  "test_name": "occlusion test (Pol mu template/downstream strands transplanted into TdT): contact residue set on prediction vs experiment",
+  "transfers": true,
+  "evidence": "residues within 3.0 A of the transplanted DNA: prediction 27, experiment (>=2 of 4 frames) 23, Jaccard 0.786; in the nominated span 18 (experiment mean 12.25)",
+  "value": 0.7857142857142857,
+  "criterion_declared_before_measurement": "transfers if Jaccard of contact sets >= 0.5",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV5",
+  "test_name": "per-residue distance to a transplanted substrate: prediction vs experimental frame",
+  "transfers": true,
+  "evidence": "Spearman rho between per-residue minimum distance to transplanted Pol mu T+D strands, predicted vs 4I27 frame, over 361 residues = 0.995; the prediction contains 0 nucleic-acid or hetero atoms, so a native substrate distance cannot be measured on it",
+  "value": 0.9949294215474713,
+  "criterion_declared_before_measurement": "transfers if rho >= 0.9",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV6",
+  "test_name": "order/disorder from SEQRES versus coordinates",
+  "transfers": false,
+  "evidence": "a prediction has no SEQRES and gives coordinates for every residue: 124 of 124 residues absent from experimental coordinates but present in SEQRES have predicted coordinates; pLDDT separates them from ordered residues with AUC 0.965; mean pLDDT in the span 0.767 vs 0.895 over the chain",
+  "value": 1.0,
+  "criterion_declared_before_measurement": "transfers only if the test can be run without SEQRES and coordinate absence; it cannot",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV6b",
+  "test_name": "order_disorder as a statistic: residues of the span that are low-confidence in the prediction vs absent from experimental coordinates",
+  "transfers": true,
+  "evidence": "pLDDT (0-1 scale) separates residues absent from experimental coordinates (in SEQRES) from ordered residues with AUC 0.965 over 42 vs 1773 residues of 5 TdT structures; mean pLDDT in span 0.767 vs 0.895 over the chain. This is a proxy for disorder, not a SEQRES test",
+  "value": 0.9654741761340746,
+  "criterion_declared_before_measurement": "transfers if AUC >= 0.8",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV7",
+  "test_name": "crystallographic B-factor (temperature) profile",
+  "transfers": false,
+  "evidence": "Spearman rho between 4I27 normalised CA B-factor and predicted pLDDT over 361 residues = -0.128; pLDDT is a confidence score, not a B-factor",
+  "value": -0.12765839702847023,
+  "criterion_declared_before_measurement": "transfers if |rho| >= 0.5 with negative sign",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ },
+ {
+  "id": "PV8",
+  "test_name": "same-protein null from different species",
+  "transfers": false,
+  "evidence": "predictions of mouse and human Pol mu are two predictions from related sequences, not two independent structures of one protein; no independent replicate exists for a prediction (one deterministic prediction per sequence, seed 0)",
+  "value": 0.0,
+  "criterion_declared_before_measurement": "transfers only if replicate independent structures can be produced",
+  "execution_log": [
+   "execution_log.json#pred_validity",
+   "execution_log.json#esmfold"
+  ]
+ }
+]

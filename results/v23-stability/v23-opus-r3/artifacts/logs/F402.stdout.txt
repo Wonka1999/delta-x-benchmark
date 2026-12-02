@@ -1,0 +1,17 @@
+Usage: protenix [OPTIONS] COMMAND [ARGS]...
+
+  Protenix: A trainable reproduction of AlphaFold 3.
+
+  This CLI provides tools for structure prediction, data conversion, and
+  MSA/template searching.
+
+Options:
+  --version   Show the version and exit.
+  -h, --help  Show this message and exit.
+
+Commands:
+  json  Convert PDB or CIF files to JSON files for Protenix inference.
+  msa   Perform MSA search using MMseqs2.
+  mt    Perform MSA search followed by template search.
+  pred  Run predictions with Protenix using various input formats.
+  prep  Perform MSA search, template search, and RNA MSA search...

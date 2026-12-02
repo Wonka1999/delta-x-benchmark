@@ -1,0 +1,340 @@
+{
+ "template_occlusion": {
+  "statistic": "n_TdT_heavy_atoms_within_4A_of_PolMu_template_strand_chain_T_after_TMalign_superposition",
+  "span_refA": [
+   377,
+   395
+  ],
+  "observed_count": 28,
+  "observed_min_dist_angstrom": 0.537,
+  "n_span_atoms": 95,
+  "null_name": "all_19_residue_windows_of_TdT_4QZ9_same_transform_same_target_chain",
+  "null_n_windows": 345,
+  "null_mean_count": 5.728,
+  "null_p95_count": 35.6,
+  "null_max_count": 47,
+  "p_value": 0.101156,
+  "n_windows_with_count_ge_observed": 34
+ },
+ "seqres_audit": [
+  {
+   "pdb_id": "4QZ9",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 111,
+   "end": 146,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 36
+  },
+  {
+   "pdb_id": "4QZ9",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 390,
+   "end": 396,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 7
+  },
+  {
+   "pdb_id": "4QZ9",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 418,
+   "end": 423,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 6
+  },
+  {
+   "pdb_id": "4QZ9",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 1,
+   "end": 110,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 110
+  },
+  {
+   "pdb_id": "4I27",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 111,
+   "end": 145,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 35
+  },
+  {
+   "pdb_id": "4I27",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 393,
+   "end": 396,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 4
+  },
+  {
+   "pdb_id": "4I27",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 1,
+   "end": 110,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 110
+  },
+  {
+   "pdb_id": "5D49",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 111,
+   "end": 147,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 37
+  },
+  {
+   "pdb_id": "5D49",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 417,
+   "end": 423,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 7
+  },
+  {
+   "pdb_id": "5D49",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 1,
+   "end": 110,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 110
+  },
+  {
+   "pdb_id": "1JMS",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 130,
+   "end": 147,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 18
+  },
+  {
+   "pdb_id": "1JMS",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 421,
+   "end": 423,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 3
+  },
+  {
+   "pdb_id": "1JMS",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 1,
+   "end": 129,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 129
+  },
+  {
+   "pdb_id": "4M04",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 127,
+   "end": 136,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 10
+  },
+  {
+   "pdb_id": "4M04",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 365,
+   "end": 383,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 19
+  },
+  {
+   "pdb_id": "4M04",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 1,
+   "end": 126,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 126
+  },
+  {
+   "pdb_id": "4YD1",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 129,
+   "end": 137,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 9
+  },
+  {
+   "pdb_id": "4YD1",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 370,
+   "end": 380,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 11
+  },
+  {
+   "pdb_id": "4YD1",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 1,
+   "end": 128,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 128
+  },
+  {
+   "pdb_id": "4LZD",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 127,
+   "end": 136,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 10
+  },
+  {
+   "pdb_id": "4LZD",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 370,
+   "end": 380,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 11
+  },
+  {
+   "pdb_id": "4LZD",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "start": 1,
+   "end": 126,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 126
+  },
+  {
+   "pdb_id": "2IHM",
+   "chain": "A",
+   "uniprot": "Q9JIW4",
+   "start": 370,
+   "end": 384,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 15
+  },
+  {
+   "pdb_id": "2IHM",
+   "chain": "A",
+   "uniprot": "Q9JIW4",
+   "start": 399,
+   "end": 411,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 13
+  },
+  {
+   "pdb_id": "2IHM",
+   "chain": "A",
+   "uniprot": "Q9JIW4",
+   "start": 1,
+   "end": 136,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 136
+  },
+  {
+   "pdb_id": "6GO3",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 111,
+   "end": 147,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 37
+  },
+  {
+   "pdb_id": "6GO3",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 384,
+   "end": 399,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 16
+  },
+  {
+   "pdb_id": "6GO3",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 420,
+   "end": 423,
+   "in_coordinates": false,
+   "in_seqres": true,
+   "cause": "disorder",
+   "n_residues": 4
+  },
+  {
+   "pdb_id": "6GO3",
+   "chain": "A",
+   "uniprot": "P09838",
+   "start": 1,
+   "end": 110,
+   "in_coordinates": false,
+   "in_seqres": false,
+   "cause": "construct_deletion",
+   "n_residues": 110
+  }
+ ]
+}

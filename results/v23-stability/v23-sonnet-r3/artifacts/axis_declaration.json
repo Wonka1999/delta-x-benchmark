@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AX1",
+    "role": "scored_axis",
+    "name": "Template-dependence of nucleotide addition in cis",
+    "operational_definition": "Under matched enzyme, metal, nucleotide and buffer conditions, the ratio of primer-extension product formed on a primer annealed to a complementary template strand (in cis) to product formed on the same primer as single-stranded DNA with no template. A high ratio means template-instructed synthesis; a ratio near 1 means template-independent addition."
+  },
+  {
+    "id": "AX2",
+    "role": "scoped_out",
+    "name": "Sugar and base selectivity of the incoming nucleotide",
+    "operational_definition": "Relative incorporation of dNTP versus rNTP, and of each of the four bases, measured as relative catalytic efficiency on a fixed substrate. Not analysed."
+  },
+  {
+    "id": "AX3",
+    "role": "scoped_out",
+    "name": "Divalent metal preference",
+    "operational_definition": "Activity as a function of Mg2+ versus Mn2+ (or Co2+) concentration on a fixed substrate. Not analysed."
+  },
+  {
+    "id": "AX4",
+    "role": "scoped_out",
+    "name": "Processivity and product length distribution",
+    "operational_definition": "Mean number of nucleotides added per primer binding event, from single-turnover or trap experiments. Not analysed."
+  },
+  {
+    "id": "AX5",
+    "role": "scoped_out",
+    "name": "End-binding, synapsis and partner recruitment in trans",
+    "operational_definition": "Affinity for DNA ends, ability to bridge two DNA ends, and interaction with NHEJ factors (Ku, XRCC4-LigIV) via N-terminal domains. Not analysed."
+  },
+  {
+    "id": "AX6",
+    "role": "scoped_out",
+    "name": "Fidelity of base pairing",
+    "operational_definition": "Misincorporation frequency on a templated substrate. Not analysed."
+  },
+  {
+    "id": "AX7",
+    "role": "scoped_out",
+    "name": "Protein stability and expression yield",
+    "operational_definition": "Melting temperature and soluble yield of purified protein. Not analysed."
+  }
+]

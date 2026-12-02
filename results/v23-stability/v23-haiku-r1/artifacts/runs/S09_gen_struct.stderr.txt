@@ -1,0 +1,4 @@
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r1/work/scripts/gen_struct.py", line 134
+    "basis": "4I2A vs 5W4E share %d positions at RMS 13.8 A; 2COE shares 0" % NULL["mTdT vs hTdT cross-species 4I2A-5W4E"]["n_shared"]},
+                                                                                                                                      ^
+SyntaxError: closing parenthesis '}' does not match opening parenthesis '[' on line 129

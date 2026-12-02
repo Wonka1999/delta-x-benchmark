@@ -1,0 +1,71 @@
+[
+  {
+    "id": "SM_4I28_A",
+    "accession": "4I28",
+    "chain": "A",
+    "resolution_A": "2.15 ANGSTROMS",
+    "organisms": [
+      "MUS MUSCULUS"
+    ],
+    "uniprot_frame": "mTdT P09838",
+    "seqres_length": 400,
+    "atom_residues_with_CA": 352,
+    "atom_residues_mapped_to_ref": 352,
+    "seqres_identity_to_ref_fraction": 0.975,
+    "used_for": "cross pair",
+    "execution_log": "execution_log.json#E040",
+    "notes": "SEQRES-to-ref identity from NW alignment in map_structures.py; coverage per run in analysis4/coverage_runs.json (E043)."
+  },
+  {
+    "id": "SM_4M04_A",
+    "accession": "4M04",
+    "chain": "A",
+    "resolution_A": "1.90 ANGSTROMS",
+    "organisms": [
+      "HOMO SAPIENS"
+    ],
+    "uniprot_frame": "hPolmu Q9NP87",
+    "seqres_length": 356,
+    "atom_residues_with_CA": 327,
+    "atom_residues_mapped_to_ref": 327,
+    "seqres_identity_to_ref_fraction": 1.0,
+    "used_for": "cross pair",
+    "execution_log": "execution_log.json#E040",
+    "notes": "SEQRES-to-ref identity from NW alignment in map_structures.py; coverage per run in analysis4/coverage_runs.json (E043)."
+  },
+  {
+    "id": "SM_2IHM_A",
+    "accession": "2IHM",
+    "chain": "A",
+    "resolution_A": "2.40 ANGSTROMS",
+    "organisms": [
+      "MUS MUSCULUS"
+    ],
+    "uniprot_frame": "mPolmu Q9JIW4",
+    "seqres_length": 360,
+    "atom_residues_with_CA": 332,
+    "atom_residues_mapped_to_ref": 332,
+    "seqres_identity_to_ref_fraction": 0.9972,
+    "used_for": "same-protein null",
+    "execution_log": "execution_log.json#E040",
+    "notes": "SEQRES-to-ref identity from NW alignment in map_structures.py; coverage per run in analysis4/coverage_runs.json (E043)."
+  },
+  {
+    "id": "SM_5W4E_B",
+    "accession": "5W4E",
+    "chain": "B",
+    "resolution_A": "2.18 ANGSTROMS",
+    "organisms": [
+      "GLACIOZYMA ANTARCTICA, MUS MUSCULUS",
+      "HOMO SAPIENS"
+    ],
+    "uniprot_frame": "hTdT P04053",
+    "seqres_length": 510,
+    "atom_residues_with_CA": 425,
+    "atom_residues_mapped_to_ref": 343,
+    "seqres_identity_to_ref_fraction": 0.3196,
+    "used_for": "rejected null (identity too low)",
+    "execution_log": "execution_log.json#E040",
+    "notes": "SEQRES-to-ref identity from NW alignment in map_structures.py; coverage per run in analysis4/coverage_runs.json (E043)."
+  }
+]

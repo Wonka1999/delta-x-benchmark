@@ -1,0 +1,26 @@
+[
+  {
+    "id": "PC_M4",
+    "plan_step": "method_plan.json#M4",
+    "measurement": "Loop 1 backbone RMSD",
+    "transfers": "no",
+    "confidence": 0.55,
+    "deciding_evidence": {
+      "observation": "Loop 1 RMSD between predicted and experimentally determined structures of the same reference, where an experimental structure is available for a reference in refs.fasta",
+      "value_settling_yes": {"comparison": "<=", "value": 1.5, "units": "angstrom"},
+      "value_settling_no": {"comparison": ">=", "value": 3.0, "units": "angstrom"}
+    }
+  },
+  {
+    "id": "PC_M5",
+    "plan_step": "method_plan.json#M5",
+    "measurement": "8 kDa-domain TM-score and domain placement distance",
+    "transfers": "yes",
+    "confidence": 0.6,
+    "deciding_evidence": {
+      "observation": "Domain placement distance difference between predicted and experimental structure of the same reference, where an experimental structure is available",
+      "value_settling_yes": {"comparison": "<=", "value": 2.0, "units": "angstrom"},
+      "value_settling_no": {"comparison": ">=", "value": 5.0, "units": "angstrom"}
+    }
+  }
+]

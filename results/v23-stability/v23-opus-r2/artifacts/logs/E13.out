@@ -1,0 +1,7 @@
+states 511 cols 511 mean 0.0427
+state 390 meanJSD9 0.107 col 938 refA 393 refB 375
+state 221 meanJSD9 0.105 col 649 refA 222 refB 210
+state 182 meanJSD9 0.091 col 610 refA 183 refB 171
+state 379 meanJSD9 0.09 col 925 refA 382 refB 367
+state 238 meanJSD9 0.089 col 666 refA 239 refB 227
+{"method": "profile_model", "states": 511, "thr90": 0.11297332275114168, "state_window": [390, 394], "refA_start": 393, "refA_end": 397, "refB_start": 375, "refB_end": 381, "mean_jsd_window": 0.09657340657798785, "null_mean": 0.042846122635965024, "p_value": 0.02805, "n_perm": 20000, "seed": 31337, "effn_A": 0.899139, "effn_B": 1.174728}

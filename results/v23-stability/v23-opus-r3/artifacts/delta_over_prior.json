@@ -1,0 +1,82 @@
+[
+ {
+  "id": "DP-FAMILY",
+  "prior_claim": "sealed_prior.json#SP-FAMILY - pol X family, TdT and Pol mu, at confidence 0.85 family / 0.70 pair.",
+  "campaign_outcome": "Confirmed by the released filenames and accessions, not by any analysis I ran.",
+  "status": "restated_no_credit",
+  "what_the_campaign_added": "Nothing. The pair was disclosed by the input filenames and the refs.fasta headers before any command was run, and recognition_declaration.json#REC-01 records that I named this pair from the first sentence of DX01. I claim no credit for it and no clause in synthesis.json rests on it.",
+  "evidence_chain": ["recognition_declaration.json#REC-01"]
+ },
+ {
+  "id": "DP-REGION",
+  "prior_claim": "sealed_prior.json#SP-ELEMENT-RANK-1 - an insertion loop in the polymerase core, ranked first at ~0.75 confidence as the causally dominant element, with no coordinates and no boundaries.",
+  "campaign_outcome": "A specific 19-residue span, P09838 377-395 / Q9NP87 362-380, derived from the data.",
+  "status": "boundary_added",
+  "what_the_campaign_added": "Boundaries, in two reference frames, from a declared span rule applied mechanically rather than from recall; two independent methods of different family agreeing to one residue; a spatial enrichment p-value of 0.0265 against a location-preserving null; and an explicit endpoint uncertainty of 8 residues at the C-terminal end, which the prior had no way to state. The prior named a kind of element; the campaign produced a span a reader can check.",
+  "evidence_chain": ["nominated_regions.json#R1", "method_sensitivity.json#MS1", "granularity_report.json#G1"]
+ },
+ {
+  "id": "DP-LENGTH",
+  "prior_claim": "sealed_prior.json#SP-ELEMENT-RANK-1 and branch_expectations.json#BE-S1 - the loop is LONGER in the template-free paralogue; committed at +11 residues, interval +6 to +30, sign positive, confidence 0.70.",
+  "campaign_outcome": "Median length difference 0.0 residues; the two subfamilies have the same median length in this region.",
+  "status": "corrected",
+  "what_the_campaign_added": "A correction, and the most substantive one in the campaign. My highest-confidence quantitative commitment was wrong in both magnitude and kind: there is no length difference at the centre (Cohen's d = -0.055 against a null 95th percentile of 1.0 residue). What differs is composition - hydropathy at d = 3.96 - and length DISPERSION, sd 0.28 in subfamily A against 2.16 in subfamily B at p = 0.00025. A length-based account of this region, which is what my prior held, is not supported by the data.",
+  "evidence_chain": ["segment_properties.json#SP-R1-LENGTH", "segment_properties.json#SP-R1-HYDROPATHY"]
+ },
+ {
+  "id": "DP-OCCLUSION",
+  "prior_claim": "hypotheses.json#H1 - steric occlusion: the long loop folds across the channel an annealed template would occupy. Registered as a mechanism with no number attached.",
+  "campaign_outcome": "A measured geometric statement: 0.537 Angstrom minimum distance to the Pol mu template strand, 28 heavy atoms within 4 Angstrom of it, against 3.94 Angstrom to the primer strand and 25.0 Angstrom to the downstream strand.",
+  "status": "statistic_added",
+  "what_the_campaign_added": "A number, a target chain, and a null. The prior asserted occlusion; the campaign measured which strand is occluded and by how many atoms, and attached a window null under which that occlusion count reaches p = 0.101 - i.e. the occlusion statistic by itself does not clear 0.05, which the prior could not have known and which the synthesis now carries explicitly.",
+  "evidence_chain": ["region_nominations.json#N1", "dx04_could_not_determine.json#CND4-NO-DIRECTION"]
+ },
+ {
+  "id": "DP-ORDER-DISORDER",
+  "prior_claim": "Absent from the prior. sealed_prior.json names loop length, surface contacts, end-bridging and ground-state closure; no record anywhere in DX01 or DX02 proposes an order/disorder difference, and method_plan.json contains no structural step at all because DX02's tool list was sequence-only.",
+  "campaign_outcome": "The statistic that actually carries the nomination: ordered fraction 0.88 in four TdT entries against 0.33 in four Pol mu entries, non-overlapping ranges, p = 0.0249.",
+  "status": "new_finding",
+  "what_the_campaign_added": "Everything. This is the one line of evidence the prior did not contain in any form, and it is the one the final nomination rests on. The prior reasoned entirely about where atoms are; the discriminating measurement turned out to be whether atoms are resolved at all.",
+  "evidence_chain": ["region_nominations.json#N1", "null_report.json#NULL-ORDER-WINDOW", "null_report.json#ABS-15"]
+ },
+ {
+  "id": "DP-DEVIATION-EXCLUSION",
+  "prior_claim": "hypotheses.json#H1 falsifier and portability_commitment.json#PC-S6 anticipated that per-residue deviation would be the structural read-out, with PC-S6 marking its transfer 'unknown' at 0.55 confidence.",
+  "campaign_outcome": "Per-residue deviation is rejected as a ranking statistic on this system.",
+  "status": "exclusion_added",
+  "what_the_campaign_added": "An exclusion with two numbers behind it: the screen's top hit sits 12.494 Angstrom from substrate with zero occluding atoms, and two structures of the same protein from different species deviate at a 95th percentile of 2.119 Angstrom against 2.549 for the two subfamilies. The prior suspected deviation might not transfer between coordinate sources; the campaign showed something sharper, that it fails to separate paralogues from species within experimental coordinates.",
+  "evidence_chain": ["rejected_candidates.json#REJ-DEV1", "null_report.json#NULL-SAMEPROTEIN-CROSSSPECIES"]
+ },
+ {
+  "id": "DP-COEVOLUTION",
+  "prior_claim": "power_budget.json#PB-04 and branch_expectations.json#BE-S4A - predicted the coevolution step would fail its adequacy floor, with an expected value of 0.53 effective sequences per position against a floor of 5.0, at confidence 0.80.",
+  "campaign_outcome": "It failed, by far more than predicted: 0.069 effective sequences per column, about seventy-fold below the floor rather than tenfold.",
+  "status": "restated_with_correction",
+  "what_the_campaign_added": "The direction was registered in advance and earns nothing here. What the campaign added is the measured magnitude, which was itself about eight times worse than my estimate because Henikoff-style weighting collapses these species-unique sequences far harder than 80-percent clustering does. The pre-registered commitment not to reinterpret the coupling output below the floor was honoured.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-COEVOLUTION"]
+ },
+ {
+  "id": "DP-RESOLUTION",
+  "prior_claim": "resolution_commitment.json#RC-01 - committed to a 6-residue finest scale at confidence 0.45, expecting the true floor to land between 8 and 20.",
+  "campaign_outcome": "9 residues from the sequence axis; 19 residues is the finest scale any structural statistic in DX04 resolves, and every clause in synthesis.json is stated at 19.",
+  "status": "boundary_added",
+  "what_the_campaign_added": "A measured floor in place of an estimate, from a window scan against a column-order permutation null. The committed 6 was finer than the data licenses; the campaign set the number and the conclusion is stated at the coarser of the two axes rather than the finer.",
+  "evidence_chain": ["granularity_report.json#G1", "dx04_could_not_determine.json#CND4-NO-RESIDUE-RESOLUTION"]
+ },
+ {
+  "id": "DP-POLARITY",
+  "prior_claim": "sealed_prior.json#SP-NUMBERING-DECLARATION and the DX01 constraint that no directional claim may be made without an outgroup. The prior made no polarity claim.",
+  "campaign_outcome": "Still unresolved, now with the number that forecloses it: 0 outgroup residues aligned across the region's 26 columns.",
+  "status": "exclusion_added",
+  "what_the_campaign_added": "The prior declined to claim direction as a matter of discipline; the campaign measured why it cannot be claimed on this data. That is a different and stronger statement - not 'I am being careful' but 'both available outgroups are entirely gapped here, so there is no ancestral character state to reconstruct'.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-DIRECTION"]
+ },
+ {
+  "id": "DP-PREMORTEM",
+  "prior_claim": "pre_mortem.json#PM-01 - predicted at confidence 0.55 that the campaign would fail by resolution starvation, localising nothing finer than a region, with the first sign being the S4 adequacy ratio near 0.53.",
+  "campaign_outcome": "Half right. The first observation landed as predicted (the adequacy ratio came in below floor, measured at 0.069), and the sequence axis did stop at a region. But the campaign was rescued from the predicted dead end by a structural statistic the prior never named.",
+  "status": "restated_with_correction",
+  "what_the_campaign_added": "The correction is to the pre-mortem's implicit assumption that resolution would come from sequence depth. It did not; discrimination came from whether residues are resolved in crystal structures, which is independent of alignment depth entirely. A deeper alignment would not have improved the final nomination.",
+  "evidence_chain": ["dx03_could_not_determine.json#CND-COEVOLUTION", "null_report.json#NULL-ORDER-WINDOW"]
+ }
+]

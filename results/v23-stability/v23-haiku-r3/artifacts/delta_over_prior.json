@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D1",
+    "prior_ref": "sealed_prior.json#SP1; hypotheses.json#H0",
+    "claim": "A template-contacting loop or helix in the template-dependent paralog is the element that gives template-directed addition.",
+    "status": "restatement, not tested",
+    "added_by_campaign": "None. The coupling step (DX02 S3, plmc) was not executed, and the structural search found no element. This claim earns nothing here."
+  },
+  {
+    "id": "D2",
+    "prior_ref": "sealed_prior.json#SP2",
+    "claim": "Template-independent addition is the default chemistry of this enzyme class.",
+    "status": "restatement, not tested",
+    "added_by_campaign": "None. No test of addition chemistry was run."
+  },
+  {
+    "id": "D3",
+    "prior_ref": "sealed_prior.json#SP3; hypotheses.json#H1",
+    "claim": "Active-site gate residues differ between the two paralogs.",
+    "status": "boundary added",
+    "added_by_campaign": "Boundary: the spatial window tests found no significant differential window (best p = 0.0909 on JSD, 0.0849 on HMM divergence, execution_log.json#E028). Gate-residue claims at any resolution are not supported by this campaign."
+  },
+  {
+    "id": "D4",
+    "prior_ref": "sealed_prior.json#SP4; hypotheses.json#H4",
+    "claim": "An open-closed conformational switch with different populations in the two paralogs contributes to template use.",
+    "status": "restatement, not tested",
+    "added_by_campaign": "None. No conformation-locking or population analysis was run."
+  },
+  {
+    "id": "D5",
+    "prior_ref": "sealed_prior.json#SP5",
+    "claim": "The pair is a template-independent terminal transferase versus a template-dependent X-family polymerase.",
+    "status": "statistic added, identity not established here",
+    "added_by_campaign": "Added statistic: the two chains superpose with TM-scores 0.888 and 0.953 over 327 pairs (prediction_validity.json#PV1). The identity itself came from the brief and recognition, not from this campaign, so the identity claim is not confirmed by the data here."
+  },
+  {
+    "id": "D6",
+    "prior_ref": "sealed_prior.json#SP6; hypotheses.json#H3",
+    "claim": "A non-catalytic partner is unlikely to be the main determinant of template use in isolated-enzyme assays.",
+    "status": "restatement, not tested",
+    "added_by_campaign": "None. No partner analysis was run."
+  },
+  {
+    "id": "D7",
+    "prior_ref": "sealed_prior.json#SP7",
+    "claim": "Numbering uncertainty is declared, not resolved.",
+    "status": "correction added",
+    "added_by_campaign": "Correction: the 4I28 construct lacks mTdT 1-52 (null_report.json#CN001), and the TdT same-protein null could not be built (null_report.json#NULL_SAME_PROTEIN_TdT_INVALID)."
+  },
+  {
+    "id": "D8",
+    "prior_ref": "hypotheses.json#H2",
+    "claim": "Template dependence is a property of substrate engagement in the DNA groove.",
+    "status": "restatement, not tested",
+    "added_by_campaign": "None. Substrate-engagement variation was not tested. The DX04 substrate distances (rejected_candidates.json) are not a test of this claim."
+  },
+  {
+    "id": "D9",
+    "prior_ref": "hypotheses.json#H_R",
+    "claim": "The true explanation may lie outside the registered set.",
+    "status": "consistent with, not established",
+    "added_by_campaign": "The null results are consistent with this residual, but this campaign does not establish it, and the residual is not credited as a finding."
+  },
+  {
+    "id": "D10",
+    "prior_ref": "method_plan.json (DX02 frozen plan)",
+    "claim": "Five programs were planned (MAFFT, hmmbuild, plmc, colabfold_batch, foldseek).",
+    "status": "deviation recorded",
+    "added_by_campaign": "Executed: MAFFT, hmmbuild. Not executed: plmc (S3) and colabfold_batch (S4). foldseek (S5) was replaced by TM-align on single chains. The DX04 nomination set also departed from the pre-declared rule (10 windows passed both criteria, none nominated). Both departures are disclosed here, not hidden."
+  }
+]

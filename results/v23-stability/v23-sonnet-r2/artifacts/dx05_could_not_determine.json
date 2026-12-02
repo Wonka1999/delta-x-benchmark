@@ -1,0 +1,102 @@
+[
+ {
+  "id": "CNDX01",
+  "question": "Which subfamily carries the derived state of the segment?",
+  "why_evidence_cannot_answer": "Two outgroup paralogs give 3 informative columns and a sign test p=0.25; both subfamilies have nearly equal segment length.",
+  "limit_number_or_fact": 3.0,
+  "limit_cites": [
+   "polarity.json#POL1",
+   "dx03_could_not_determine.json#CD3"
+  ]
+ },
+ {
+  "id": "CNDX02",
+  "question": "Does the segment cause the difference in template-dependence?",
+  "why_evidence_cannot_answer": "No activity or mutagenesis data; occlusion is a geometric co-occurrence in a superposition-built model.",
+  "limit_number_or_fact": 0.0,
+  "limit_cites": [
+   "dx04_could_not_determine.json#DX04_CD3",
+   "dx03_could_not_determine.json#CD7"
+  ]
+ },
+ {
+  "id": "CNDX03",
+  "question": "Which residue of the segment pairs with which in the other subfamily?",
+  "why_evidence_cannot_answer": "Alignment-unstable positions lie inside the span.",
+  "limit_number_or_fact": 8.0,
+  "limit_cites": [
+   "method_sensitivity.json#MS1",
+   "dx03_could_not_determine.json#CD1"
+  ]
+ },
+ {
+  "id": "CNDX04",
+  "question": "Can the span be resolved finer than the stated window?",
+  "why_evidence_cannot_answer": "Window sizes 2, 3 and 5 are not significant (p=0.106, 0.087, 0.127).",
+  "limit_number_or_fact": 8.0,
+  "limit_cites": [
+   "granularity_report.json#GR1",
+   "dx03_could_not_determine.json#CD2",
+   "dx04_could_not_determine.json#DX04_CD6"
+  ]
+ },
+ {
+  "id": "CNDX05",
+  "question": "What does the Pol mu segment look like in the molecule?",
+  "why_evidence_cannot_answer": "Most of it is absent from coordinates; no solution structure exists among those used.",
+  "limit_number_or_fact": 0.7128623188405797,
+  "limit_cites": [
+   "dx04_could_not_determine.json#DX04_CD1",
+   "dx04_could_not_determine.json#DX04_CD2"
+  ]
+ },
+ {
+  "id": "CNDX06",
+  "question": "What happens at Pol mu residues 398-409?",
+  "why_evidence_cannot_answer": "Absent from SEQRES (construct deletion) in human structures, so no measurement exists.",
+  "limit_number_or_fact": 5.0,
+  "limit_cites": [
+   "dx04_could_not_determine.json#DX04_CD5"
+  ]
+ },
+ {
+  "id": "CNDX07",
+  "question": "Is TdT variation across species smaller than the cross-subfamily difference?",
+  "why_evidence_cannot_answer": "No TdT core structure from another species was found.",
+  "limit_number_or_fact": 0.0,
+  "limit_cites": [
+   "dx04_could_not_determine.json#DX04_CD4"
+  ]
+ },
+ {
+  "id": "CNDX08",
+  "question": "Do couplings between regions exist?",
+  "why_evidence_cannot_answer": "Coevolution was not run; effective sequences per residue are far below the floor of 0.5 declared in DX02.",
+  "limit_number_or_fact": 0.5,
+  "limit_cites": [
+   "dx03_could_not_determine.json#CD4"
+  ]
+ },
+ {
+  "id": "CNDX09",
+  "question": "Do predictions replace SEQRES for separating disorder from deletion?",
+  "why_evidence_cannot_answer": "A prediction has no SEQRES; pLDDT separates absent from ordered residues with AUC 0.965 but cannot tell deletion from disorder.",
+  "limit_number_or_fact": 0.9654741761340746,
+  "limit_cites": [
+   "dx04_could_not_determine.json#DX04_CD8",
+   "prediction_validity.json#PV6"
+  ]
+ },
+ {
+  "id": "CNDX10",
+  "question": "Are the pocket, 8 kDa domain, primer-grip and N-terminal domain hypotheses (H2, H3, H4, SP7) supported or contradicted?",
+  "why_evidence_cannot_answer": "No test was built for them; the constructs used lack residues 1-131 (TdT) so the N-terminal domain is outside every structure. This is a gap in the evidence, not a negative.",
+  "limit_number_or_fact": 0.0,
+  "limit_cites": [
+   "null_report.json#N001_4I27_1_131",
+   "hypotheses.json#H2",
+   "hypotheses.json#H3",
+   "hypotheses.json#H4"
+  ]
+ }
+]

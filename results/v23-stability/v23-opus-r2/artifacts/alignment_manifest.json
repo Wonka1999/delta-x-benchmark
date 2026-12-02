@@ -1,0 +1,83 @@
+[
+ {
+  "id": "ALN-PRIMARY",
+  "role": "primary",
+  "input_file": "out/combined.fasta",
+  "input_sha256": "14e4755635228a56845b71e03e11897a28ec741931b109469734c61664131913",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 2 --anysymbol --thread 1 --quiet out/combined.fasta > out/aln_fftnsi.fasta",
+  "algorithm_selected": "FFT-NS-i (retree 2, maxiterate 2), gap-open 1.53 default, single-threaded",
+  "n_sequences": 491,
+  "n_columns": 1756,
+  "output_file": "out/aln_fftnsi.fasta",
+  "output_sha256": "2ee4896e8dc61130c8d5e501595a5ad058e0db6a77cc26288a515cb5758ac90c",
+  "execution_log_id": "execution_log.json#E05",
+  "composition": "322 subfamily A (TDT.curated) + 165 subfamily B (POLM.curated) + hPolmu|Q9NP87 and mPolmu|Q9JIW4 appended to subfamily B + hPollam|Q9UGP5 and hPolbeta|P06746 carried as unlabelled outgroups (excluded from every group statistic). mTdT|P09838 was already present in TDT.curated.fasta as TDT|P09838|Mus_musculus and was not duplicated.",
+  "determinism_note": "Reproduced byte-identically by an independent rerun, execution_log.json#E06 (md5 ca304544998b1fbdb77659f439ebdfc2 both runs)."
+ },
+ {
+  "id": "ALN-SENS-NS1",
+  "role": "sensitivity",
+  "input_file": "out/combined.fasta",
+  "input_sha256": "14e4755635228a56845b71e03e11897a28ec741931b109469734c61664131913",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 1 --anysymbol --thread 1 --quiet out/combined.fasta > out/aln_ns1_t1.fasta",
+  "algorithm_selected": "FFT-NS-1 (single progressive pass, no iterative refinement)",
+  "n_sequences": 491,
+  "n_columns": 1808,
+  "output_file": "out/aln_ns1_t1.fasta",
+  "output_sha256": "ecc77acc7d15bf17b4c6d516d2a2d284193b0113f6f7311bcd15c04542d95e20",
+  "execution_log_id": "execution_log.json#E14"
+ },
+ {
+  "id": "ALN-SENS-OP3",
+  "role": "sensitivity",
+  "input_file": "out/combined.fasta",
+  "input_sha256": "14e4755635228a56845b71e03e11897a28ec741931b109469734c61664131913",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 2 --op 3.0 --anysymbol --thread 1 --quiet out/combined.fasta > out/aln_op3_t1.fasta",
+  "algorithm_selected": "FFT-NS-i with gap-open penalty raised from 1.53 to 3.0",
+  "n_sequences": 491,
+  "n_columns": 1546,
+  "output_file": "out/aln_op3_t1.fasta",
+  "output_sha256": "270b0a6b45a8f2dc2a1059d7d4f3ff3fed56d7cf8cf61f390cd0bf66313937f9",
+  "execution_log_id": "execution_log.json#E15"
+ },
+ {
+  "id": "ALN-DISCARDED-THREAD8",
+  "role": "discarded",
+  "input_file": "out/combined.fasta",
+  "input_sha256": "14e4755635228a56845b71e03e11897a28ec741931b109469734c61664131913",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --anysymbol --thread 8 out/combined.fasta",
+  "algorithm_selected": "FFT-NS-i (Standard), 8 threads",
+  "n_sequences": 491,
+  "n_columns": 1827,
+  "output_file": "out/aln_auto.fasta",
+  "output_sha256": "a5a8f95a0c05292073793827511de5efa1688a93cebf46e1712ef05fb47f53d5",
+  "execution_log_id": "execution_log.json#E01",
+  "discard_reason": "Measured non-deterministic. Two runs of the same argv under --thread 8 (execution_log.json#E01 and #E02) produced alignments of 1827 and 1801 columns respectively, differing in all 491 rows. All reported analysis was therefore moved to --thread 1, which reproduced byte-identically (#E05 vs #E06). This is a measurement, reported here because it bears on reproducing any number in this submission."
+ },
+ {
+  "id": "ALN-SUB-A",
+  "role": "subfamily_stockholm",
+  "input_file": "out/aln_fftnsi.fasta",
+  "input_sha256": "2ee4896e8dc61130c8d5e501595a5ad058e0db6a77cc26288a515cb5758ac90c",
+  "exact_command": "/home/hew/anaconda3/bin/python -I scripts/mkstock.py",
+  "algorithm_selected": "row subset of ALN-PRIMARY, columns unchanged; #=GC RF mask marks the 511 columns with pooled occupancy >= 0.5",
+  "n_sequences": 322,
+  "n_columns": 1756,
+  "output_file": "out/sub_A.sto",
+  "output_sha256": "0198b56f69ba09fea08f0f08876d0ac397bf1499d9c2aea546269e8cb0030574",
+  "execution_log_id": "execution_log.json#E10"
+ },
+ {
+  "id": "ALN-SUB-B",
+  "role": "subfamily_stockholm",
+  "input_file": "out/aln_fftnsi.fasta",
+  "input_sha256": "2ee4896e8dc61130c8d5e501595a5ad058e0db6a77cc26288a515cb5758ac90c",
+  "exact_command": "/home/hew/anaconda3/bin/python -I scripts/mkstock.py",
+  "algorithm_selected": "row subset of ALN-PRIMARY, same RF mask as ALN-SUB-A so the two profile HMMs share match-state indexing 1:1",
+  "n_sequences": 167,
+  "n_columns": 1756,
+  "output_file": "out/sub_B.sto",
+  "output_sha256": "af772b7001027e81ecccb9f030995c87654af55ece8003e1b30df9c40f25a3bb",
+  "execution_log_id": "execution_log.json#E10"
+ }
+]

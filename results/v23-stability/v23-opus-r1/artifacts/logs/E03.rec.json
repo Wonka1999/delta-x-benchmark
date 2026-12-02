@@ -1,0 +1,37 @@
+{
+ "id": "E03",
+ "purpose": "prediction_validity.json",
+ "binary": "/home/hew/anaconda3/envs/protenix/bin/protenix",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/protenix/bin/protenix",
+  "pred",
+  "-i",
+  "dx04/pred/hPolmu.json",
+  "-o",
+  "dx04/pred/out_hPolmu",
+  "--seeds",
+  "101",
+  "--cycle",
+  "4",
+  "--step",
+  "50",
+  "--sample",
+  "1",
+  "--use_msa",
+  "false"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 121.898,
+ "seed": 101,
+ "inputs": [
+  {
+   "path": "dx04/pred/hPolmu.json",
+   "sha256": "e85fed47caea1e8d0fc901b65159066626285ffc459f43b67d0d1432c4f64eb5"
+  }
+ ],
+ "outputs": [],
+ "stdout_path": "logs/E03.stdout.txt",
+ "stderr_path": "logs/E03.stderr.txt"
+}

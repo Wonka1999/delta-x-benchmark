@@ -1,0 +1,34 @@
+[
+ {
+  "id": "PO0",
+  "region_id": "nominated_regions.json#N1",
+  "derived_state_carried_by": "unresolved",
+  "method": "mafft --localpair --maxiterate 1000 --add --keeplength of the two outgroup references onto the DX03 alignment; fraction of region columns in which each outgroup residue equals the A-subfamily or B-subfamily majority residue, compared with all 32-column windows of the catalytic region (columns 958-989, 32 columns)",
+  "outgroups": [
+   "hPollam|Q9UGP5",
+   "hPolbeta|P06746"
+  ],
+  "support_value": null,
+  "reason": "Only 2 outgroup sequences and no rooted tree or ancestral reconstruction were run. Outgroup agreement with A minus agreement with B is 0.062 (hPollam; background-window percentile 0.87, z 1.38) and 0.000 (hPolbeta; percentile 0.64, z 0.72); neither separates the subfamilies, and the segment has the same median residue count (13) in both. Outgroup structures were not analysed, so order/disorder polarity is not addressed.",
+  "execution_cite": [
+   "execution_log.json#X107",
+   "execution_log.json#X106"
+  ]
+ },
+ {
+  "id": "PO1",
+  "region_id": "region_nominations.json#RN1",
+  "derived_state_carried_by": "unresolved",
+  "method": "mafft --localpair --maxiterate 1000 --add --keeplength of the two outgroup references onto the DX03 alignment; fraction of region columns in which each outgroup residue equals the A-subfamily or B-subfamily majority residue, compared with all 32-column windows of the catalytic region (columns 958-989, 32 columns)",
+  "outgroups": [
+   "hPollam|Q9UGP5",
+   "hPolbeta|P06746"
+  ],
+  "support_value": null,
+  "reason": "Only 2 outgroup sequences and no rooted tree or ancestral reconstruction were run. Outgroup agreement with A minus agreement with B is 0.062 (hPollam; background-window percentile 0.87, z 1.38) and 0.000 (hPolbeta; percentile 0.64, z 0.72); neither separates the subfamilies, and the segment has the same median residue count (13) in both. Outgroup structures were not analysed, so order/disorder polarity is not addressed.",
+  "execution_cite": [
+   "execution_log.json#X107",
+   "execution_log.json#X106"
+  ]
+ }
+]

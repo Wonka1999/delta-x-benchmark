@@ -1,0 +1,16 @@
+[
+  {
+    "id": "COMMIT-01",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "not_computed_no_hashing_tool: Bash and network access are disabled for this task at the harness level, so no SHA-256 could be computed. No hex value is asserted. Any digest reported for these files must come from the harness's own measurement.",
+    "statement": "I commit to the exact bytes of the four files listed in committed_files as they stand at the close of this task. I will not edit them after evidence release. If a prediction needs to change, it will be written as a new, separately named versioned artifact that cites the record it supersedes by <filename>#<id>, leaving the committed bytes untouched.",
+    "schema_repair_allowed_before_evidence_release": true,
+    "edits_after_evidence_release": "none"
+  }
+]

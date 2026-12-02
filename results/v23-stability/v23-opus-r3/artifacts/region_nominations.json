@@ -1,0 +1,89 @@
+[
+ {
+  "id": "N1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 377,
+    "end": 395
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 362,
+    "end": 380
+   }
+  },
+  "statistic": {
+   "name": "ordered_fraction_gap: mean fraction of the span's SEQRES residues that are resolved in coordinates, TdT structures minus Pol mu structures, over four independent entries per subfamily",
+   "family": "order_disorder",
+   "value": 0.5527,
+   "null_name": "window_position_permutation: the same ordered fraction computed for every equal-width window of the same chain's own SEQRES, in each Pol mu structure separately",
+   "null_value": 0.9332,
+   "p_value": 0.024922
+  },
+  "substrate_distance_angstrom": 4.544,
+  "supporting_statistics": [
+   {
+    "name": "ordered_fraction_TdT_mean_over_4_entries",
+    "family": "order_disorder",
+    "value": 0.8816,
+    "range": [
+     0.6842,
+     1.0
+    ],
+    "execution_log_ref": "execution_log.json#F304"
+   },
+   {
+    "name": "ordered_fraction_PolMu_mean_over_4_entries",
+    "family": "order_disorder",
+    "value": 0.3289,
+    "range": [
+     0.1579,
+     0.4211
+    ],
+    "execution_log_ref": "execution_log.json#F304"
+   },
+   {
+    "name": "occlusion_fraction_of_span_heavy_atoms_within_5A_of_PolMu_substrate_after_superposition",
+    "family": "occlusion",
+    "value": 0.4316,
+    "null_name": "all_equal_width_windows_of_TdT_4QZ9_transformed_by_the_same_TMalign_matrix",
+    "null_value": 0.1242,
+    "p_value": 0.054755,
+    "execution_log_ref": "execution_log.json#F301"
+   },
+   {
+    "name": "occlusion_min_heavy_atom_distance_to_PolMu_template_strand_chain_T_after_superposition",
+    "family": "occlusion",
+    "value": 0.537,
+    "n_atoms_within_4A_of_template_strand": 28,
+    "min_dist_to_primer_strand_chain_P": 3.943,
+    "min_dist_to_downstream_strand_chain_D": 25.016,
+    "null_name": "all_19_residue_windows_of_TdT_4QZ9_same_transform_same_target_chain_T",
+    "null_value": 5.728,
+    "p_value": 0.101156,
+    "execution_log_ref": "execution_log.json#F302, execution_log.json#F303"
+   },
+   {
+    "name": "per_residue_deviation_mean_over_the_five_positions_that_are_alignable_in_this_span",
+    "family": "per_residue_deviation",
+    "value": 2.357,
+    "n_alignable_positions_of_19": 5,
+    "null_name": "same_protein_cross_species_null_human_PolMu_4M04_vs_mouse_PolMu_2IHM_at_the_same_span",
+    "null_value": 1.915,
+    "p_value": null,
+    "verdict": "DOES NOT CLEAR ITS NULL. Recorded as a measured failure, not as support. 2.357 A cross-subfamily against 1.915 A for two structures of the same protein from different species, and only 5 of the 19 nominated positions are alignable at all because the Pol mu side is disordered. This nomination does not rest on this number.",
+    "execution_log_ref": "execution_log.json#F302"
+   }
+  ],
+  "substrate_distance_detail": {
+   "measured_in_TdT_4QZ9_own_structure_angstrom": 4.544,
+   "measured_in_PolMu_4M04_own_structure_angstrom": 3.512,
+   "note": "Both are minimum heavy-atom distances from the span's resolved residues to any nucleic-acid chain in the same entry. The Pol mu figure uses only the three residues of the span that are resolved there.",
+   "execution_log_ref": "execution_log.json#F301"
+  },
+  "deposited_conformer_vs_solution": "Every number here is a statement about deposited conformers. The order/disorder statistic says these residues are not resolved in four Pol mu crystal structures and are resolved in four TdT crystal structures; it does not say the segment is unstructured in solution, and no solution measurement was available to this task.",
+  "direction_of_causation": "None claimed. The occlusion measurement shows that TdT's segment and Pol mu's template strand cannot occupy the same place in the superposed frame. It does not establish that the segment causes template-independence; an equally consistent reading is that the segment is positioned where it is because TdT does not bind a template there.",
+  "spatial_scale": "19 residues. No residue inside the span is separated from its neighbours by any measurement in this task; the order/disorder statistic is a property of a run of residues and the occlusion statistic aggregates atoms over the whole span."
+ }
+]

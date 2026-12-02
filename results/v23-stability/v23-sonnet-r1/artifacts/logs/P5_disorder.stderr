@@ -1,0 +1,4 @@
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r1/work/scripts/disorder.py:42: RuntimeWarning: Mean of empty slice
+  fT=np.nanmean([1-np.nanmean(V[t][s:e+1]) for t in TD]); fM=np.nanmean([1-np.nanmean(V[t][s:e+1]) for t in PM])
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r1/work/scripts/disorder.py:44: RuntimeWarning: Mean of empty slice
+  if np.isnan(np.nanmean(cr)) or not allnull: continue

@@ -1,0 +1,1 @@
+{"n_refA_columns_tested": 508, "n_separable_both_criteria": 205, "frac": 0.4035, "best_refA_pos": 29, "best_sep_frac": 1.0, "p_value_best": 0.0, "n_boot": 500}

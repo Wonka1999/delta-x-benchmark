@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S1",
+    "step": "S1",
+    "finest_granularity": "none",
+    "establishing_measurement": "Not reported as a finding. Intermediate alignment only. No granularity claim is made."
+  },
+  {
+    "id": "S2",
+    "step": "S2",
+    "finest_granularity": "none",
+    "establishing_measurement": "Not reported as a finding. Intermediate alignment only."
+  },
+  {
+    "id": "S3",
+    "step": "S3",
+    "finest_granularity": "none",
+    "establishing_measurement": "Intermediate profile. Not reported as a finding."
+  },
+  {
+    "id": "S4",
+    "step": "S4",
+    "finest_granularity": "none",
+    "establishing_measurement": "Intermediate profile. Not reported as a finding."
+  },
+  {
+    "id": "S5",
+    "step": "S5",
+    "finest_granularity": "region",
+    "establishing_measurement": "Projection agreement is reported per contiguous block of match columns, with the refs.fasta sequences as the check. Residue-level agreement is not claimed."
+  },
+  {
+    "id": "S6",
+    "step": "S6",
+    "finest_granularity": "region",
+    "establishing_measurement": "Column-divergence counts are reported per window of adjacent columns. Residue-level separation is not claimed. Residue-level reporting would require a test in which the JSD at column j is shown to exceed the within-A split-half 95th percentile while the JSD at columns j-1 and j+1 does not, across the 100 splits, with no more than the expected 5% false-positive rate per column. That test is not part of this plan."
+  },
+  {
+    "id": "S7",
+    "step": "S7",
+    "finest_granularity": "region",
+    "establishing_measurement": "Null distribution is reported at the same windowed granularity as S6. It is a calibration, not a finding."
+  }
+]

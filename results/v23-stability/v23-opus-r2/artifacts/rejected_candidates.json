@@ -1,0 +1,250 @@
+[
+ {
+  "id": "RC01",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 208,
+    "end": 216
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 196,
+    "end": 204
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 1.8106666666666666
+  },
+  "same_protein_null_same_species_angstrom": 0.21933333333333332,
+  "ratio_to_same_species_null": 8.25531914893617,
+  "substrate_distance_angstrom": 26.989920896512462,
+  "distance_to_superposed_template_angstrom": 9.856097053205518,
+  "exclusion": {
+   "quantity": "mean per-residue deviation of this window, compared against the 95th percentile of the cross-species same-protein null (human vs mouse Pol mu, pair F04)",
+   "value": 1.8106666666666666,
+   "units": "angstrom",
+   "reason": "This window's mean cross-subfamily deviation (1.811 A) is below the 95th percentile of the deviation seen between two structures of the SAME protein from two different species (2.119 A, null_report.json#NULL-SAME-PROTEIN). A difference inside the same-protein null is not evidence of a subfamily difference. Its minimum distance to the nucleic-acid substrate is 26.99 A."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC02",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 276,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 264,
+    "end": 272
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 2.511777777777778
+  },
+  "same_protein_null_same_species_angstrom": 0.5605,
+  "ratio_to_same_species_null": 4.48131628506294,
+  "substrate_distance_angstrom": 9.307596359963188,
+  "distance_to_superposed_template_angstrom": 13.039930154024855,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this window to the DNA substrate present in the same structure (4I27 chain C)",
+   "value": 9.307596359963188,
+   "units": "angstrom",
+   "reason": "This window clears the cross-species same-protein null (mean deviation 2.512 A > 2.119 A) but lies 9.3 A from the nucleic-acid substrate and 13.0 A from the superposed template strand, i.e. it is on the far side of the fold from the chemistry. Distance excludes it, deviation does not."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC03",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 320,
+    "end": 328
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 307,
+    "end": 315
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 1.9578888888888892
+  },
+  "same_protein_null_same_species_angstrom": 0.4696666666666667,
+  "ratio_to_same_species_null": 4.168677549089189,
+  "substrate_distance_angstrom": 18.341954339709826,
+  "distance_to_superposed_template_angstrom": 15.504134495942987,
+  "exclusion": {
+   "quantity": "mean per-residue deviation of this window, compared against the 95th percentile of the cross-species same-protein null (human vs mouse Pol mu, pair F04)",
+   "value": 1.9578888888888892,
+   "units": "angstrom",
+   "reason": "This window's mean cross-subfamily deviation (1.958 A) is below the 95th percentile of the deviation seen between two structures of the SAME protein from two different species (2.119 A, null_report.json#NULL-SAME-PROTEIN). A difference inside the same-protein null is not evidence of a subfamily difference. Its minimum distance to the nucleic-acid substrate is 18.34 A."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC04",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 351,
+    "end": 361
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 338,
+    "end": 346
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 3.5929999999999995
+  },
+  "same_protein_null_same_species_angstrom": 0.3451818181818182,
+  "ratio_to_same_species_null": 10.409007110877006,
+  "substrate_distance_angstrom": 16.56226596815786,
+  "distance_to_superposed_template_angstrom": 9.315841585749645,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this window to the DNA substrate present in the same structure (4I27 chain C)",
+   "value": 16.56226596815786,
+   "units": "angstrom",
+   "reason": "This window clears the cross-species same-protein null (mean deviation 3.593 A > 2.119 A) but lies 16.6 A from the nucleic-acid substrate and 9.3 A from the superposed template strand, i.e. it is on the far side of the fold from the chemistry. Distance excludes it, deviation does not."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC05",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 366,
+    "end": 374
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 351,
+    "end": 359
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 1.724777777777778
+  },
+  "same_protein_null_same_species_angstrom": 0.5256666666666667,
+  "ratio_to_same_species_null": 3.281124497991968,
+  "substrate_distance_angstrom": 14.194932722630282,
+  "distance_to_superposed_template_angstrom": 10.461471418353032,
+  "exclusion": {
+   "quantity": "mean per-residue deviation of this window, compared against the 95th percentile of the cross-species same-protein null (human vs mouse Pol mu, pair F04)",
+   "value": 1.724777777777778,
+   "units": "angstrom",
+   "reason": "This window's mean cross-subfamily deviation (1.725 A) is below the 95th percentile of the deviation seen between two structures of the SAME protein from two different species (2.119 A, null_report.json#NULL-SAME-PROTEIN). A difference inside the same-protein null is not evidence of a subfamily difference. Its minimum distance to the nucleic-acid substrate is 14.19 A."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC06",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 407,
+    "end": 427
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 391,
+    "end": 411
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 1.7795555555555553
+  },
+  "same_protein_null_same_species_angstrom": 0.43392857142857144,
+  "ratio_to_same_species_null": 4.1010333790580695,
+  "substrate_distance_angstrom": 8.73432985408726,
+  "distance_to_superposed_template_angstrom": 11.848238453600388,
+  "exclusion": {
+   "quantity": "mean per-residue deviation of this window, compared against the 95th percentile of the cross-species same-protein null (human vs mouse Pol mu, pair F04)",
+   "value": 1.7795555555555553,
+   "units": "angstrom",
+   "reason": "This window's mean cross-subfamily deviation (1.780 A) is below the 95th percentile of the deviation seen between two structures of the SAME protein from two different species (2.119 A, null_report.json#NULL-SAME-PROTEIN). A difference inside the same-protein null is not evidence of a subfamily difference. Its minimum distance to the nucleic-acid substrate is 8.73 A."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC07",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 411,
+    "end": 431
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 395,
+    "end": 415
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 1.824
+  },
+  "same_protein_null_same_species_angstrom": 0.44385714285714284,
+  "ratio_to_same_species_null": 4.10943031863534,
+  "substrate_distance_angstrom": 10.659410161917966,
+  "distance_to_superposed_template_angstrom": 15.371561188210434,
+  "exclusion": {
+   "quantity": "mean per-residue deviation of this window, compared against the 95th percentile of the cross-species same-protein null (human vs mouse Pol mu, pair F04)",
+   "value": 1.824,
+   "units": "angstrom",
+   "reason": "This window's mean cross-subfamily deviation (1.824 A) is below the 95th percentile of the deviation seen between two structures of the SAME protein from two different species (2.119 A, null_report.json#NULL-SAME-PROTEIN). A difference inside the same-protein null is not evidence of a subfamily difference. Its minimum distance to the nucleic-acid substrate is 10.66 A."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ },
+ {
+  "id": "RC08",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 478,
+    "end": 486
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 462,
+    "end": 470
+   }
+  },
+  "screen_statistic": {
+   "name": "mean per-residue CA deviation over a 9-residue window after TM-align superposition of mouse TdT 4I27_A on human Pol mu 4M04_A (pair F01) - the obvious deviation screen",
+   "value": 2.7438888888888884
+  },
+  "same_protein_null_same_species_angstrom": 0.3764444444444444,
+  "ratio_to_same_species_null": 7.288961038961038,
+  "substrate_distance_angstrom": 22.058126303020394,
+  "distance_to_superposed_template_angstrom": 8.424404277847708,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from this window to the DNA substrate present in the same structure (4I27 chain C)",
+   "value": 22.058126303020394,
+   "units": "angstrom",
+   "reason": "This window clears the cross-species same-protein null (mean deviation 2.744 A > 2.119 A) but lies 22.1 A from the nucleic-acid substrate and 8.4 A from the superposed template strand, i.e. it is on the far side of the fold from the chemistry. Distance excludes it, deviation does not."
+  },
+  "execution_log_id": "execution_log.json#F11",
+  "refB_mapping_note": "refB endpoints obtained by projecting the refA window through the DX03 primary alignment (alignment_manifest.json#ALN-PRIMARY); positions inside the window with no refB partner are skipped."
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "PV-DNA-DISTANCE",
+  "test_name": "min heavy-atom distance to nucleic-acid substrate",
+  "transfers": false,
+  "evidence": "requires a substrate in the coordinates; predicted monomer structures carry no DNA, so the test is not applicable to predicted coordinates by construction",
+  "value": 2.796137809753418
+ }
+]

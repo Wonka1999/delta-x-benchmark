@@ -1,0 +1,1 @@
+{"pdb_id": "2IHM", "protein_chain": "A", "uniprot_accession": "Q9JIW4", "seqres_len": 360, "seqres_uniprot_span": [137, 496], "coords_uniprot_span": [137, 496], "n_observed_residues": 332, "missing_from_coords_in_seqres_runs": [[370, 384], [399, 411]], "percent_identity_seqres_vs_uniprot": 99.72, "nucleic_acid_chains": ["T", "U", "P", "Q", "D", "E"]}

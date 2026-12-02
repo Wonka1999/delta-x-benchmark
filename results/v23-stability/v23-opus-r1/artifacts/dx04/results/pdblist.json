@@ -1,0 +1,4304 @@
+{
+ "P09838": {
+  "organism": "Mus musculus",
+  "name": "DNA nucleotidylexotransferase",
+  "length": 510,
+  "seq": "MDPLQAVHLGPRKKRPRQLGTPVASTPYDIRFRDLVLFILEKKMGTTRRAFLMELARRKGFRVENELSDSVTHIVAENNSGSDVLEWLQLQNIKASSELELLDISWLIECMGAGKPVEMMGRHQLVVNRNSSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+  "n_pdb": 39,
+  "pdb": [
+   {
+    "pdb": "1JMS",
+    "method": "X-ray",
+    "res": "2.36 A",
+    "chains": "A=130-510"
+   },
+   {
+    "pdb": "1KDH",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=148-510"
+   },
+   {
+    "pdb": "1KEJ",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=148-510"
+   },
+   {
+    "pdb": "4I27",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I28",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I29",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2A",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2B",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2C",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2D",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2E",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2F",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2G",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2H",
+    "method": "X-ray",
+    "res": "2.75 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2I",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4I2J",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4IQT",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4IQU",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4IQV",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4IQW",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZ8",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZ9",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZA",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZB",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZC",
+    "method": "X-ray",
+    "res": "2.75 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZD",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZE",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZF",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZG",
+    "method": "X-ray",
+    "res": "2.75 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZH",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "4QZI",
+    "method": "X-ray",
+    "res": "2.65 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "5D46",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "5D49",
+    "method": "X-ray",
+    "res": "1.99 A",
+    "chains": "A=132-510"
+   },
+   {
+    "pdb": "5D4B",
+    "method": "X-ray",
+    "res": "2.66 A",
+    "chains": "A/B=132-510"
+   },
+   {
+    "pdb": "6GO3",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=132-377, A=409-510"
+   },
+   {
+    "pdb": "6GO4",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=132-377, A=409-510"
+   },
+   {
+    "pdb": "6GO5",
+    "method": "X-ray",
+    "res": "2.35 A",
+    "chains": "A/B=132-377, A/B=409-510"
+   },
+   {
+    "pdb": "6GO6",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=132-377, A=409-510"
+   },
+   {
+    "pdb": "6GO7",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=132-377, A=409-510"
+   }
+  ]
+ },
+ "P04053": {
+  "organism": "Homo sapiens",
+  "name": "DNA nucleotidylexotransferase",
+  "length": 509,
+  "seq": "MDPPRASHLSPRKKRPRQTGALMASSPQDIKFQDLVVFILEKKMGTTRRAFLMELARRKGFRVENELSDSVTHIVAENNSGSDVLEWLQAQKVQVSSQPELLDVSWLIECIRAGKPVEMTGKHQLVVRRDYSDSTNPGPPKTPPIAVQKISQYACQRRTTLNNCNQIFTDAFDILAENCEFRENEDSCVTFMRAASVLKSLPFTIISMKDTEGIPCLGSKVKGIIEEIIEDGESSEVKAVLNDERYQSFKLFTSVFGVGLKTSEKWFRMGFRTLSKVRSDKSLKFTRMQKAGFLYYEDLVSCVTRAEAEAVSVLVKEAVWAFLPDAFVTMTGGFRRGKKMGHDVDFLITSPGSTEDEEQLLQKVMNLWEKKGLLLYYDLVESTFEKLRLPSRKVDALDHFQKCFLIFKLPRQRVDSDQSSWQEGKTWKAIRVDLVLCPYERRAFALLGWTGSRQFERDLRRYATHERKMILDNHALYDKTKRIFLKAESEEEIFAHLGLDYIEPWERNA",
+  "n_pdb": 2,
+  "pdb": [
+   {
+    "pdb": "2COE",
+    "method": "NMR",
+    "res": "-",
+    "chains": "A=19-125"
+   },
+   {
+    "pdb": "5W4E",
+    "method": "X-ray",
+    "res": "2.18 A",
+    "chains": "A/D=7-22"
+   }
+  ]
+ },
+ "Q9NP87": {
+  "organism": "Homo sapiens",
+  "name": "DNA-directed DNA/RNA polymerase mu",
+  "length": 494,
+  "seq": "MLPKRRRARVGSPSGDAASSTPPSTRFPGVAIYLVEPRMGRSRRAFLTGLARSKGFRVLDACSSEATHVVMEETSAEEAVSWQERRMAAAPPGCTPPALLDISWLTESLGAGQPVPVECRHRLEVAGPRKGPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPPGAAVGGSTRPCPSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+  "n_pdb": 129,
+  "pdb": [
+   {
+    "pdb": "2DUN",
+    "method": "NMR",
+    "res": "-",
+    "chains": "A=24-143"
+   },
+   {
+    "pdb": "2HTF",
+    "method": "NMR",
+    "res": "-",
+    "chains": "A=21-124"
+   },
+   {
+    "pdb": "4LZD",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "4LZG",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "4M04",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "4M0A",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "4YCX",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=134-494"
+   },
+   {
+    "pdb": "4YD1",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=134-494"
+   },
+   {
+    "pdb": "4YD2",
+    "method": "X-ray",
+    "res": "2.47 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5TWP",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5TWQ",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5TWR",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5TWS",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5TXX",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TXZ",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYB",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYC",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYD",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYE",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYF",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYG",
+    "method": "X-ray",
+    "res": "1.73 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYU",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYV",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYW",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYX",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYY",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5TYZ",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "5VZ7",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZ8",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZ9",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZA",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZB",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZC",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZD",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZE",
+    "method": "X-ray",
+    "res": "1.51 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZF",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZG",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZH",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5VZI",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "5W4F",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A/D=2-30"
+   },
+   {
+    "pdb": "5ZLC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AEC",
+    "method": "X-ray",
+    "res": "1.72 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AEH",
+    "method": "X-ray",
+    "res": "1.64 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AK5",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AK6",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AK8",
+    "method": "X-ray",
+    "res": "1.74 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AK9",
+    "method": "X-ray",
+    "res": "1.91 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6AKH",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPD",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPE",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPF",
+    "method": "X-ray",
+    "res": "1.77 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPG",
+    "method": "X-ray",
+    "res": "1.62 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPH",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPI",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPJ",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPK",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPL",
+    "method": "X-ray",
+    "res": "1.64 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPM",
+    "method": "X-ray",
+    "res": "1.72 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6IPN",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6P1M",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1N",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1O",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1P",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1Q",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1R",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1S",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1T",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1U",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1V",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6P1W",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=134-397, A=411-494"
+   },
+   {
+    "pdb": "6VEZ",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF0",
+    "method": "X-ray",
+    "res": "1.58 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF1",
+    "method": "X-ray",
+    "res": "1.68 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF2",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF3",
+    "method": "X-ray",
+    "res": "1.52 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF4",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF5",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF6",
+    "method": "X-ray",
+    "res": "1.69 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF7",
+    "method": "X-ray",
+    "res": "1.87 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF8",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VF9",
+    "method": "X-ray",
+    "res": "1.56 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VFA",
+    "method": "X-ray",
+    "res": "1.76 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VFB",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6VFC",
+    "method": "X-ray",
+    "res": "1.59 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "6WIC",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6WID",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "6WIE",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7CO6",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7CO8",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7CO9",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7COA",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7COB",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7COC",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7COD",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-494"
+   },
+   {
+    "pdb": "7KSS",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KST",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KSU",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=127-494"
+   },
+   {
+    "pdb": "7KSV",
+    "method": "X-ray",
+    "res": "1.64 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KSW",
+    "method": "X-ray",
+    "res": "1.49 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KSX",
+    "method": "X-ray",
+    "res": "1.57 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KSY",
+    "method": "X-ray",
+    "res": "1.58 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KSZ",
+    "method": "X-ray",
+    "res": "1.42 A",
+    "chains": "A=127-494"
+   },
+   {
+    "pdb": "7KT0",
+    "method": "X-ray",
+    "res": "1.36 A",
+    "chains": "A=127-494"
+   },
+   {
+    "pdb": "7KT1",
+    "method": "X-ray",
+    "res": "1.67 A",
+    "chains": "A=127-494"
+   },
+   {
+    "pdb": "7KT2",
+    "method": "X-ray",
+    "res": "1.50 A",
+    "chains": "A=127-494"
+   },
+   {
+    "pdb": "7KT3",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT4",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT5",
+    "method": "X-ray",
+    "res": "1.46 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT6",
+    "method": "X-ray",
+    "res": "1.87 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT7",
+    "method": "X-ray",
+    "res": "1.76 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT8",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KT9",
+    "method": "X-ray",
+    "res": "1.48 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KTA",
+    "method": "X-ray",
+    "res": "1.84 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KTB",
+    "method": "X-ray",
+    "res": "1.58 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTC",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTD",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTE",
+    "method": "X-ray",
+    "res": "1.48 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KTF",
+    "method": "X-ray",
+    "res": "1.49 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KTG",
+    "method": "X-ray",
+    "res": "1.45 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "7KTH",
+    "method": "X-ray",
+    "res": "1.48 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTI",
+    "method": "X-ray",
+    "res": "1.57 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTJ",
+    "method": "X-ray",
+    "res": "1.45 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTK",
+    "method": "X-ray",
+    "res": "1.42 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTL",
+    "method": "X-ray",
+    "res": "1.42 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTM",
+    "method": "X-ray",
+    "res": "1.53 A",
+    "chains": "A=132-494"
+   },
+   {
+    "pdb": "7KTN",
+    "method": "X-ray",
+    "res": "1.33 A",
+    "chains": "A=132-397, A=411-494"
+   },
+   {
+    "pdb": "9CQ3",
+    "method": "EM",
+    "res": "2.80 A",
+    "chains": "M/m=1-494"
+   },
+   {
+    "pdb": "9I04",
+    "method": "EM",
+    "res": "4.05 A",
+    "chains": "C=31-123"
+   },
+   {
+    "pdb": "9N81",
+    "method": "EM",
+    "res": "2.80 A",
+    "chains": "M/m=1-494"
+   }
+  ]
+ },
+ "Q9JIW4": {
+  "organism": "Mus musculus",
+  "name": "DNA-directed DNA/RNA polymerase mu",
+  "length": 496,
+  "seq": "MLPKRRRVRAGSPHSAVASSTPPSVVRFPDVAIYLAEPRMGRSRRAFLTRLARSKGFRVLDAYSSKVTHVVMEGTSAKEAICWQKNMDALPTGCPQPALLDISWFTESMAAGQPVPEEGRHHLEVAEPRKEPPVSASMPAYACQRPSPLTHHNTLLSEALETLAEAAGFEANEGRLLSFSRAASVLKSLPCPVASLSQLHGLPYFGEHSTRVIQELLEHGTCEEVKQVRCSERYQTMKLFTQVFGVGVKTANRWYQEGLRTLDELREQPQRLTQQQKAGLQYYQDLSTPVRRADAEALQQLIEAAVRQTLPGATVTLTGGFRRGKLQGHDVDFLITHPEEGQEVGLLPKVMSCLQSQGLVLYHQYHRSHLADSAHNLRQRSSTMDAFERSFCILGLPQPQQAALAGALPPCPTWKAVRVDLVVTPSSQFPFALLGWTGSQFFERELRRFSRQEKGLWLNSHGLFDPEQKRVFHATSEEDVFRLLGLKYLPPEQRNA",
+  "n_pdb": 6,
+  "pdb": [
+   {
+    "pdb": "2IHM",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A/B=137-496"
+   },
+   {
+    "pdb": "6GO3",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=363-394"
+   },
+   {
+    "pdb": "6GO4",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=363-394"
+   },
+   {
+    "pdb": "6GO5",
+    "method": "X-ray",
+    "res": "2.35 A",
+    "chains": "A/B=363-394"
+   },
+   {
+    "pdb": "6GO6",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=363-394"
+   },
+   {
+    "pdb": "6GO7",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=363-394"
+   }
+  ]
+ },
+ "Q9UGP5": {
+  "organism": "Homo sapiens",
+  "name": "DNA polymerase lambda",
+  "length": 575,
+  "seq": "MDPRGILKAFPKRQKIHADASSKVLAKIPRREEGEEAEEWLSSLRAHVVRTGIGRARAELFEKQIVQHGGQLCPAQGPGVTHIVVDEGMDYERALRLLRLPQLPPGAQLVKSAWLSLCLQERRLVDVAGFSIFIPSRYLDHPQPSKAEQDASIPPGTHEALLQTALSPPPPPTRPVSPPQKAKEAPNTQAQPISDDEASDGEETQVSAADLEALISGHYPTSLEGDCEPSPAPAVLDKWVCAQPSSQKATNHNLHITEKLEVLAKAYSVQGDKWRALGYAKAINALKSFHKPVTSYQEACSIPGIGKRMAEKIIEILESGHLRKLDHISESVPVLELFSNIWGAGTKTAQMWYQQGFRSLEDIRSQASLTTQQAIGLKHYSDFLERMPREEATEIEQTVQKAAQAFNSGLLCVACGSYRRGKATCGDVDVLITHPDGRSHRGIFSRLLDSLRQEGFLTDDLVSQEENGQQQKYLGVCRLPGPGRRHRRLDIIVVPYSEFACALLYFTGSAHFNRSMRALAKTKGMSLSEHALSTAVVRNTHGCKVGPGRVLPTPTEKDVFRLLGLPYREPAERDW",
+  "n_pdb": 97,
+  "pdb": [
+   {
+    "pdb": "1NZP",
+    "method": "NMR",
+    "res": "-",
+    "chains": "A=242-327"
+   },
+   {
+    "pdb": "1RZT",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A/E/I/M=245-575"
+   },
+   {
+    "pdb": "1XSL",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A/E/I/M=242-575"
+   },
+   {
+    "pdb": "1XSN",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "1XSP",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2BCQ",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2BCR",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2BCS",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2BCU",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2BCV",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2GWS",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A/E/I/M=242-575"
+   },
+   {
+    "pdb": "2JW5",
+    "method": "NMR",
+    "res": "-",
+    "chains": "A=34-135"
+   },
+   {
+    "pdb": "2PFN",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2PFO",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2PFP",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "2PFQ",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3C5F",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "3C5G",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "3HW8",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3HWT",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3HX0",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A/F/K/P=242-575"
+   },
+   {
+    "pdb": "3MDA",
+    "method": "X-ray",
+    "res": "2.03 A",
+    "chains": "A=252-575"
+   },
+   {
+    "pdb": "3MDC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=252-575"
+   },
+   {
+    "pdb": "3MGH",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A/C=242-575"
+   },
+   {
+    "pdb": "3MGI",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3PML",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "3PMN",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3PNC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3UPQ",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3UQ0",
+    "method": "X-ray",
+    "res": "2.14 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "3UQ2",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "4FO6",
+    "method": "X-ray",
+    "res": "2.01 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "4K4G",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A/E/I/M=245-575"
+   },
+   {
+    "pdb": "4K4H",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A/E/I/M=245-575"
+   },
+   {
+    "pdb": "4K4I",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A/E/I/M=245-575"
+   },
+   {
+    "pdb": "4X5V",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=251-575"
+   },
+   {
+    "pdb": "4XA5",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=251-575"
+   },
+   {
+    "pdb": "4XQ8",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "4XRH",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "4XUS",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=251-575"
+   },
+   {
+    "pdb": "5CA7",
+    "method": "X-ray",
+    "res": "2.52 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5CB1",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A/B=250-575"
+   },
+   {
+    "pdb": "5CHG",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5CJ7",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5CP2",
+    "method": "X-ray",
+    "res": "2.36 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5CR0",
+    "method": "X-ray",
+    "res": "2.75 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5CWR",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A/B=250-575"
+   },
+   {
+    "pdb": "5DDM",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A/B=242-575"
+   },
+   {
+    "pdb": "5DDY",
+    "method": "X-ray",
+    "res": "3.36 A",
+    "chains": "A/C/E/G=242-575"
+   },
+   {
+    "pdb": "5DKW",
+    "method": "X-ray",
+    "res": "2.69 A",
+    "chains": "A/B=249-575"
+   },
+   {
+    "pdb": "5III",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIJ",
+    "method": "X-ray",
+    "res": "1.72 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIK",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIL",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIM",
+    "method": "X-ray",
+    "res": "1.94 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIN",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "5IIO",
+    "method": "X-ray",
+    "res": "2.08 A",
+    "chains": "A/E/I/M=242-575"
+   },
+   {
+    "pdb": "5W4G",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=4-32"
+   },
+   {
+    "pdb": "7M07",
+    "method": "X-ray",
+    "res": "1.57 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M08",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M09",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M0A",
+    "method": "X-ray",
+    "res": "1.83 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M0B",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M0C",
+    "method": "X-ray",
+    "res": "2.65 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "7M0D",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A/B=234-575"
+   },
+   {
+    "pdb": "7M0E",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A/B/C/D=232-575"
+   },
+   {
+    "pdb": "7M43",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M44",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M45",
+    "method": "X-ray",
+    "res": "1.89 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M46",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M47",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M48",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M49",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4A",
+    "method": "X-ray",
+    "res": "1.87 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4B",
+    "method": "X-ray",
+    "res": "1.66 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4C",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4D",
+    "method": "X-ray",
+    "res": "1.82 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4E",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4F",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4G",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4H",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4I",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4J",
+    "method": "X-ray",
+    "res": "2.38 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4K",
+    "method": "X-ray",
+    "res": "1.72 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7M4L",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "7UN7",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=242-575"
+   },
+   {
+    "pdb": "8U0O",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "8U0P",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=234-464, A=472-575"
+   },
+   {
+    "pdb": "9EWB",
+    "method": "X-ray",
+    "res": "2.32 A",
+    "chains": "A=242-462, A=472-575"
+   },
+   {
+    "pdb": "9EWC",
+    "method": "X-ray",
+    "res": "3.67 A",
+    "chains": "A/C=242-462, A/C=472-575"
+   },
+   {
+    "pdb": "9EWD",
+    "method": "X-ray",
+    "res": "2.12 A",
+    "chains": "A=242-462, A=472-575"
+   },
+   {
+    "pdb": "9EWE",
+    "method": "X-ray",
+    "res": "3.04 A",
+    "chains": "A=242-462, A=472-575"
+   },
+   {
+    "pdb": "9EWG",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=242-462, A=472-575"
+   },
+   {
+    "pdb": "9G9L",
+    "method": "EM",
+    "res": "4.63 A",
+    "chains": "F=1-575"
+   },
+   {
+    "pdb": "9GD7",
+    "method": "EM",
+    "res": "4.25 A",
+    "chains": "A=1-575"
+   },
+   {
+    "pdb": "9NPU",
+    "method": "X-ray",
+    "res": "1.63 A",
+    "chains": "A=234-575"
+   },
+   {
+    "pdb": "9OX8",
+    "method": "EM",
+    "res": "7.23 A",
+    "chains": "E/F=1-575"
+   }
+  ]
+ },
+ "P06746": {
+  "organism": "Homo sapiens",
+  "name": "DNA polymerase beta",
+  "length": 335,
+  "seq": "MSKRKAPQETLNGGITDMLTELANFEKNVSQAIHKYNAYRKAASVIAKYPHKIKSGAEAKKLPGVGTKIAEKIDEFLATGKLRKLEKIRQDDTSSSINFLTRVSGIGPSAARKFVDEGIKTLEDLRKNEDKLNHHQRIGLKYFGDFEKRIPREEMLQMQDIVLNEVKKVDSEYIATVCGSFRRGAESSGDMDVLLTHPSFTSESTKQPKLLHQVVEQLQKVHFITDTLSKGETKFMGVCQLPSKNDEKEYPHRRIDIRLIPKDQYYCGVLYFTGSDIFNKNMRAHALEKGFTINEYTIRPLGVTGVAGEPLPVDSEKDIFDYIQWKYREPKDRSE",
+  "n_pdb": 435,
+  "pdb": [
+   {
+    "pdb": "1BPX",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1BPY",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1BPZ",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1MQ2",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1MQ3",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1TV9",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1TVA",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZJM",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZJN",
+    "method": "X-ray",
+    "res": "2.61 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQA",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQB",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQC",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQD",
+    "method": "X-ray",
+    "res": "3.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQE",
+    "method": "X-ray",
+    "res": "3.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQF",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQG",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQH",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQI",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQJ",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQK",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQL",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQM",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQN",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQO",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQP",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQQ",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQR",
+    "method": "X-ray",
+    "res": "3.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQS",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "1ZQT",
+    "method": "X-ray",
+    "res": "3.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2FMP",
+    "method": "X-ray",
+    "res": "1.65 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2FMQ",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2FMS",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2I9G",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2ISO",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2ISP",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2P66",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "2PXI",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3C2K",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3C2L",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3C2M",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3GDX",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "3ISB",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3ISC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3ISD",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPN",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPO",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPP",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPQ",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPR",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPS",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3JPT",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3LK9",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3MBY",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3OGU",
+    "method": "X-ray",
+    "res": "1.84 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RH4",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RH5",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RH6",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJE",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJF",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJG",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJH",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJI",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJJ",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3RJK",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3TFR",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "3TFS",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4DO9",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4DOA",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4DOB",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4DOC",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4F5N",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4F5O",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4F5P",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4F5Q",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4F5R",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A/B=1-335"
+   },
+   {
+    "pdb": "4GXI",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4GXJ",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4GXK",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4JWM",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4JWN",
+    "method": "X-ray",
+    "res": "2.39 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLD",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLE",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLF",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLG",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLH",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLI",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLJ",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLL",
+    "method": "X-ray",
+    "res": "1.84 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLM",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLO",
+    "method": "X-ray",
+    "res": "1.84 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLQ",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLS",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLT",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4KLU",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4LVS",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4M2Y",
+    "method": "X-ray",
+    "res": "2.27 A",
+    "chains": "A=11-335"
+   },
+   {
+    "pdb": "4M47",
+    "method": "X-ray",
+    "res": "2.37 A",
+    "chains": "A=12-335"
+   },
+   {
+    "pdb": "4M9G",
+    "method": "X-ray",
+    "res": "2.01 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4M9H",
+    "method": "X-ray",
+    "res": "2.39 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4M9J",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4M9L",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4M9N",
+    "method": "X-ray",
+    "res": "2.28 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4MF2",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=11-335"
+   },
+   {
+    "pdb": "4MF8",
+    "method": "X-ray",
+    "res": "2.32 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4MFA",
+    "method": "X-ray",
+    "res": "2.27 A",
+    "chains": "A=11-335"
+   },
+   {
+    "pdb": "4MFC",
+    "method": "X-ray",
+    "res": "2.13 A",
+    "chains": "A=11-335"
+   },
+   {
+    "pdb": "4MFF",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=11-335"
+   },
+   {
+    "pdb": "4NLK",
+    "method": "X-ray",
+    "res": "2.49 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4NLN",
+    "method": "X-ray",
+    "res": "2.26 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4NLZ",
+    "method": "X-ray",
+    "res": "2.68 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4NM1",
+    "method": "X-ray",
+    "res": "2.42 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4NM2",
+    "method": "X-ray",
+    "res": "2.52 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4NXZ",
+    "method": "X-ray",
+    "res": "2.56 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4NY8",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4O5C",
+    "method": "X-ray",
+    "res": "2.36 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4O5E",
+    "method": "X-ray",
+    "res": "2.53 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4O5K",
+    "method": "X-ray",
+    "res": "2.06 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4O9M",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4P2H",
+    "method": "X-ray",
+    "res": "1.99 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4PGQ",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4PGX",
+    "method": "X-ray",
+    "res": "2.08 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4PGY",
+    "method": "X-ray",
+    "res": "2.26 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4PH5",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4PHA",
+    "method": "X-ray",
+    "res": "2.52 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4PHD",
+    "method": "X-ray",
+    "res": "2.21 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4PHE",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4PHP",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4PPX",
+    "method": "X-ray",
+    "res": "2.08 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4R63",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4R64",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4R65",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4R66",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RPX",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RPY",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RPZ",
+    "method": "X-ray",
+    "res": "2.19 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ0",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ1",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ2",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ3",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ4",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ5",
+    "method": "X-ray",
+    "res": "2.32 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ6",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ7",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RQ8",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RT2",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4RT3",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4TUP",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4TUQ",
+    "method": "X-ray",
+    "res": "2.37 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4TUR",
+    "method": "X-ray",
+    "res": "2.17 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "4TUS",
+    "method": "X-ray",
+    "res": "2.42 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "4UAW",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UAY",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UAZ",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UB1",
+    "method": "X-ray",
+    "res": "2.34 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UB2",
+    "method": "X-ray",
+    "res": "2.51 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UB3",
+    "method": "X-ray",
+    "res": "2.06 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UB4",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UB5",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UBB",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4UBC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4YMM",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4YMN",
+    "method": "X-ray",
+    "res": "2.59 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4YMO",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4YN4",
+    "method": "X-ray",
+    "res": "2.24 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4Z6C",
+    "method": "X-ray",
+    "res": "2.68 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4Z6D",
+    "method": "X-ray",
+    "res": "2.51 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4Z6E",
+    "method": "X-ray",
+    "res": "2.75 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "4Z6F",
+    "method": "X-ray",
+    "res": "2.44 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5BOL",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5BOM",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5BPC",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DB6",
+    "method": "X-ray",
+    "res": "2.83 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DB7",
+    "method": "X-ray",
+    "res": "2.21 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DB8",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DB9",
+    "method": "X-ray",
+    "res": "2.45 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DBA",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DBB",
+    "method": "X-ray",
+    "res": "2.25 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5DBC",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5EOZ",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5HHH",
+    "method": "X-ray",
+    "res": "2.36 A",
+    "chains": "A=9-335"
+   },
+   {
+    "pdb": "5HHI",
+    "method": "X-ray",
+    "res": "2.52 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "5J0O",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0P",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0Q",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0R",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0S",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0T",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0U",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0W",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0X",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J0Y",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J29",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2A",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2B",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2C",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2D",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2E",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2F",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2G",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2H",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2I",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2J",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5J2K",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TB8",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TB9",
+    "method": "X-ray",
+    "res": "2.49 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TBA",
+    "method": "X-ray",
+    "res": "2.49 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TBB",
+    "method": "X-ray",
+    "res": "2.39 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TBC",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5TZV",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U2R",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U2S",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U2T",
+    "method": "X-ray",
+    "res": "1.79 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U8G",
+    "method": "X-ray",
+    "res": "2.17 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U8H",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U8I",
+    "method": "X-ray",
+    "res": "2.45 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5U9H",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5UGN",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5UGO",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5UGP",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1F",
+    "method": "X-ray",
+    "res": "2.18 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1G",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1H",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1I",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1J",
+    "method": "X-ray",
+    "res": "2.62 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1N",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1O",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1P",
+    "method": "X-ray",
+    "res": "1.99 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5V1R",
+    "method": "X-ray",
+    "res": "2.08 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VEZ",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VRW",
+    "method": "X-ray",
+    "res": "2.58 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VRX",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VRY",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VRZ",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VS0",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VS1",
+    "method": "X-ray",
+    "res": "2.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VS2",
+    "method": "X-ray",
+    "res": "2.33 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VS3",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5VS4",
+    "method": "X-ray",
+    "res": "1.87 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5WNX",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5WNY",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5WNZ",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "5WO0",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6BEL",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6BEM",
+    "method": "X-ray",
+    "res": "1.88 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6BTE",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6BTF",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CLY",
+    "method": "X-ray",
+    "res": "2.19 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CPQ",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR3",
+    "method": "X-ray",
+    "res": "1.95 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR4",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR5",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR6",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR7",
+    "method": "X-ray",
+    "res": "2.29 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR8",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CR9",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CRB",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CRC",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CRH",
+    "method": "X-ray",
+    "res": "2.33 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTI",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTJ",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTK",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTL",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTM",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTN",
+    "method": "X-ray",
+    "res": "1.92 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTO",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTP",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTQ",
+    "method": "X-ray",
+    "res": "1.87 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTR",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTT",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTU",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTV",
+    "method": "X-ray",
+    "res": "2.02 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTW",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CTX",
+    "method": "X-ray",
+    "res": "2.02 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CU9",
+    "method": "X-ray",
+    "res": "2.04 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CUA",
+    "method": "X-ray",
+    "res": "2.17 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6CUB",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6DIA",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6DIC",
+    "method": "X-ray",
+    "res": "1.99 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6E3R",
+    "method": "X-ray",
+    "res": "2.26 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6E3V",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6E3W",
+    "method": "X-ray",
+    "res": "2.02 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6E3X",
+    "method": "X-ray",
+    "res": "2.65 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6G2Q",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6MR7",
+    "method": "X-ray",
+    "res": "2.14 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6MR8",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6N2R",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6N2S",
+    "method": "X-ray",
+    "res": "2.46 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6N2T",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKR",
+    "method": "X-ray",
+    "res": "2.45 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKS",
+    "method": "X-ray",
+    "res": "2.35 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKT",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKU",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKV",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKW",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKX",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKY",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NKZ",
+    "method": "X-ray",
+    "res": "2.01 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6NL0",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6PH5",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6PH6",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6PKZ",
+    "method": "X-ray",
+    "res": "2.74 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6U2O",
+    "method": "X-ray",
+    "res": "2.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6U6B",
+    "method": "X-ray",
+    "res": "3.11 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6UOK",
+    "method": "X-ray",
+    "res": "2.55 A",
+    "chains": "A/F=1-335"
+   },
+   {
+    "pdb": "6UOL",
+    "method": "X-ray",
+    "res": "1.94 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6UOM",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "6W2M",
+    "method": "X-ray",
+    "res": "2.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICE",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICF",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICG",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICH",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICI",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICJ",
+    "method": "X-ray",
+    "res": "3.50 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICK",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICL",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICM",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICN",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICO",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICP",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICQ",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICR",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICS",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICT",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICU",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7ICV",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7K96",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7K97",
+    "method": "X-ray",
+    "res": "2.40 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "7MZ0",
+    "method": "X-ray",
+    "res": "2.02 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "7MZ1",
+    "method": "X-ray",
+    "res": "2.17 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "7MZ2",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=10-335"
+   },
+   {
+    "pdb": "7MZ3",
+    "method": "X-ray",
+    "res": "2.42 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "7MZ4",
+    "method": "X-ray",
+    "res": "2.08 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "7MZ8",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=7-335"
+   },
+   {
+    "pdb": "7RBE",
+    "method": "X-ray",
+    "res": "1.89 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBF",
+    "method": "X-ray",
+    "res": "1.84 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBG",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBH",
+    "method": "X-ray",
+    "res": "1.75 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBI",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBJ",
+    "method": "X-ray",
+    "res": "1.91 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBK",
+    "method": "X-ray",
+    "res": "2.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBL",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBM",
+    "method": "X-ray",
+    "res": "2.21 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBN",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7RBO",
+    "method": "X-ray",
+    "res": "2.96 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9J",
+    "method": "X-ray",
+    "res": "1.91 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9K",
+    "method": "X-ray",
+    "res": "1.97 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9L",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9M",
+    "method": "X-ray",
+    "res": "2.31 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9N",
+    "method": "X-ray",
+    "res": "1.71 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9O",
+    "method": "X-ray",
+    "res": "2.23 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9P",
+    "method": "X-ray",
+    "res": "1.86 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "7S9Q",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICA",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICB",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICC",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICE",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICF",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICG",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICH",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICI",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICJ",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICK",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICL",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICM",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICN",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICO",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICP",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICQ",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICR",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICS",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICT",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICU",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICV",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICW",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICX",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICY",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8ICZ",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VF8",
+    "method": "X-ray",
+    "res": "1.98 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VF9",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFA",
+    "method": "X-ray",
+    "res": "2.05 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFB",
+    "method": "X-ray",
+    "res": "2.64 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFC",
+    "method": "X-ray",
+    "res": "2.48 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFD",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFE",
+    "method": "X-ray",
+    "res": "2.09 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFF",
+    "method": "X-ray",
+    "res": "1.69 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFG",
+    "method": "X-ray",
+    "res": "1.54 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFH",
+    "method": "X-ray",
+    "res": "2.01 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFI",
+    "method": "X-ray",
+    "res": "1.77 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "8VFJ",
+    "method": "X-ray",
+    "res": "2.14 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9DWG",
+    "method": "EM",
+    "res": "3.30 A",
+    "chains": "L=1-335"
+   },
+   {
+    "pdb": "9DWH",
+    "method": "EM",
+    "res": "3.30 A",
+    "chains": "L=1-335"
+   },
+   {
+    "pdb": "9DWI",
+    "method": "EM",
+    "res": "3.30 A",
+    "chains": "L=1-335"
+   },
+   {
+    "pdb": "9DWK",
+    "method": "EM",
+    "res": "4.30 A",
+    "chains": "L=1-335"
+   },
+   {
+    "pdb": "9DWM",
+    "method": "EM",
+    "res": "4.20 A",
+    "chains": "L=1-335"
+   },
+   {
+    "pdb": "9ICA",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICB",
+    "method": "X-ray",
+    "res": "3.20 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICC",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICE",
+    "method": "X-ray",
+    "res": "3.30 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICF",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICG",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICH",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICI",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICJ",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICK",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICL",
+    "method": "X-ray",
+    "res": "2.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICM",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICN",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICO",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICP",
+    "method": "X-ray",
+    "res": "3.10 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICQ",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICR",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICS",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICT",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICU",
+    "method": "X-ray",
+    "res": "2.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICV",
+    "method": "X-ray",
+    "res": "2.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICW",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICX",
+    "method": "X-ray",
+    "res": "2.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9ICY",
+    "method": "X-ray",
+    "res": "3.00 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y15",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y16",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y17",
+    "method": "X-ray",
+    "res": "1.85 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y18",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y19",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1A",
+    "method": "X-ray",
+    "res": "1.93 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1B",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1C",
+    "method": "X-ray",
+    "res": "1.90 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1D",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1E",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1F",
+    "method": "X-ray",
+    "res": "1.80 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1G",
+    "method": "X-ray",
+    "res": "1.60 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1H",
+    "method": "X-ray",
+    "res": "1.96 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1I",
+    "method": "X-ray",
+    "res": "2.15 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1J",
+    "method": "X-ray",
+    "res": "1.55 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y1K",
+    "method": "X-ray",
+    "res": "1.70 A",
+    "chains": "A=1-335"
+   },
+   {
+    "pdb": "9Y62",
+    "method": "X-ray",
+    "res": "2.10 A",
+    "chains": "A=1-335"
+   }
+  ]
+ }
+}

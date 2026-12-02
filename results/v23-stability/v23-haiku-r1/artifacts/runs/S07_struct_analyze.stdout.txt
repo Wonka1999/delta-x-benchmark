@@ -1,0 +1,42 @@
+4I2A mTdT A 360 3.5322978496551514 0
+5D49 mTdT A 356 2.796137809753418 0
+2COE hTdT A 120 None 10
+5W4E hTdT B 425 None 10
+7KTN hPolmu A 324 3.338909387588501 9
+7KT0 hPolmu A 329 3.145402193069458 6
+{
+ "mTdT same-protein 4I2A-5D49": {
+  "n_shared": 355,
+  "rms_after_superposition_A": 1.4665775020378655,
+  "deviation_median_A": 0.604815512840531,
+  "deviation_q95_A": 1.729487705781863,
+  "deviation_max_A": 12.074683632690626,
+  "span_n_shared": 10,
+  "span_mean_deviation_A": 0.9379761496179068,
+  "span_fraction_of_positions_above_q95": 0.2
+ },
+ "hPolmu same-protein 7KTN-7KT0": {
+  "n_shared": 324,
+  "rms_after_superposition_A": 0.2697947340605188,
+  "deviation_median_A": 0.13121261615645835,
+  "deviation_q95_A": 0.42550486462564435,
+  "deviation_max_A": 2.712416077940883,
+  "span_n_shared": 3,
+  "span_mean_deviation_A": 0.29252331114846936,
+  "span_fraction_of_positions_above_q95": 0.3333333333333333
+ },
+ "mTdT vs hTdT cross-species 4I2A-2COE": {
+  "n_shared": 0,
+  "not_computed": "fewer than 3 shared positions"
+ },
+ "mTdT vs hTdT cross-species 4I2A-5W4E": {
+  "n_shared": 93,
+  "rms_after_superposition_A": 13.785741552281571,
+  "deviation_median_A": 13.055330955203356,
+  "deviation_q95_A": 21.354262703058975,
+  "deviation_max_A": 26.10233649897069,
+  "span_n_shared": 0,
+  "span_mean_deviation_A": null,
+  "span_fraction_of_positions_above_q95": null
+ }
+}

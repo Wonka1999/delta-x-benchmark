@@ -1,0 +1,17 @@
+columns=1817 union_scorable=538 mean_z=9.754 median_z=9.158 sd_z=8.271
+{"rank": 1, "win_mean_z": 18.145, "circ_shift_p": 5e-05, "aln_cols": [98, 136], "refA": [2, 16], "refB": [2, 6], "mean_jsd": 0.629, "mean_null_jsd": 0.0253, "mean_occA": 0.94, "mean_occB": 0.376}
+{"rank": 2, "win_mean_z": 16.319, "circ_shift_p": 0.010499, "aln_cols": [523, 571], "refA": [128, 142], "refB": [126, 131], "mean_jsd": 0.6763, "mean_null_jsd": 0.0361, "mean_occA": 0.878, "mean_occB": 0.38}
+{"rank": 3, "win_mean_z": 16.076, "circ_shift_p": 0.010549, "aln_cols": [949, 964], "refA": [378, 391], "refB": [363, 373], "mean_jsd": 0.6802, "mean_null_jsd": 0.0339, "mean_occA": 0.933, "mean_occB": 0.82}
+{"rank": 4, "win_mean_z": 15.138, "circ_shift_p": 0.024949, "aln_cols": [678, 692], "refA": [219, 233], "refB": [207, 221], "mean_jsd": 0.5133, "mean_null_jsd": 0.021, "mean_occA": 0.999, "mean_occB": 0.99}
+{"rank": 5, "win_mean_z": 14.614, "circ_shift_p": 0.036648, "aln_cols": [737, 752], "refA": [274, 288], "refB": [262, 275], "mean_jsd": 0.5881, "mean_null_jsd": 0.0327, "mean_occA": 0.997, "mean_occB": 0.909}
+{"rank": 6, "win_mean_z": 13.064, "circ_shift_p": 0.112944, "aln_cols": [879, 895], "refA": [350, 364], "refB": [337, 349], "mean_jsd": 0.4549, "mean_null_jsd": 0.0264, "mean_occA": 0.9, "mean_occB": 0.853}
+{"rank": 7, "win_mean_z": 12.739, "circ_shift_p": 0.142243, "aln_cols": [608, 633], "refA": [160, 174], "refB": [148, 162], "mean_jsd": 0.4639, "mean_null_jsd": 0.0274, "mean_occA": 0.998, "mean_occB": 0.988}
+{"rank": 8, "win_mean_z": 12.689, "circ_shift_p": 0.150842, "aln_cols": [637, 651], "refA": [178, 192], "refB": [166, 180], "mean_jsd": 0.4848, "mean_null_jsd": 0.0251, "mean_occA": 1.0, "mean_occB": 1.0}
+{"rank": 9, "win_mean_z": 12.665, "circ_shift_p": 0.158442, "aln_cols": [987, 1068], "refA": [402, 416], "refB": [386, 397], "mean_jsd": 0.4969, "mean_null_jsd": 0.0292, "mean_occA": 0.994, "mean_occB": 0.824}
+{"rank": 10, "win_mean_z": 12.187, "circ_shift_p": 0.184941, "aln_cols": [694, 708], "refA": [235, 249], "refB": [223, 237], "mean_jsd": 0.4591, "mean_null_jsd": 0.0243, "mean_occA": 0.999, "mean_occB": 0.982}
+{"rank": 11, "win_mean_z": 11.875, "circ_shift_p": 0.229139, "aln_cols": [379, 407], "refA": [90, 99], "refB": [85, 97], "mean_jsd": 0.577, "mean_null_jsd": 0.0414, "mean_occA": 0.667, "mean_occB": 0.815}
+{"rank": 12, "win_mean_z": 11.724, "circ_shift_p": 0.249788, "aln_cols": [1343, 1390], "refA": [468, 482], "refB": [452, 466], "mean_jsd": 0.447, "mean_null_jsd": 0.0289, "mean_occA": 0.997, "mean_occB": 0.989}
+{"rank": 13, "win_mean_z": 11.394, "circ_shift_p": 0.295285, "aln_cols": [167, 197], "refA": [26, 40], "refB": [23, 35], "mean_jsd": 0.4805, "mean_null_jsd": 0.0351, "mean_occA": 0.976, "mean_occB": 0.855}
+{"rank": 14, "win_mean_z": 10.784, "circ_shift_p": 0.383231, "aln_cols": [761, 781], "refA": [293, 306], "refB": [280, 293], "mean_jsd": 0.4301, "mean_null_jsd": 0.0306, "mean_occA": 0.931, "mean_occB": 0.92}
+{"rank": 15, "win_mean_z": 10.485, "circ_shift_p": 0.420679, "aln_cols": [786, 813], "refA": [311, 325], "refB": [298, 312], "mean_jsd": 0.4238, "mean_null_jsd": 0.0341, "mean_occA": 0.998, "mean_occB": 0.984}
+wrote run/auto_column_scores.tsv rows=538

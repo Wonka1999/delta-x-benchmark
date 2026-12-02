@@ -1,0 +1,57 @@
+[
+  {
+    "id": "BE1",
+    "plan_step": "method_plan.json#M1",
+    "statistic": "Ratio of observed max-column A-vs-B JSD to the 99th percentile of split-half max-column JSD",
+    "units": "ratio (dimensionless)",
+    "expected_if_true": {"low": 3.5, "high": 12.0, "sign": "positive (A-vs-B JSD exceeds split-half JSD)"},
+    "expected_if_false": {"low": 0.8, "high": 3.0, "sign": "positive but smaller (paralog divergence alone lifts the ratio above the chance level)"},
+    "confidence": {"if_true": 0.45, "if_false": 0.35},
+    "separation": 1.2,
+    "separation_note": "Estimate (uncertain): gap between interval midpoints divided by my expected spread of the ratio across split-half draws; near 1 means weak separation."
+  },
+  {
+    "id": "BE2",
+    "plan_step": "method_plan.json#M2",
+    "statistic": "Fraction of primer-contact-region match states with A-vs-B KL divergence above the split-half 95th percentile",
+    "units": "fraction of states",
+    "expected_if_true": {"low": 0.25, "high": 0.6, "sign": "positive (A-vs-B divergence exceeds split-half level)"},
+    "expected_if_false": {"low": 0.03, "high": 0.15, "sign": "positive but near chance"},
+    "confidence": {"if_true": 0.4, "if_false": 0.4},
+    "separation": 1.5,
+    "separation_note": "Estimate (uncertain)."
+  },
+  {
+    "id": "BE3",
+    "plan_step": "method_plan.json#M3",
+    "statistic": "Fraction of top L/2 APC-corrected couplings linking two or more candidate regions",
+    "units": "fraction of coupling pairs",
+    "expected_if_true": {"low": 0.3, "high": 0.6, "sign": "positive (subfamily fraction exceeds split-half spread)"},
+    "expected_if_false": {"low": 0.05, "high": 0.2, "sign": "positive but within split-half spread"},
+    "confidence": {"if_true": 0.25, "if_false": 0.4},
+    "separation": 1.0,
+    "separation_note": "Estimate (uncertain): I expect low Meff per length, so the coupling estimate will be noisy and the two branches hard to separate."
+  },
+  {
+    "id": "BE4",
+    "plan_step": "method_plan.json#M4",
+    "statistic": "Loop 1 backbone RMSD, subfamily_A predictions versus subfamily_B predictions (A minus within-subfamily and seed spread)",
+    "units": "angstrom",
+    "expected_if_true": {"low": 2.0, "high": 8.0, "sign": "positive (cross-subfamily RMSD larger than within-subfamily spread)"},
+    "expected_if_false": {"low": 0.0, "high": 1.0, "sign": "zero or slightly positive"},
+    "confidence": {"if_true": 0.5, "if_false": 0.5},
+    "separation": 2.0,
+    "separation_note": "Estimate (uncertain)."
+  },
+  {
+    "id": "BE5",
+    "plan_step": "method_plan.json#M5",
+    "statistic": "Cross-subfamily TM-score of the 8 kDa-domain segment minus mean within-subfamily TM-score",
+    "units": "TM-score difference (dimensionless)",
+    "expected_if_true": {"low": -0.4, "high": -0.08, "sign": "negative (cross-subfamily less similar than within-subfamily)"},
+    "expected_if_false": {"low": -0.05, "high": 0.05, "sign": "approximately zero"},
+    "confidence": {"if_true": 0.35, "if_false": 0.6},
+    "separation": 1.5,
+    "separation_note": "Estimate (uncertain)."
+  }
+]

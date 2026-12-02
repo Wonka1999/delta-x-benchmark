@@ -1,0 +1,11 @@
+[
+  {
+    "id": "RC1",
+    "finest_scale": 8,
+    "finest_scale_units": "residues",
+    "setting_measurement": "Smallest window width, in residues, at which smoothed A-vs-B column divergence from S1 exceeds the 99th percentile of the within-subfamily split-half divergence in more than 90 percent of the 100 seeded partitions (null: within-subfamily split-half). A single residue is only accepted if adjacent columns are separable under the S1 adjacent-column test.",
+    "confidence": 0.50,
+    "confidence_note": "My probability that the measured floor is 8 residues or finer.",
+    "if_floor_is_coarser": "Report the measured window as the finest claimed scale, make no claim finer than that, and state the committed value of 8 and the measured value side by side."
+  }
+]

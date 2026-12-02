@@ -1,0 +1,44 @@
+{
+ "id": "S04",
+ "purpose": "nominated_regions.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step4_profile.py",
+  "aln/subA.hmm",
+  "aln/subB.hmm",
+  "aln/subA.auto.aln",
+  "aln/subB.auto.aln",
+  "results/hmm.npz",
+  "aln/all.auto.aln",
+  "20261201"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 1.507,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "aln/subA.hmm",
+   "sha256": "9b6ae1e90df4a4649caa778d1cac09ebc6fd824f67721de77cbb3783dc105b1d"
+  },
+  {
+   "path": "aln/subB.hmm",
+   "sha256": "85767a6cc852f2ff78772080aceadb9c494fd96a7510a9c6a8e9fcfe839e0cef"
+  },
+  {
+   "path": "run/step4_profile.py",
+   "sha256": "882e703ebc250492c7d110762c036ad641878eacd2610d5474706af58862bb6e"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "results/hmm.npz",
+   "sha256": "36e869a85f5c53865b05c8f994c78a116368ae9765173350a94f2710485fda1f"
+  }
+ ],
+ "stdout_path": "logs/S04.stdout.txt",
+ "stderr_path": "logs/S04.stderr.txt"
+}

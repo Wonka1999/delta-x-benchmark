@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SP1",
+    "region": "candidate window, not nominated: scorable columns 347-396 (top JSD window); alignment columns 896-1146",
+    "property_role": "length",
+    "property": "residue length of the window span per sequence",
+    "measurement": "Count of non-gap residues per sequence in alignment columns 896-1146 (analysis/segment_properties_raw.json; execution_log.json#E030)",
+    "distribution": {
+      "subfamily_A": {"n": 325, "central_tendency": 63.0, "dispersion": 6.0, "dispersion_statistic": "IQR"},
+      "subfamily_B": {"n": 167, "central_tendency": 57.0, "dispersion": 16.0, "dispersion_statistic": "IQR"}
+    },
+    "test": "Mann-Whitney U, two-sided; effect = rank-biserial correlation, A vs B",
+    "effect_size": {"name": "rank_biserial_A_vs_B", "value": 0.246},
+    "null": {"name": "95th percentile of absolute rank-biserial under 1000 label permutations (seed 7)", "value": 0.103},
+    "verdict": "A_greater",
+    "dispersion_verdict": "B_greater"
+  },
+  {
+    "id": "SP2",
+    "region": "candidate window, not nominated: scorable columns 347-396 (top JSD window); alignment columns 896-1146",
+    "property_role": "other",
+    "property": "charged residue fraction (D, E, K, R) per sequence",
+    "measurement": "Fraction of non-gap residues in alignment columns 896-1146 that are D, E, K or R, per sequence (execution_log.json#E030)",
+    "distribution": {
+      "subfamily_A": {"n": 325, "central_tendency": 0.298, "dispersion": 0.016, "dispersion_statistic": "IQR"},
+      "subfamily_B": {"n": 167, "central_tendency": 0.193, "dispersion": 0.108, "dispersion_statistic": "IQR"}
+    },
+    "test": "Mann-Whitney U, two-sided; effect = rank-biserial correlation, A vs B",
+    "effect_size": {"name": "rank_biserial_A_vs_B", "value": 0.7},
+    "null": {"name": "95th percentile of absolute rank-biserial under 1000 label permutations (seed 7)", "value": 0.106},
+    "verdict": "A_greater",
+    "dispersion_verdict": "B_greater"
+  }
+]

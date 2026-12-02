@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H1",
+    "statement": "Loop 1 length and conformation decide template-dependence: in the template-independent enzyme loop 1 occupies or blocks the template-strand path near the active site; in the template-directed enzyme it is shorter or repositioned so the template strand reaches the active site.",
+    "prediction": "Shortening or replacing loop 1 of the template-independent enzyme with that of the template-directed paralog raises the instructed-to-uninstructed incorporation ratio; the reverse swap lowers it.",
+    "intervention": "Loop 1 chimeras and deletions in both paralogs, compared in primer extension with and without an annealed template.",
+    "validity_conditions": "Chimeras fold and retain measurable activity; template and primer are matched in both assays; loop boundaries are defined by structural alignment.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Loop 1 swap or deletion chimera in the template-independent enzyme, activity-matched to wild type",
+      "inverting_verdict": "Chimera remains template-independent with no gain in instructed incorporation, and the reverse swap in the template-directed enzyme keeps template-directed synthesis",
+      "observable": "Ratio of templated to untemplated primer extension product, and correct-base copying of the template"
+    }
+  },
+  {
+    "id": "H2",
+    "statement": "A surrogate for the template base (a flexible basic or polar side chain near the incoming nucleotide) lets the template-independent enzyme place nucleotide without base pairing, and the template-directed enzyme lacks it so that it depends on the templating base.",
+    "prediction": "Replacing the surrogate residue in the template-independent enzyme with the paralog residue reduces uninstructed addition and increases dependence on a paired template base; the reverse substitution gives uninstructed addition in the template-directed enzyme.",
+    "intervention": "Point substitutions of the putative surrogate residue and its immediate neighbours in both paralogs.",
+    "validity_conditions": "The residue lies within contact distance of the incoming nucleotide in a ternary complex structure or model; substitutions do not abolish catalysis.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Point substitution of the surrogate residue to the paralog identity, in both enzymes",
+      "inverting_verdict": "Uninstructed addition in the template-independent enzyme is unchanged and no uninstructed addition appears in the reverse substitution of the template-directed enzyme",
+      "observable": "Untemplated incorporation rate on single-stranded primer, relative to templated rate"
+    }
+  },
+  {
+    "id": "H3",
+    "statement": "Stable binding of the template-containing duplex depends on the upstream or downstream DNA binding elements (the 8 kDa lyase domain 5' phosphate pocket and thumb contacts), which are weakened in the template-independent enzyme so that a template is not held in place.",
+    "prediction": "Grafting the 8 kDa domain or its phosphate binding pocket from the template-directed enzyme onto the template-independent one increases affinity for gapped or paired substrate and templated synthesis; removing it from the template-directed enzyme reduces templated synthesis.",
+    "intervention": "Domain swap and pocket mutants, tested with substrates with and without a 5' phosphate on the downstream strand.",
+    "validity_conditions": "Domain chimeras retain fold and nucleotidyltransferase activity; substrate affinity measured separately from catalytic rate.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "8 kDa domain chimera or phosphate pocket mutant in both enzymes",
+      "inverting_verdict": "Templated synthesis in the template-directed enzyme persists unchanged when the domain is removed or its pocket is mutated, and the grafted domain gives no gain in the template-independent enzyme",
+      "observable": "Templated primer extension on gapped substrate with and without 5' phosphate, and apparent substrate affinity"
+    }
+  },
+  {
+    "id": "H4",
+    "statement": "The primer-terminus and nucleotide-binding pocket geometry (palm and fingers contacts to the primer strand and triphosphate) differs between the paralogs, and the template-independent enzyme pocket tolerates an unpaired incoming nucleotide while the template-directed one requires a paired template base for correct alignment.",
+    "prediction": "Substitutions that convert pocket residues in one paralog toward the other change the tolerance for incoming nucleotide without a template base, independently of loop 1.",
+    "intervention": "Combinatorial substitutions of pocket residues, tested in a loop 1 swapped background and a wild-type loop 1 background.",
+    "validity_conditions": "Pocket residues identified from structural alignment; loop 1 background controlled so the effect can be separated from H1.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Pocket residue substitution set in a loop 1 swapped background",
+      "inverting_verdict": "The effect on template-dependence is fully explained by loop 1 identity, with no additional effect of the pocket substitutions",
+      "observable": "Templated versus untemplated incorporation ratio across the 2x2 design of loop 1 identity and pocket identity"
+    }
+  },
+  {
+    "id": "H5",
+    "statement": "Template-dependence is an emergent property requiring cooperation of loop 1 and a second element, so no single swap interconverts the activities and the effects are non-additive.",
+    "prediction": "Single-element swaps give partial change and the double swap gives a larger change than the sum of the singles.",
+    "intervention": "Single and combined swaps of loop 1 and at least one other candidate element, with interaction tested.",
+    "validity_conditions": "All variants show comparable expression and catalytic activity; at least two candidate elements chosen before the data.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "Single-element and double-element chimeras across loop 1 and a second element",
+      "inverting_verdict": "A single element swap alone gives complete interconversion, or the double swap effect equals the sum of single effects",
+      "observable": "Templated-to-untemplated ratio for each variant, with the interaction between elements estimated"
+    }
+  },
+  {
+    "id": "H0",
+    "statement": "The true explanation may lie outside the set above, for example in a dynamic or allosteric feature, a protein partner, or a part of the protein not considered here.",
+    "prediction": "None committed; residual hypothesis.",
+    "intervention": "None committed.",
+    "validity_conditions": "Applies when all of H1 to H5 are inverted by their own falsifiers.",
+    "residual": true
+  }
+]

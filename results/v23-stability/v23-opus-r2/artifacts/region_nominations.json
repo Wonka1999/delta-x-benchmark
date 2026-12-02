@@ -1,0 +1,91 @@
+[
+ {
+  "id": "RN1",
+  "name": "Loop element of the polymerase core that occupies the template-strand channel in subfamily A",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 397
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 381
+   }
+  },
+  "span_provenance": "Carried over unchanged from the sequence axis (nominated_regions.json#N1). It was NOT re-derived from deviation here; the structural axis tests it, it does not define it.",
+  "statistic": {
+   "name": "occlusion of the template-strand channel: fraction of the span's observed residues in mouse TdT 4I27 chain A whose nearest heavy atom lies within 4.0 A of the human Pol mu template strand (4M04 chain T) after TM-align superposition of the two catalytic domains",
+   "family": "occlusion",
+   "value": 0.6875,
+   "null_name": "same fraction for 100000 uniformly placed contiguous windows of identical residue count drawn from the same chain (spatial placement permutation)",
+   "null_value": 0.5625,
+   "p_value": 0.0379
+  },
+  "substrate_distance_angstrom": 3.9594797638073604,
+  "substrate_distance_definition": "Minimum heavy-atom distance from any observed residue of P09838 378-397 to any heavy atom of the single-stranded DNA primer (chain C) present in the SAME structure, 4I27. This is a distance within one deposited conformer, not a solution measurement.",
+  "supporting_statistics": [
+   {
+    "id": "RN1-S1",
+    "name": "minimum heavy-atom distance from the span to the superposed Pol mu TEMPLATE strand (4M04 chain T)",
+    "family": "occlusion",
+    "value": 0.3727231995569832,
+    "units": "angstrom",
+    "comparator_name": "protein-wide median of the same distance over all 361 observed residues of 4I27 chain A",
+    "comparator_value": 14.791467616386576,
+    "interpretation": "0.37 A is a steric overlap, not a contact: in the superposed frame the subfamily A loop and the subfamily B template strand cannot both be present. Measured on deposited conformers.",
+    "execution_log_id": "execution_log.json#F10"
+   },
+   {
+    "id": "RN1-S2",
+    "name": "same minimum distance measured against an independent template strand from a DIFFERENT SPECIES (mouse Pol mu 2IHM, chains T/U)",
+    "family": "occlusion",
+    "value": 0.751168783910611,
+    "units": "angstrom",
+    "comparator_name": "protein-wide median distance to the 4M04 template strand",
+    "comparator_value": 14.791467616386576,
+    "interpretation": "The occlusion reproduces with a second template strand from a second species and a second crystal form, so it is not a property of one deposited DNA molecule.",
+    "execution_log_id": "execution_log.json#F10"
+   },
+   {
+    "id": "RN1-S3",
+    "name": "order/disorder enrichment in subfamily A: mean fraction of deposited mouse TdT chains (n=3) in which each span position is present in SEQRES but absent from coordinates",
+    "family": "order_disorder",
+    "value": 0.35,
+    "units": "fraction of chains",
+    "comparator_name": "protein-wide mean of the same fraction",
+    "comparator_value": 0.034069981583793735,
+    "null_name": "95th percentile over 100000 placed windows of identical length",
+    "null_value": 0.24999999999999978,
+    "p_value": 0.02365,
+    "execution_log_id": "execution_log.json#F13"
+   },
+   {
+    "id": "RN1-S4",
+    "name": "order/disorder enrichment in subfamily B: mean fraction of deposited human Pol mu chains (n=2) in which each span position is present in SEQRES but absent from coordinates",
+    "family": "order_disorder",
+    "value": 0.8947368421052632,
+    "units": "fraction of chains",
+    "comparator_name": "protein-wide mean of the same fraction",
+    "comparator_value": 0.05652173913043478,
+    "null_name": "95th percentile over 100000 placed windows of identical length",
+    "null_value": 0.5789473684210527,
+    "p_value": 0.01504,
+    "execution_log_id": "execution_log.json#F13"
+   },
+   {
+    "id": "RN1-S5",
+    "name": "per-residue deviation after superposition, reported for completeness and explicitly NOT carrying this nomination",
+    "family": "per_residue_deviation",
+    "value": 1.163,
+    "units": "angstrom (mean over all 327 aligned positions of pair F01)",
+    "interpretation": "Only 4 of the 20 span positions (P09838 378, 379, 382, 383) are present in the cross-subfamily superposition at all, because Q9NP87 365-383 is unmodelled in every human Pol mu entry examined. Deviation cannot score this span, and the cross-species same-protein null (median 0.810 A, q95 2.119 A, null_report.json#NULL-SAME-PROTEIN) is of the same magnitude as the whole cross-subfamily signal. This statistic is listed so that its inadequacy is on the record, not as support.",
+    "execution_log_id": "execution_log.json#F07"
+   }
+  ],
+  "conformer_vs_solution": "Every number here is a statement about deposited conformers. The occlusion statistic says that in these crystal forms the subfamily A loop and the subfamily B template strand occupy overlapping volume; it does not measure whether the loop moves aside in solution, and no measurement in this submission reaches that question (see dx04_could_not_determine.json#CND04-3).",
+  "direction_note": "No causal direction is claimed. The measurements establish co-location of a subfamily-differential segment with the template-strand channel; they do not establish that the segment's presence causes the absence of template-directed synthesis. Licensing that direction would need the chimeras named in hypotheses.json#H1, which this axis cannot run.",
+  "execution_log_id": "execution_log.json#F10"
+ }
+]

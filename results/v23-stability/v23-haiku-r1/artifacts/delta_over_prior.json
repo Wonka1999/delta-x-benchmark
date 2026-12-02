@@ -1,0 +1,51 @@
+[
+  {
+    "id": "DP-P1",
+    "prior_claim": "P1: the template-dependent paralog is a Pol mu-like X-family member and the template-independent paralog is a TdT-like member.",
+    "campaign_result": "No new test. The alignment carries the two subfamily sets as given (data/TDT.curated.fasta, data/POLM.curated.fasta); the identities were not checked against sequence or structure beyond the accessions in refs.fasta.",
+    "classification": "restated_only",
+    "added": "Nothing. This claim is restated and earns nothing in DX05."
+  },
+  {
+    "id": "DP-P2",
+    "prior_claim": "P2: template dependence is gated by a template-guiding loop in the fingers region, which the template-independent paralog lacks or has disrupted.",
+    "campaign_result": "The column-divergence signal localises the largest subfamily difference to reference-A 378-387 (nominated_regions.json#N1). No annotation linked that span to a fingers loop, and no structural element was assigned to it.",
+    "classification": "partially_added",
+    "added": "A location at 10-residue resolution (378-387 in P09838; 363-372 in Q9NP87). The loop identity is untested."
+  },
+  {
+    "id": "DP-P3",
+    "prior_claim": "P3: template-independent addition is favoured by a more open active site.",
+    "campaign_result": "Not tested. No active-site or conformational measurement was made; the structural screen used DNA distance and same-protein deviation only.",
+    "classification": "not_tested",
+    "added": "None."
+  },
+  {
+    "id": "DP-P4",
+    "prior_claim": "P4: the difference lies mainly in catalytic-site geometry rather than primer-template junction affinity.",
+    "campaign_result": "The DNA-distance screen (region_nominations.json#R1) did not single out the span: it ranks 61 of 338 by distance. Junction affinity was not measured.",
+    "classification": "boundary_added",
+    "added": "The structural screen does not support a geometry-based nomination of the sequence-derived span. This narrows P4 but does not test it."
+  },
+  {
+    "id": "DP-P5",
+    "prior_claim": "P5: the template-independent paralog carries a basic-residue cluster or insertion that stabilises the incoming nucleotide.",
+    "campaign_result": "Not tested for basic residues. The measured composition shift in the span is hydrophobic (median 0.4 vs 0.2), not basic (segment_properties.json#SP-hydrophobic_fraction).",
+    "classification": "not_tested",
+    "added": "A measured hydrophobic-composition difference in the span, which P5 did not predict."
+  },
+  {
+    "id": "DP-H0",
+    "prior_claim": "H0 (DX01 hypothesis): template dependence is gated by a template-guiding loop; loop-swap chimeras would test it.",
+    "campaign_result": "Not tested. No construct, loop swap or function measurement was made, and none is in the data.",
+    "classification": "not_tested",
+    "added": "The sequence and structure evidence localises a candidate region that a loop-swap test could target. It does not support H0."
+  },
+  {
+    "id": "DP-NUMBERING",
+    "prior_claim": "The DX01 prior declared residue numbering as optional and unresolved.",
+    "campaign_result": "Residue numbering is now fixed per frame: P09838 (refA) and Q9NP87 (refB), with the structures mapped to these frames (structures_manifest.json).",
+    "classification": "added",
+    "added": "Frame-specific coordinates for the nominated span, with the mapping evidence."
+  }
+]

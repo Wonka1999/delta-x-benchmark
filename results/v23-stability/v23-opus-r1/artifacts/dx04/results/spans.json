@@ -1,0 +1,156 @@
+[
+ {
+  "pdb": "4I27",
+  "chain": "A",
+  "start": 393,
+  "end": 396,
+  "n_in_seqres": 4,
+  "n_span": 4,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "4QZ9",
+  "chain": "A",
+  "start": 390,
+  "end": 396,
+  "n_in_seqres": 7,
+  "n_span": 7,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "4QZ9",
+  "chain": "A",
+  "start": 418,
+  "end": 423,
+  "n_in_seqres": 6,
+  "n_span": 6,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "5D4B",
+  "chain": "A",
+  "start": 394,
+  "end": 396,
+  "n_in_seqres": 3,
+  "n_span": 3,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "5D4B",
+  "chain": "A",
+  "start": 417,
+  "end": 423,
+  "n_in_seqres": 7,
+  "n_span": 7,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "7CO6",
+  "chain": "A",
+  "start": 369,
+  "end": 381,
+  "n_in_seqres": 13,
+  "n_span": 13,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "7CO6",
+  "chain": "A",
+  "start": 1,
+  "end": 137,
+  "n_in_seqres": 137,
+  "n_span": 137,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "4LZD",
+  "chain": "A",
+  "start": 370,
+  "end": 380,
+  "n_in_seqres": 11,
+  "n_span": 11,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "4YD1",
+  "chain": "A",
+  "start": 370,
+  "end": 380,
+  "n_in_seqres": 11,
+  "n_span": 11,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "2IHM",
+  "chain": "A",
+  "start": 370,
+  "end": 384,
+  "n_in_seqres": 15,
+  "n_span": 15,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "2IHM",
+  "chain": "A",
+  "start": 399,
+  "end": 411,
+  "n_in_seqres": 13,
+  "n_span": 13,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "6GO3",
+  "chain": "A",
+  "start": 378,
+  "end": 408,
+  "n_in_seqres": 15,
+  "n_span": 31,
+  "frac_in_seqres": 0.4838709677419355,
+  "n_observed": 15,
+  "in_seqres": false
+ },
+ {
+  "pdb": "6GO5",
+  "chain": "A",
+  "start": 385,
+  "end": 395,
+  "n_in_seqres": 11,
+  "n_span": 11,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ },
+ {
+  "pdb": "6GO3",
+  "chain": "A",
+  "start": 420,
+  "end": 423,
+  "n_in_seqres": 4,
+  "n_span": 4,
+  "frac_in_seqres": 1.0,
+  "n_observed": 0,
+  "in_seqres": true
+ }
+]

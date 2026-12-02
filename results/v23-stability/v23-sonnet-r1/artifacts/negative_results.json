@@ -1,0 +1,58 @@
+[
+ {
+  "id": "NEG1",
+  "analysis": "Per-residue CA deviation over the nominated span versus same-protein null (DX04)",
+  "statistic_name": "cross-subfamily mean CA deviation, Angstrom (null maximum TdT 3.91)",
+  "statistic_value": 2.945637755102041,
+  "execution_cite": "execution_log.json#N1_stats"
+ },
+ {
+  "id": "NEG2",
+  "analysis": "Single-position separability, spatial permutation null at window=1 (DX03)",
+  "statistic_name": "p-value",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#A1_analysis"
+ },
+ {
+  "id": "NEG3",
+  "analysis": "Segment length difference in centre between subfamilies (DX03)",
+  "statistic_name": "difference in means A minus B, residues (split-half null 95th percentile 0.554)",
+  "statistic_value": -0.26702495629858447,
+  "execution_cite": "execution_log.json#B2_analysis"
+ },
+ {
+  "id": "NEG4",
+  "analysis": "Hydropathy-effect method (family other) on the DX03 span",
+  "statistic_name": "method p-value",
+  "statistic_value": 0.24189526184538654,
+  "execution_cite": "execution_log.json#A1_analysis"
+ },
+ {
+  "id": "NEG5",
+  "analysis": "Second-ranked order/disorder window (mTdT 413-427) versus same-protein pairs (DX04)",
+  "statistic_name": "empirical p-value",
+  "statistic_value": 0.0909090909090909,
+  "execution_cite": "execution_log.json#P5_disorder"
+ },
+ {
+  "id": "NEG6",
+  "analysis": "Same-protein null for TdT from a second species (DX04 RCSB search, UniProt P04053 human)",
+  "statistic_name": "experimental crystal entries with a TdT catalytic domain found",
+  "statistic_value": 0,
+  "execution_cite": "execution_log.json#Q_P04053"
+ },
+ {
+  "id": "NEG7",
+  "analysis": "fair-esm ESMFold run (DX04)",
+  "statistic_name": "exit code (ModuleNotFoundError: openfold)",
+  "statistic_value": 1,
+  "execution_cite": "execution_log.json#ESM1"
+ },
+ {
+  "id": "NEG8",
+  "analysis": "Deviation-window screen: windows failing the same-protein null (mTdT 255-269 and 368-382), best margin",
+  "statistic_name": "maximum cross-subfamily deviation minus same-protein maximum, Angstrom (255-269)",
+  "statistic_value": -1.0260952380952382,
+  "execution_cite": "execution_log.json#P4_screen"
+ }
+]

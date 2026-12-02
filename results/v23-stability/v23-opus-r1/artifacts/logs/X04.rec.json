@@ -1,0 +1,31 @@
+{
+ "id": "X04",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/seqres_check.py",
+  "dx04/results/seqres.json",
+  "4I27,4QZ9,5D4B,4LZD,4YD1,7CO6,2IHM,6GO3,6GO5"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.956,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/seqres_check.py",
+   "sha256": "da43369d18a5592012a24edaa9519b930067d4051248c9a67c1850c1c9d79729"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/seqres.json",
+   "sha256": "80f358aef3f72239b33aaf5982eb4dfcc835927b6298fd2eb1870a8392e8793a"
+  }
+ ],
+ "stdout_path": "logs/X04.stdout.txt",
+ "stderr_path": "logs/X04.stderr.txt"
+}

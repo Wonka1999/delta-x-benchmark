@@ -1,0 +1,1 @@
+{"pdb_id": "4I27", "protein_chain": "A", "uniprot_accession": "P09838", "seqres_len": 400, "seqres_uniprot_span": [111, 510], "coords_uniprot_span": [146, 510], "n_observed_residues": 361, "missing_from_coords_in_seqres_runs": [[111, 145], [393, 396]], "percent_identity_seqres_vs_uniprot": 95.25, "nucleic_acid_chains": ["C"]}

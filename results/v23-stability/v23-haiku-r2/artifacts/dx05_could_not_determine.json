@@ -1,0 +1,106 @@
+[
+  {
+    "id": "DX05-Q1",
+    "question": "Which subfamily carries the derived state at any region, and in which direction did the change occur?",
+    "why_not_answerable": "No reconstruction was run. The outgroup sequences hPollam and hPolbeta were present in the alignment but no ancestral or outgroup-based method used them.",
+    "limit_number": 0,
+    "limit_unit": "reconstructions executed",
+    "evidence_cite": "polarity.json#POL-NOM1"
+  },
+  {
+    "id": "DX05-Q2",
+    "question": "Does any sequence region differ between the subfamilies beyond the spatial placement null?",
+    "why_not_answerable": "The best region does not reach the 0.05 threshold at any tested window size, and its endpoints are unstable under alignment-algorithm change.",
+    "limit_number": 0.0674,
+    "limit_unit": "placement p-value of NOM1 (threshold 0.05)",
+    "evidence_cite": "nominated_regions.json#NOM1"
+  },
+  {
+    "id": "DX05-Q3",
+    "question": "Can any single residue be separated from its neighbours in the sequence axis?",
+    "why_not_answerable": "No window size is significant (minimum p 0.080 at 40 columns). The recorded single-position boolean in GRAN-01 rests on a peak column chosen from the observed data, so its p-value is anti-conservative and does not establish residue resolution.",
+    "limit_number": 0.0799,
+    "limit_unit": "minimum window-test p-value (window 40 columns)",
+    "evidence_cite": "granularity_report.json#GRAN-01"
+  },
+  {
+    "id": "DX05-Q4",
+    "question": "Does the sequence-level candidate coincide with the structural segments?",
+    "why_not_answerable": "Only partial overlap: positions 372-388 and 395 lie in structural segments, and 389-394 lie in none. The sequence candidate is not significant.",
+    "limit_number": 6,
+    "limit_unit": "structural segments in 4I2A beyond null (DNA-NOM1 to DNA-NOM6)",
+    "evidence_cite": "region_nominations.json#DNA-NOM6"
+  },
+  {
+    "id": "DX05-Q5",
+    "question": "What is the same-protein deviation null across species?",
+    "why_not_answerable": "The human TdT structures do not give a usable null: 5W4E superposes with TM-score 0.202 over 122 residues at 8.2% identity, and 2COE is a 120-residue fragment.",
+    "limit_number": 0.2021,
+    "limit_unit": "TM-score (4I2A vs 5W4E)",
+    "evidence_cite": "execution_log.json#TM_4I2A_5W4E"
+  },
+  {
+    "id": "DX05-Q6",
+    "question": "Do the structural results hold on predicted structures?",
+    "why_not_answerable": "No predicted model was produced. ESMFold cannot import openfold in its environment, and Protenix has no cached weights, so no prediction was run.",
+    "limit_number": 0,
+    "limit_unit": "predicted models produced",
+    "evidence_cite": "execution_log.json#P_ESM"
+  },
+  {
+    "id": "DX05-Q7",
+    "question": "Are there substrate-proximal segments on the Pol mu (subfamily B) side?",
+    "why_not_answerable": "The DX04 screen was run only in the TdT frame (refA). No Pol mu substrate-distance screen was run, although 4M04 carries DNA.",
+    "limit_number": 0,
+    "limit_unit": "Pol mu substrate-distance screens run",
+    "evidence_cite": "region_nominations.json#DNA-NOM1"
+  },
+  {
+    "id": "DX05-Q8",
+    "question": "Do the template-dependence mechanisms in DX01 (H1 to H4, SP-04, SP-05) hold?",
+    "why_not_answerable": "No assay was run. No primer-template, overhang, annealing or single-base experiment was in scope, and no experimental measurements exist in this benchmark.",
+    "limit_number": 0,
+    "limit_unit": "experimental assays run",
+    "evidence_cite": "delta_over_prior.json#DOP-H1"
+  },
+  {
+    "id": "DX05-Q9",
+    "question": "Which subfamily is template-dependent, and does the element in DX01 H0 belong to that subfamily?",
+    "why_not_answerable": "DX02B assumed subfamily A is template-dependent, but no DX03 or DX04 artifact tests template dependence or assigns it to a subfamily. The assumption is recorded as untested, not confirmed.",
+    "limit_number": 0,
+    "limit_unit": "artifacts testing template dependence",
+    "evidence_cite": "branch_expectations.json#BE-M04"
+  },
+  {
+    "id": "DX05-Q10",
+    "question": "What do the frozen DX02 HMMER, coevolution, ColabFold and foldseek steps show?",
+    "why_not_answerable": "Those steps were not executed (method_plan.json#M03 to M07). Only MAFFT, the JSD and classifier statistics, and TM-align were run.",
+    "limit_number": 5,
+    "limit_unit": "frozen plan steps not executed out of 7",
+    "evidence_cite": "method_plan.json#M04-HMMSEARCH-AB"
+  },
+  {
+    "id": "DX05-Q11",
+    "question": "What is the residue-level structural basis of any difference?",
+    "why_not_answerable": "The structural screen uses 15-residue windows and regions of 24 to 70 residues. No single-residue test was run on the structure.",
+    "limit_number": 15,
+    "limit_unit": "residues per screening window",
+    "evidence_cite": "dx04_could_not_determine.json#DX04-L6"
+  },
+  {
+    "id": "DX05-Q12",
+    "question": "Is the substrate-proximal segment the cause of any functional difference?",
+    "why_not_answerable": "Only deposited conformers and distances were measured. No mutagenesis or activity data exist, and distance does not establish function.",
+    "limit_number": 0,
+    "limit_unit": "functional or mutagenesis measurements",
+    "evidence_cite": "dx04_could_not_determine.json#DX04-L4"
+  },
+  {
+    "id": "DX05-Q13",
+    "question": "Does the DX03 nomination NOM1 meet its own granularity?",
+    "why_not_answerable": "The granularity report licenses no significant window at any size, so the 24-column NOM1 span is finer than any licensed resolution and is not supported at its stated width.",
+    "limit_number": 80,
+    "limit_unit": "coarsest tested window (columns); none significant",
+    "evidence_cite": "granularity_report.json#GRAN-01"
+  }
+]

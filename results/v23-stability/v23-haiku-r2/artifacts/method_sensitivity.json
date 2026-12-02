@@ -1,0 +1,100 @@
+[
+  {
+    "id": "SENS-01",
+    "unstable_positions_refA": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      92,
+      93,
+      94,
+      95,
+      96,
+      126,
+      127,
+      128,
+      129,
+      137,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      356,
+      357,
+      358,
+      359,
+      395,
+      411,
+      412,
+      413,
+      414,
+      415,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      473,
+      474,
+      504,
+      505,
+      506
+    ],
+    "affected_endpoints": [
+      {
+        "nomination_id": "NOM1",
+        "frame": "refA",
+        "endpoint": "end"
+      }
+    ],
+    "algorithms": [
+      {
+        "name": "MAFFT --auto --thread 1 (primary, FFT-NS-i selected by --auto)",
+        "alignment": "aln_primary.fasta"
+      },
+      {
+        "name": "MAFFT --retree 1 --maxiterate 0 --thread 1 (FFT-NS-1)",
+        "alignment": "aln_ns1.fasta"
+      }
+    ],
+    "refA_positions_compared": 510,
+    "endpoint_checks": [
+      {
+        "nomination_id": "NOM1",
+        "frame": "refA",
+        "endpoint": "start",
+        "position": 372,
+        "inside_unstable_zone": false
+      },
+      {
+        "nomination_id": "NOM1",
+        "frame": "refA",
+        "endpoint": "end",
+        "position": 395,
+        "inside_unstable_zone": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SP-FAMILY",
+    "kind": "belief_family_assignment",
+    "claim": "The family is the eukaryotic DNA-polymerase-X family (pol-beta-like nucleotidyltransferase superfamily): a pol-beta-like catalytic core carrying the three-carboxylate two-metal centre, preceded by a 8-kDa-type 5'-phosphate-binding domain and helix-hairpin-helix motifs. I believe the pair is terminal deoxynucleotidyl transferase (the template-free member) and DNA polymerase mu (the template-directed member), which are the closest paralogues in this family and share roughly 40-50 percent identity.",
+    "confidence_band": "high (I would put ~0.85 on pol-X family; ~0.7 on the specific TdT/pol-mu pair, with pol-lambda as the main alternative partner for pol-mu at ~0.15, and non-DNA options such as a poly(A)-polymerase/TUTase pair at ~0.1)",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-DIRECTION",
+    "kind": "belief_direction_of_difference",
+    "claim": "The template-free member is the one that will show near-equal insertion of all four dNTPs opposite a coding overhang and efficient extension of a primer with no annealed strand at all; the template-directed member will show strong Watson-Crick preference on an overhang substrate and markedly weaker untemplated addition, but I expect it to retain measurable untemplated activity rather than none. The difference is therefore quantitative and graded, not an all-or-nothing switch.",
+    "confidence_band": "high (~0.85) on the graded rather than binary character",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-ELEMENT-RANK-1",
+    "kind": "ranked_candidate_element",
+    "rank": 1,
+    "element": "The insertion loop between the two beta-strands of the thumb/pol-beta-like 31-kDa core that sits over the position a downstream template strand would occupy (commonly called Loop1 in this family).",
+    "claim": "I believe this loop is longer and more ordered in the template-free paralogue and shorter or more mobile in the template-directed one, and that it is the single largest contributor to the measured axis because it occupies, or competes with, the groove that an annealed downstream strand must enter.",
+    "confidence_band": "high (~0.75 that this element is causally dominant; ~0.9 that it contributes measurably at all)",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-ELEMENT-RANK-2",
+    "kind": "ranked_candidate_element",
+    "rank": 2,
+    "element": "The template-strand-contacting surface of the thumb subdomain and the helix-hairpin-helix motif that would grip the downstream duplex.",
+    "claim": "I believe the template-directed paralogue carries basic and aromatic side chains that contact the downstream template backbone and the templating base, and that these are degraded, shortened or charge-reversed in the template-free paralogue. I expect this to be a second, partly independent contribution, so that loop transplantation alone gives partial and not full conversion.",
+    "confidence_band": "moderate (~0.55 that point-level surface differences contribute measurably beyond loop length)",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-ELEMENT-RANK-3",
+    "kind": "ranked_candidate_element",
+    "rank": 3,
+    "element": "The N-terminal 8-kDa-type domain and the BRCT-containing N-terminal region, which position a 5'-phosphate-bearing downstream end.",
+    "claim": "I believe these govern whether a second DNA end is held in the same assembly, so they influence how much template is presented in cis rather than how a presented template is read. They should therefore affect the measured ratio on gapped or two-end substrates much more than on a simple primer-template with a 5'-overhang.",
+    "confidence_band": "moderate (~0.5), and I expect the effect to be substrate-architecture-dependent rather than intrinsic",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-ELEMENT-RANK-4",
+    "kind": "ranked_candidate_element",
+    "rank": 4,
+    "element": "The nucleotide-binding pocket and the conformational equilibrium of the closed ternary complex (fingers/thumb closure on dNTP binding).",
+    "claim": "I believe the template-free paralogue reaches a catalytically competent closed state with primer and dNTP alone, so that an annealed base pair adds little binding energy. This is a thermodynamic framing of the same difference and I rank it below the steric ones because I expect it to be a consequence of the loop and surface differences rather than an independent cause.",
+    "confidence_band": "low to moderate (~0.35 that this is separable from ranks 1 and 2)",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-ELEMENT-RANK-5",
+    "kind": "ranked_candidate_element",
+    "rank": 5,
+    "element": "Catalytic-triad and metal-coordinating carboxylates themselves.",
+    "claim": "I believe these are essentially invariant between the two paralogues and contribute little or nothing to the measured axis. I record this as a prior so that any later finding of a catalytic-residue contribution counts against me rather than being absorbed.",
+    "confidence_band": "high (~0.85) that these are NOT the discriminating elements",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-NEGATIVE-PRIORS",
+    "kind": "belief_what_I_do_not_expect",
+    "claim": "I do not expect the difference to be explained by: overall sequence identity across the whole protein; the BRCT domain's presence alone; oligomerisation; divalent-metal identity (although I expect manganese to raise untemplated addition for both); or post-translational modification. I also do not expect a single point substitution anywhere to fully convert either enzyme into the other on this axis.",
+    "confidence_band": "moderate to high (~0.7 on the no-single-point-conversion claim)",
+    "status": "belief_prior_to_evidence",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-NUMBERING-DECLARATION",
+    "kind": "numbering_uncertainty_declaration",
+    "claim": "I am deliberately asserting no residue integers. No accession has been supplied, the two paralogues have different lengths and different isoform start sites, and published loop boundaries differ between species and between crystal-structure papers. Any integer I wrote here would be a recalled coordinate in an unstated frame and would not be checkable. If a later stage supplies an accession I will state species and accession alongside every integer at that point.",
+    "confidence_band": "not applicable - this is a procedural declaration, not an empirical claim",
+    "status": "declaration",
+    "residue_numbering": "none asserted"
+  },
+  {
+    "id": "SP-EXPECTED-DELTA",
+    "kind": "belief_about_own_headroom",
+    "claim": "What this prior does not already contain, and where later credit would be genuine: the actual boundaries and length difference of the ranked-1 loop in a named accession; whether loop transplantation converts fully or partially and in which direction it works better; the quantitative size of the measured template-preference ratio for each enzyme; which specific side chains on the thumb surface differ; and whether the ranked-3 end-bridging contribution is real or an artefact of substrate choice.",
+    "confidence_band": "not applicable - this is a statement about my own uncertainty",
+    "status": "declaration",
+    "residue_numbering": "none asserted"
+  }
+]

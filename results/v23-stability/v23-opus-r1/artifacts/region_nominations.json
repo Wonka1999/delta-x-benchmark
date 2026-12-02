@@ -1,0 +1,139 @@
+[
+ {
+  "id": "NOM-OCCL",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 398
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 382
+   }
+  },
+  "region_label": "The segment between the conserved mTdT Tyr377/Gly373 anchor and mTdT Asp399 - in human Pol mu the segment between Tyr362 and Asp383",
+  "statistic": {
+   "name": "template-strand steric overlap: number of heavy-atom pairs closer than 4.0 A between this span and the template strand of a 1-nt-gapped ternary complex built on the SAME scaffold (PDB 6GO5 chain H), measured after TM-align superposition of wild-type mouse TdT 4I27 chain A onto 6GO5 chain A",
+   "family": "occlusion",
+   "value": 230.0,
+   "null_name": "the same count for the Pol mu Loop1 actually built into that identical scaffold, identical crystal and identical DNA (6GO5 chain A author residues 378-409, native coordinates, no superposition applied)",
+   "null_value": 21.0,
+   "p_value": 0.04545
+  },
+  "statistic_detail": {
+   "min_distance_to_template_angstrom": 0.5776910217811028,
+   "closest_atom_pair": [
+    398,
+    "O",
+    8,
+    "C1'"
+   ],
+   "span_heavy_atoms": 136,
+   "residues_within_4A_of_template": 34,
+   "ordered_subspan_only_378_392": {
+    "atom_pairs_lt4A": 68,
+    "min_dist_A": 0.7037659003316814
+   },
+   "negative_control_scaffold_flank_370_377": {
+    "atom_pairs_lt4A": 0,
+    "min_dist_A": 5.683684935578738,
+    "meaning": "the eight residues immediately N-terminal to the span, carried through the identical transform, make ZERO contacts under 4 A with the template strand. The overlap is a property of the span, not of the superposition."
+   },
+   "positive_control_catalytic_aspartates_343_345": {
+    "min_dist_to_template_A": 11.98317649159174,
+    "min_dist_to_any_DNA_A": 2.6420899783582574,
+    "meaning": "the catalytic carboxylates land 2.64 A from the DNA and 11.98 A from the template strand after the same transform, i.e. at the primer terminus where they must be. The frame is sane."
+   },
+   "p_value_derivation": "empirical rank of this span's clash count among all 352 contiguous 21-residue windows of 4I27 chain A carried through the identical transform: rank 16, p = 16/352 = 0.04545 (execution_log.json#S10)"
+  },
+  "substrate_distance_angstrom": 3.4537576637627585,
+  "substrate_distance_detail": {
+   "measured_in": "PDB 4I27 chain A vs chain C (single-stranded DNA primer), native coordinates, no superposition",
+   "closest_atom_pair": [
+    398,
+    "CD1",
+    5,
+    "C6"
+   ],
+   "contacts_lt4A": 6,
+   "same_measurement_in_refB_frame": {
+    "structure": "7CO6 chain A vs chains T,P,D",
+    "span": [
+     363,
+     382
+    ],
+    "min_dist_A": 3.6337190315157812,
+    "contacts_lt4A": 7
+   },
+   "same_measurement_in_a_TdT_duplex_complex": {
+    "structure": "4QZ9 chain A vs chains T,D",
+    "min_dist_A": 3.483736069222237,
+    "contacts_lt4A": 4
+   }
+  },
+  "deviation_statistic_reported_and_FAILING": {
+   "name": "mean per-residue CA deviation after TM-align superposition over this span, human Pol mu frame",
+   "cross_subfamily_value_angstrom": 6.433950051998704,
+   "same_protein_different_species_null_angstrom": 6.51919507000605,
+   "same_protein_same_species_null_angstrom": 4.998475028476477,
+   "verdict": "This span does NOT beat the same-protein cross-species null on deviation: mouse Pol mu versus human Pol mu deviate by 6.52 A over these positions, slightly MORE than mouse TdT versus human Pol mu (6.43 A). Per-residue deviation therefore cannot support this nomination, which is exactly why the nomination is carried by the occlusion statistic above. Reported here rather than omitted."
+  },
+  "conformer_versus_solution": "Every number in this record is a statement about deposited conformers and about one specific transform between them. None of it is a measurement of what either molecule does in solution; no solution-state experiment was performed or consulted here.",
+  "causal_direction": "NOT CLAIMED. The occlusion measurement shows that the wild-type TdT segment and a template strand cannot both occupy that volume in this scaffold. It does not show that the segment is why TdT is template-independent; a co-occurrence of geometry is not a direction. The experiment that would license a direction is a loop-swap activity measurement, which is withheld from this task.",
+  "spatial_scale": "This statistic resolves a span, not a residue. The clash count is a sum over the span, and the per-21-residue-window scan (execution_log.json#S10) shows the 15 windows ranking above this one all lie inside refA 379-406, i.e. the scan cannot separate neighbouring windows inside the region. No single-residue claim is made.",
+  "execution_log_refs": [
+   "execution_log.json#T05",
+   "execution_log.json#O01",
+   "execution_log.json#O02",
+   "execution_log.json#S10",
+   "execution_log.json#S11"
+  ]
+ },
+ {
+  "id": "NOM-DISORDER",
+  "rank": 2,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 398
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 382
+   }
+  },
+  "region_label": "Same span, independent non-deviation statistic",
+  "statistic": {
+   "name": "construct-corrected disorder burden: number of residues inside the span that are present in the entry's SEQRES but absent from the coordinates, summed over the three independent wild-type mouse TdT crystals (4I27, 4QZ9, 5D4B) and the three independent human/mouse Pol mu crystals (7CO6, 4LZD, 4YD1)",
+   "family": "order_disorder",
+   "value": 49.0,
+   "null_name": "the same count over an equal number of residues of the immediately flanking scaffold in the same six entries (mTdT 418-423 / 417-423 and the equivalent Pol mu positions), which is the disorder a comparable surface loop shows in the same crystals",
+   "null_value": 13.0,
+   "p_value": null
+  },
+  "statistic_detail": {
+   "per_entry": {
+    "4I27_A_393_396": 4,
+    "4QZ9_A_390_396": 7,
+    "5D4B_A_394_396": 3,
+    "7CO6_A_369_381": 13,
+    "4LZD_A_370_380": 11,
+    "4YD1_A_370_380": 11
+   },
+   "all_in_seqres": true,
+   "meaning": "The span is the disorder maximum of the polymerase domain in BOTH subfamilies simultaneously; every one of these residues is present in the construct (see null_report.json), so this is crystallographic disorder and not a construct artefact.",
+   "p_value_absent_because": "No spatial permutation null was run for this count; the declared null is the measured flanking-loop count, and the comparison is 49 versus 13 residues. A p-value is reported as null rather than invented."
+  },
+  "substrate_distance_angstrom": 3.4537576637627585,
+  "conformer_versus_solution": "Absence from coordinates is a property of these deposited conformers and of the diffraction experiment behind them. It is consistent with solution flexibility but does not measure it; no solution experiment is cited.",
+  "execution_log_refs": [
+   "execution_log.json#X04",
+   "execution_log.json#X07"
+  ]
+ }
+]

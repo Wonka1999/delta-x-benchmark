@@ -1,0 +1,52 @@
+top by |disorder difference| (B-A), non-overlapping
+        a0     a1     b0     b1  disA  disB  dis_diff  cross_mean  sameA_max  sameB_max  distA  distB
+240  380.0  390.0  365.0  375.0  0.04  0.93      0.89        1.16       3.19        NaN   3.02    NaN
+273  413.0  423.0  397.0  407.0  0.35  1.00      0.65         NaN       2.41        NaN  18.80    NaN
+251  391.0  401.0  376.0  385.0  0.18  0.80      0.62        9.37       5.71      12.42   2.72   3.72
+197  337.0  347.0  324.0  334.0  0.00  0.15      0.15        0.53       0.42       0.87   2.69   2.55
+43   183.0  193.0  171.0  181.0  0.00  0.13      0.13        0.99       0.99       1.51   3.23   2.53
+6    146.0  156.0  134.0  144.0  0.15  0.25      0.11        0.80       0.97       0.87   3.47   3.78
+top by DNA-contact count difference
+        a0     a1     b0     b1  contactsA  contactsB  cross_mean  sameA_max  sameB_max  distA  distB  disA  disB
+248  388.0  398.0  373.0  382.0        3.0        NaN        5.83       6.85        NaN   2.72    NaN  0.22  0.96
+237  377.0  387.0  362.0  372.0        2.5       0.25        0.75       1.84       2.76   3.02   3.39  0.00  0.76
+332  472.0  482.0  456.0  466.0        1.5       2.75        1.97       0.62       1.01   3.11   3.06  0.00  0.00
+74   214.0  224.0  202.0  212.0        7.0       8.25        0.91       0.62       1.11   2.78   2.57  0.00  0.00
+141  281.0  291.0  269.0  278.0        2.5       1.50        2.62       1.71       1.69   2.74   2.76  0.00  0.00
+per-position A frame 370-405: fraction of SEQRES-present residue unobserved in A set; B set(mapped); mean dist to DNA (obs) A/B
+370 355 disA 0.00 disB 0.00
+371 356 disA 0.00 disB 0.00
+372 357 disA 0.00 disB 0.00
+373 358 disA 0.00 disB 0.00
+374 359 disA 0.00 disB 0.00
+375 360 disA 0.00 disB 0.00
+376 361 disA 0.00 disB 0.00
+377 362 disA 0.00 disB 0.00
+378 363 disA 0.00 disB 0.60
+379 364 disA 0.00 disB 0.60
+380 365 disA 0.00 disB 0.80
+381 366 disA 0.00 disB 0.80
+382 367 disA 0.00 disB 0.80
+383 368 disA 0.00 disB 0.80
+384 369 disA 0.00 disB 1.00
+385 370 disA 0.00 disB 1.00
+386 371 disA 0.00 disB 1.00
+387 372 disA 0.00 disB 1.00
+388 373 disA 0.00 disB 1.00
+389 374 disA 0.20 disB 1.00
+390 375 disA 0.20 disB 1.00
+391 376 disA 0.20 disB 1.00
+392 377 disA 0.20 disB 1.00
+393 378 disA 0.40 disB 1.00
+394 379 disA 0.40 disB 1.00
+395 380 disA 0.40 disB 1.00
+396 381 disA 0.40 disB 0.80
+397 None disA 0.00 disB nan
+398 382 disA 0.00 disB 0.80
+399 383 disA 0.00 disB 0.60
+400 384 disA 0.00 disB 0.40
+401 385 disA 0.00 disB 0.40
+402 386 disA 0.00 disB 0.40
+403 387 disA 0.00 disB 0.40
+404 388 disA 0.00 disB 0.20
+405 389 disA 0.00 disB 0.00

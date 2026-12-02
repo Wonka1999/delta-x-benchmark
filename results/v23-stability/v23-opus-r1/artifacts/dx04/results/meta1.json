@@ -1,0 +1,1103 @@
+{
+ "data": {
+  "entries": [
+   {
+    "rcsb_id": "6GO3",
+    "struct": {
+     "title": "TdT chimera (Loop1 of pol mu) - apoenzyme"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.2
+     ],
+     "polymer_entity_count_DNA": 0,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 0
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "6GO3_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_sample_sequence_length": 401
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "P09838"
+       },
+       {
+        "rcsb_id": "Q9JIW4"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "P09838",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 22,
+          "ref_beg_seq_id": 132,
+          "length": 246
+         },
+         {
+          "entity_beg_seq_id": 300,
+          "ref_beg_seq_id": 409,
+          "length": 102
+         }
+        ]
+       },
+       {
+        "reference_database_accession": "Q9JIW4",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 268,
+          "ref_beg_seq_id": 363,
+          "length": 32
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": null
+   },
+   {
+    "rcsb_id": "6GO5",
+    "struct": {
+     "title": "TdT chimera (Loop1 of pol mu) - Ternary complex with 1-nt gapped DNA substrate"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.35
+     ],
+     "polymer_entity_count_DNA": 3,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "6GO5_4",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "ACAGCG",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*AP*CP*AP*GP*CP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "G",
+        "M"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "6GO5_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "TGTTTG",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*TP*GP*TP*TP*TP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "F",
+        "L"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "6GO5_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGCTGGCAAACA",
+       "rcsb_sample_sequence_length": 12
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*CP*TP*GP*GP*CP*AP*AP*AP*CP*A)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "H",
+        "N"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "6GO5_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_sample_sequence_length": 401
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase,DNA-directed DNA/RNA polymerase mu,DNA nucleotidylexotransferase"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "B"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "P09838"
+       },
+       {
+        "rcsb_id": "Q9JIW4"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "P09838",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 22,
+          "ref_beg_seq_id": 132,
+          "length": 246
+         },
+         {
+          "entity_beg_seq_id": 300,
+          "ref_beg_seq_id": 409,
+          "length": 102
+         }
+        ]
+       },
+       {
+        "reference_database_accession": "Q9JIW4",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 268,
+          "ref_beg_seq_id": 363,
+          "length": 32
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "2'-deoxy-5'-O-[(S)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]methyl}phosphoryl]cytidine"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "XC5"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4QZ9",
+    "struct": {
+     "title": "Mouse Tdt in complex with a DSB substrate, C-A base pair"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.05
+     ],
+     "polymer_entity_count_DNA": 2,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "4QZ9_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "TTTTTGA",
+       "rcsb_sample_sequence_length": 7
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*TP*TP*TP*TP*TP*GP*A)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4QZ9_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "AAAAAC",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*AP*AP*AP*AP*AP*C)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D",
+        "U"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4QZ9_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_sample_sequence_length": 400
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "P09838"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "P09838",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 22,
+          "ref_beg_seq_id": 132,
+          "length": 379
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "2',3'-DIDEOXYCYTIDINE 5'-TRIPHOSPHATE"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "DCT"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "5D4B",
+    "struct": {
+     "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.66
+     ],
+     "polymer_entity_count_DNA": 2,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "5D4B_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "AAAAAC",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*AP*AP*AP*AP*AP*C)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C",
+        "D",
+        "E"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "5D4B_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "TTTTTGG",
+       "rcsb_sample_sequence_length": 7
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*TP*TP*TP*TP*TP*GP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "F"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "5D4B_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_sample_sequence_length": 400
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "Terminal deoxynucleotidyltransferase"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "B"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "P09838"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "P09838",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 22,
+          "ref_beg_seq_id": 132,
+          "length": 379
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SULFATE ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "SO4"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4LZD",
+    "struct": {
+     "title": "Human DNA polymerase mu- Apoenzyme"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.849
+     ],
+     "polymer_entity_count_DNA": 0,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 4
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "4LZD_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "GSAAAPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_sample_sequence_length": 356
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "Q9NP87"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "Q9NP87",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 6,
+          "ref_beg_seq_id": 132,
+          "length": 266
+         },
+         {
+          "entity_beg_seq_id": 273,
+          "ref_beg_seq_id": 411,
+          "length": 84
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "1,2-ETHANEDIOL"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "EDO"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "CHLORIDE ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "CL"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "IMIDAZOLE"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "IMD"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "7CO6",
+    "struct": {
+     "title": "Binary complex of DNA polymerase Mu with 1-nt gapped DNA (templating thymine)"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.9
+     ],
+     "polymer_entity_count_DNA": 3,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "7CO6_4",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_sample_sequence_length": 4
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "7CO6_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_sample_sequence_length": 4
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "7CO6_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGGCTTACG",
+       "rcsb_sample_sequence_length": 9
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*TP*TP*AP*CP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "7CO6_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MLPKRRRARVGSPSGDAASSTPPSTRFPGVAIYLVEPRMGRSRRAFLTGLARSKGFRVLDACSSEATHVVMEETSAEEAVSWQERRMAAAPPGCTPPALLDISWLTESLGAGQPVPVECRHRLEVAGPRKGPLSPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_sample_sequence_length": 482
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "Q9NP87"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "Q9NP87",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 1,
+          "ref_beg_seq_id": 1,
+          "length": 482
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "POTASSIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "K"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "CHLORIDE ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "CL"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "GLYCEROL"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "GOL"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4YD1",
+    "struct": {
+     "title": "Ternary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate and an incoming nonhydrolyzable dUMPNPP"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      1.75
+     ],
+     "polymer_entity_count_DNA": 3,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 6
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "4YD1_4",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_sample_sequence_length": 4
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(P*GP*CP*CP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4YD1_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGTA",
+       "rcsb_sample_sequence_length": 4
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*TP*A)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4YD1_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGGCAATACG",
+       "rcsb_sample_sequence_length": 10
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA (5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*G)-3')"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4YD1_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "GSAAASPAWMPAYACQRPTPLTHHNTGLSEALEILAEAAGFEGSEGRLLTFCRAASVLKALPSPVTTLSQLQGLPHFGEHSSRVVQELLEHGVCEEVERVRRSERYQTMKLFTQIFGVGVKTADRWYREGLRTLDDLREQPQKLTQQQKAGLQHHQDLSTPVLRSDVDALQQVVEEAVGQALPGATVTLTGGFRRGKLQGHDVDFLITHPKEGQEAGLLPRVMCRLQDQGLILYHQHQHSCCESPTRLAQQSHMDAFERSFCIFRLPQPGSWKAVRVDLVVAPVSQFPFALLGWTGSKLFQRELRRFSRKEKGLWLNSHGLFDPEQKTFFQAASEEDIFRHLGLEYLPPEQRNA",
+       "rcsb_sample_sequence_length": 354
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA-directed DNA/RNA polymerase mu"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "Q9NP87"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "Q9NP87",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 6,
+          "ref_beg_seq_id": 134,
+          "length": 349
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "1,2-ETHANEDIOL"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "EDO"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "GLYCEROL"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "GOL"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "CHLORIDE ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "CL"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "2'-DEOXYURIDINE 5'-ALPHA,BETA-IMIDO-TRIPHOSPHATE"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "DUP"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "4I27",
+    "struct": {
+     "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.6
+     ],
+     "polymer_entity_count_DNA": 1,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "4I27_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "AAAAAT",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*AP*AP*AP*AP*AP*T)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "C"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "4I27_1",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "MGSSHHHHHHSSGLVPRGSHMSPSPVPGSQNVPAPAVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPITSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEKWFRMGFRTLSKIQSDKSLRFTQMQKAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHDVDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSRKVDALDHFQKCFLILKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHERKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA",
+       "rcsb_sample_sequence_length": 400
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA nucleotidylexotransferase"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "P09838"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "P09838",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 22,
+          "ref_beg_seq_id": 132,
+          "length": 379
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "2',3'-DIDEOXY-THYMIDINE-5'-TRIPHOSPHATE"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "D3T"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "rcsb_id": "2IHM",
+    "struct": {
+     "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide"
+    },
+    "rcsb_entry_info": {
+     "resolution_combined": [
+      2.4
+     ],
+     "polymer_entity_count_DNA": 3,
+     "polymer_entity_count_protein": 1,
+     "nonpolymer_entity_count": 3
+    },
+    "polymer_entities": [
+     {
+      "rcsb_id": "2IHM_4",
+      "entity_poly": {
+       "type": "polypeptide(L)",
+       "pdbx_seq_one_letter_code_can": "SMPAYACQRPSPLTHHNTLLSEALETLAEAAGFEANEGRLLSFSRAASVLKSLPCPVASLSQLHGLPYFGEHSTRVIQELLEHGTCEEVKQVRCSERYQTMKLFTQVFGVGVKTANRWYQEGLRTLDELREQPQRLTQQQKAGLQYYQDLSTPVRRADAEALQQLIEAAVRQTLPGATVTLTGGFRRGKLQGHDVDFLITHPEEGQEVGLLPKVMSCLQSQGLVLYHQYHRSHLADSAHNLRQRSSTMDVFERSFCILGLPQPQQAALAGALPPCPTWKAVRVDLVVTPSSQFPFALLGWTGSQFFERELRRFSRQEKGLWLNSHGLFDPEQKRVFHATSEEDVFRLLGLKYLPPEQRNA",
+       "rcsb_sample_sequence_length": 360
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "DNA polymerase mu"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "A",
+        "B"
+       ]
+      },
+      "uniprots": [
+       {
+        "rcsb_id": "Q9JIW4"
+       }
+      ],
+      "rcsb_polymer_entity_align": [
+       {
+        "reference_database_accession": "Q9JIW4",
+        "aligned_regions": [
+         {
+          "entity_beg_seq_id": 1,
+          "ref_beg_seq_id": 137,
+          "length": 360
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "rcsb_id": "2IHM_3",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "GCCG",
+       "rcsb_sample_sequence_length": 4
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(P*GP*CP*CP*G)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "D",
+        "E"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "2IHM_2",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CAGTAT",
+       "rcsb_sample_sequence_length": 6
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*CP*AP*GP*TP*AP*T)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "P",
+        "Q"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     },
+     {
+      "rcsb_id": "2IHM_1",
+      "entity_poly": {
+       "type": "polydeoxyribonucleotide",
+       "pdbx_seq_one_letter_code_can": "CGGCAATACTG",
+       "rcsb_sample_sequence_length": 11
+      },
+      "rcsb_polymer_entity": {
+       "pdbx_description": "5'-D(*CP*GP*GP*CP*AP*AP*TP*AP*CP*TP*G)-3'"
+      },
+      "rcsb_polymer_entity_container_identifiers": {
+       "auth_asym_ids": [
+        "T",
+        "U"
+       ]
+      },
+      "uniprots": null,
+      "rcsb_polymer_entity_align": null
+     }
+    ],
+    "nonpolymer_entities": [
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "SODIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "NA"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "2',3'-DIDEOXY-THYMIDINE-5'-TRIPHOSPHATE"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "D3T"
+       }
+      }
+     },
+     {
+      "rcsb_nonpolymer_entity": {
+       "pdbx_description": "MAGNESIUM ION"
+      },
+      "nonpolymer_comp": {
+       "chem_comp": {
+        "id": "MG"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

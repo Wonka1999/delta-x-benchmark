@@ -1,0 +1,1 @@
+columns=1739 scorable=476 A=325 B=167

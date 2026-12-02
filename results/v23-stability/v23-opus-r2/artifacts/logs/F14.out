@@ -1,0 +1,6 @@
+records 24
+NR-CN-01 4I27 1 110 False construct_deletion
+NR-CN-02 4I27 111 145 True disorder
+NR-CN-03 4I27 393 396 True disorder
+NR-CN-04 4QZ8 1 110 False construct_deletion
+counts: construct_deletion 8 disorder 16

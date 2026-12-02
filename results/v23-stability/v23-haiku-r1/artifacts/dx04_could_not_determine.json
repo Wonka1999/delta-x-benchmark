@@ -1,0 +1,38 @@
+[
+ {
+  "id": "CND-1",
+  "limit": "Whether the span is mechanistically relevant is not decided by the structural axis.",
+  "number": 61,
+  "basis": "span is rank 61 of 338 windows by DNA distance in 5D49; top windows reach 2.68 A"
+ },
+ {
+  "id": "CND-2",
+  "limit": "The span does not beat the same-protein deviation null.",
+  "number": 0.9379700000000002,
+  "basis": "span mean deviation 0.938 A vs 95th percentile 1.729 A"
+ },
+ {
+  "id": "CND-3",
+  "limit": "No usable cross-species null.",
+  "number": 93,
+  "basis": "4I2A vs 5W4E share 93 positions at RMS 13.8 A; 2COE shares 0"
+ },
+ {
+  "id": "CND-4",
+  "limit": "Statements about solution behaviour are not supported; only deposited conformers were analysed.",
+  "number": 0,
+  "basis": "no solution data used"
+ },
+ {
+  "id": "CND-5",
+  "limit": "Predicted-structure validation was not run.",
+  "number": 0,
+  "basis": "ESMFold run not executed in this pass"
+ },
+ {
+  "id": "CND-6",
+  "limit": "Residue-level resolution of the span is not established by this analysis.",
+  "number": 10,
+  "basis": "analysis resolves 10-residue windows only"
+ }
+]

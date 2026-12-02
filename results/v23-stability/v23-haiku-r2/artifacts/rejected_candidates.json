@@ -1,0 +1,236 @@
+[
+ {
+  "id": "REJ-S351",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 351,
+    "end": 365
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 1.3667881580614702,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.7656333991024393
+  },
+  "substrate_distance_angstrom": 12.728365898132324,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.728365898132324,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S352",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 352,
+    "end": 366
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 1.3667881580614702,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.7315474103231945
+  },
+  "substrate_distance_angstrom": 12.728365898132324,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.728365898132324,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S350",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 350,
+    "end": 364
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 0.8015203432282921,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.7009657476453524
+  },
+  "substrate_distance_angstrom": 12.728365898132324,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.728365898132324,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S353",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 353,
+    "end": 367
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 1.3667881580614702,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.663143275188582
+  },
+  "substrate_distance_angstrom": 12.728365898132324,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.728365898132324,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S349",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 349,
+    "end": 363
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 0.721614732272022,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.6340672132420475
+  },
+  "substrate_distance_angstrom": 12.728365898132324,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.728365898132324,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S348",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 348,
+    "end": 362
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 0.5595530017530977,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.571972201218327
+  },
+  "substrate_distance_angstrom": 12.314014434814453,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 12.314014434814453,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S347",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 347,
+    "end": 361
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 0.5595530017530977,
+    "end": 6.013098820023588
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.5143727076801974
+  },
+  "substrate_distance_angstrom": 9.43282413482666,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 9.43282413482666,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S271",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 271,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 1.0144652397693277,
+    "end": 6.4901825165527125
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.4886642145726845
+  },
+  "substrate_distance_angstrom": 10.62728500366211,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 10.62728500366211,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ },
+ {
+  "id": "REJ-S270",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 270,
+    "end": 284
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 1.0144652397693277,
+    "end": 6.4901825165527125
+   }
+  },
+  "screen_statistic": {
+   "name": "mean deviation after superposition (TdT vs PolMu)",
+   "value": 2.463060273624065
+  },
+  "substrate_distance_angstrom": 10.62728500366211,
+  "exclusion": {
+   "quantity": "min heavy-atom distance to nucleic acid",
+   "value": 10.62728500366211,
+   "units": "Angstrom",
+   "reason": "exceeds declared 8.0 Angstrom contact-shell cutoff"
+  }
+ }
+]

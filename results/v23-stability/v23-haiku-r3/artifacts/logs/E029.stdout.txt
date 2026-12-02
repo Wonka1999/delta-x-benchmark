@@ -1,0 +1,8 @@
+{
+  "n_refA_positions": 510,
+  "n_unstable": 54,
+  "algorithms": [
+    "primary: MAFFT FFT-NS-i (--retree 2 --maxiterate 2, selected strategy FFT-NS-i)",
+    "secondary: MAFFT FFT-NS-1 (--retree 1 --maxiterate 0, selected strategy FFT-NS-1)"
+  ]
+}

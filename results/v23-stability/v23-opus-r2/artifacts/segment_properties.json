@@ -1,0 +1,268 @@
+[
+ {
+  "id": "SP-LEN",
+  "region_id": "N1",
+  "property": "segment length",
+  "property_role": "length",
+  "measurement": "Number of non-gap residues each sequence contributes to alignment columns 922-949 of ALN-PRIMARY. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 19.98447204968944,
+    "dispersion": 0.2786391062876764,
+    "dispersion_statistic": "standard_deviation",
+    "median": 20.0,
+    "iqr": 0.0,
+    "min": 15.0,
+    "max": 20.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 20.0,
+    "dispersion": 2.178758350943773,
+    "dispersion_statistic": "standard_deviation",
+    "median": 20.0,
+    "iqr": 2.0,
+    "min": 5.0,
+    "max": 24.0
+   }
+  },
+  "test": "two-sided label permutation on the difference in mean segment length (20000 permutations), execution_log.json#E18",
+  "test_p_value": 0.9128,
+  "effect_size": {
+   "name": "difference_in_mean_segment_length_A_minus_B_residues",
+   "value": -0.015527950310559646
+  },
+  "null": {
+   "name": "95th percentile of |difference in mean segment length| under 20000 label permutations",
+   "value": 0.23909324208725735
+  },
+  "verdict": "does_not_differ",
+  "verdict_justification": "The measured effect, -0.0155 residues, is 15-fold SMALLER than the null it is held against (0.2391 residues), and the permutation p is 0.913. Medians are identical at 20.0 in both subfamilies. The centre of the length distribution does not differ; this segment is not a length difference between the subfamilies.",
+  "dispersion_verdict": "B_greater",
+  "dispersion_justification": "Subfamily B carries the larger dispersion in this record (sd 2.179 vs 0.279; IQR 2.0 vs 0.0; range 5-24 vs 15-20). The ratio sd_B/sd_A = 7.82 exceeds its own permutation null 95th percentile of 1.80, permutation p = 5e-05, and Levene (median-centred) W = 178.5, p = 6.5e-35.",
+  "dispersion_statistic_value_A": 0.2786391062876764,
+  "dispersion_statistic_value_B": 2.178758350943773,
+  "dispersion_effect_size": {
+   "name": "sd_ratio_B_over_A",
+   "value": 7.819284162842345
+  },
+  "dispersion_null": {
+   "name": "95th percentile of sd_B/sd_A under 20000 label permutations",
+   "value": 1.8049357336969252
+  },
+  "dispersion_p_value": 5e-05,
+  "interpretation": "Composition, not length. The two subfamilies place the same number of residues in this segment on average, but subfamily A holds that number almost rigidly (sd 0.28, 97% of sequences at exactly 20) while subfamily B tolerates wide variation (sd 2.18, range 5-24). The subfamily difference this nomination rests on is in which residues occupy the segment, measured in the four composition records below, not in how many.",
+  "execution_log_id": "execution_log.json#E18"
+ },
+ {
+  "id": "SP-KD",
+  "region_id": "N1",
+  "property": "mean Kyte-Doolittle hydropathy of the segment",
+  "property_role": "other",
+  "measurement": "Mean Kyte-Doolittle value over the segment residues. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.4657349896480331,
+    "dispersion": 0.23716986453268893,
+    "dispersion_statistic": "standard_deviation",
+    "median": -0.39500000000000013,
+    "iqr": 0.345
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -1.7139879876433624,
+    "dispersion": 0.4254072593638089,
+    "dispersion_statistic": "standard_deviation",
+    "median": -1.7000000000000002,
+    "iqr": 0.48684210526315796
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "test_p_value": 1.5946636800690884e-68,
+  "effect_size": {
+   "name": "Cliffs delta (A vs B)",
+   "value": 0.9630304608174954
+  },
+  "null": {
+   "name": "95th percentile of |Cliffs delta| under 2000 label permutations",
+   "value": 0.10934745416000298
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": "Levene (median-centred)",
+  "dispersion_test_statistic": 42.66250570407808,
+  "dispersion_test_p_value": 1.6398762522206993e-10,
+  "note": "Largest composition effect measured: Cliffs delta 0.963 against a permutation null of 0.109. Subfamily A's segment is markedly less hydrophilic (mean -0.47) than subfamily B's (mean -1.71). Dispersion is larger in subfamily B (sd 0.425 vs 0.237), Levene p=1.6e-10.",
+  "execution_log_id": "execution_log.json#E17"
+ },
+ {
+  "id": "SP-CHG",
+  "region_id": "N1",
+  "property": "net charge of the segment (K+R minus D+E)",
+  "property_role": "other",
+  "measurement": "Count of K and R minus count of D and E over the segment residues. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -1.065217391304348,
+    "dispersion": 0.8993428455488499,
+    "dispersion_statistic": "standard_deviation",
+    "median": -1.0,
+    "iqr": 0.75
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.7005988023952096,
+    "dispersion": 1.6151204590082409,
+    "dispersion_statistic": "standard_deviation",
+    "median": 1.0,
+    "iqr": 2.0
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "test_p_value": 1.037658251146398e-36,
+  "effect_size": {
+   "name": "Cliffs delta (A vs B)",
+   "value": -0.6735969055677465
+  },
+  "null": {
+   "name": "95th percentile of |Cliffs delta| under 2000 label permutations",
+   "value": 0.10517071447167775
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": "Levene (median-centred)",
+  "dispersion_test_statistic": 60.243330248117914,
+  "dispersion_test_p_value": 4.9720853987461194e-14,
+  "note": "Cliffs delta -0.674 (B greater) against a null of 0.105. Subfamily A mean -1.07, subfamily B mean +0.70: the segment is net acidic in A and net basic in B. Dispersion larger in B (sd 1.615 vs 0.899), Levene p=5.0e-14.",
+  "execution_log_id": "execution_log.json#E17"
+ },
+ {
+  "id": "SP-ARO",
+  "region_id": "N1",
+  "property": "aromatic fraction (F+W+Y) of the segment",
+  "property_role": "other",
+  "measurement": "Fraction of segment residues that are F, W or Y. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.07758799171842651,
+    "dispersion": 0.03934317098102842,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.05,
+    "iqr": 0.05
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.040115946779698965,
+    "dispersion": 0.03451610298820979,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.047619047619047616,
+    "iqr": 0.05
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "test_p_value": 2.5806542760954193e-34,
+  "effect_size": {
+   "name": "Cliffs delta (A vs B)",
+   "value": 0.645516420574999
+  },
+  "null": {
+   "name": "95th percentile of |Cliffs delta| under 2000 label permutations",
+   "value": 0.1040168110983003
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "does_not_differ",
+  "dispersion_test": "Levene (median-centred)",
+  "dispersion_test_statistic": 1.788465040880262,
+  "dispersion_test_p_value": 0.18173755691176544,
+  "note": "Cliffs delta 0.646 against a null of 0.104; subfamily A carries roughly twice the aromatic fraction (0.078 vs 0.040). Dispersion verdict is does_not_differ: sd 0.039 (A) vs 0.035 (B), and the Levene test does not separate them (W=1.79, p=0.182) - the one property here whose spread is comparable between subfamilies.",
+  "execution_log_id": "execution_log.json#E17"
+ },
+ {
+  "id": "SP-GLY",
+  "region_id": "N1",
+  "property": "glycine fraction of the segment",
+  "property_role": "other",
+  "measurement": "Fraction of segment residues that are G. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.0019151138716356109,
+    "dispersion": 0.009789602462651233,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.0,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.04651825074068821,
+    "dispersion": 0.043476096594696506,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.047619047619047616,
+    "iqr": 0.06458333333333333
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "test_p_value": 1.2005213641402145e-48,
+  "effect_size": {
+   "name": "Cliffs delta (A vs B)",
+   "value": -0.6078960092237885
+  },
+  "null": {
+   "name": "95th percentile of |Cliffs delta| under 2000 label permutations",
+   "value": 0.082739799903299
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": "Levene (median-centred)",
+  "dispersion_test_statistic": 322.65509929064524,
+  "dispersion_test_p_value": 9.968770445131254e-56,
+  "note": "Cliffs delta -0.608 against a null of 0.083. Glycine is nearly absent from the segment in subfamily A (mean 0.002) and present in subfamily B (mean 0.047). Dispersion larger in B (sd 0.043 vs 0.010), Levene p=1.0e-55.",
+  "execution_log_id": "execution_log.json#E17"
+ },
+ {
+  "id": "SP-PRO",
+  "region_id": "N1",
+  "property": "proline fraction of the segment",
+  "property_role": "other",
+  "measurement": "Fraction of segment residues that are P. Residues of each sequence falling in alignment columns 922-949 of ALN-PRIMARY, i.e. the columns of nomination N1. Gaps removed per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.050931677018633534,
+    "dispersion": 0.008775585094570954,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.05,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.07490091348723527,
+    "dispersion": 0.050863099160363044,
+    "dispersion_statistic": "standard_deviation",
+    "median": 0.09090909090909091,
+    "iqr": 0.05238095238095239
+   }
+  },
+  "test": "two-sided Mann-Whitney U",
+  "test_p_value": 1.4263534256995205e-14,
+  "effect_size": {
+   "name": "Cliffs delta (A vs B)",
+   "value": -0.3541302488191319
+  },
+  "null": {
+   "name": "95th percentile of |Cliffs delta| under 2000 label permutations",
+   "value": 0.08984546435080148
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "dispersion_test": "Levene (median-centred)",
+  "dispersion_test_statistic": 381.2487091391247,
+  "dispersion_test_p_value": 3.881465706489822e-63,
+  "note": "Cliffs delta -0.354 against a null of 0.090; the smallest composition effect reported here but still outside its null. Dispersion larger in B (sd 0.051 vs 0.009), Levene p=3.9e-63.",
+  "execution_log_id": "execution_log.json#E17"
+ }
+]

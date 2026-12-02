@@ -1,0 +1,114 @@
+[
+ {
+  "id": "NEG-DCA",
+  "analysis": "Mean-field direct-coupling analysis (pydca mfdca compute_fn --apc) on the 513 retained columns of the subfamily-A alignment, asking whether the nominated span's positions are coevolutionarily coupled.",
+  "statistic_name": "mean top-10 APC-corrected coupling over the nominated span, permutation p-value against a 10000-permutation max-window null",
+  "statistic_value": 1.0,
+  "execution_cite": "execution_log.json#D02",
+  "note": "The span sits BELOW the null mean (0.665 against 0.738). Reported as a depth limitation, not as evidence of absence: measured depth was 0.628 effective sequences per retained position against a 5.0 pre-registered floor."
+ },
+ {
+  "id": "NEG-DCA-DEPTH",
+  "analysis": "Adequacy check pre-registered in DX02 for the coevolution step.",
+  "statistic_name": "sequence-depth-to-length ratio of subfamily A, effective sequences per retained alignment column",
+  "statistic_value": 0.6276803118908382,
+  "execution_cite": "execution_log.json#D02",
+  "note": "Against the 5.0 published floor this is an 8.0-fold shortfall. The method was proposed, executed, and reported inadequate on this input."
+ },
+ {
+  "id": "NEG-HMMER",
+  "analysis": "Profile-HMM differential statistic: hmmbuild on each subfamily sub-alignment with --symfrac 0.0, symmetrised KL divergence between match-state emissions per shared column, windowed.",
+  "statistic_name": "permutation p-value for the nominated span under the profile-model statistic",
+  "statistic_value": 0.299,
+  "execution_cite": "execution_log.json#S04",
+  "note": "Its own best window is refA 218-238, zero overlap with the nomination. A method of a third family that did NOT recover the answer."
+ },
+ {
+  "id": "NEG-HMMER-EFFN",
+  "analysis": "Diagnosis of the profile-HMM failure, measured rather than assumed.",
+  "statistic_name": "hmmbuild effective sequence number (EFFN) for the 322-sequence subfamily-A profile",
+  "statistic_value": 2.039032,
+  "execution_cite": "execution_log.json#H01",
+  "note": "Relative-entropy weighting collapsed 322 sequences to 2.04, so the emissions compared were largely the Dirichlet prior."
+ },
+ {
+  "id": "NEG-SINGLE-POSITION",
+  "analysis": "Direct bootstrap test of whether the highest-scoring interior position (mTdT 379) is separable from its immediate neighbours; 1000 within-subfamily resamples.",
+  "statistic_name": "two-sided bootstrap p-value for separability of the centre position from both neighbours",
+  "statistic_value": 0.084,
+  "execution_cite": "execution_log.json#S06",
+  "note": "single_position_separable is false; the centre's 95 percent interval overlaps its left neighbour's. No residue-level claim is made anywhere in the campaign."
+ },
+ {
+  "id": "NEG-W5",
+  "analysis": "Spatial permutation scan of the sequence divergence-excess statistic at fine window sizes.",
+  "statistic_name": "permutation p-value at window size 5 residues",
+  "statistic_value": 0.17738226177382263,
+  "execution_cite": "execution_log.json#S06",
+  "note": "w=3 p=0.161 and w=1 p=1.000 likewise fail. The resolution floor of 9 residues is set by these negatives, not by a preference."
+ },
+ {
+  "id": "NEG-LENGTH",
+  "analysis": "Test of whether the nominated segment differs in residue length between the subfamilies.",
+  "statistic_name": "Cliff's delta for segment length, subfamily A versus B, against a declared 0.33 negligible/small boundary",
+  "statistic_value": -0.21789340573511362,
+  "execution_cite": "execution_log.json#S06",
+  "note": "does_not_differ. The Mann-Whitney p of 2.37e-07 is significant on n=322/167 while the effect is below the negligible/small boundary - the case the brief warns about, reported with the effect size beside the test."
+ },
+ {
+  "id": "NEG-DEVIATION-NULL",
+  "analysis": "Same-protein cross-species deviation null at the nominated positions: mouse Pol mu 2IHM versus human Pol mu 7CO6, compared with mouse TdT 4I27 versus human Pol mu 7CO6.",
+  "statistic_name": "mean per-residue CA deviation at refB 364-382, same-protein different-species null, minus the cross-subfamily value",
+  "statistic_value": 0.085,
+  "execution_cite": "execution_log.json#S11",
+  "note": "6.519 A null against 6.434 A cross-subfamily: the difference is POSITIVE, i.e. the nomination fails the null. The planned nominating statistic was retired on this number. The null rests on 4 aligned positions and the cross-subfamily value on 5, because the region is disordered in both; both counts are reported."
+ },
+ {
+  "id": "NEG-OCCL-FRAME",
+  "analysis": "First occlusion attempt, transplanting candidate loops into the 7CO6 human Pol mu crystal frame rather than into a same-scaffold frame.",
+  "statistic_name": "heavy-atom pairs under 4.0 A between the mouse Pol mu 2IHM loop and the 7CO6 template strand, after superposition",
+  "statistic_value": 161.0,
+  "execution_cite": "execution_log.json#O01",
+  "note": "A Pol mu loop clashing with a Pol mu template strand means the frame does not control for crystal form. The measurement was discarded as uncontrolled and the reported occlusion uses the same-scaffold, same-crystal chimera frame instead."
+ },
+ {
+  "id": "NEG-ESMFOLD",
+  "analysis": "ESMFold structure prediction of the two crystallised constructs on the A100.",
+  "statistic_name": "predicted structures produced",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#E01",
+  "note": "ModuleNotFoundError: No module named 'openfold', raised at import. Exit code 1. Traceback retained at logs/E01.stderr.txt."
+ },
+ {
+  "id": "NEG-PROTENIX",
+  "analysis": "Protenix structure prediction of the same two constructs, two invocations.",
+  "statistic_name": "predicted structures produced across both invocations",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#E02",
+  "note": "AttributeError: 'NoneType' object has no attribute 'res_id' in protenix/data/inference/json_parser.py:292, before any model was loaded. Second invocation at execution_log.json#E03 failed identically. Error files retained under dx04/pred/out_*/ERR/."
+ },
+ {
+  "id": "NEG-GINSI",
+  "analysis": "Intended fourth alignment replicate under MAFFT G-INS-i for the method-sensitivity comparison.",
+  "statistic_name": "exit code",
+  "statistic_value": 127.0,
+  "execution_cite": "execution_log.json#A03",
+  "note": "The MAFFT path variable was unset in a backgrounded subshell, so the argv was dispatched to a non-existent command. No alignment produced; the sensitivity analysis used three settings instead of four, and no reported number derives from this run."
+ },
+ {
+  "id": "NEG-POLARITY",
+  "analysis": "Outgroup modal-state polarisation of the nominated span on the two available outgroup sequences.",
+  "statistic_name": "two-sided binomial p-value for an uneven split between the subfamilies at outgroup-comparable positions",
+  "statistic_value": 0.21875,
+  "execution_cite": "execution_log.json#G01",
+  "note": "8 comparable positions survive out of 29 alignment columns because both outgroups are gapped at 25 of them. Direction unresolved."
+ },
+ {
+  "id": "NEG-SIGNIFICANCE",
+  "analysis": "Per-column significance of cross-subfamily divergence against the within-subfamily-A split-half null.",
+  "statistic_name": "fraction of scorable alignment columns exceeding the 95th percentile of the within-subfamily split-half null",
+  "statistic_value": 0.9565972222222222,
+  "execution_cite": "execution_log.json#S01",
+  "note": "95.7 percent of columns 'pass'. A negative about the method rather than the system: significance alone localises nothing on this data, which is why every nomination here rests on effect size plus spatial enrichment."
+ }
+]

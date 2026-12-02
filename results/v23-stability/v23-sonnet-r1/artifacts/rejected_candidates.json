@@ -1,0 +1,233 @@
+[
+ {
+  "id": "RC1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 412,
+    "end": 426
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 396,
+    "end": 410
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 3.499761904761905
+  },
+  "substrate_distance_angstrom": 19.61319923400879,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 19.65 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "minimum distance from span residues to nucleic acid in 4I27 (TdT ternary)",
+   "value": 19.61319923400879,
+   "units": "angstrom",
+   "reason": "distance exceeds the 8 Angstrom retention threshold declared in this task (a span farther than about one hydration layer beyond direct contact distance cannot contact the primer, template or incoming nucleotide); cross-subfamily deviation does not beat the same-protein null maxima (1.81 TdT, 4.79 Pol mu); hPolmu 396-410 overlaps the human Pol mu construct deletion (reference 398-409 absent from SEQRES in 4LZD, 4LZG, 4M04, 4YCX, 6WIC, 7KSS), so the deviation spans a chain-break junction"
+  },
+  "screen_rank_by_deviation": 0,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 351,
+    "end": 365
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 338,
+    "end": 350
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 2.8003406593406592
+  },
+  "substrate_distance_angstrom": 12.545989990234377,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 5.90 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "minimum distance from span residues to nucleic acid in 4I27 (TdT ternary)",
+   "value": 12.545989990234377,
+   "units": "angstrom",
+   "reason": "distance exceeds the 8 Angstrom retention threshold declared in this task (a span farther than about one hydration layer beyond direct contact distance cannot contact the primer, template or incoming nucleotide); cross-subfamily deviation does beat the same-protein null maxima (1.06 TdT, 1.76 Pol mu)"
+  },
+  "screen_rank_by_deviation": 1,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 271,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 259,
+    "end": 272
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 2.3272448979591838
+  },
+  "substrate_distance_angstrom": 9.307598114013672,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 10.07 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "minimum distance from span residues to nucleic acid in 4I27 (TdT ternary)",
+   "value": 9.307598114013672,
+   "units": "angstrom",
+   "reason": "distance exceeds the 8 Angstrom retention threshold declared in this task (a span farther than about one hydration layer beyond direct contact distance cannot contact the primer, template or incoming nucleotide); cross-subfamily deviation does beat the same-protein null maxima (1.34 TdT, 1.73 Pol mu)"
+  },
+  "screen_rank_by_deviation": 2,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 471,
+    "end": 485
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 455,
+    "end": 469
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 2.2879714285714288
+  },
+  "substrate_distance_angstrom": 11.875568389892578,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 3.31 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "minimum distance from span residues to nucleic acid in 4I27 (TdT ternary)",
+   "value": 11.875568389892578,
+   "units": "angstrom",
+   "reason": "distance exceeds the 8 Angstrom retention threshold declared in this task (a span farther than about one hydration layer beyond direct contact distance cannot contact the primer, template or incoming nucleotide); cross-subfamily deviation does beat the same-protein null maxima (0.85 TdT, 1.85 Pol mu)"
+  },
+  "screen_rank_by_deviation": 3,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC5",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 135,
+    "end": 149
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 136,
+    "end": 137
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 2.2385
+  },
+  "substrate_distance_angstrom": 34.73719024658203,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 11.35 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "minimum distance from span residues to nucleic acid in 4I27 (TdT ternary)",
+   "value": 34.73719024658203,
+   "units": "angstrom",
+   "reason": "distance exceeds the 8 Angstrom retention threshold declared in this task (a span farther than about one hydration layer beyond direct contact distance cannot contact the primer, template or incoming nucleotide); cross-subfamily deviation does not beat the same-protein null maxima (1.50 TdT, 2.70 Pol mu)"
+  },
+  "screen_rank_by_deviation": 4,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC6",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 255,
+    "end": 269
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 243,
+    "end": 257
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 1.5964380952380954
+  },
+  "substrate_distance_angstrom": 2.6868460178375244,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 2.60 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "maximum same-protein window-mean deviation, Pol mu pairs",
+   "value": 2.6225333333333336,
+   "units": "angstrom",
+   "reason": "cross-subfamily mean deviation 1.60 Angstrom does not exceed the same-protein null maximum 2.62 Angstrom, although the span is 2.69 Angstrom from nucleic acid"
+  },
+  "screen_rank_by_deviation": 5,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC7",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 368,
+    "end": 382
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 353,
+    "end": 367
+   }
+  },
+  "screen_statistic": {
+   "name": "mean cross-subfamily CA deviation after TM-align superposition, 15-residue window (Angstrom)",
+   "value": 1.5283737833594977
+  },
+  "substrate_distance_angstrom": 3.959480047225952,
+  "substrate_distance_structure": "4I27 (mouse TdT); Pol mu distance for the same window: 3.51 angstrom in 4M04",
+  "exclusion": {
+   "quantity": "maximum same-protein window-mean deviation, Pol mu pairs",
+   "value": 2.5242,
+   "units": "angstrom",
+   "reason": "cross-subfamily mean deviation 1.53 Angstrom does not exceed the same-protein null maximum 2.52 Angstrom, although the span is 3.96 Angstrom from nucleic acid"
+  },
+  "screen_rank_by_deviation": 6,
+  "provenance": "execution_log.json#P4_screen"
+ },
+ {
+  "id": "RC8",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 413,
+    "end": 427
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 397,
+    "end": 411
+   }
+  },
+  "screen_statistic": {
+   "name": "cross-subfamily coordinate-presence disagreement, 15-residue window (second-ranked on the order/disorder screen)",
+   "value": 0.6133333333333333
+  },
+  "substrate_distance_angstrom": 19.61319923400879,
+  "substrate_distance_structure": "4I27 (mouse TdT)",
+  "exclusion": {
+   "quantity": "empirical p against same-protein pairs (n=10 same-protein pairs with this window scored)",
+   "value": 0.0909090909090909,
+   "units": "probability (dimensionless)",
+   "reason": "does not clear 0.05 against the same-protein null; the disagreement stems from the Pol mu construct deletion (reference 398-409, absent from SEQRES) and a TdT disordered stretch; also 19.6 angstrom from nucleic acid in 4I27"
+  },
+  "provenance": "execution_log.json#P5_disorder"
+ }
+]

@@ -1,0 +1,35 @@
+{
+ "id": "S02",
+ "purpose": "nominated_regions.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step2_scan.py",
+  "results/scores.npz",
+  "20261201"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 2.959,
+ "seed": 20261201,
+ "inputs": [
+  {
+   "path": "results/scores.npz",
+   "sha256": "6cb8696c3430c84f2f647bfd734ff354e3442693533c48f25623fb30970f9797"
+  },
+  {
+   "path": "run/step2_scan.py",
+   "sha256": "162c6320545e23721d3e824a4501744f708b14e22943d104121ca57dd1d68d55"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "null",
+   "sha256": "UNAVAILABLE:FileNotFoundError"
+  }
+ ],
+ "stdout_path": "logs/S02.stdout.txt",
+ "stderr_path": "logs/S02.stderr.txt"
+}

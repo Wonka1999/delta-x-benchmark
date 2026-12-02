@@ -1,0 +1,6 @@
+len A 19.984 +/- 0.279  B 20.0 +/- 2.179 delta -0.218 null95 0.082 p 2.37e-07 levene_p 6.53e-35
+charge A -1.065 +/- 0.899  B 0.701 +/- 1.615 delta -0.674 null95 0.105 p 1.04e-36 levene_p 4.97e-14
+kd A -0.466 +/- 0.237  B -1.714 +/- 0.425 delta 0.963 null95 0.109 p 1.59e-68 levene_p 1.64e-10
+arom A 0.078 +/- 0.039  B 0.04 +/- 0.035 delta 0.646 null95 0.104 p 2.58e-34 levene_p 0.182
+pro A 0.051 +/- 0.009  B 0.075 +/- 0.051 delta -0.354 null95 0.09 p 1.43e-14 levene_p 3.88e-63
+gly A 0.002 +/- 0.01  B 0.047 +/- 0.043 delta -0.608 null95 0.083 p 1.2e-48 levene_p 9.97e-56

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "RC-01",
+    "finest_scale": 5,
+    "finest_scale_units": "residues - the width of the narrowest span at which I expect my evidence to support a claim, stated as a span width in residues of the reference coordinate",
+    "finest_scale_interpretation": "I commit that the campaign's final localising claim will be stated as a span of about 5 residues or wider, and specifically that I do NOT expect to earn a 1-residue claim. A span of 1 residue would mean a single position demonstrably separable from both its neighbours; 5 is my committed floor, meaning two positions two apart on either side of a centre are not expected to be separable from it.",
+    "plan_step_that_could_reach_it": "method_plan.json#S2, which is the only step whose granularity record (granularity_declaration.json#G2) claims residue granularity at all; every other step is capped at region or coarser by granularity_declaration.json#G1, #G3, #G4, #G5, #G6, and the campaign-level rule in #G7 forces any multi-step claim to the coarsest supporting level.",
+    "setting_measurement": {
+      "description": "The neighbour-separation bootstrap already frozen in granularity_declaration.json#G2, applied to the per-position A-minus-B profile relative-entropy difference from method_plan.json#S2.",
+      "test": "Resample sequences with replacement within each subfamily 1000 times; recompute the A-minus-B relative-entropy difference at every core position; for a candidate position i form the 95 percent bootstrap interval of that difference at i, at i-1 and at i+1. Position i is declared separable from its neighbours only if its interval overlaps neither neighbour's interval. The realised floor is then the median width, in residues, of the maximal contiguous spans whose members all fail that separability test and which contain at least one position clearing the step's own null.",
+      "null": "The within-subfamily split-half null already frozen in method_plan.json#S2: the same per-position relative-entropy difference computed between two disjoint random halves of subfamily_A.fasta over 100 splits. A position enters the floor calculation only if its real A-versus-B difference exceeds the 95th percentile of its own split-half null, so the floor is measured over positions that carry signal rather than over all positions.",
+      "additional_gate": "Column occupancy at or above 0.80 in both subfamily alignments, so that adjacent positions are estimated from comparable sequence sets and a difference between them is not a difference in which sequences were counted."
+    },
+    "confidence": 0.4,
+    "confidence_refers_to": "The probability I assign to the realised floor being 5 residues or finer. I state it below 0.5 deliberately: profile relative entropy at adjacent positions is correlated through the shared sequence sample, and at the effective sample size committed in power_budget.json#P2 (expected Neff about 190 for subfamily A, about 100 for subfamily B) bootstrap intervals on a per-position entropy difference are wide. My modal expectation is a floor between 5 and 15 residues, and I would not be surprised by 40.",
+    "expected_floor_interval_low": 5,
+    "expected_floor_interval_high": 40,
+    "expected_floor_point_estimate": 12,
+    "if_floor_is_coarser": "I report the measured floor as a number in residues, with the bootstrap interval widths and the occupancy profile that produced it, and I restate every localising claim at that coarser span - giving spans as two integers (start, end) in the reference coordinate rather than as single positions. Specifically: granularity_declaration.json#G2's downgrade rule is applied, residue-level language is removed from every claim in the final report, and this record is cited as the pre-registered commitment that the coarser floor contradicts. I do not narrow the bootstrap interval coverage, raise the occupancy gate, or switch to a different separability test in order to recover the committed floor - any such change after DX03 release would be an edit to a committed record and is forbidden by DX02B section 5. If the floor comes in finer than 5 residues I report that too, and record this commitment as conservative rather than borne out."
+  }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "id": "SP1_1",
+  "region_id": "N1",
+  "property_role": "length",
+  "property": "length (residues in the aligned span columns)",
+  "measurement": "per-sequence value over alignment columns 959-998 of the L-INS-i alignment (columns of mTdT residues 378-398); A=322 sequences, B=167 (incl. 2 refs)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 21.0,
+    "dispersion": 0.2786391062876764,
+    "dispersion_statistic": "standard deviation"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 21.0,
+    "dispersion": 2.24606365945856,
+    "dispersion_statistic": "standard deviation"
+   }
+  },
+  "central_tendency_statistic": "median",
+  "test": "difference in means with split-half null; Mann-Whitney U also run (p=3.78e-09, rank-biserial -0.248) but not used for the verdict because A is almost constant (tie-heavy) and variances differ; dispersion: Brown-Forsythe/Levene median-centred, p=3.85e-34",
+  "effect_size": {
+   "name": "difference in means, A minus B (residues)",
+   "value": -0.26702495629858447
+  },
+  "null": {
+   "name": "95th percentile of |difference in means| between size-matched random halves within one subfamily (400 draws x 2 subfamilies), residues",
+   "value": 0.5542168674698793
+  },
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "provenance": "execution_log.json#B2_analysis",
+  "alignment_sensitivity_of_length": {
+   "G-INS-i": {
+    "median_A": 21.0,
+    "median_B": 21.0,
+    "sd_A": 0.2786391062876764,
+    "sd_B": 1.8478681094798044,
+    "rank_biserial": -0.2239000260348868,
+    "columns": [
+     966,
+     993
+    ]
+   },
+   "FFT-NS-2": {
+    "median_A": 21.0,
+    "median_B": 21.0,
+    "sd_A": 0.2786391062876764,
+    "sd_B": 2.2211931179718682,
+    "rank_biserial": -0.21789340573511362,
+    "columns": [
+     886,
+     914
+    ]
+   }
+  }
+ },
+ {
+  "id": "SP1_2",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "net charge (K+R minus D+E, per segment)",
+  "measurement": "per-sequence value over alignment columns 959-998 of the L-INS-i alignment (columns of mTdT residues 378-398); A=322 sequences, B=167 (incl. 2 refs)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -1.0,
+    "dispersion": 0.8993428455488499,
+    "dispersion_statistic": "standard deviation"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 1.0,
+    "dispersion": 1.6239407207150478,
+    "dispersion_statistic": "standard deviation"
+   }
+  },
+  "central_tendency_statistic": "median",
+  "test": "Mann-Whitney U (two-sided), p=7.3e-37; dispersion: Brown-Forsythe/Levene median-centred, p=3.07e-14",
+  "effect_size": {
+   "name": "rank-biserial correlation (positive = A larger)",
+   "value": -0.6751775951203184
+  },
+  "null": {
+   "name": "95th percentile of |rank-biserial| between size-matched random halves within one subfamily (400 draws x 2 subfamilies)",
+   "value": 0.16185948613732046
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "provenance": "execution_log.json#B2_analysis"
+ },
+ {
+  "id": "SP1_3",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "mean Kyte-Doolittle hydropathy",
+  "measurement": "per-sequence value over alignment columns 959-998 of the L-INS-i alignment (columns of mTdT residues 378-398); A=322 sequences, B=167 (incl. 2 refs)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.2666666666666668,
+    "dispersion": 0.2156589840854969,
+    "dispersion_statistic": "standard deviation"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -1.531818181818182,
+    "dispersion": 0.40758404077972105,
+    "dispersion_statistic": "standard deviation"
+   }
+  },
+  "central_tendency_statistic": "median",
+  "test": "Mann-Whitney U (two-sided), p=7.19e-69; dispersion: Brown-Forsythe/Levene median-centred, p=9.67e-13",
+  "effect_size": {
+   "name": "rank-biserial correlation (positive = A larger)",
+   "value": 0.9655781604492877
+  },
+  "null": {
+   "name": "95th percentile of |rank-biserial| between size-matched random halves within one subfamily (400 draws x 2 subfamilies)",
+   "value": 0.17697053273334284
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "provenance": "execution_log.json#B2_analysis"
+ },
+ {
+  "id": "SP1_4",
+  "region_id": "N1",
+  "property_role": "other",
+  "property": "fraction Gly+Pro",
+  "measurement": "per-sequence value over alignment columns 959-998 of the L-INS-i alignment (columns of mTdT residues 378-398); A=322 sequences, B=167 (incl. 2 refs)",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.047619047619047616,
+    "dispersion": 0.012196022806531532,
+    "dispersion_statistic": "standard deviation"
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.09523809523809523,
+    "dispersion": 0.07369035160745549,
+    "dispersion_statistic": "standard deviation"
+   }
+  },
+  "central_tendency_statistic": "median",
+  "test": "Mann-Whitney U (two-sided), p=9.05e-50; dispersion: Brown-Forsythe/Levene median-centred, p=1.95e-60",
+  "effect_size": {
+   "name": "rank-biserial correlation (positive = A larger)",
+   "value": -0.7031465020270019
+  },
+  "null": {
+   "name": "95th percentile of |rank-biserial| between size-matched random halves within one subfamily (400 draws x 2 subfamilies)",
+   "value": 0.14730004354768458
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "provenance": "execution_log.json#B2_analysis"
+ }
+]
+{"G-INS-i": {"median_A": 21.0, "median_B": 21.0, "sd_A": 0.2786391062876764, "sd_B": 1.8478681094798044, "rank_biserial": -0.2239000260348868, "columns": [966, 993]}, "FFT-NS-2": {"median_A": 21.0, "median_B": 21.0, "sd_A": 0.2786391062876764, "sd_B": 2.2211931179718682, "rank_biserial": -0.21789340573511362, "columns": [886, 914]}}
+aff [] cA [[1, 12], [18, 28], [95, 96], [126, 149], [281, 282], [300, 302], [356, 360], [388, 395], [414, 419]] cB [[1, 4], [10, 23], [90, 94], [124, 137], [269, 269], [287, 289], [343, 345], [373, 380], [398, 403]]

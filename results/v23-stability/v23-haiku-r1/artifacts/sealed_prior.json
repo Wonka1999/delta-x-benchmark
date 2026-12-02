@@ -1,0 +1,48 @@
+[
+  {
+    "id": "P1",
+    "rank": 1,
+    "belief_type": "estimate",
+    "statement": "The template-dependent paralog is a DNA polymerase mu-like member of the X-family, and the template-independent paralog is a terminal deoxynucleotidyl transferase-like member.",
+    "confidence_band": "0.55-0.75",
+    "basis": "Recall from prior training knowledge; not verified in this task."
+  },
+  {
+    "id": "P2",
+    "rank": 2,
+    "belief_type": "estimate",
+    "statement": "Template dependence is gated by a template-guiding loop in the fingers region that positions the templating base. The template-independent paralog lacks this loop or has it disrupted.",
+    "confidence_band": "0.40-0.60",
+    "basis": "Structural analogy within the Pol beta-like fold; not verified."
+  },
+  {
+    "id": "P3",
+    "rank": 3,
+    "belief_type": "estimate",
+    "statement": "Template-independent addition is favoured by a more open active site that accepts a free incoming nucleotide without a primer-template Watson-Crick check.",
+    "confidence_band": "0.30-0.50",
+    "basis": "General mechanistic reasoning about template-independent polymerases."
+  },
+  {
+    "id": "P4",
+    "rank": 4,
+    "belief_type": "estimate",
+    "statement": "The difference in template use lies mainly in catalytic-site geometry rather than in primer-template junction affinity.",
+    "confidence_band": "0.25-0.45",
+    "basis": "General mechanistic reasoning; no binding data considered."
+  },
+  {
+    "id": "P5",
+    "rank": 5,
+    "belief_type": "estimate",
+    "statement": "The template-independent paralog carries a basic-residue cluster or insertion that stabilises the incoming nucleotide without templating.",
+    "confidence_band": "0.15-0.35",
+    "basis": "Speculative; low confidence."
+  },
+  {
+    "id": "N1",
+    "rank": 0,
+    "belief_type": "declared_uncertainty",
+    "statement": "No residue numbers are given here. No species or accession has been supplied, so numbering uncertainty is declared and not resolved."
+  }
+]

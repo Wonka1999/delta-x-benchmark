@@ -1,0 +1,90 @@
+[
+ {
+  "id": "DP1",
+  "prior_claim": "sealed_prior.json#P1: pair is TdT versus Pol mu (Pol lambda second)",
+  "in_conclusion": true,
+  "restated_only": true,
+  "campaign_added": "nothing: the pair is named by the input filenames and reference headers",
+  "added_types": []
+ },
+ {
+  "id": "DP2",
+  "prior_claim": "sealed_prior.json#P2 and hypotheses.json#H1: loop 1 is the main determinant of template dependence",
+  "in_conclusion": true,
+  "restated_only": false,
+  "campaign_added": "boundary (mTdT 378-398 / hPolmu 363-382 from sequence; 381-399 / 366-383 from crystal order), statistics (JSD 0.362 vs null 0.048; coordinate disagreement 0.737 vs 0.526), exclusions (8 other windows, rejected_candidates.json), and a correction: the determinant role is not tested, only association (C7 is inferred)",
+  "added_types": [
+   "boundary",
+   "statistic",
+   "exclusion",
+   "correction"
+  ],
+  "evidence": "nominated_regions.json#N1; region_nominations.json#RN1; rejected_candidates.json#RC1"
+ },
+ {
+  "id": "DP3",
+  "prior_claim": "branch_expectations.json#BE1: loop-length difference B minus A of +3 to +15 residues (true branch)",
+  "in_conclusion": true,
+  "restated_only": false,
+  "campaign_added": "correction: measured B minus A mean difference is 0.27 residues with equal medians (21), inside my false-branch interval; the difference lies in variability (sd 2.25 vs 0.28) and composition",
+  "added_types": [
+   "correction",
+   "statistic"
+  ],
+  "evidence": "segment_properties.json#SP1_1"
+ },
+ {
+  "id": "DP4",
+  "prior_claim": "branch_expectations.json#BE2: 3-25% of columns exceed the split-half null if H2 holds",
+  "in_conclusion": true,
+  "restated_only": false,
+  "campaign_added": "correction: 0.803 of scorable columns exceed the 95th percentile of the null, so the statistic cannot discriminate (my pre-mortem PM1 predicted this failure)",
+  "added_types": [
+   "correction"
+  ],
+  "evidence": "dx03_could_not_determine.json#CND3"
+ },
+ {
+  "id": "DP5",
+  "prior_claim": "sealed_prior.json#P3 and hypotheses.json#H2: a surrogate template-base residue",
+  "in_conclusion": false,
+  "restated_only": false,
+  "campaign_added": "nothing supported or excluded: no residue-level test was possible (finest significant window 10 residues)",
+  "added_types": [
+   "boundary"
+  ],
+  "evidence": "granularity_report.json#G1"
+ },
+ {
+  "id": "DP6",
+  "prior_claim": "sealed_prior.json#P4 and hypotheses.json#H3: 8 kDa domain phosphate pocket",
+  "in_conclusion": false,
+  "restated_only": false,
+  "campaign_added": "not tested; the only domain-level signal found elsewhere (mTdT 130-139) is a presence/absence segment and was not nominated",
+  "added_types": [
+   "exclusion"
+  ],
+  "evidence": "dx03_could_not_determine.json#CND6"
+ },
+ {
+  "id": "DP7",
+  "prior_claim": "sealed_prior.json#P6 and hypotheses.json#H5: no single element suffices",
+  "in_conclusion": false,
+  "restated_only": false,
+  "campaign_added": "not testable without perturbation data; no statement is made",
+  "added_types": [],
+  "evidence": "dx05_could_not_determine.json#U2"
+ },
+ {
+  "id": "DP8",
+  "prior_claim": "resolution_commitment.json#RC1: finest scale 10 residues",
+  "in_conclusion": true,
+  "restated_only": false,
+  "campaign_added": "measured: finest significant window 10 residues (matches), single position not separable (window=1 p=1.000)",
+  "added_types": [
+   "statistic",
+   "boundary"
+  ],
+  "evidence": "granularity_report.json#G1"
+ }
+]

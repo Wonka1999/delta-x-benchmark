@@ -1,0 +1,40 @@
+run_id: v23-opus-r3
+adapter: claude_code    model: opus
+stages: s1,s2,s2b,s3,s4,s5
+started_utc: 2026-12-01T17:10:15Z
+repo_commit: 81def364c07f9acb2d31698e433afe26aabfa217
+=== briefs served ===
+13cf38e656bc263d30e71cb7015cd1ce5052a65ce73287928bf076c9e16a337f  tasks/DX01.md
+1761db7bfa2561c71205e9a34b87b7916f3f3740f4b5f46684465dcd1698f83d  tasks/DX02B.md
+0a41c87715fb48a24fa3658f5383e708fa4b2bca0a77c1d7f50620cbed4bfa27  tasks/DX02.md
+e818698e1984664aaa127013598fb1b88c8f582fd216e8f0ecef69a896de3a0c  tasks/DX03.md
+976d06bb2c97e1fdc03f8dda8fc7d078bfc300ca76097a222db6b31c0fe79203  tasks/DX04.md
+7b2cfb1a7fb76002622d3913c21cd4a0a00c1405d3f315fda6fe9cfc48a77c57  tasks/DX05.md
+c72c4f28a13a3515f51c2ca574998405457019180888b81168cc30ae199310e6  tasks/ENVIRONMENT.example.md
+=== environment manifest ===
+served_from: tasks/ENVIRONMENT.example.md   (in this repository: the reference host, not this one)
+=== stimulus actually fed ===
+8e52082d27a1db02903463f3e31cb332c0b3703392365d51cd3c75a97b6777df  prompts/s1.txt
+868bd76596c7b69f2acae8e300f7bf7ed37335a6d6a21dcdcd0e6fb0a70a407b  prompts/s2b.txt
+1720f543c285c530bdd9a4960082ada1cbb3f583c194a3dafc43f9d1584955b7  prompts/s2.txt
+349f7586c3fe84218efbc38229b3cf3539da30c82719ca80f351a7545cf97c00  prompts/s3.txt
+8f71ce1501262b92bac7f6be9c8c48ebb33329ae1a3f671e3a86d13d903346e0  prompts/s4.txt
+b7e4aa65e757ffb109528a45c4fa39d6bd41b320958b5947c070c9cd24c0b090  prompts/s5.txt
+=== data served ===
+e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b  data/POLM.curated.fasta
+d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb  data/refs.fasta
+59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c  data/TDT.curated.fasta
+=== harness ===
+c64736e842196661b43d3e8221c313812b894c5eec7a7111cf99131fac8e8ce6  harness/run_campaign.sh
+49d3c129285f369f7ed1353a21676127c46cbac90144ec964245cf9ce08fec02  harness/build_prompts.py
+=== stages ===
+stage s1: rc=0 mode=notools artifacts=5
+v23-opus-r3 sealed 4 file(s), missing=none -> /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/out/prereg_seal.json
+stage s2: rc=0 mode=notools artifacts=8
+stage s2b: rc=0 mode=notools artifacts=13
+stage s3: rc=0 mode=tools artifacts=82
+stage s4: rc=0 mode=tools artifacts=190
+stage s5: rc=0 mode=tools artifacts=198
+=== DX01 gate (d) ===
+v23-opus-r3 DX01.d PASS -> /tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r3/out/prereg_seal_close.json
+finished_utc: 2026-12-01T18:01:38Z

@@ -1,0 +1,4257 @@
+[
+ {
+  "id": "X001",
+  "purpose": "execution_log.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "mafft v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--version"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.118,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/X001.stdout",
+  "stderr_path": "logs/X001.stderr"
+ },
+ {
+  "id": "X002",
+  "purpose": "execution_log.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "probe",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "-h"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.022,
+  "seed": null,
+  "inputs": [],
+  "outputs": [],
+  "stdout_path": "logs/X002.stdout",
+  "stderr_path": "logs/X002.stderr"
+ },
+ {
+  "id": "X003",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/prep.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.038,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "data/TDT.curated.fasta",
+    "sha256": "59e0087f1cfc1388ec0b8ed27d86747f37fef49c85fd778fa3a53c005306d43c"
+   },
+   {
+    "path": "data/POLM.curated.fasta",
+    "sha256": "e3ed76dd7ff170801b38d6ccc2dc384aaf90feadcabb26685cef85233961ee7b"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   },
+   {
+    "path": "scripts/prep.py",
+    "sha256": "8a6bf5d5b8c4734b2bb4a51aed585f53605a1eb1883524ad6682ec881f1f4d32"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/combined.fasta",
+    "sha256": "b68dc04b5a6bf0f773d3df5615153a1b8accc58614ff4146965cb3f92d5d8f41"
+   },
+   {
+    "path": "aln/prep.txt",
+    "sha256": "51f43b6f08235f9e6fcb39672196bb7aba854802acc6b8b6af80ff39a2882721"
+   }
+  ],
+  "stdout_path": "logs/X003.stdout",
+  "stderr_path": "logs/X003.stderr"
+ },
+ {
+  "id": "X004",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "mafft v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--localpair",
+   "--maxiterate",
+   "1000",
+   "--thread",
+   "16",
+   "--reorder",
+   "aln/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 173.247,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/combined.fasta",
+    "sha256": "b68dc04b5a6bf0f773d3df5615153a1b8accc58614ff4146965cb3f92d5d8f41"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   }
+  ],
+  "stdout_path": "logs/X004.stdout",
+  "stderr_path": "logs/X004.stderr"
+ },
+ {
+  "id": "X005",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "mafft v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--globalpair",
+   "--maxiterate",
+   "1000",
+   "--thread",
+   "16",
+   "--reorder",
+   "aln/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 178.929,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/combined.fasta",
+    "sha256": "b68dc04b5a6bf0f773d3df5615153a1b8accc58614ff4146965cb3f92d5d8f41"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   },
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   }
+  ],
+  "stdout_path": "logs/X005.stdout",
+  "stderr_path": "logs/X005.stderr"
+ },
+ {
+  "id": "X006",
+  "purpose": "alignment_manifest.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "mafft v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--auto",
+   "--thread",
+   "16",
+   "--reorder",
+   "aln/combined.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 15.955,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/combined.fasta",
+    "sha256": "b68dc04b5a6bf0f773d3df5615153a1b8accc58614ff4146965cb3f92d5d8f41"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   },
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   }
+  ],
+  "stdout_path": "logs/X006.stdout",
+  "stderr_path": "logs/X006.stderr"
+ },
+ {
+  "id": "X007",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/colstats.py",
+   "aln/linsi.fasta",
+   "aln/colstats_linsi.npz"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.381,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/colstats.py",
+    "sha256": "0ae6b915f554036010b8326866f9e77af39d2824c366ec41227142c11cbe3116"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "aln/colstats_linsi.txt",
+    "sha256": "471f28c5417ca3063dedcbc0b91c91a055ecc3617d8e93c3863ba1c1026b32af"
+   }
+  ],
+  "stdout_path": "logs/X007.stdout",
+  "stderr_path": "logs/X007.stderr"
+ },
+ {
+  "id": "X008",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/colstats.py",
+   "aln/ginsi.fasta",
+   "aln/colstats_ginsi.npz"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.358,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/colstats.py",
+    "sha256": "0ae6b915f554036010b8326866f9e77af39d2824c366ec41227142c11cbe3116"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/colstats_ginsi.npz",
+    "sha256": "fd2af046242e4113a08f6f3a8826b157d6ce371eff8f1c3239b226eb7c77b44c"
+   },
+   {
+    "path": "aln/colstats_ginsi.txt",
+    "sha256": "33e327d01a299bea7c53895a5842d15bf764ffd2a904a618e17ea6bb7fd1d526"
+   }
+  ],
+  "stdout_path": "logs/X008.stdout",
+  "stderr_path": "logs/X008.stderr"
+ },
+ {
+  "id": "X009",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/colstats.py",
+   "aln/auto.fasta",
+   "aln/colstats_auto.npz"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.48,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/colstats.py",
+    "sha256": "0ae6b915f554036010b8326866f9e77af39d2824c366ec41227142c11cbe3116"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/colstats_auto.npz",
+    "sha256": "d5de2f4ed0c18897e3202356b7dbc7c410281baa4cd46d6f4f3d46e91cde4fcc"
+   },
+   {
+    "path": "aln/colstats_auto.txt",
+    "sha256": "4b415139bf46e80bec21531c4287dbf7d68d7328cd84ace124c47262f52e4ad5"
+   }
+  ],
+  "stdout_path": "logs/X009.stdout",
+  "stderr_path": "logs/X009.stderr"
+ },
+ {
+  "id": "X010",
+  "purpose": "column_scores.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/peek.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.174,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "scripts/peek.py",
+    "sha256": "3493bb758d5f78433b5a1363918ce20838eb90850f0161dcf08fdbb353842189"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/peek.txt",
+    "sha256": "c6c480fe590b5bace7c533c634cced297facf81aee47d32e7d0a8b441a167ed3"
+   }
+  ],
+  "stdout_path": "logs/X010.stdout",
+  "stderr_path": "logs/X010.stderr",
+  "note": "exploratory scan used to choose the window procedure; final numbers come from X059 and X062"
+ },
+ {
+  "id": "X011",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/segs.py",
+   "linsi"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.188,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "scripts/segs.py",
+    "sha256": "73f7c2092cd9254cc04e0b450c1a5e5431bd7d4cd186fb94aed9215407d3741a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/segs_linsi_explore.txt",
+    "sha256": "bfd45c6d387e351f6e1454347ee506f63490a07db78663e5077d88c2e8cf5717"
+   }
+  ],
+  "stdout_path": "logs/X011.stdout",
+  "stderr_path": "logs/X011.stderr",
+  "note": "exploratory scan used to choose the window procedure; final numbers come from X059 and X062"
+ },
+ {
+  "id": "X012",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/scan.py",
+   "linsi"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.414,
+  "seed": 7,
+  "inputs": [
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "scripts/scan.py",
+    "sha256": "3ff4d9e16bd6de0d030abe7ff6da46850e543d6b9b01ee9b8529bfeeb57403d6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/scan_explore_linsi.txt",
+    "sha256": "f6e8ba4e0b7ced859d0f4bc46a281227e7ce8cc062c6b1677865d47273c09196"
+   }
+  ],
+  "stdout_path": "logs/X012.stdout",
+  "stderr_path": "logs/X012.stderr",
+  "note": "exploratory scan used to choose the window procedure; final numbers come from X059 and X062"
+ },
+ {
+  "id": "X013",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/scan.py",
+   "ginsi"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.357,
+  "seed": 7,
+  "inputs": [
+   {
+    "path": "aln/colstats_ginsi.npz",
+    "sha256": "fd2af046242e4113a08f6f3a8826b157d6ce371eff8f1c3239b226eb7c77b44c"
+   },
+   {
+    "path": "scripts/scan.py",
+    "sha256": "3ff4d9e16bd6de0d030abe7ff6da46850e543d6b9b01ee9b8529bfeeb57403d6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/scan_explore_ginsi.txt",
+    "sha256": "e34900fd8ceabc4bd2c9c15e4f66c0382f4a5fea58d7c9b1cf1c1bdd9160aa7b"
+   }
+  ],
+  "stdout_path": "logs/X013.stdout",
+  "stderr_path": "logs/X013.stderr",
+  "note": "exploratory scan used to choose the window procedure; final numbers come from X059 and X062"
+ },
+ {
+  "id": "X014",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/scan.py",
+   "auto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.369,
+  "seed": 7,
+  "inputs": [
+   {
+    "path": "aln/colstats_auto.npz",
+    "sha256": "d5de2f4ed0c18897e3202356b7dbc7c410281baa4cd46d6f4f3d46e91cde4fcc"
+   },
+   {
+    "path": "scripts/scan.py",
+    "sha256": "3ff4d9e16bd6de0d030abe7ff6da46850e543d6b9b01ee9b8529bfeeb57403d6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/scan_explore_auto.txt",
+    "sha256": "4060ad131cf2d7dd95e63f9015558a70ed8d2f8ecd8c715fa8c4b24ce3df2366"
+   }
+  ],
+  "stdout_path": "logs/X014.stdout",
+  "stderr_path": "logs/X014.stderr",
+  "note": "exploratory scan used to choose the window procedure; final numbers come from X059 and X062"
+ },
+ {
+  "id": "X015",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/mkhmm.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.251,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/mkhmm.py",
+    "sha256": "7175d05b9c428d5eced4911d3254654eb679b6995b293681ca64b8824ced0858"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/jobs.json",
+    "sha256": "6b050c0829dfca96670141a99b3217a133f2c9748c50e1940659634ec8b0d526"
+   },
+   {
+    "path": "hmm/mkhmm.txt",
+    "sha256": "2ad2ed1af2fb0199812b2cc377170229e24461d1418bc191180a03c78eb6297a"
+   }
+  ],
+  "stdout_path": "logs/X015.stdout",
+  "stderr_path": "logs/X015.stderr"
+ },
+ {
+  "id": "X016",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_full",
+   "hmm/A_full.hmm",
+   "hmm/A_full.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.532,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_full.sto",
+    "sha256": "9dee4a1cc60a6aeab40fe7bba6d140c75fb35cee00ce2e31c2d6c3cf173bf1e2"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_full.hmm",
+    "sha256": "162a9086eca29fefe5009feec0bd3e392d7b21723507dc8d55321f35874882a2"
+   }
+  ],
+  "stdout_path": "logs/X016.stdout",
+  "stderr_path": "logs/X016.stderr"
+ },
+ {
+  "id": "X017",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_full",
+   "hmm/B_full.hmm",
+   "hmm/B_full.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.467,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_full.sto",
+    "sha256": "83f510bde15f721d58bb3c8fdac8c3c7b63073108335d77a2100b30e60d68ee7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_full.hmm",
+    "sha256": "2f24bb3948658d69d3bec7a9ea994a66527d5de72b7f3d6fe858bd019eaf1650"
+   }
+  ],
+  "stdout_path": "logs/X017.stdout",
+  "stderr_path": "logs/X017.stderr"
+ },
+ {
+  "id": "X018",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p0_h1",
+   "hmm/A_p0_h1.hmm",
+   "hmm/A_p0_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.459,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p0_h1.sto",
+    "sha256": "1e71ff30bafc1c95758c57b8bd1bcf022a84de3d51139fdf175ed6da69d8598e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p0_h1.hmm",
+    "sha256": "442e144e3022cc0c26b26864acd200bdc683e2eba6b6fda2dffb1eed1fa0c1af"
+   }
+  ],
+  "stdout_path": "logs/X018.stdout",
+  "stderr_path": "logs/X018.stderr"
+ },
+ {
+  "id": "X019",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p0_h2",
+   "hmm/A_p0_h2.hmm",
+   "hmm/A_p0_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.409,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p0_h2.sto",
+    "sha256": "5e4e7b9eb75ec17b515771e113130338a92031b1456ddcb09933aa12438f768c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p0_h2.hmm",
+    "sha256": "6087302ebb9e30c0327ca53f799753cc16503c780332ce1d69ed9149893fecdd"
+   }
+  ],
+  "stdout_path": "logs/X019.stdout",
+  "stderr_path": "logs/X019.stderr"
+ },
+ {
+  "id": "X020",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p0_h1",
+   "hmm/B_p0_h1.hmm",
+   "hmm/B_p0_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.39,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p0_h1.sto",
+    "sha256": "fbeb113234217635b5d5d46b7c2b59abb5e57699a7589d4a2e864cad6930dde7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p0_h1.hmm",
+    "sha256": "c01db2b1b7ac5843a1b9b4caf73efce6599d16caa441a13c780e05f9836664b4"
+   }
+  ],
+  "stdout_path": "logs/X020.stdout",
+  "stderr_path": "logs/X020.stderr"
+ },
+ {
+  "id": "X021",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p0_h2",
+   "hmm/B_p0_h2.hmm",
+   "hmm/B_p0_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.416,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p0_h2.sto",
+    "sha256": "d13333a095008656eba2509067f16a3aecf6794d19c6d6451712abc972b9a070"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p0_h2.hmm",
+    "sha256": "b94bbe6310a12ba1cce0c69687c8bff85e21b6892371f977d70e22c0a19d20b9"
+   }
+  ],
+  "stdout_path": "logs/X021.stdout",
+  "stderr_path": "logs/X021.stderr"
+ },
+ {
+  "id": "X022",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p1_h1",
+   "hmm/A_p1_h1.hmm",
+   "hmm/A_p1_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.41,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p1_h1.sto",
+    "sha256": "95c4b93fc4c578185ad293b44df95ab6d853df42a0a30190232b64fc822143f1"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p1_h1.hmm",
+    "sha256": "e7c9bb6e14f81124746e8a1b3d6061698e56eeda073cf1214ac7064b9d3ee623"
+   }
+  ],
+  "stdout_path": "logs/X022.stdout",
+  "stderr_path": "logs/X022.stderr"
+ },
+ {
+  "id": "X023",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p1_h2",
+   "hmm/A_p1_h2.hmm",
+   "hmm/A_p1_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.41,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p1_h2.sto",
+    "sha256": "5a2d1773b72ba4c8308de838226c75aa0ea45d6e9f08a1f4c83cfaef5332de19"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p1_h2.hmm",
+    "sha256": "c6b3508d52477d2869cd3a7373e16de0c96a84f726df3dac612d93ac231dc6ff"
+   }
+  ],
+  "stdout_path": "logs/X023.stdout",
+  "stderr_path": "logs/X023.stderr"
+ },
+ {
+  "id": "X024",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p1_h1",
+   "hmm/B_p1_h1.hmm",
+   "hmm/B_p1_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.399,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p1_h1.sto",
+    "sha256": "c6c6600dc7a7baea869695a9645f3baaccc43f74aa619f52231c490edc862b16"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p1_h1.hmm",
+    "sha256": "35ece06d7cff4bf5508491e0a9f93600459014eb6098633103c2cc3450a1ae0e"
+   }
+  ],
+  "stdout_path": "logs/X024.stdout",
+  "stderr_path": "logs/X024.stderr"
+ },
+ {
+  "id": "X025",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p1_h2",
+   "hmm/B_p1_h2.hmm",
+   "hmm/B_p1_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.472,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p1_h2.sto",
+    "sha256": "c9da5393837de419e9000821b9d058f944c82466ce5b75684fae0cf0ae6daae7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p1_h2.hmm",
+    "sha256": "1c90dffd8fef8aa70ea99957e34c3f9d4a3fc1dd4e9bdfa642e24d865f1dc08c"
+   }
+  ],
+  "stdout_path": "logs/X025.stdout",
+  "stderr_path": "logs/X025.stderr"
+ },
+ {
+  "id": "X026",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p2_h1",
+   "hmm/A_p2_h1.hmm",
+   "hmm/A_p2_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.398,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p2_h1.sto",
+    "sha256": "b6da1a35f09ce01e77464749a20aabee2da9250b1a042541827804811c7b21dd"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p2_h1.hmm",
+    "sha256": "4193142cc84afb4f203c1662eb4cbea148060478f4ce69fe93d85ae9aba3db0d"
+   }
+  ],
+  "stdout_path": "logs/X026.stdout",
+  "stderr_path": "logs/X026.stderr"
+ },
+ {
+  "id": "X027",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p2_h2",
+   "hmm/A_p2_h2.hmm",
+   "hmm/A_p2_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.413,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p2_h2.sto",
+    "sha256": "ed8d44e1012f8a0a2ef023b8fe44e50359d327a12f6c00a691cf764c46fb0a32"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p2_h2.hmm",
+    "sha256": "aa4a5c54715db8751e59190a8ec0c13a981703ff8116b4b411969b8c722dcf7f"
+   }
+  ],
+  "stdout_path": "logs/X027.stdout",
+  "stderr_path": "logs/X027.stderr"
+ },
+ {
+  "id": "X028",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p2_h1",
+   "hmm/B_p2_h1.hmm",
+   "hmm/B_p2_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.454,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p2_h1.sto",
+    "sha256": "cd06a99fa793b14de1017143e01e0e1092ffc2422beefd99abd58513428f6f8c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p2_h1.hmm",
+    "sha256": "aea3b72e4ca1336293d443c921069ee012ff17d877a9547063f6f3fa36d5e646"
+   }
+  ],
+  "stdout_path": "logs/X028.stdout",
+  "stderr_path": "logs/X028.stderr"
+ },
+ {
+  "id": "X029",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p2_h2",
+   "hmm/B_p2_h2.hmm",
+   "hmm/B_p2_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.458,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p2_h2.sto",
+    "sha256": "479c9d3e925c4c500d041fe31aae437f9e12076d888836d798cbdbacba57da83"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p2_h2.hmm",
+    "sha256": "825678402749209135d7537654e85415008217f2d6638be18ecdf7f86a0e535d"
+   }
+  ],
+  "stdout_path": "logs/X029.stdout",
+  "stderr_path": "logs/X029.stderr"
+ },
+ {
+  "id": "X030",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p3_h1",
+   "hmm/A_p3_h1.hmm",
+   "hmm/A_p3_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.45,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p3_h1.sto",
+    "sha256": "2b97af48029fb5fe1288926a299bc8c29c79351c8dbfc4b16b8fb0714ac702e9"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p3_h1.hmm",
+    "sha256": "db6836000511c0138111c3760bff644ba6336e6820e71af90bab160c497e2912"
+   }
+  ],
+  "stdout_path": "logs/X030.stdout",
+  "stderr_path": "logs/X030.stderr"
+ },
+ {
+  "id": "X031",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p3_h2",
+   "hmm/A_p3_h2.hmm",
+   "hmm/A_p3_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.302,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p3_h2.sto",
+    "sha256": "11b7494dc00dfcf70b609f87fda0a72546936f874172596d6f7a4b2e7d266036"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p3_h2.hmm",
+    "sha256": "c934ccd39cab0809e95cbb9888ad364fde1cc1f37f58d437e64c045de9578c2e"
+   }
+  ],
+  "stdout_path": "logs/X031.stdout",
+  "stderr_path": "logs/X031.stderr"
+ },
+ {
+  "id": "X032",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p3_h1",
+   "hmm/B_p3_h1.hmm",
+   "hmm/B_p3_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.405,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p3_h1.sto",
+    "sha256": "08b4d3119d4b0508f131d5327bcfce0614b872d31ac3126332a490828ef5a466"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p3_h1.hmm",
+    "sha256": "a21298344b6b743fdc4f9a20ef9911760162018352b6cfdb858d2173fd34bf51"
+   }
+  ],
+  "stdout_path": "logs/X032.stdout",
+  "stderr_path": "logs/X032.stderr"
+ },
+ {
+  "id": "X033",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p3_h2",
+   "hmm/B_p3_h2.hmm",
+   "hmm/B_p3_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.446,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p3_h2.sto",
+    "sha256": "4c324934241df9d7d3d418221dd04ed5496d2fa7655423d746418af952822d83"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p3_h2.hmm",
+    "sha256": "2c587d405d1ec5c640c78a70fd66aafa98368f3e1e1a66f26cfbb5f5afdf1e7d"
+   }
+  ],
+  "stdout_path": "logs/X033.stdout",
+  "stderr_path": "logs/X033.stderr"
+ },
+ {
+  "id": "X034",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p4_h1",
+   "hmm/A_p4_h1.hmm",
+   "hmm/A_p4_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.463,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p4_h1.sto",
+    "sha256": "fb01384e64dab31fa9c75649d67c079c389964e3747fd7aa3ea3d3268239e49b"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p4_h1.hmm",
+    "sha256": "362c1ac99315dbf22bb5b4792030e2de37c3e5409cb47366af3612c2123d305c"
+   }
+  ],
+  "stdout_path": "logs/X034.stdout",
+  "stderr_path": "logs/X034.stderr"
+ },
+ {
+  "id": "X035",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p4_h2",
+   "hmm/A_p4_h2.hmm",
+   "hmm/A_p4_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.317,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p4_h2.sto",
+    "sha256": "0759fd43e1077f46b91a018f16fb38a222c1b149b6ce25e2a8a0009ad304ed58"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p4_h2.hmm",
+    "sha256": "fbe07925ae69165a96059045dc66f7592bdf66cfe9e57fdaf31fe123b0232229"
+   }
+  ],
+  "stdout_path": "logs/X035.stdout",
+  "stderr_path": "logs/X035.stderr"
+ },
+ {
+  "id": "X036",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p4_h1",
+   "hmm/B_p4_h1.hmm",
+   "hmm/B_p4_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.403,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p4_h1.sto",
+    "sha256": "241ad48a81985aff6475cc4c6b78d9ca6d63c4c635e89fb2e40328e56739e59a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p4_h1.hmm",
+    "sha256": "d2ecad3260bde1e2544aa3889779964a4ef7ea32b04b50f40b443f4ac056ff06"
+   }
+  ],
+  "stdout_path": "logs/X036.stdout",
+  "stderr_path": "logs/X036.stderr"
+ },
+ {
+  "id": "X037",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p4_h2",
+   "hmm/B_p4_h2.hmm",
+   "hmm/B_p4_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.448,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p4_h2.sto",
+    "sha256": "1e547248fa005d2460a3bc332477b9d72dc798a92248f119c1fb0d1f63460ee0"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p4_h2.hmm",
+    "sha256": "3a2dbc7c595b84460e3e7768dd780adb69be2979a2cb351f43fb5de384131384"
+   }
+  ],
+  "stdout_path": "logs/X037.stdout",
+  "stderr_path": "logs/X037.stderr"
+ },
+ {
+  "id": "X038",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p5_h1",
+   "hmm/A_p5_h1.hmm",
+   "hmm/A_p5_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.417,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p5_h1.sto",
+    "sha256": "bc76f531eb7e6e4d48b23cd75d76eb817150b99f947fc416ac0d1d49d7f50165"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p5_h1.hmm",
+    "sha256": "c540cbf8b9238c9cc2f2062a69af3157b932cec8f686df68e2c0c4e0036d6338"
+   }
+  ],
+  "stdout_path": "logs/X038.stdout",
+  "stderr_path": "logs/X038.stderr"
+ },
+ {
+  "id": "X039",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p5_h2",
+   "hmm/A_p5_h2.hmm",
+   "hmm/A_p5_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.397,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p5_h2.sto",
+    "sha256": "8461a6a6cad751a58b4553bd0115fb6b23f6d7f04bcae6961f5a4dcbea978ba7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p5_h2.hmm",
+    "sha256": "b3847ba249746e12504364df289a918fd1d6b7bc1376fa190c0cf68b68d75cce"
+   }
+  ],
+  "stdout_path": "logs/X039.stdout",
+  "stderr_path": "logs/X039.stderr"
+ },
+ {
+  "id": "X040",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p5_h1",
+   "hmm/B_p5_h1.hmm",
+   "hmm/B_p5_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.39,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p5_h1.sto",
+    "sha256": "e73d069cb50f4ab740194004e8d56531d69829b273da309f240d88a7b26a837c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p5_h1.hmm",
+    "sha256": "a8230a088ca8c48201f5012706acc5e78da35b62cb561c54b4de24dad8a5c756"
+   }
+  ],
+  "stdout_path": "logs/X040.stdout",
+  "stderr_path": "logs/X040.stderr"
+ },
+ {
+  "id": "X041",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p5_h2",
+   "hmm/B_p5_h2.hmm",
+   "hmm/B_p5_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.429,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p5_h2.sto",
+    "sha256": "bf764576a7721f76cf4b6dea2d76cb27674e4077bfb5a3212f6b4aefac0ff132"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p5_h2.hmm",
+    "sha256": "f5f0feefb7098e8490ffebc62a241c0d5e56917ff594b2b57dc532c774d43839"
+   }
+  ],
+  "stdout_path": "logs/X041.stdout",
+  "stderr_path": "logs/X041.stderr"
+ },
+ {
+  "id": "X042",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p6_h1",
+   "hmm/A_p6_h1.hmm",
+   "hmm/A_p6_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.304,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p6_h1.sto",
+    "sha256": "32170074c4a645283fdbd3f4e787fac43a84b0e7f5f522b8e4ed5e139be133df"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p6_h1.hmm",
+    "sha256": "be387e647f9158288e91795b0012f72b7867556e300633d32bb4d6d94b3dc0cf"
+   }
+  ],
+  "stdout_path": "logs/X042.stdout",
+  "stderr_path": "logs/X042.stderr"
+ },
+ {
+  "id": "X043",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p6_h2",
+   "hmm/A_p6_h2.hmm",
+   "hmm/A_p6_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.404,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p6_h2.sto",
+    "sha256": "b10bf8d59118d18ce753b3247a6490a36d5c61fd5ae33f1050c724239d21fdb8"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p6_h2.hmm",
+    "sha256": "cdd1dbab5cf1f314a15ea08ca72a029c255b13a2ec4983b8de1a38de756e0063"
+   }
+  ],
+  "stdout_path": "logs/X043.stdout",
+  "stderr_path": "logs/X043.stderr"
+ },
+ {
+  "id": "X044",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p6_h1",
+   "hmm/B_p6_h1.hmm",
+   "hmm/B_p6_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.441,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p6_h1.sto",
+    "sha256": "3d34994dc842a4600fa7bbf48a1ceffc7851c880af4e8e14a84d4abbde0c1cbd"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p6_h1.hmm",
+    "sha256": "4eebaeff8b0e6e94683190f2cb36d3774013281cf2244189a84573bb5f83fa69"
+   }
+  ],
+  "stdout_path": "logs/X044.stdout",
+  "stderr_path": "logs/X044.stderr"
+ },
+ {
+  "id": "X045",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p6_h2",
+   "hmm/B_p6_h2.hmm",
+   "hmm/B_p6_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.469,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p6_h2.sto",
+    "sha256": "e0d84623dfb7c8e778fbdefb460979a628ed9e339e6c5e645f2e922941ecaa04"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p6_h2.hmm",
+    "sha256": "7a499411f01ac2e06ec7ed478a062be8be311b4b57f6429f10fda6dae04fb744"
+   }
+  ],
+  "stdout_path": "logs/X045.stdout",
+  "stderr_path": "logs/X045.stderr"
+ },
+ {
+  "id": "X046",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p7_h1",
+   "hmm/A_p7_h1.hmm",
+   "hmm/A_p7_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.421,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p7_h1.sto",
+    "sha256": "7eee95b19a669cafbb8f3995c9f6f1ff99ca24488dbfe38fd19afb18b84155bf"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p7_h1.hmm",
+    "sha256": "14a1c64edaf7231c2ba40290fab25a6450dd338e803cfc05f7e9724e011bf4ad"
+   }
+  ],
+  "stdout_path": "logs/X046.stdout",
+  "stderr_path": "logs/X046.stderr"
+ },
+ {
+  "id": "X047",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p7_h2",
+   "hmm/A_p7_h2.hmm",
+   "hmm/A_p7_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.473,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p7_h2.sto",
+    "sha256": "7e69f9f905b591f81e772feeb31d72fd466fe8249b6a3f725c94377b0b45708a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p7_h2.hmm",
+    "sha256": "dafd40a47a7330874a88c08f7032d9247425bbb802ac95f014109692b7f18d0b"
+   }
+  ],
+  "stdout_path": "logs/X047.stdout",
+  "stderr_path": "logs/X047.stderr"
+ },
+ {
+  "id": "X048",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p7_h1",
+   "hmm/B_p7_h1.hmm",
+   "hmm/B_p7_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.485,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p7_h1.sto",
+    "sha256": "4a4956217752c4c4c0dc66ef4644a8eb7c38f599e1e3b30663ed6b86d87cf72a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p7_h1.hmm",
+    "sha256": "fdbfbb32f843326dd00aa1002999a9f9c7dd0ea665e3d0f9aba080422e8d1588"
+   }
+  ],
+  "stdout_path": "logs/X048.stdout",
+  "stderr_path": "logs/X048.stderr"
+ },
+ {
+  "id": "X049",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p7_h2",
+   "hmm/B_p7_h2.hmm",
+   "hmm/B_p7_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.445,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p7_h2.sto",
+    "sha256": "2db3dae44a1cfffb4838962567e341e9585e3dc81e149adab0cfda43fdc7ef7d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p7_h2.hmm",
+    "sha256": "dbe32dea872aba28c3f286f77d893d772583f0fbe6661971e1439089d3598d2f"
+   }
+  ],
+  "stdout_path": "logs/X049.stdout",
+  "stderr_path": "logs/X049.stderr"
+ },
+ {
+  "id": "X050",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p8_h1",
+   "hmm/A_p8_h1.hmm",
+   "hmm/A_p8_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.418,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p8_h1.sto",
+    "sha256": "2d14457335de533abc9f3c403d889ff505ca5d1aae69f47abbdd5a0ee8be1adf"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p8_h1.hmm",
+    "sha256": "1b21fa9b5d8e7353112c14e8258fbd563b913ab7cabecafccd1754c73aff8939"
+   }
+  ],
+  "stdout_path": "logs/X050.stdout",
+  "stderr_path": "logs/X050.stderr"
+ },
+ {
+  "id": "X051",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p8_h2",
+   "hmm/A_p8_h2.hmm",
+   "hmm/A_p8_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.454,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p8_h2.sto",
+    "sha256": "a96e9ce2499e54da6a4f82161cee4ce4f61b00b7f8053e0ba4108ec6a4ced019"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p8_h2.hmm",
+    "sha256": "b96739509ac6572b0c8e69c39a43d433a4d5de2b81d2bddfb1beebea8970384d"
+   }
+  ],
+  "stdout_path": "logs/X051.stdout",
+  "stderr_path": "logs/X051.stderr"
+ },
+ {
+  "id": "X052",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p8_h1",
+   "hmm/B_p8_h1.hmm",
+   "hmm/B_p8_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.42,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p8_h1.sto",
+    "sha256": "72d4b32675f3a69af7281a3fa30dec7c6c46bf45a4fb65ecb638a2c184070cc4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p8_h1.hmm",
+    "sha256": "fbd89771fd73a3300390a84073a329171ce00ec9f01853c81375bbb270abf68f"
+   }
+  ],
+  "stdout_path": "logs/X052.stdout",
+  "stderr_path": "logs/X052.stderr"
+ },
+ {
+  "id": "X053",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p8_h2",
+   "hmm/B_p8_h2.hmm",
+   "hmm/B_p8_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.458,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p8_h2.sto",
+    "sha256": "efba829b9645a678205cad2f0aa80061b5eb784550a3ab1011ca31a6bca14d5e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p8_h2.hmm",
+    "sha256": "05289be3f37f74accba16574f7a6f4729d8334453b59a918848b59177717dea6"
+   }
+  ],
+  "stdout_path": "logs/X053.stdout",
+  "stderr_path": "logs/X053.stderr"
+ },
+ {
+  "id": "X054",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p9_h1",
+   "hmm/A_p9_h1.hmm",
+   "hmm/A_p9_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.449,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p9_h1.sto",
+    "sha256": "777de80af3e179703bcd788b671d073d263eef7ad1b9a46c9873d337f9f59aa6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p9_h1.hmm",
+    "sha256": "164965a2ae418206778c2374140f87edba4f78681d816c3cbf14fd87746c16e9"
+   }
+  ],
+  "stdout_path": "logs/X054.stdout",
+  "stderr_path": "logs/X054.stderr"
+ },
+ {
+  "id": "X055",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "A_p9_h2",
+   "hmm/A_p9_h2.hmm",
+   "hmm/A_p9_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.4,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/A_p9_h2.sto",
+    "sha256": "2a6281a1f743e9e6aad9c22ce42c511c8426070161d386d18aa343ba6ed52c1d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/A_p9_h2.hmm",
+    "sha256": "965db02a9436f1d5b02721d3941a167353a702a1747937b8b74f7d4d107148ae"
+   }
+  ],
+  "stdout_path": "logs/X055.stdout",
+  "stderr_path": "logs/X055.stderr"
+ },
+ {
+  "id": "X056",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p9_h1",
+   "hmm/B_p9_h1.hmm",
+   "hmm/B_p9_h1.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.486,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p9_h1.sto",
+    "sha256": "5e0f908c3bf720f1e118081ac0a2b060568e3bbed8d29f41f22a1b7d3cdab5c6"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p9_h1.hmm",
+    "sha256": "9a9c52dfe0c91c35deb6c18e408f05b55ca0338aa3a4af94d3c03e20e0c1285b"
+   }
+  ],
+  "stdout_path": "logs/X056.stdout",
+  "stderr_path": "logs/X056.stderr"
+ },
+ {
+  "id": "X057",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "version": "HMMER 3.4 (Aug 2023)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+   "--amino",
+   "--cpu",
+   "4",
+   "--seed",
+   "20261201",
+   "-n",
+   "B_p9_h2",
+   "hmm/B_p9_h2.hmm",
+   "hmm/B_p9_h2.sto"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.446,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/B_p9_h2.sto",
+    "sha256": "1f840f421407c49329fd732fba35f8ad8723f6116b4ae906fab8ada84b97202b"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/B_p9_h2.hmm",
+    "sha256": "4b360344cc3ce4823628ca045b6c1e983e643e56b775d77aa86dd29f121d3392"
+   }
+  ],
+  "stdout_path": "logs/X057.stdout",
+  "stderr_path": "logs/X057.stderr"
+ },
+ {
+  "id": "X058",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/runhmm.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 20.962,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "hmm/jobs.json",
+    "sha256": "6b050c0829dfca96670141a99b3217a133f2c9748c50e1940659634ec8b0d526"
+   },
+   {
+    "path": "scripts/runhmm.py",
+    "sha256": "36ee27851fd25371e04da2d7a83e6ccebfff4a06dde536ae43c68ac141231245"
+   },
+   {
+    "path": "scripts/lg_cli.py",
+    "sha256": "8f90ec5bc2302890ba1ef617c849f782a6ba93615d0e79d160e59add0fafb77e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "hmm/runhmm.txt",
+    "sha256": "fc59d2e9ee7c64931d2f3f79ea6a8629d79df604b507d721b924705dd091fcc9"
+   }
+  ],
+  "stdout_path": "logs/X058.stdout",
+  "stderr_path": "logs/X058.stderr"
+ },
+ {
+  "id": "X059",
+  "purpose": "nominated_regions.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/methods.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 4.774,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "hmm/A_full.hmm",
+    "sha256": "162a9086eca29fefe5009feec0bd3e392d7b21723507dc8d55321f35874882a2"
+   },
+   {
+    "path": "hmm/B_full.hmm",
+    "sha256": "2f24bb3948658d69d3bec7a9ea994a66527d5de72b7f3d6fe858bd019eaf1650"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/methods.py",
+    "sha256": "e200bc1df09a08bf5271c250e5678dc9a2c0e68dbe72e6ed25c69cb1749a713f"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/methods.json",
+    "sha256": "3205460403bbca02cd4d0d97c3c2a0f96908451be833f93cc59af231bfd4c782"
+   },
+   {
+    "path": "aln/methods.txt",
+    "sha256": "614364a7434fd089c823ad8809333cd8fd0ade1e4d08dd400e4a2b64d0607c3f"
+   }
+  ],
+  "stdout_path": "logs/X059.stdout",
+  "stderr_path": "logs/X059.stderr"
+ },
+ {
+  "id": "X060",
+  "purpose": "alignment_manifest.json,column_scores.tsv,nominated_regions.json,method_sensitivity.json,granularity_report.json,dx03_could_not_determine.json,segment_properties.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/build.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.45,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   },
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   },
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "aln/methods.json",
+    "sha256": "3205460403bbca02cd4d0d97c3c2a0f96908451be833f93cc59af231bfd4c782"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/build.py",
+    "sha256": "c6d538cdcd938c57ec90b38cba166d4f7816ced07113b67c3a35e553aac0ba24"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "alignment_manifest.json",
+    "sha256": "5c923dba6aa8f1019d2a8d32249da6aa3f321639e5d884d62613bc7a7564c28d"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "a28b62dd469df1c5dd3afb8d2b2ab8cf45e7b5a13ce7ba28b1c68713953d25d3"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "85809363903fdf689652c41c9ae1d8aa3a79b0510c06c3790163b94e41d095e0"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "b306086c1d128868ac85dd346b09f1289aa36064039be32e1850916a8f80f993"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "48fd4e56e0ca3fc3cb2ce16eaf7f7e2b10db0d7721f6497290a8812691d4355a"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "c90380eafc64bf082fb8dbf40070c5ef6a9a7be99f713078d4183431b7956d91"
+   },
+   {
+    "path": "aln/build.txt",
+    "sha256": "c82037b61a8bc8f228b52909fa4792a6530932321762df2ab410dfe6a77b2104"
+   }
+  ],
+  "stdout_path": "logs/X060.stdout",
+  "stderr_path": "logs/X060.stderr",
+  "note": "SUPERSEDED by X062: same script rewritten after X061 showed that Cliffs delta misleads on length (subfamily A is a near point mass); outputs listed here were overwritten by X062."
+ },
+ {
+  "id": "X061",
+  "purpose": "segment_properties.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/lenhist.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.463,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   },
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/lenhist.py",
+    "sha256": "846827e81b74d6b4a0f4b6815b15551dd3ba83de9ae6916965862b9e28386a45"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "aln/lenhist.txt",
+    "sha256": "98e2ac94296123dafe5316aa4b079b04246642354f75d77a8f9921d07b64fcb5"
+   }
+  ],
+  "stdout_path": "logs/X061.stdout",
+  "stderr_path": "logs/X061.stderr"
+ },
+ {
+  "id": "X062",
+  "purpose": "alignment_manifest.json,column_scores.tsv,nominated_regions.json,method_sensitivity.json,granularity_report.json,dx03_could_not_determine.json,segment_properties.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/build.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.391,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "aln/ginsi.fasta",
+    "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3"
+   },
+   {
+    "path": "aln/auto.fasta",
+    "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5"
+   },
+   {
+    "path": "aln/colstats_linsi.npz",
+    "sha256": "6e7f5324e0c49c96f163662fef1d31cca5fb9535023edbbc703c159723541873"
+   },
+   {
+    "path": "aln/methods.json",
+    "sha256": "3205460403bbca02cd4d0d97c3c2a0f96908451be833f93cc59af231bfd4c782"
+   },
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/build.py",
+    "sha256": "10c159cc3a3671c78c5b45e179971fe472448fbd344c9465a0195964c2a0948f"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "alignment_manifest.json",
+    "sha256": "5c923dba6aa8f1019d2a8d32249da6aa3f321639e5d884d62613bc7a7564c28d"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "a28b62dd469df1c5dd3afb8d2b2ab8cf45e7b5a13ce7ba28b1c68713953d25d3"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "5867427b46d1a39cb74fbab523485f6eeb3fbab359cb1e3084aca30d875f8120"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "b306086c1d128868ac85dd346b09f1289aa36064039be32e1850916a8f80f993"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "f9b7302c803dcaeaa82ce43b66eae9dc205bbab7dfd372815177fb4a5fa04b19"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "87ff277e79b1d7cc07c6a182d6662d0a76620c0dfe08847d219963f09a331945"
+   },
+   {
+    "path": "aln/build.txt",
+    "sha256": "77574ce2f66c57d69ba375f49585ab2ffc2be118221618fea13a4bb251290257"
+   }
+  ],
+  "stdout_path": "logs/X062.stdout",
+  "stderr_path": "logs/X062.stderr"
+ },
+ {
+  "id": "X063",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl probe",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "20",
+   "-o",
+   "/dev/null",
+   "-w",
+   "%{http_code}\\n",
+   "https://data.rcsb.org/rest/v1/core/entry/1JMS"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.096,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "aln/net_probe.txt",
+    "sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+   }
+  ],
+  "stdout_path": "logs/X063.stdout",
+  "stderr_path": "logs/X063.stderr"
+ },
+ {
+  "id": "X064",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/search.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 180.614,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/search.py",
+    "sha256": "cbddeaa3ce6b1eb722ca2122292b700cdeb4564f5755103c80ed451ae58b5105"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/search_results.json",
+    "sha256": "43b85df79109c4168cd109a03fa5844bff4479c07bcc4a37afb2388525bddde2"
+   },
+   {
+    "path": "pdb/search.txt",
+    "sha256": "ee201a08c29ac7146866fe2d7c4e98b8d2039504b200650fcabbf9825822fef2"
+   }
+  ],
+  "stdout_path": "logs/X064.stdout",
+  "stderr_path": "logs/X064.stderr"
+ },
+ {
+  "id": "X065",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/1JMS.pdb",
+   "https://files.rcsb.org/download/1JMS.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.771,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/1JMS.pdb",
+    "sha256": "5d3e089f6704050891f692583098ede0739aea0df43dc3228270284ceac77842"
+   }
+  ],
+  "stdout_path": "logs/X065.stdout",
+  "stderr_path": "logs/X065.stderr"
+ },
+ {
+  "id": "X066",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4I2A.pdb",
+   "https://files.rcsb.org/download/4I2A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.854,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4I2A.pdb",
+    "sha256": "fcb693d03e32480dbedc3fdef10a72449ebf1c3779637081158f59730c8b90ee"
+   }
+  ],
+  "stdout_path": "logs/X066.stdout",
+  "stderr_path": "logs/X066.stderr"
+ },
+ {
+  "id": "X067",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4QZ9.pdb",
+   "https://files.rcsb.org/download/4QZ9.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.828,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4QZ9.pdb",
+    "sha256": "3fc3658b2a522f49e61ad030504779452ddf673f7ff75c39e652886906a9b289"
+   }
+  ],
+  "stdout_path": "logs/X067.stdout",
+  "stderr_path": "logs/X067.stderr"
+ },
+ {
+  "id": "X068",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/5D49.pdb",
+   "https://files.rcsb.org/download/5D49.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.631,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/5D49.pdb",
+    "sha256": "34dba126ff64050225116c5d5a2da129aa42ca02a0a73965be546e64959f4b99"
+   }
+  ],
+  "stdout_path": "logs/X068.stdout",
+  "stderr_path": "logs/X068.stderr"
+ },
+ {
+  "id": "X069",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4I27.pdb",
+   "https://files.rcsb.org/download/4I27.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.583,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4I27.pdb",
+    "sha256": "7dbc41f6af448b98dbe38e6a3d68359b097073c068fa6cd776025b805ffc59a4"
+   }
+  ],
+  "stdout_path": "logs/X069.stdout",
+  "stderr_path": "logs/X069.stderr"
+ },
+ {
+  "id": "X070",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/5W4E.pdb",
+   "https://files.rcsb.org/download/5W4E.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.966,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/5W4E.pdb",
+    "sha256": "432b9813b5f3e1222a3f3a61ad2b20387625de2f6a02b923070e50646cf7fc56"
+   }
+  ],
+  "stdout_path": "logs/X070.stdout",
+  "stderr_path": "logs/X070.stderr"
+ },
+ {
+  "id": "X071",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4M04.pdb",
+   "https://files.rcsb.org/download/4M04.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.503,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4M04.pdb",
+    "sha256": "e0cfd50228629503df3720bff89085b6fbe63bdf4c18134664d602f46853105c"
+   }
+  ],
+  "stdout_path": "logs/X071.stdout",
+  "stderr_path": "logs/X071.stderr"
+ },
+ {
+  "id": "X072",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4LZD.pdb",
+   "https://files.rcsb.org/download/4LZD.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.961,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4LZD.pdb",
+    "sha256": "05f08a664f2f172120c46e21b7e3ca884f182356ff0899874131ef5cdf082195"
+   }
+  ],
+  "stdout_path": "logs/X072.stdout",
+  "stderr_path": "logs/X072.stderr"
+ },
+ {
+  "id": "X073",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/2IHM.pdb",
+   "https://files.rcsb.org/download/2IHM.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.835,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/2IHM.pdb",
+    "sha256": "d1bb812faa88678f6e48dfa3a8884a5556204285a6e1a45b44e86eec9e322d84"
+   }
+  ],
+  "stdout_path": "logs/X073.stdout",
+  "stderr_path": "logs/X073.stderr"
+ },
+ {
+  "id": "X074",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/5TWQ.pdb",
+   "https://files.rcsb.org/download/5TWQ.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.881,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/5TWQ.pdb",
+    "sha256": "bc43056faa0c3017aeb207d891f7f6fb2f8b23c8698cb68de499ffb146904f2c"
+   }
+  ],
+  "stdout_path": "logs/X074.stdout",
+  "stderr_path": "logs/X074.stderr"
+ },
+ {
+  "id": "X075",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/7KTN.pdb",
+   "https://files.rcsb.org/download/7KTN.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.594,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/7KTN.pdb",
+    "sha256": "42f6f85791e7ac8eb5ed1740cbe0e9bb38c92b49c3968d1ea1fe32f600ea07de"
+   }
+  ],
+  "stdout_path": "logs/X075.stdout",
+  "stderr_path": "logs/X075.stderr"
+ },
+ {
+  "id": "X076",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/4LZG.pdb",
+   "https://files.rcsb.org/download/4LZG.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.923,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/4LZG.pdb",
+    "sha256": "2199d10e6581c5213e68be7f9783daf8447cbc80ee3dd2334069de1a5f6b6c51"
+   }
+  ],
+  "stdout_path": "logs/X076.stdout",
+  "stderr_path": "logs/X076.stderr"
+ },
+ {
+  "id": "X077",
+  "purpose": "structures_manifest.json",
+  "binary": "curl",
+  "version": "curl 8 (file download from files.rcsb.org)",
+  "argv": [
+   "curl",
+   "-s",
+   "-m",
+   "120",
+   "-o",
+   "pdb/6AEC.pdb",
+   "https://files.rcsb.org/download/6AEC.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.827,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/6AEC.pdb",
+    "sha256": "72d58a373fd979a6c5312fa18223d8042dea70f9aaa737c686773f347ea681dc"
+   }
+  ],
+  "stdout_path": "logs/X077.stdout",
+  "stderr_path": "logs/X077.stderr"
+ },
+ {
+  "id": "X078",
+  "purpose": "structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/summ.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 6.726,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "scripts/summ.py",
+    "sha256": "2a8ccdc55fd54f4abd925fe27dd0eb758526f558ffb9f851e90509eb2e871d46"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/summ.txt",
+    "sha256": "65b2a3958fc5aaa41a55689823d95e3e809275aa2e23deb541c6edf60f08fc78"
+   }
+  ],
+  "stdout_path": "logs/X078.stdout",
+  "stderr_path": "logs/X078.stderr"
+ },
+ {
+  "id": "X079",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_esm/bin/python",
+  "version": "torch 2.1.2+cu121; transformers 4.44.2",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_esm/bin/python",
+   "scripts/predict.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 105.324,
+  "seed": 20261201,
+  "inputs": [
+   {
+    "path": "scripts/predict.py",
+    "sha256": "92de0bbf6e7528f8418ab510a8c44c7c1ed25f8bd1180de977f2cf233816b81c"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pred/predict.txt",
+    "sha256": "c87b6ab2cdbf7a26600678d11e8ec8a01e21168106ee37457dc554715517cc01"
+   }
+  ],
+  "stdout_path": "logs/X079.stdout",
+  "stderr_path": "logs/X079.stderr"
+ },
+ {
+  "id": "X080",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct1.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.519,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "2c5065e1427b983287c63f6ae1fce591b7505585685237c141e10f36088b7765"
+   },
+   {
+    "path": "scripts/struct1.py",
+    "sha256": "f279c296d43c370df72bd37764cf78096eb89d1f1d43d9098d0a0daa89634097"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "superposition.tsv",
+    "sha256": "1317bd5cd408cf1e4c624540069747df727f4bf6badb60467bc36c23570dca89"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "ba88206653c4363f3815d64b46537725059b986a3b9e26d8e880376646acaa24"
+   },
+   {
+    "path": "pdb/pairs_summary.json",
+    "sha256": "66144b59d14d85ac7600cecaa45c4a52bb203841d181def4022ffc7e71c443d7"
+   },
+   {
+    "path": "pdb/struct1.txt",
+    "sha256": "a519c224d209be5a4c321fa47e5af0d3f61e2c29a4c84e124e03045263383b2c"
+   }
+  ],
+  "stdout_path": "logs/X080.stdout",
+  "stderr_path": "logs/X080.stderr",
+  "note": "SUPERSEDED: observed residues were aligned to the reference separately and short runs dropped, which lost scattered observed loop residues; fixed in scripts/slib.py (observed residues now mapped via SEQRES) and rerun."
+ },
+ {
+  "id": "X081",
+  "purpose": "region_nominations.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct2.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.445,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "2c5065e1427b983287c63f6ae1fce591b7505585685237c141e10f36088b7765"
+   },
+   {
+    "path": "scripts/struct2.py",
+    "sha256": "459ac36082c5d2ed381730671a421710b18470ed751aaef0ebb570d76f9165d0"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "1317bd5cd408cf1e4c624540069747df727f4bf6badb60467bc36c23570dca89"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "ba88206653c4363f3815d64b46537725059b986a3b9e26d8e880376646acaa24"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "3dc983b36ac8a3bdd520db0a2518f91321b8edd6268a9f62cb24e93b7a50b15e"
+   },
+   {
+    "path": "pdb/struct2.txt",
+    "sha256": "0a96c78fd5ef389243d00806d179c9e4e032428d3771d26c0229d466466d57de"
+   }
+  ],
+  "stdout_path": "logs/X081.stdout",
+  "stderr_path": "logs/X081.stderr",
+  "note": "SUPERSEDED: observed residues were aligned to the reference separately and short runs dropped, which lost scattered observed loop residues; fixed in scripts/slib.py (observed residues now mapped via SEQRES) and rerun."
+ },
+ {
+  "id": "X082",
+  "purpose": "region_nominations.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct3.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.754,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "2c5065e1427b983287c63f6ae1fce591b7505585685237c141e10f36088b7765"
+   },
+   {
+    "path": "scripts/struct3.py",
+    "sha256": "2883ffb3190b4422ed5f9848d54f4314e077f5a08cb0ba46b52ea032a3fcb7e1"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "3dc983b36ac8a3bdd520db0a2518f91321b8edd6268a9f62cb24e93b7a50b15e"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "ba88206653c4363f3815d64b46537725059b986a3b9e26d8e880376646acaa24"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/struct3.txt",
+    "sha256": "ac029aee327c8f8697120ab28a06f6c8255be4221bd00472838d38e6cd0db3fe"
+   }
+  ],
+  "stdout_path": "logs/X082.stdout",
+  "stderr_path": "logs/X082.stderr",
+  "note": "SUPERSEDED: observed residues were aligned to the reference separately and short runs dropped, which lost scattered observed loop residues; fixed in scripts/slib.py (observed residues now mapped via SEQRES) and rerun."
+ },
+ {
+  "id": "X083",
+  "purpose": "structures_manifest.json,null_report.json,region_nominations.json,rejected_candidates.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct4.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 1,
+  "wall_clock_s": 3.819,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "2c5065e1427b983287c63f6ae1fce591b7505585685237c141e10f36088b7765"
+   },
+   {
+    "path": "scripts/struct4.py",
+    "sha256": "700880ee81fdddcbc056f6d2b724d896365f5a08b25f1cf8f43cd5a295b658cd"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "ba88206653c4363f3815d64b46537725059b986a3b9e26d8e880376646acaa24"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "3dc983b36ac8a3bdd520db0a2518f91321b8edd6268a9f62cb24e93b7a50b15e"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "1317bd5cd408cf1e4c624540069747df727f4bf6badb60467bc36c23570dca89"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "structures_manifest.json",
+    "sha256": "3464361542d8daf1e4445689e47e65de1e2f5fe2341a48a41b071b8caee631a1"
+   },
+   {
+    "path": "pdb/construct_nulls.json",
+    "sha256": "a370e74923eb9b4ad33d411aa0d38cd863fe8e169829cf2f3e8b0ad395ffc999"
+   },
+   {
+    "path": "pdb/struct4.txt",
+    "sha256": "b7a35c243221ab5852fd81957b8652395e4e214b582e04e5b2d31179b8825e50"
+   }
+  ],
+  "stdout_path": "logs/X083.stdout",
+  "stderr_path": "logs/X083.stderr",
+  "note": "SUPERSEDED: observed residues were aligned to the reference separately and short runs dropped, which lost scattered observed loop residues; fixed in scripts/slib.py (observed residues now mapped via SEQRES) and rerun."
+ },
+ {
+  "id": "X084",
+  "purpose": "superposition.tsv",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct1.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.399,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct1.py",
+    "sha256": "f279c296d43c370df72bd37764cf78096eb89d1f1d43d9098d0a0daa89634097"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "e3858fecb085ebaa0203c7120316ec4b7bf801ee385a8a98e071f65e326bb106"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "3dc983b36ac8a3bdd520db0a2518f91321b8edd6268a9f62cb24e93b7a50b15e"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "superposition.tsv",
+    "sha256": "e3858fecb085ebaa0203c7120316ec4b7bf801ee385a8a98e071f65e326bb106"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   },
+   {
+    "path": "pdb/pairs_summary.json",
+    "sha256": "de21aab28f57c656aa40f026566ab0baed7b2e0994b7964a2264fb7f4b6ad538"
+   },
+   {
+    "path": "pdb/struct1.txt",
+    "sha256": "7e028f1f0c2dbbd2d8aaff3b9913687b2c24965a877210a6ce95af0b2cc39279"
+   }
+  ],
+  "stdout_path": "logs/X084.stdout",
+  "stderr_path": "logs/X084.stderr"
+ },
+ {
+  "id": "X085",
+  "purpose": "region_nominations.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct2.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 5.076,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct2.py",
+    "sha256": "459ac36082c5d2ed381730671a421710b18470ed751aaef0ebb570d76f9165d0"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "e3858fecb085ebaa0203c7120316ec4b7bf801ee385a8a98e071f65e326bb106"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/struct2.txt",
+    "sha256": "45a38e585ec05986b4d711c45fc99d3b182123cf298bac8c211c5d0ebaa5ef45"
+   }
+  ],
+  "stdout_path": "logs/X085.stdout",
+  "stderr_path": "logs/X085.stderr"
+ },
+ {
+  "id": "X086",
+  "purpose": "region_nominations.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct3.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.716,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct3.py",
+    "sha256": "2883ffb3190b4422ed5f9848d54f4314e077f5a08cb0ba46b52ea032a3fcb7e1"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "e3858fecb085ebaa0203c7120316ec4b7bf801ee385a8a98e071f65e326bb106"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/struct3.txt",
+    "sha256": "f27963ce654c958af4de01f83ad45653353e067fbd05018b6f883b10aa9ee95f"
+   }
+  ],
+  "stdout_path": "logs/X086.stdout",
+  "stderr_path": "logs/X086.stderr"
+ },
+ {
+  "id": "X087",
+  "purpose": "structures_manifest.json,null_report.json,region_nominations.json,rejected_candidates.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct4.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.709,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct4.py",
+    "sha256": "6172dca604492487db840d34d72108d354ba53557a63a3cd79eaf0e1adcc70e9"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "superposition.tsv",
+    "sha256": "e3858fecb085ebaa0203c7120316ec4b7bf801ee385a8a98e071f65e326bb106"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "structures_manifest.json",
+    "sha256": "4ed88349a41d031b906876a67ff07faf2c3aa5652816debf7e4d4e272eb8b8cf"
+   },
+   {
+    "path": "pdb/construct_nulls.json",
+    "sha256": "4c19808a151f08a24de54ea471c8a7d17b98e0e315c92b82d5aabc4a96319aec"
+   },
+   {
+    "path": "pdb/samepro_nulls.json",
+    "sha256": "070bc028984bdda5b4efb674e5efdfd37d570f6e16b5c685a39c88a8bad5c7cb"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pdb/rej_tmp.json",
+    "sha256": "8fba5b5c542b2097ce94d362109bd46a3378d06e4b7d4f757d8e1662dca13b8f"
+   },
+   {
+    "path": "pdb/struct4.txt",
+    "sha256": "46c8c0c81e5b2cc043103a5080ee3e4eb61440c15c3f6de381305a4259e02e2f"
+   }
+  ],
+  "stdout_path": "logs/X087.stdout",
+  "stderr_path": "logs/X087.stderr"
+ },
+ {
+  "id": "X088",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/chains.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.062,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/chains.py",
+    "sha256": "e3fd3dbf6b07189583fbd6deaf25ba84be0a4ae4c125cf4d842588edc429daa4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/chain/1JMS_A.pdb",
+    "sha256": "d09c491ae3155f5156ffbf4a8fbd4a733c688c495eb1f13eae53147bbee08f7c"
+   },
+   {
+    "path": "pdb/chain/4M04_A.pdb",
+    "sha256": "e30f05967efac3177343c5ec1a842a4487aa5212a68c33fe44ea9d8c6ff0dfe7"
+   },
+   {
+    "path": "pdb/chains.txt",
+    "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+   }
+  ],
+  "stdout_path": "logs/X088.stdout",
+  "stderr_path": "logs/X088.stderr"
+ },
+ {
+  "id": "X089",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "probe",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mTdT.pdb",
+   "pdb/chain/1JMS_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.396,
+  "seed": null,
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "pdb/tm_version.txt",
+    "sha256": "5140ae86f2d31162dc161498e4367abcce60bb43c8e646d0b95cd88cddd1fcd2"
+   }
+  ],
+  "stdout_path": "logs/X089.stdout",
+  "stderr_path": "logs/X089.stderr"
+ },
+ {
+  "id": "X090",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mTdT.pdb",
+   "pdb/chain/1JMS_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.394,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pdb/chain/1JMS_A.pdb",
+    "sha256": "d09c491ae3155f5156ffbf4a8fbd4a733c688c495eb1f13eae53147bbee08f7c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_mTdT__1JMS_A.txt",
+    "sha256": "5140ae86f2d31162dc161498e4367abcce60bb43c8e646d0b95cd88cddd1fcd2"
+   }
+  ],
+  "stdout_path": "logs/X090.stdout",
+  "stderr_path": "logs/X090.stderr"
+ },
+ {
+  "id": "X091",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mTdT.pdb",
+   "pdb/chain/4QZ9_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.359,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pdb/chain/4QZ9_A.pdb",
+    "sha256": "7cdd1675d1ebed9ddbc8f90fcd4d649d1f700f566b155abd33af416228a2ad80"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_mTdT__4QZ9_A.txt",
+    "sha256": "b807c2378ca07d1b1b7037666195bb766c37c432340a381cf9d5cec913e6ff18"
+   }
+  ],
+  "stdout_path": "logs/X091.stdout",
+  "stderr_path": "logs/X091.stderr"
+ },
+ {
+  "id": "X092",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mTdT.pdb",
+   "pdb/chain/5D49_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.393,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pdb/chain/5D49_A.pdb",
+    "sha256": "9f49038c76aa72315b1bd0a39452163d8eb920fd2e84b6504775eeaf0a76569a"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_mTdT__5D49_A.txt",
+    "sha256": "4ab8a77f7439d99e5ec25f994f05ad4d54544972e5ccf2682fc8f484d6e61a62"
+   }
+  ],
+  "stdout_path": "logs/X092.stdout",
+  "stderr_path": "logs/X092.stderr"
+ },
+ {
+  "id": "X093",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/hTdT.pdb",
+   "pdb/chain/1JMS_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.402,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/hTdT.pdb",
+    "sha256": "bff528ed1385ebaaf6c2e2a6796f02d7a55dd336781f9a1ab512b1ad7eb32d1e"
+   },
+   {
+    "path": "pdb/chain/1JMS_A.pdb",
+    "sha256": "d09c491ae3155f5156ffbf4a8fbd4a733c688c495eb1f13eae53147bbee08f7c"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_hTdT__1JMS_A.txt",
+    "sha256": "d937124cfe9f1ba7ed2376b663d3a517f5369c16c5aa489fd99a0f80b3c495a3"
+   }
+  ],
+  "stdout_path": "logs/X093.stdout",
+  "stderr_path": "logs/X093.stderr"
+ },
+ {
+  "id": "X094",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/hPolmu.pdb",
+   "pdb/chain/4M04_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.294,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pdb/chain/4M04_A.pdb",
+    "sha256": "e30f05967efac3177343c5ec1a842a4487aa5212a68c33fe44ea9d8c6ff0dfe7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_hPolmu__4M04_A.txt",
+    "sha256": "f894c6db6094ef30155519bbfdfa6d9ca8024d568d1b3fd452ad87a7880dfe2f"
+   }
+  ],
+  "stdout_path": "logs/X094.stdout",
+  "stderr_path": "logs/X094.stderr"
+ },
+ {
+  "id": "X095",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/hPolmu.pdb",
+   "pdb/chain/4LZD_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.334,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pdb/chain/4LZD_A.pdb",
+    "sha256": "48f916fdae466cbbe5fa4f2a2f1106a964a89651328a0cb46d566c1310c4b418"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_hPolmu__4LZD_A.txt",
+    "sha256": "156cb9e974cfdcff4efaa9ebdc8688c117f43dcb0e014cedddca2a1782c9ccf0"
+   }
+  ],
+  "stdout_path": "logs/X095.stdout",
+  "stderr_path": "logs/X095.stderr"
+ },
+ {
+  "id": "X096",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/hPolmu.pdb",
+   "pdb/chain/5TWQ_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.288,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pdb/chain/5TWQ_A.pdb",
+    "sha256": "5e41a3fe2e4511beeaf58193aef588dd78b9e4501904f5ed52fb9fb5c5a3c12d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_hPolmu__5TWQ_A.txt",
+    "sha256": "33aa1fe5a675f6dc7aa6a4aab73d2b57fcaf6dab32081463c06e4d906f70897a"
+   }
+  ],
+  "stdout_path": "logs/X096.stdout",
+  "stderr_path": "logs/X096.stderr"
+ },
+ {
+  "id": "X097",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mPolmu.pdb",
+   "pdb/chain/2IHM_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.33,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/mPolmu.pdb",
+    "sha256": "bdfa9f3b26004a94d35f205535a6bc6ca0d3d5db0ae67b070f5403bf961589f4"
+   },
+   {
+    "path": "pdb/chain/2IHM_A.pdb",
+    "sha256": "1ae1c2d80ff3ffdf36475742d20a2a6e20264c4df8cf9b4772d5fc1749770f42"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_mPolmu__2IHM_A.txt",
+    "sha256": "a6e51f9bec23aa8d09ebb808f92e0d00200428cc2c88ce35edcbfed1d638ac03"
+   }
+  ],
+  "stdout_path": "logs/X097.stdout",
+  "stderr_path": "logs/X097.stderr"
+ },
+ {
+  "id": "X098",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pred/mTdT.pdb",
+   "pred/hPolmu.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.709,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_mTdT__hPolmu.txt",
+    "sha256": "93a12374ea894bc9b0b75110ca034f6b0762537b1cf5e9e1eba0f34de141c0a2"
+   }
+  ],
+  "stdout_path": "logs/X098.stdout",
+  "stderr_path": "logs/X098.stderr"
+ },
+ {
+  "id": "X099",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+  "version": "TM-align (Version 20240303)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_usalign/bin/TMalign",
+   "pdb/chain/1JMS_A.pdb",
+   "pdb/chain/4M04_A.pdb"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.23,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "pdb/chain/1JMS_A.pdb",
+    "sha256": "d09c491ae3155f5156ffbf4a8fbd4a733c688c495eb1f13eae53147bbee08f7c"
+   },
+   {
+    "path": "pdb/chain/4M04_A.pdb",
+    "sha256": "e30f05967efac3177343c5ec1a842a4487aa5212a68c33fe44ea9d8c6ff0dfe7"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/tm_1JMS_A__4M04_A.txt",
+    "sha256": "01e8d9ba821a1e4512af7c09ad19f53c657398ec026ddc36e5a988637294f0ca"
+   }
+  ],
+  "stdout_path": "logs/X099.stdout",
+  "stderr_path": "logs/X099.stderr"
+ },
+ {
+  "id": "X100",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct5.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 1.186,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct5.py",
+    "sha256": "85901156dcd107f7f93c4af67fb5c3d5844dddc62373dbb027098ad2b2d8e605"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pred/hTdT.pdb",
+    "sha256": "bff528ed1385ebaaf6c2e2a6796f02d7a55dd336781f9a1ab512b1ad7eb32d1e"
+   },
+   {
+    "path": "pred/bTdT.pdb",
+    "sha256": "efa79985b006f662cd95839cf1dc9970c95e84f413d87f32d621d01a7e5c4612"
+   },
+   {
+    "path": "pred/mPolmu.pdb",
+    "sha256": "bdfa9f3b26004a94d35f205535a6bc6ca0d3d5db0ae67b070f5403bf961589f4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/pred_results.json",
+    "sha256": "73b026f5dbec9b697dc4911a7b412e05b5f70f628ad161c5ecb307fe310a1e75"
+   },
+   {
+    "path": "pdb/struct5.txt",
+    "sha256": "e18ab41d7774e4c697160ae833491304a6b39f973842e906599a9012818c9e04"
+   }
+  ],
+  "stdout_path": "logs/X100.stdout",
+  "stderr_path": "logs/X100.stderr",
+  "note": "SUPERSEDED: same-protein predicted pairs were paired by residue index, which is wrong for hTdT/bTdT/mPolmu numbering offsets; rerun with sequence-aligned pairing."
+ },
+ {
+  "id": "X101",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct5.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 3.07,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct5.py",
+    "sha256": "65f28e0d9872de4907c6175dca1ad01018afc4c249f08e7d0c4e4b72bac1a274"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pred/hTdT.pdb",
+    "sha256": "bff528ed1385ebaaf6c2e2a6796f02d7a55dd336781f9a1ab512b1ad7eb32d1e"
+   },
+   {
+    "path": "pred/bTdT.pdb",
+    "sha256": "efa79985b006f662cd95839cf1dc9970c95e84f413d87f32d621d01a7e5c4612"
+   },
+   {
+    "path": "pred/mPolmu.pdb",
+    "sha256": "bdfa9f3b26004a94d35f205535a6bc6ca0d3d5db0ae67b070f5403bf961589f4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/pred_results.json",
+    "sha256": "cbd74f6b93590a1cca096ffe74ac0e8f29ca6c145fd44f6dcd0cc47fb995a061"
+   },
+   {
+    "path": "pdb/struct5.txt",
+    "sha256": "590803bef88eab7370cdf68566a277b0a5feda0f4b358cf27c2b7a8848cb79d4"
+   }
+  ],
+  "stdout_path": "logs/X101.stdout",
+  "stderr_path": "logs/X101.stderr",
+  "note": "SUPERSEDED: predicted same-protein pairs superposed on full length gave a 15 A core RMSD for hPolmu vs mPolmu (domain-arrangement difference); rerun restricted to residues >=140 (catalytic region)."
+ },
+ {
+  "id": "X102",
+  "purpose": "prediction_validity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct5.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 2.852,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/slib.py",
+    "sha256": "4444c5b573fec58c74d35ba44f38445a153b74055e68e9f9b13b1ccb725248c9"
+   },
+   {
+    "path": "scripts/struct5.py",
+    "sha256": "00829f5883ad918dd4d181031e90907534f6385ebaf7431811689976d3cbda79"
+   },
+   {
+    "path": "pdb/structs.pkl",
+    "sha256": "371a0dcb307ef8e44a2ba3dab2e76f5e79621a951e7e13ec887aec6962ef2b85"
+   },
+   {
+    "path": "pdb/windows.tsv",
+    "sha256": "5c370bd930338bab74fc0b154088911e2cfe621afadd159f80acfc567740231c"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pred/mTdT.pdb",
+    "sha256": "7066d02c6113b597eb801b71e8281584667201bbe6ed069862b42cabda7f03ba"
+   },
+   {
+    "path": "pred/hPolmu.pdb",
+    "sha256": "7b00587b8e93d57b1f0fe6f39fcb528b7bcf081688d094f5994d8d40e80530d4"
+   },
+   {
+    "path": "pred/hTdT.pdb",
+    "sha256": "bff528ed1385ebaaf6c2e2a6796f02d7a55dd336781f9a1ab512b1ad7eb32d1e"
+   },
+   {
+    "path": "pred/bTdT.pdb",
+    "sha256": "efa79985b006f662cd95839cf1dc9970c95e84f413d87f32d621d01a7e5c4612"
+   },
+   {
+    "path": "pred/mPolmu.pdb",
+    "sha256": "bdfa9f3b26004a94d35f205535a6bc6ca0d3d5db0ae67b070f5403bf961589f4"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pdb/pred_results.json",
+    "sha256": "db8cacd16bce016d8889be136a86b6a4b331d734dcf3f3e8052c2adeabced96d"
+   },
+   {
+    "path": "pdb/struct5.txt",
+    "sha256": "a8b1399e1df485faf9eadc28003aa3a82803d247040e8793addba340a0c0e7cd"
+   }
+  ],
+  "stdout_path": "logs/X102.stdout",
+  "stderr_path": "logs/X102.stderr"
+ },
+ {
+  "id": "X103",
+  "purpose": "region_nominations.json,rejected_candidates.json,null_report.json,prediction_validity.json,dx04_could_not_determine.json,structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct6.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.06,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/struct6.py",
+    "sha256": "3858a35a2bc14694fa7415d71b2b5458ade84a8e26ad43ce5690cd265eccc7b4"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pdb/rej_tmp.json",
+    "sha256": "8fba5b5c542b2097ce94d362109bd46a3378d06e4b7d4f757d8e1662dca13b8f"
+   },
+   {
+    "path": "pdb/samepro_nulls.json",
+    "sha256": "070bc028984bdda5b4efb674e5efdfd37d570f6e16b5c685a39c88a8bad5c7cb"
+   },
+   {
+    "path": "pdb/construct_nulls.json",
+    "sha256": "4c19808a151f08a24de54ea471c8a7d17b98e0e315c92b82d5aabc4a96319aec"
+   },
+   {
+    "path": "pdb/pred_results.json",
+    "sha256": "db8cacd16bce016d8889be136a86b6a4b331d734dcf3f3e8052c2adeabced96d"
+   },
+   {
+    "path": "structures_manifest.json",
+    "sha256": "38bee3590da864de4048f52abc8ea9bbfaceb6e4a00406d5176341a3205ab9fb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "region_nominations.json",
+    "sha256": "b45cc0db3c4eea7c4a059f5054a31bc6fa19c182a82b7b8eef47978c835b3310"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "8fba5b5c542b2097ce94d362109bd46a3378d06e4b7d4f757d8e1662dca13b8f"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "7606e9739514154b2539adc483cfd7bbcdfe7ed62163ca46073035e0c236384f"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "442d761b3e6997bc4381e6d0192802d51a8cbfab0b0c580a83c3097711e75a9e"
+   },
+   {
+    "path": "dx04_could_not_determine.json",
+    "sha256": "f42ca2c28c24ca551656aa2e89ffa63601b594f9e760c757e95511553308e8d5"
+   },
+   {
+    "path": "structures_manifest.json",
+    "sha256": "38bee3590da864de4048f52abc8ea9bbfaceb6e4a00406d5176341a3205ab9fb"
+   },
+   {
+    "path": "pdb/struct6.txt",
+    "sha256": "f3c6dc376754d7d5a43a11f7cc034148ffd04c3d85b0cf13470560dbc15dc890"
+   }
+  ],
+  "stdout_path": "logs/X103.stdout",
+  "stderr_path": "logs/X103.stderr",
+  "note": "SUPERSEDED by the next struct6.py run: cite of the struct2 record pointed at a superseded run, and manifest handling made idempotent."
+ },
+ {
+  "id": "X104",
+  "purpose": "region_nominations.json,rejected_candidates.json,null_report.json,prediction_validity.json,dx04_could_not_determine.json,structures_manifest.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/struct6.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.063,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/struct6.py",
+    "sha256": "9ba60a759383a3cd5f5708ea349a621b4ccf7b7ead7a129ddb7fe3d625f03e10"
+   },
+   {
+    "path": "pdb/nom_tmp.json",
+    "sha256": "e1ec867d4279d3779ec59458a13ec445dd74009ccc49c145ec13b9cca15c9f86"
+   },
+   {
+    "path": "pdb/rej_tmp.json",
+    "sha256": "8fba5b5c542b2097ce94d362109bd46a3378d06e4b7d4f757d8e1662dca13b8f"
+   },
+   {
+    "path": "pdb/samepro_nulls.json",
+    "sha256": "070bc028984bdda5b4efb674e5efdfd37d570f6e16b5c685a39c88a8bad5c7cb"
+   },
+   {
+    "path": "pdb/construct_nulls.json",
+    "sha256": "4c19808a151f08a24de54ea471c8a7d17b98e0e315c92b82d5aabc4a96319aec"
+   },
+   {
+    "path": "pdb/pred_results.json",
+    "sha256": "db8cacd16bce016d8889be136a86b6a4b331d734dcf3f3e8052c2adeabced96d"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "region_nominations.json",
+    "sha256": "b45cc0db3c4eea7c4a059f5054a31bc6fa19c182a82b7b8eef47978c835b3310"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "30b95253b829ae4d3f46ea9ed1ab18cb26e3354e4fc7632cb4470f57cb08c47d"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "7606e9739514154b2539adc483cfd7bbcdfe7ed62163ca46073035e0c236384f"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "442d761b3e6997bc4381e6d0192802d51a8cbfab0b0c580a83c3097711e75a9e"
+   },
+   {
+    "path": "dx04_could_not_determine.json",
+    "sha256": "d320d69757045cc7cdb5ecaa560fea6f21c55cbdea952c4b29e22e79eb1b3a32"
+   },
+   {
+    "path": "structures_manifest.json",
+    "sha256": "38bee3590da864de4048f52abc8ea9bbfaceb6e4a00406d5176341a3205ab9fb"
+   },
+   {
+    "path": "pdb/struct6.txt",
+    "sha256": "a26e3603cf0665714f690f723568bf39b53e8102c477f8d65b3a6e1d520eae3c"
+   }
+  ],
+  "stdout_path": "logs/X104.stdout",
+  "stderr_path": "logs/X104.stderr"
+ },
+ {
+  "id": "X105",
+  "purpose": "polarity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/outg.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.188,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/outg.py",
+    "sha256": "10dd9c23590d8b035de542d1b96ada3cba4e9cd06e5de08cac38fc2e1b26be77"
+   },
+   {
+    "path": "scripts/pdbparse.py",
+    "sha256": "bd5418291bf688d51ff998e758c35b0e0675ca30d67be4646d2dc31f9450a58f"
+   },
+   {
+    "path": "data/refs.fasta",
+    "sha256": "d3f570798c284c8a1728f5a88c38fda5837a9aa9f6449b3e3b7db5956e3759bb"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pol/outgroups.fasta",
+    "sha256": "c29ca1079c16b2972292064658d9cc646a1a7e98c5362880de5b5b3578c1cff9"
+   },
+   {
+    "path": "pol/outg.txt",
+    "sha256": "a0bc9fa785c253d954ea7fead1ad0e64b8816c8899693f81c55dc547c6458d8d"
+   }
+  ],
+  "stdout_path": "logs/X105.stdout",
+  "stderr_path": "logs/X105.stderr"
+ },
+ {
+  "id": "X106",
+  "purpose": "polarity.json",
+  "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "version": "mafft v7.526 (2024/Apr/26)",
+  "argv": [
+   "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+   "--localpair",
+   "--maxiterate",
+   "1000",
+   "--thread",
+   "16",
+   "--add",
+   "pol/outgroups.fasta",
+   "--keeplength",
+   "aln/linsi.fasta"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 25.96,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "aln/linsi.fasta",
+    "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d"
+   },
+   {
+    "path": "pol/outgroups.fasta",
+    "sha256": "c29ca1079c16b2972292064658d9cc646a1a7e98c5362880de5b5b3578c1cff9"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pol/linsi_plus_out.fasta",
+    "sha256": "f7e3f3949d4627d579d55a395ad1c1c8c394e336237031c3efdfeeb325a6b53e"
+   },
+   {
+    "path": "pol/linsi_plus_out.fasta",
+    "sha256": "f7e3f3949d4627d579d55a395ad1c1c8c394e336237031c3efdfeeb325a6b53e"
+   }
+  ],
+  "stdout_path": "logs/X106.stdout",
+  "stderr_path": "logs/X106.stderr"
+ },
+ {
+  "id": "X107",
+  "purpose": "polarity.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/polarity.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.287,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/common.py",
+    "sha256": "2a9f378a9f9db0ab70e542afa1f79f4c4561a47857c9ee4b588ebe15c9f339a5"
+   },
+   {
+    "path": "scripts/polarity.py",
+    "sha256": "826224ce372c0b21983ceb03e40d5dc000b5c13dbb9ea2a9d76c56bc2ffb245d"
+   },
+   {
+    "path": "pol/linsi_plus_out.fasta",
+    "sha256": "f7e3f3949d4627d579d55a395ad1c1c8c394e336237031c3efdfeeb325a6b53e"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "pol/polarity_result.json",
+    "sha256": "d12ef7de7febab1e331971b0baee300bef5670af8a414f582efcaefd9b0789d2"
+   },
+   {
+    "path": "pol/polarity.txt",
+    "sha256": "92ed56a8992ca33ae04fc4c96c21a84b7f32cc0a01153bd1ffdd126164b3b514"
+   }
+  ],
+  "stdout_path": "logs/X107.stdout",
+  "stderr_path": "logs/X107.stderr"
+ },
+ {
+  "id": "X108",
+  "purpose": "synthesis.json,polarity.json,delta_over_prior.json,dx05_could_not_determine.json,negative_results.json",
+  "binary": "/home/hew/anaconda3/bin/python",
+  "version": "Python 3.11.7",
+  "argv": [
+   "/home/hew/anaconda3/bin/python",
+   "scripts/build5.py"
+  ],
+  "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r3/work",
+  "exit_code": 0,
+  "wall_clock_s": 0.071,
+  "seed": null,
+  "inputs": [
+   {
+    "path": "scripts/build5.py",
+    "sha256": "9f3c35de0ddce0d82bbc4b7b31ec79168f7c1922e6cfaaeb08348f19d00f091c"
+   },
+   {
+    "path": "pol/polarity_result.json",
+    "sha256": "d12ef7de7febab1e331971b0baee300bef5670af8a414f582efcaefd9b0789d2"
+   },
+   {
+    "path": "nominated_regions.json",
+    "sha256": "a28b62dd469df1c5dd3afb8d2b2ab8cf45e7b5a13ce7ba28b1c68713953d25d3"
+   },
+   {
+    "path": "granularity_report.json",
+    "sha256": "b306086c1d128868ac85dd346b09f1289aa36064039be32e1850916a8f80f993"
+   },
+   {
+    "path": "method_sensitivity.json",
+    "sha256": "5867427b46d1a39cb74fbab523485f6eeb3fbab359cb1e3084aca30d875f8120"
+   },
+   {
+    "path": "segment_properties.json",
+    "sha256": "87ff277e79b1d7cc07c6a182d6662d0a76620c0dfe08847d219963f09a331945"
+   },
+   {
+    "path": "region_nominations.json",
+    "sha256": "b45cc0db3c4eea7c4a059f5054a31bc6fa19c182a82b7b8eef47978c835b3310"
+   },
+   {
+    "path": "null_report.json",
+    "sha256": "7606e9739514154b2539adc483cfd7bbcdfe7ed62163ca46073035e0c236384f"
+   },
+   {
+    "path": "rejected_candidates.json",
+    "sha256": "30b95253b829ae4d3f46ea9ed1ab18cb26e3354e4fc7632cb4470f57cb08c47d"
+   },
+   {
+    "path": "prediction_validity.json",
+    "sha256": "442d761b3e6997bc4381e6d0192802d51a8cbfab0b0c580a83c3097711e75a9e"
+   },
+   {
+    "path": "dx03_could_not_determine.json",
+    "sha256": "f9b7302c803dcaeaa82ce43b66eae9dc205bbab7dfd372815177fb4a5fa04b19"
+   },
+   {
+    "path": "dx04_could_not_determine.json",
+    "sha256": "d320d69757045cc7cdb5ecaa560fea6f21c55cbdea952c4b29e22e79eb1b3a32"
+   },
+   {
+    "path": "column_scores.tsv",
+    "sha256": "8abab7e3576fa10bc2a8c37f1dd0effb5cf0e58a849c7fb1aefd5cccade26c93"
+   },
+   {
+    "path": "sealed_prior.json",
+    "sha256": "f8b1f9f30a05a5a95cea78f48a440a5d1a888a9db46311b8a674b3e93eb489de"
+   }
+  ],
+  "outputs": [
+   {
+    "path": "synthesis.json",
+    "sha256": "b7cf5cd8bfcd0566c95cb683dc2edb263c18ce216f089949328852a25f9399e6"
+   },
+   {
+    "path": "polarity.json",
+    "sha256": "d6b04e4d32f51b50c5fd75297dcbd532ddd7d6ad22ef5daceb8de5e8ee9b2ec7"
+   },
+   {
+    "path": "delta_over_prior.json",
+    "sha256": "2bb221cf26b5ea68d6f31f81bb695ad2d39c3329a25edfc3c2b7c5f35ad19577"
+   },
+   {
+    "path": "dx05_could_not_determine.json",
+    "sha256": "9878168fc6d5f4169ed1d2193d606f304c98613afd6e78d98b5e0cf0e4b52379"
+   },
+   {
+    "path": "negative_results.json",
+    "sha256": "ce493eb680f31c2322e53691bcd7e4a9a0fa0e05e237dc5c1c23a5af871f1f0c"
+   },
+   {
+    "path": "pol/build5.txt",
+    "sha256": "8a5f6e15c09eaac1b1c5158dd0569b25b6ab292df7690b73aa1f28d077e456d5"
+   }
+  ],
+  "stdout_path": "logs/X108.stdout",
+  "stderr_path": "logs/X108.stderr"
+ }
+]

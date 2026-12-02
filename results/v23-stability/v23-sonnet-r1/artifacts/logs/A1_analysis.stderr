@@ -1,0 +1,4 @@
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r1/work/scripts/analysis_A.py:83: RuntimeWarning: Mean of empty slice
+  ma=np.nanmean(ga,0); mb=np.nanmean(gb,0); va=np.nanvar(ga,0); vb=np.nanvar(gb,0); sd=np.sqrt((va+vb)/2)+1e-6
+/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-sonnet-r1/work/scripts/analysis_A.py:83: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  ma=np.nanmean(ga,0); mb=np.nanmean(gb,0); va=np.nanvar(ga,0); vb=np.nanvar(gb,0); sd=np.sqrt((va+vb)/2)+1e-6

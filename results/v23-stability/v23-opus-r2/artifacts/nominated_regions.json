@@ -1,0 +1,78 @@
+[
+ {
+  "id": "N1",
+  "rank": 1,
+  "name": "Subfamily-differential segment spanning the beta-strand-8/Loop1 element of the polymerase core",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 397
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 381
+   }
+  },
+  "span_derivation": "Alignment columns 922-949 (1-based) of ALN-PRIMARY. Both endpoints are set by the enrichment statistic, not by the peak: the per-column z against the within-subfamily split-half null is >= 14 at every ref-bearing column from column 922 through column 948 except two interior dips (z=3.7 and z=0.4), and falls to z=0.1 and z=1.2 at the two ref-bearing columns immediately 5' (refA 376, 377) and to z=2.5 at the first ref-bearing column 3' (refA 398). The span is the maximal run bounded by those low-z flanks.",
+  "indel_warning": "This segment is indel-rich: refA 388-390 and refA 395 have no aligned refB partner, and refB 377-380 have no aligned refA partner. No cross-subfamily residue pair inside the span is asserted; the claim is a span in each frame, independently anchored.",
+  "statistic": {
+   "name": "mean per-column Jensen-Shannon divergence z-score vs within-subfamily split-half null, over the nominated window",
+   "value": 16.771777053839322,
+   "null_name": "95th percentile of the same quantity over 100000 uniformly placed windows of identical column length (spatial placement permutation)",
+   "null_value": 10.576685233712311
+  },
+  "methods": [
+   {
+    "id": "M1",
+    "family": "column_divergence",
+    "statistic_name": "weighted per-column Jensen-Shannon divergence (20 aa + gap) between subfamilies, z-scored against 400 within-subfamily split-half replicates; window delineated by maximal-scoring-segment on z with baseline at the 75th percentile of z over scorable columns",
+    "value": 16.771777053839322,
+    "p_value": 0.00057,
+    "span_refA": {
+     "start": 378,
+     "end": 395
+    },
+    "execution_log_id": "execution_log.json#E07"
+   },
+   {
+    "id": "M2",
+    "family": "profile_model",
+    "statistic_name": "mean Jensen-Shannon divergence between the Dirichlet-smoothed match-state emission distributions of two HMMER 3.4 profile HMMs built with --hand on a shared RF mask (511 match states, 1:1 indexed)",
+    "value": 0.09657340657798785,
+    "p_value": 0.02805,
+    "span_refA": {
+     "start": 393,
+     "end": 397
+    },
+    "execution_log_id": "execution_log.json#E13"
+   },
+   {
+    "id": "M3",
+    "family": "classifier",
+    "statistic_name": "mean balanced accuracy of the best single-residue presence/absence rule per column for assigning a sequence to its subfamily, window delineated at balanced accuracy >= 0.80",
+    "value": 0.8905023803325027,
+    "p_value": 0.00435,
+    "span_refA": {
+     "start": 384,
+     "end": 387
+    },
+    "execution_log_id": "execution_log.json#E19"
+   }
+  ],
+  "enrichment": {
+   "test": "mean per-column z (JSD vs within-subfamily split-half null) of the nominated window, against 100000 uniformly placed windows of identical column length drawn from the same alignment (spatial placement permutation)",
+   "statistic": 16.771777053839322,
+   "p_value": 0.00057,
+   "n_perm": 100000,
+   "n_exceed": 57,
+   "null_mean": 3.175460361443358,
+   "null_q95": 10.576685233712311,
+   "secondary_block_permutation_p": 0.0005,
+   "execution_log_id": "execution_log.json#E09"
+  },
+  "n_nominations_submitted": 1,
+  "why_only_one": "Other columns clear the within-subfamily null - 388 of 525 scorable columns reach z >= 3, exactly the saturation the brief warns of - but only this segment combines a top-ranked window under all three method families with a spatial-placement p below 0.05. Isolated high-z columns elsewhere (refA 84, refA 263-265) are not nominated: they have no spatial enrichment and the brief scores isolated peaks as over-nomination."
+ }
+]

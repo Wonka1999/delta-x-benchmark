@@ -1,0 +1,20 @@
+[
+  {
+    "id": "POL-N1",
+    "region_id": "N1",
+    "derived_state_carried_by": "unresolved",
+    "method": "None performed. Ancestral-state reconstruction over the joint alignment was not run. The two outgroup sequences were present in the joint alignment (runs/labels.tsv, label OUT) but were not used for any reconstruction.",
+    "outgroups": ["hPollam|Q9UGP5", "hPolbeta|P06746"],
+    "support_value": null,
+    "reason": "No reconstruction was executed, so no direction of change (acquired or lost in subfamily A or B) is supported. Only the composition difference (nominated_regions.json#N1, segment_properties.json#SP-hydrophobic_fraction) and the column divergence are observed, and neither carries direction. See dx03_could_not_determine.json#D1."
+  },
+  {
+    "id": "POL-R1",
+    "region_id": "R1",
+    "derived_state_carried_by": "unresolved",
+    "method": "None performed. DX04 used no outgroup and ran no reconstruction. The structural nomination carries no direction of change.",
+    "outgroups": [],
+    "support_value": null,
+    "reason": "The DX04 nomination (region_nominations.json#R1) does not beat its deviation null (null_report.json#NULL-SAME-MTDT) and is not distinguished from background by DNA distance (rank 61 of 338). No directional claim is licensed by it."
+  }
+]

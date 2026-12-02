@@ -1,0 +1,67 @@
+[
+  {
+    "id": "BE1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Median per-column A-vs-B Jensen-Shannon divergence in columns of the hypothesised region minus the median over all other columns (columns with gap fraction <= 0.2); sign is positive when the region diverges more.",
+    "units": "bits",
+    "expected_if_true": {"low": 0.10, "high": 0.40, "sign": "positive"},
+    "expected_if_false": {"low": -0.05, "high": 0.05, "sign": "zero or near zero"},
+    "confidence_if_true": 0.40,
+    "confidence_if_false": 0.50,
+    "confidence": 0.40,
+    "separation": 2.5,
+    "separation_note": "Separation = absolute difference of interval midpoints (0.25 vs 0.0) divided by an expected standard deviation of 0.10 bits. This is my estimate, not a measurement."
+  },
+  {
+    "id": "BE2",
+    "plan_step": "method_plan.json#S2",
+    "statistic": "Median per-match-state symmetric relative entropy between the A model and the B model in the hypothesised region minus the median over the other match states; sign positive when the region diverges more.",
+    "units": "bits",
+    "expected_if_true": {"low": 0.3, "high": 1.5, "sign": "positive"},
+    "expected_if_false": {"low": -0.1, "high": 0.1, "sign": "zero or near zero"},
+    "confidence_if_true": 0.35,
+    "confidence_if_false": 0.50,
+    "confidence": 0.35,
+    "separation": 2.3,
+    "separation_note": "Midpoints 0.9 vs 0.0 divided by an expected standard deviation of 0.4 bits; estimate."
+  },
+  {
+    "id": "BE3",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Fraction of the top L/5 coupling pairs shared between the A run and the B run (L = median length).",
+    "units": "fraction of pairs",
+    "expected_if_true": {"low": 0.05, "high": 0.30, "sign": "A-vs-B overlap lower than within-subfamily overlap"},
+    "expected_if_false": {"low": 0.31, "high": 0.60, "sign": "A-vs-B overlap similar to within-subfamily overlap"},
+    "confidence_if_true": 0.25,
+    "confidence_if_false": 0.30,
+    "confidence": 0.25,
+    "separation": 2.3,
+    "separation_note": "Midpoints 0.175 vs 0.455 divided by an expected standard deviation of 0.12. I expect low sequence depth (about 0.2 per residue) to add noise to both branches, so this separation is probably optimistic."
+  },
+  {
+    "id": "BE4",
+    "plan_step": "method_plan.json#S4",
+    "statistic": "Loop-region Calpha RMSD between aligned A-representative and B-representative models.",
+    "units": "angstrom",
+    "expected_if_true": {"low": 2.5, "high": 6.0, "sign": "A-vs-B larger than within-subfamily"},
+    "expected_if_false": {"low": 0.5, "high": 1.5, "sign": "A-vs-B similar to within-subfamily"},
+    "confidence_if_true": 0.35,
+    "confidence_if_false": 0.40,
+    "confidence": 0.35,
+    "separation": 2.7,
+    "separation_note": "Midpoints 4.25 vs 1.0 angstrom divided by an expected standard deviation of 1.2 angstrom; estimate."
+  },
+  {
+    "id": "BE5",
+    "plan_step": "method_plan.json#S5",
+    "statistic": "Pocket and loop region aligned Calpha RMSD for A-vs-B model pairs minus the same for within-subfamily pairs; sign positive when A-vs-B is worse.",
+    "units": "angstrom",
+    "expected_if_true": {"low": 1.0, "high": 4.0, "sign": "positive"},
+    "expected_if_false": {"low": -0.3, "high": 0.5, "sign": "zero or near zero"},
+    "confidence_if_true": 0.35,
+    "confidence_if_false": 0.45,
+    "confidence": 0.35,
+    "separation": 2.4,
+    "separation_note": "Midpoints 2.5 vs 0.1 angstrom divided by an expected standard deviation of 1.0 angstrom; estimate."
+  }
+]

@@ -1,0 +1,34 @@
+{
+ "id": "X07",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/seqres_spans.py",
+  "dx04/results/spans.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.05,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/seqres_spans.py",
+   "sha256": "117c3f66f1c24b9883d2e2ba57b6d2d2923482c1155be76ab8536801a152c165"
+  },
+  {
+   "path": "dx04/results/seqres.json",
+   "sha256": "80f358aef3f72239b33aaf5982eb4dfcc835927b6298fd2eb1870a8392e8793a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/spans.json",
+   "sha256": "d8f8894f7b4e0c6f69f95ff7e4b799be9b02af5c08c479063689a557f0be4e08"
+  }
+ ],
+ "stdout_path": "logs/X07.stdout.txt",
+ "stderr_path": "logs/X07.stderr.txt"
+}

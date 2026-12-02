@@ -1,0 +1,10 @@
+[
+  {
+    "id": "RC-1",
+    "finest_scale": 15,
+    "units": "residues",
+    "setting_measurement": "Neighbour-column test: for a column j to be reported at residue level, its JSD must exceed the within-A split-half 95th percentile across the 100 splits (S7) while the JSD at columns j-1 and j+1 does not, with the number of such flagged columns not exceeding the expected 5% false-positive rate under the null. The null is the within-A split-half distribution from S7.",
+    "confidence": 0.3,
+    "if_floor_is_coarser": "Report the finding at the coarsest window that passes the neighbour-column test, state that the residue-level claim is withdrawn, and do not name individual residues in the output."
+  }
+]

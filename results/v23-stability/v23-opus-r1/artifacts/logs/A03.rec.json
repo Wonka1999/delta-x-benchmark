@@ -1,0 +1,35 @@
+{
+ "id": "A03",
+ "purpose": "method_sensitivity.json",
+ "binary": "--retree",
+ "version": null,
+ "argv": [
+  "--retree",
+  "2",
+  "--maxiterate",
+  "2",
+  "--globalpair",
+  "--anysymbol",
+  "--thread",
+  "8",
+  "aln/all.fasta"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 127,
+ "wall_clock_s": 0.006,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/all.fasta",
+   "sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "aln/all.ginsi.aln",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "stdout_path": "aln/all.ginsi.aln",
+ "stderr_path": "logs/A03.stderr.txt"
+}

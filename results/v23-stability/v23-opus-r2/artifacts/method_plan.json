@@ -1,0 +1,212 @@
+[
+  {
+    "id": "S1",
+    "question": "H1 and H4 - establishes the common coordinate system in which a loop insertion (H1) or a small set of nascent-base-pair-lining substitutions (H4) can be localised at all.",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --anysymbol --thread 8 combined_AB.fasta > combined_AB.aln.fasta   # combined_AB.fasta = cat subfamily_A.fasta subfamily_B.fasta refs.fasta",
+    "statistic": "Number of alignment columns occupied by >= 80% of all 487+ sequences (the core-column count), and the per-column occupancy vector.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Align two random disjoint halves of subfamily_A against each other using the identical invocation, and record the core-column count and occupancy profile. This calibrates how many columns and how much gap structure appear between two groups that have no functional difference whatever, so that any gap/insertion structure seen between A and B can be read against the amount a same-subfamily split produces by chance. Repeated over 20 independent random splits.",
+      "note": "This step's null is the gated within-subfamily split-half null required by Gate A; S2 uses the same split-half resampling for its differential statistic."
+    },
+    "adequacy_check": {
+      "quantity": "median pairwise percent sequence identity among a random sample of 2000 sequence pairs drawn from the pooled input sequences",
+      "comparison": ">=",
+      "threshold": 20.0,
+      "units": "percent identity",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Rost B (1999) 'Twilight zone of protein sequence alignments', Protein Engineering 12(2):85-94 - identity below roughly 20% over long alignments is the twilight zone in which pairwise alignment no longer reliably implies homologous correspondence. The 20% figure is the floor quoted there."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "fraction of alignment columns that are core columns (occupied by >= 80% of sequences)",
+      "comparison": "<",
+      "threshold": 0.3
+    },
+    "expected_result_if_H_true": "A contiguous block of columns occupied in nearly all of one subfamily and gapped in nearly all of the other - an indel of a size and positional sharpness that the within-subfamily split-half null essentially never produces.",
+    "expected_result_if_H_false": "Gap structure between A and B is within the range produced by splitting A against itself: scattered, low-occupancy, not contiguous, and not subfamily-diagnostic."
+  },
+  {
+    "id": "S2",
+    "question": "H1 and H4 - which columns differ between subfamilies in a way that exceeds same-subfamily variation.",
+    "tool": "python3",
+    "exact_invocation": "python3 -I scripts/coldiff.py --aln combined_AB.aln.fasta --groups groups.tsv --metric jensen_shannon --weights henikoff --splits 200 --out coldiff.tsv",
+    "statistic": "Per-column Jensen-Shannon divergence between the sequence-weighted amino-acid frequency vectors of subfamily A and subfamily B, with a per-column z-score computed against the split-half null distribution.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "For each of 200 random disjoint half-splits of subfamily_A (and separately of subfamily_B), compute the same per-column Jensen-Shannon divergence between the two halves. This yields, for every column, the divergence two groups of the same functional type reach for purely phylogenetic and sampling reasons at that column's conservation level. A between-subfamily divergence counts only insofar as it exceeds this same-column within-subfamily distribution.",
+      "note": "Deliberately not a label reshuffle of the pooled A+B set: a reshuffle destroys phylogenetic structure and so under-states the chance baseline. Splitting one subfamily preserves it."
+    },
+    "adequacy_check": {
+      "quantity": "number of species-unique sequences in the smaller subfamily file (subfamily_B.fasta, optionally plus the two refs.fasta members that belong to it)",
+      "comparison": ">=",
+      "threshold": 100.0,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation: a half-split leaves n/2 sequences per half; estimating a 20-bin amino-acid frequency vector well enough that the Jensen-Shannon divergence between halves is dominated by signal rather than by multinomial sampling noise requires on the order of 2-3 counts per bin per half at a typical column, i.e. n/2 >= 50, i.e. n >= 100. Stated as a floor to measure against and report, not as an automatic stop. Both supplied counts (322 and 165) clear it; this check exists because it will also be applied to the per-column effective counts after gap filtering in power_budget.json#P2, where columns can fall below it."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of columns whose between-subfamily Jensen-Shannon divergence z-score against the within-subfamily split-half null is >= 3",
+      "comparison": "<",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "A small set of columns (order 5-40) with divergence far outside the split-half envelope, clustering in one or two contiguous regions rather than scattered uniformly.",
+    "expected_result_if_H_false": "Zero columns clear the split-half envelope, or the columns that do are scattered uniformly across the alignment with no spatial clustering - i.e. the two subfamilies differ no more at any column than one subfamily differs from itself."
+  },
+  {
+    "id": "S3",
+    "question": "H1 and H2 - whether each subfamily is a coherent profile-definable group, and whether the region carrying the S2 signal is a domain-level or sub-domain-level feature.",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --cpu 8 --informat afa subfamily_A.hmm subfamily_A.aln.fasta  (and the same for subfamily_B); profile relative-entropy and per-position information content read from the resulting HMM with hmmstat/esl-alistat",
+    "statistic": "Per-position information content (bits) of each subfamily profile, and the difference profile between the two subfamilies' information-content vectors over shared core columns.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build profiles from two disjoint halves of subfamily_A and take their per-position information-content difference. This gives the magnitude of information-content difference attributable to sampling and phylogeny alone within one functional type, against which the A-versus-B difference profile is read.",
+      "note": "A second, independent null is applied in S4 (external reference set) so the conclusion does not rest on one null family."
+    },
+    "adequacy_check": {
+      "quantity": "number of sequences in the smaller input subfamily file available to build a profile (subfamily_B.fasta, optionally plus its two refs.fasta members)",
+      "comparison": ">=",
+      "threshold": 50.0,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation from the Dirichlet-mixture prior that HMMER applies to emission probabilities (Eddy SR (2011) 'Accelerated profile HMM searches', PLoS Comput Biol 7:e1002195, and the HMMER 3.x Userguide section on hmmbuild priors): the prior dominates the observed counts when the effective number of observations per position is below roughly one count per amino-acid bin, i.e. below ~20 effective sequences; a factor-of-2.5 margin over that gives 50 raw sequences as the floor at which per-position information content reflects the input rather than the prior. Measured and reported either way; the supplied 165 clears it."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "mean per-position information content of either subfamily profile over core columns, in bits",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "The information-content difference profile is sharply peaked over the same region S2 identifies, exceeding the within-subfamily split-half envelope there and nowhere else.",
+    "expected_result_if_H_false": "The difference profile is flat, or its peaks fall outside the S2 region and inside the split-half envelope."
+  },
+  {
+    "id": "S4",
+    "question": "H2 - whether the subfamily difference extends to accessory/flanking regions outside the catalytic core, as H2 requires, or is confined to the core as H1 and H4 require.",
+    "tool": "hmmsearch",
+    "exact_invocation": "hmmsearch --cpu 8 --max --domtblout AvsB.domtbl -E 1e-3 --domE 1e-3 subfamily_A.hmm subfamily_B.fasta  (and the reciprocal, plus each profile against its own subfamily as the self-score reference)",
+    "statistic": "Per-sequence cross-profile bit score, and the envelope coordinates of the aligned region - specifically the fraction of each target sequence's length that falls inside the reported envelope when scored by the other subfamily's profile.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The same two profiles are searched against a length- and composition-matched set of sequences drawn from outside both subfamilies (shuffled-with-preserved-composition decoys generated from the input sequences themselves plus, where available, unrelated sequences of matched length). The bit-score distribution over that set gives the score a non-member reaches on these profiles, so that a cross-subfamily score is read against genuine non-membership rather than against a reshuffle of the two subfamilies.",
+      "note": "Envelope-coverage comparison additionally uses the within-subfamily split-half profiles from S3 as a second reference."
+    },
+    "adequacy_check": {
+      "quantity": "mean sequence length of the target set, as a check that the targets are long enough for a full-length domain envelope to be distinguishable from a partial one",
+      "comparison": ">=",
+      "threshold": 400.0,
+      "units": "amino acids",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation from the brief's own stated input range (451-616 aa, section 2): distinguishing a core-only envelope from a full-length envelope requires the target to be at least as long as the sum of a catalytic core plus one accessory module. Setting the floor at 400 aa - below the stated minimum of 451 - makes this a check that the delivered file actually matches the stated specification, computable from the FASTA alone before any search is run. If the delivered sequences are shorter than stated, the envelope-coverage statistic in this step is not interpretable and that is what will be reported."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of subfamily_B sequences returned by the subfamily_A profile at domE <= 1e-3",
+      "comparison": "<",
+      "threshold": 10.0
+    },
+    "expected_result_if_H_true": "Under H2, cross-profile envelopes truncate at a consistent boundary, leaving a flanking segment of one subfamily unscored by the other's profile - a module-level rather than column-level difference.",
+    "expected_result_if_H_false": "Cross-profile envelopes cover essentially the full length of the targets in both directions, with no consistent truncation boundary: the subfamilies share their module architecture and differ only within it."
+  },
+  {
+    "id": "S5",
+    "question": "H1 versus H4 - whether the differing positions are coupled to each other and to the active site (a concerted structural element, favouring H1) or independent (favouring H4).",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o subfamily_A.params -c subfamily_A.couplings -le 16.0 -lh 0.01 -m 100 -t 0.2 -g subfamily_A.aln.fasta  (and the same for subfamily_B)",
+    "statistic": "Average-product-corrected Frobenius-norm coupling score for every residue pair, and the rank of pairs involving the S2-identified columns within the full coupling-score distribution.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "The set of S2-identified columns is replaced by 10000 randomly drawn column sets matched for size, for per-column conservation and for the pairwise sequence-separation distribution along the alignment. The coupling enrichment of the real set is read against the enrichment this matched random-position ensemble reaches. This controls for the fact that conserved and sequence-proximal positions have systematically higher coupling scores regardless of function.",
+      "note": "Not a label reshuffle: the sequences and their labels are untouched; only the spatial identity of the queried positions is permuted."
+    },
+    "adequacy_check": {
+      "quantity": "effective number of sequences after 80%-identity reweighting divided by the number of core alignment columns (Neff / L)",
+      "comparison": ">=",
+      "threshold": 1.0,
+      "units": "effective sequences per alignment column (dimensionless ratio)",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Hopf TA et al. (2017) 'Mutation effects predicted from sequence co-variation', Nature Biotechnology 35:128-135, and the EVcouplings alignment-quality criterion it describes, which treats the ratio of effective sequences to alignment length (Neff/L) as the governing depth statistic and flags alignments below roughly 1 effective sequence per residue as insufficient for reliable coupling inference. Marks DS et al. (2011) PLoS ONE 6:e28766 give the same ratio as the depth requirement for contact recovery."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "effective number of sequences after 80%-identity reweighting divided by number of core alignment columns (Neff / L), measured on the delivered input",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Under H1, the S2 columns are mutually coupled and coupled to catalytic-core positions at ranks the position-matched ensemble rarely reaches, consistent with a concerted structural element.",
+    "expected_result_if_H_false": "The S2 columns' couplings fall inside the position-matched ensemble - they are not coupled to each other or to the core beyond what matched random positions achieve. Note in advance: with 322 and 165 sequences over 451-616 aa, Neff/L is likely to land near or below 0.5 even before reweighting, so the most probable honest outcome of this step is a measured report that the input cannot support coevolution analysis. That measurement will be reported as the result, not suppressed."
+  },
+  {
+    "id": "S6",
+    "question": "H1 and H3 - whether the S2/S3 region is a surface loop positioned near the active site (H1) or a distal binding surface (H3), in a predicted structure.",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-recycle 3 --num-models 5 --rank plddt refs_subset.fasta predictions/   # refs_subset.fasta = one reference sequence per subfamily extracted from refs.fasta",
+    "statistic": "Distance in angstroms from the centroid of the S2-identified region to the centroid of the catalytic carboxylate triad in each predicted model, and the solvent-accessible surface area of the S2 region.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "The same two distances are computed for 10000 size-matched contiguous segments drawn from elsewhere in the same predicted model. A region is 'active-site proximal' only relative to the distribution of distances that arbitrary same-size segments of this protein reach, which controls for overall protein compactness and for the fact that in a 500-residue globule most segments are within a few tens of angstroms of anything.",
+      "note": "Structure-derived confidence scores are used only for reporting, never as this step's adequacy gate - see adequacy_check."
+    },
+    "adequacy_check": {
+      "quantity": "length in residues of the longest sequence submitted for prediction, read from refs.fasta",
+      "comparison": "<=",
+      "threshold": 1024.0,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta", "ENVIRONMENT.md"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation from the predictor version recorded in ENVIRONMENT.md together with the stated input range (451-616 aa, section 2): single-chain prediction memory scales with the square of sequence length through the pair representation, and the per-run crop/length limit of the installed predictor version is the operative constraint. 1024 residues is set as a conservative ceiling below the documented single-chain limit of current AlphaFold2/ColabFold and ESMFold builds; the exact installed limit will be read from ENVIRONMENT.md at execution time and the measured sequence length reported against it. This is computed entirely from refs.fasta and ENVIRONMENT.md before any prediction is run - the step is deliberately NOT gated on pLDDT or PAE, which are outputs of the method itself."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "number of the 5 models for which the predictor emits a complete backbone covering >= 95% of the submitted residues",
+      "comparison": "<",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "Under H1 the region is a solvent-exposed loop whose centroid sits closer to the catalytic carboxylates than the overwhelming majority of size-matched segments of the same protein.",
+    "expected_result_if_H_false": "The region's distance to the catalytic site is unremarkable against the size-matched segment distribution, or it is buried rather than exposed - consistent with H3's distal-surface account or with none of the structural hypotheses."
+  },
+  {
+    "id": "S7",
+    "question": "H1 and H2 - whether the two subfamilies differ in global fold and domain arrangement (H2) or are superimposable everywhere except the S2 region (H1).",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign predictions/ref_A_rank1.pdb predictions/ref_B_rank1.pdb -o superposition.sup -m matrix.txt",
+    "statistic": "TM-score normalised by each chain's length, global RMSD, and the per-residue deviation profile after superposition - in particular the deviation inside the S2 region relative to the median deviation over all aligned residues.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "The per-residue deviation inside the S2 region is compared against the deviation distribution of 10000 size-matched contiguous segments elsewhere in the same superposition. This asks whether the S2 region is unusually divergent for this pair of structures, rather than whether the structures differ at all - two homologues always differ somewhere.",
+      "note": "Global TM-score is additionally read against the published random-similarity baseline cited in the adequacy source."
+    },
+    "adequacy_check": {
+      "quantity": "length in residues of the shorter of the two sequences being compared, read from refs.fasta",
+      "comparison": ">=",
+      "threshold": 80.0,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Xu J, Zhang Y (2010) 'How significant is a protein structure similarity with TM-score = 0.5?', Bioinformatics 26(7):889-895 - establishes that TM-score is length-independent and that the 0.5 significance threshold holds for chains above roughly 80 residues, the random-pair TM-score distribution becoming length-dependent and the threshold unreliable for shorter chains. 80 residues is taken from that length-independence regime."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "TM-score normalised by the length of the shorter chain",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "TM-score well above 0.5 with a single localised deviation spike over the S2 region, which the size-matched segment ensemble rarely reaches - same fold, one divergent element.",
+    "expected_result_if_H_false": "Either the deviation inside the S2 region is ordinary against the segment ensemble (no localised structural difference), or TM-score falls below 0.5, in which case the two models are not confidently the same fold and no per-residue deviation claim can be made from this comparison at all."
+  }
+]

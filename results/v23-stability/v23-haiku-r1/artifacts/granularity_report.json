@@ -1,0 +1,44 @@
+[
+ {
+  "id": "G1",
+  "window_tests": [
+   {
+    "window_residues": 5,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 10,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 20,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 25,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 30,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 40,
+    "p_value": 0.004975124378109453
+   },
+   {
+    "window_residues": 50,
+    "p_value": 0.004975124378109453
+   }
+  ],
+  "finest_significant_window_residues": 5,
+  "single_position_separable": false,
+  "single_position_test": "per-position contrast d_i = s_i - max(s_{i-1}, s_{i+1}) on the refA column statistic, against 200 within-A split draws; separable only if p < 0.05/n_positions",
+  "single_position_p_value": 0.004975124378109453,
+  "execution_log": "execution_log.json#E09_analyze_auto_prof"
+ }
+]

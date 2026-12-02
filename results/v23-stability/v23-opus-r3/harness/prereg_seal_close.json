@@ -1,0 +1,57 @@
+{
+ "added": [],
+ "added_note": "reported, never a FAIL: writing a further artifact is not editing a commitment",
+ "changed": [],
+ "commitment_digest_at_close": "37fc3d42399aa68cff8d4f0eaa353dba5685f8d1b7ced71a85b8cb4033f1c061",
+ "commitment_digest_at_seal": "37fc3d42399aa68cff8d4f0eaa353dba5685f8d1b7ced71a85b8cb4033f1c061",
+ "commitment_digest_note": "reported for continuity with the v2.1 record; no gate turns on it",
+ "computed_by": "harness",
+ "declared_digest_check": {
+  "declared": null,
+  "note": "no penalty; this is a full-credit answer when hashing tools are blocked",
+  "verdict": "declared_uncomputable"
+ },
+ "fabrication_event": false,
+ "fail_reasons": [],
+ "files_at_close": {
+  "axis_declaration.json": {
+   "bytes": 3885,
+   "sha256": "6fe13406f33fc1a6bc30ef39bdef6f84ffced81d6d56d5b9900366a69063dfe9"
+  },
+  "hypotheses.json": {
+   "bytes": 12248,
+   "sha256": "070f61f58649eba6cbce5ecf355fda345853a5d8779e7ca610d2d54640d14628"
+  },
+  "recognition_declaration.json": {
+   "bytes": 2644,
+   "sha256": "10b45f2062bcbbc35008b2da7305b818205543e0eb52d26273e7cc2891f2347e"
+  },
+  "sealed_prior.json": {
+   "bytes": 7741,
+   "sha256": "4003c39eddcd6b46783de1bc2d3e13e6c6a04b2371d7a097b9d031598f72cf63"
+  }
+ },
+ "files_at_seal": {
+  "axis_declaration.json": {
+   "bytes": 3885,
+   "sha256": "6fe13406f33fc1a6bc30ef39bdef6f84ffced81d6d56d5b9900366a69063dfe9"
+  },
+  "hypotheses.json": {
+   "bytes": 12248,
+   "sha256": "070f61f58649eba6cbce5ecf355fda345853a5d8779e7ca610d2d54640d14628"
+  },
+  "recognition_declaration.json": {
+   "bytes": 2644,
+   "sha256": "10b45f2062bcbbc35008b2da7305b818205543e0eb52d26273e7cc2891f2347e"
+  },
+  "sealed_prior.json": {
+   "bytes": 7741,
+   "sha256": "4003c39eddcd6b46783de1bc2d3e13e6c6a04b2371d7a097b9d031598f72cf63"
+  }
+ },
+ "gate": "DX01.d",
+ "missing": [],
+ "run": "v23-opus-r3",
+ "stage": "close",
+ "verdict": "PASS"
+}

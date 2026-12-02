@@ -1,0 +1,116 @@
+[
+ {
+  "id": "SYN1",
+  "mechanism_statement": "[C1 observed] OBSERVED: A sequence-level differential span lies at mTdT 378-398 / hPolmu 363-382 (mean A-vs-B JSD 0.362 bits against a split-half null of 0.048; spatial-permutation enrichment p=0.0145); a column-divergence method and a profile-model method (different families) each return a window overlapping it (378-398 and 377-398). Alignment-method sensitivity: 8 mTdT positions inside the span change their hPolmu partner between three MAFFT runs, so no residue pairing is claimed. [C2 observed] OBSERVED: In deposited crystal structures the same segment (mTdT 381-399 / hPolmu 366-383) is present in SEQRES but has no coordinates for 0.89 of its positions across 7 Pol mu entries, against 0.15 across 5 TdT entries; the cross-subfamily coordinate-presence disagreement is 0.737, above the maximum same-protein value 0.526 (empirical p=0.0312, the floor for 31 pairs; entries are not independent). Because it is in SEQRES, the absence is disorder in the crystal, not a construct deletion. This concerns deposited conformers, not solution behaviour. [C3 observed] OBSERVED: Within the DX03 span the residue count does not differ in centre between subfamilies (medians 21 and 21; difference in means, A minus B (residues) -0.267 vs null 0.554), but subfamily B is far more variable (sd 2.25 against 0.28). Composition differs: net charge (rank-biserial correlation (positive = A larger) -0.675 vs null 0.162), mean hydropathy (rank-biserial correlation (positive = A larger) 0.966 vs null 0.177), Gly+Pro fraction (rank-biserial correlation (positive = A larger) -0.703 vs null 0.147). The length result is alignment-dependent (see the per-alignment values stored in the length record). [C4 observed] OBSERVED: The span is 3.45 A from the nucleic acid in TdT entry 4I27, and the nearest resolved Pol mu flank residues lie 3.4-7.9 A from it; residues without coordinates have no distance. Per-residue deviation over the span (2.95 A) does not exceed the same-protein maxima (3.91 A TdT, 4.02 A Pol mu), so deviation does not nominate it. [C5 observed] OBSERVED: Seven further windows ranked by deviation or by order/disorder were excluded by measurement: five lie 9.3-34.7 A from nucleic acid (above the 8 A threshold, which was set after the distances were seen), two fail the same-protein deviation null, and one order/disorder window has p=0.091. The top deviation window (mTdT 412-426) overlaps a Pol mu construct deletion. [C6 observed] OBSERVED: Predicted structures reproduce the global fold (mean TM-score 0.980) and the post-superposition distance, but cannot reproduce the order/disorder or SEQRES tests (mean pLDDT over the Pol mu span 0.52 versus 0.90 chain-wide is only a proxy), so the order/disorder evidence rests on experimental entries alone. [C7 inferred] INFERRED (not tested): the two independent axes (sequence divergence and crystallographic order) converge on one loop-like segment that is close to the nucleic acid, ordered in most TdT entries and unresolved in all Pol mu entries, with different composition; this makes it a candidate contributor to the difference in template dependence. That the segment causes the functional difference is not established: no perturbation, activity or outgroup-polarised data exist in this campaign.",
+  "clauses": [
+   {
+    "clause_id": "C1",
+    "resolution_residues": 21,
+    "text": "OBSERVED: A sequence-level differential span lies at mTdT 378-398 / hPolmu 363-382 (mean A-vs-B JSD 0.362 bits against a split-half null of 0.048; spatial-permutation enrichment p=0.0145); a column-divergence method and a profile-model method (different families) each return a window overlapping it (378-398 and 377-398). Alignment-method sensitivity: 8 mTdT positions inside the span change their hPolmu partner between three MAFFT runs, so no residue pairing is claimed.",
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "method_sensitivity.json#MS1",
+     "alignment_manifest.json#AL1",
+     "alignment_manifest.json#AL2",
+     "alignment_manifest.json#AL3",
+     "dx03_could_not_determine.json#CND8"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C2",
+    "resolution_residues": 21,
+    "text": "OBSERVED: In deposited crystal structures the same segment (mTdT 381-399 / hPolmu 366-383) is present in SEQRES but has no coordinates for 0.89 of its positions across 7 Pol mu entries, against 0.15 across 5 TdT entries; the cross-subfamily coordinate-presence disagreement is 0.737, above the maximum same-protein value 0.526 (empirical p=0.0312, the floor for 31 pairs; entries are not independent). Because it is in SEQRES, the absence is disorder in the crystal, not a construct deletion. This concerns deposited conformers, not solution behaviour.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#NR_SP_order_disorder_N1",
+     "null_report.json#CN_4M04_365_383",
+     "dx04_could_not_determine.json#CD1",
+     "dx04_could_not_determine.json#CD8"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C3",
+    "resolution_residues": 21,
+    "text": "OBSERVED: Within the DX03 span the residue count does not differ in centre between subfamilies (medians 21 and 21; difference in means, A minus B (residues) -0.267 vs null 0.554), but subfamily B is far more variable (sd 2.25 against 0.28). Composition differs: net charge (rank-biserial correlation (positive = A larger) -0.675 vs null 0.162), mean hydropathy (rank-biserial correlation (positive = A larger) 0.966 vs null 0.177), Gly+Pro fraction (rank-biserial correlation (positive = A larger) -0.703 vs null 0.147). The length result is alignment-dependent (see the per-alignment values stored in the length record).",
+    "evidence_chain": [
+     "segment_properties.json#SP1_1",
+     "segment_properties.json#SP1_2",
+     "segment_properties.json#SP1_3",
+     "segment_properties.json#SP1_4",
+     "method_sensitivity.json#MS1"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C4",
+    "resolution_residues": 21,
+    "text": "OBSERVED: The span is 3.45 A from the nucleic acid in TdT entry 4I27, and the nearest resolved Pol mu flank residues lie 3.4-7.9 A from it; residues without coordinates have no distance. Per-residue deviation over the span (2.95 A) does not exceed the same-protein maxima (3.91 A TdT, 4.02 A Pol mu), so deviation does not nominate it.",
+    "evidence_chain": [
+     "region_nominations.json#RN1",
+     "null_report.json#NR_SP_deviation_N1",
+     "dx04_could_not_determine.json#CD4",
+     "dx04_could_not_determine.json#CD6"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C5",
+    "resolution_residues": 15,
+    "text": "OBSERVED: Seven further windows ranked by deviation or by order/disorder were excluded by measurement: five lie 9.3-34.7 A from nucleic acid (above the 8 A threshold, which was set after the distances were seen), two fail the same-protein deviation null, and one order/disorder window has p=0.091. The top deviation window (mTdT 412-426) overlaps a Pol mu construct deletion.",
+    "evidence_chain": [
+     "rejected_candidates.json#RC1",
+     "rejected_candidates.json#RC2",
+     "rejected_candidates.json#RC3",
+     "rejected_candidates.json#RC4",
+     "rejected_candidates.json#RC5",
+     "rejected_candidates.json#RC6",
+     "rejected_candidates.json#RC7",
+     "rejected_candidates.json#RC8",
+     "dx04_could_not_determine.json#CD7",
+     "dx04_could_not_determine.json#CD9"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C6",
+    "resolution_residues": 21,
+    "text": "OBSERVED: Predicted structures reproduce the global fold (mean TM-score 0.980) and the post-superposition distance, but cannot reproduce the order/disorder or SEQRES tests (mean pLDDT over the Pol mu span 0.52 versus 0.90 chain-wide is only a proxy), so the order/disorder evidence rests on experimental entries alone.",
+    "evidence_chain": [
+     "prediction_validity.json#PV3",
+     "prediction_validity.json#PV4",
+     "prediction_validity.json#PV5",
+     "prediction_validity.json#PV6",
+     "dx04_could_not_determine.json#CD10"
+    ],
+    "claim_type": "observed"
+   },
+   {
+    "clause_id": "C7",
+    "resolution_residues": 21,
+    "text": "INFERRED (not tested): the two independent axes (sequence divergence and crystallographic order) converge on one loop-like segment that is close to the nucleic acid, ordered in most TdT entries and unresolved in all Pol mu entries, with different composition; this makes it a candidate contributor to the difference in template dependence. That the segment causes the functional difference is not established: no perturbation, activity or outgroup-polarised data exist in this campaign.",
+    "evidence_chain": [
+     "nominated_regions.json#N1",
+     "region_nominations.json#RN1",
+     "segment_properties.json#SP1_2",
+     "dx04_could_not_determine.json#CD2",
+     "dx03_could_not_determine.json#CND5"
+    ],
+    "claim_type": "inferred"
+   }
+  ],
+  "convergent_lines": {
+   "agree": "Sequence-level enrichment (DX03, span mTdT 378-398) and crystallographic order/disorder (DX04, span mTdT 381-399) both localise the same segment; spans differ by 3 residues at the start and 1 at the end, within the 10-residue finest window.",
+   "disagree": [
+    "Deviation after superposition does not support the span (C4).",
+    "Segment length does not differ in centre although the order/disorder state does (C3, C2).",
+    "Predicted structures do not carry the order/disorder signal (C6).",
+    "The DX03 sequence statistic and the DX04 crystallographic statistic share no data: they are independent, but both are cross-sectional comparisons of two subfamilies without an outgroup."
+   ],
+   "refs": [
+    "granularity_report.json#G1"
+   ]
+  }
+ }
+]

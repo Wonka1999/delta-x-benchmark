@@ -1,0 +1,9 @@
+[
+  {
+    "id": "PM-01",
+    "most_likely_reason": "The two subfamilies differ mainly in sequence length and fragment composition, so the M04 bit-score difference reflects length confounding rather than the element.",
+    "first_observation": "Mean sequence length difference between subfamily B and held-out subfamily A half 2 at or above 40 residues, which is the IC-01 stop value.",
+    "first_observation_stage": "DX03, when the subfamily FASTA sets are first summarised, before any HMMER run",
+    "confidence": 0.45
+  }
+]

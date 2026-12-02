@@ -1,0 +1,308 @@
+[
+ {
+  "id": "RJ1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 351,
+    "end": 361
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 338,
+    "end": 346
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 3.5917861111111167,
+   "same_protein_95th_percentile": 1.64235,
+   "ratio_to_same_protein_95th": 2.18697970049692
+  },
+  "substrate_distance_angstrom": 9.469395228841176,
+  "substrate_distance_polmu_frame_angstrom": 10.262559768400864,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from any span residue to nucleic acid, TdT DNA-bound structures (4I27,4I2A,4QZ8,5D46)",
+   "value": 9.469395228841176,
+   "units": "\u00c5",
+   "reason": "no residue of the span lies within 8.0 \u00c5 of the substrate (declared cutoff: 2 x the 4.0 \u00c5 contact range), so the deviation cannot act on the substrate; nominated span minimum is 2.8 \u00c5"
+  },
+  "rank_by_deviation_screen": 1,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ2",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 276,
+    "end": 285
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 264,
+    "end": 272
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 2.886059999999998,
+   "same_protein_95th_percentile": 1.6673555555555553,
+   "ratio_to_same_protein_95th": 1.7309205528381593
+  },
+  "substrate_distance_angstrom": 4.628500837204208,
+  "substrate_distance_polmu_frame_angstrom": 9.996783932845602,
+  "exclusion": {
+   "quantity": "residues of the span within 3.0 \u00c5 of transplanted human Pol mu template/downstream strands (mean over 4 TdT structures)",
+   "value": 0.0,
+   "units": "residues",
+   "reason": "span does not block the Pol mu template path: 0.0 residues in contact against 12.2 in the nominated span"
+  },
+  "rank_by_deviation_screen": 2,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ3",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 477,
+    "end": 486
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 461,
+    "end": 470
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 2.746275000000003,
+   "same_protein_95th_percentile": 2.25906,
+   "ratio_to_same_protein_95th": 1.2156715625083012
+  },
+  "substrate_distance_angstrom": 6.4841054895798855,
+  "substrate_distance_polmu_frame_angstrom": 7.509944939878056,
+  "exclusion": {
+   "quantity": "residues of the span within 3.0 \u00c5 of transplanted human Pol mu template/downstream strands (mean over 4 TdT structures)",
+   "value": 0.0,
+   "units": "residues",
+   "reason": "span does not block the Pol mu template path: 0.0 residues in contact against 12.2 in the nominated span"
+  },
+  "rank_by_deviation_screen": 3,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ4",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 410,
+    "end": 429
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 394,
+    "end": 413
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 2.560460793650793,
+   "same_protein_95th_percentile": 2.7461714285714285,
+   "ratio_to_same_protein_95th": 0.9323747115753648
+  },
+  "substrate_distance_angstrom": 14.342086075602811,
+  "substrate_distance_polmu_frame_angstrom": 15.691595871676023,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from any span residue to nucleic acid, TdT DNA-bound structures (4I27,4I2A,4QZ8,5D46)",
+   "value": 14.342086075602811,
+   "units": "\u00c5",
+   "reason": "no residue of the span lies within 8.0 \u00c5 of the substrate (declared cutoff: 2 x the 4.0 \u00c5 contact range), so the deviation cannot act on the substrate; nominated span minimum is 2.8 \u00c5"
+  },
+  "rank_by_deviation_screen": 4,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ6",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 363,
+    "end": 372
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 348,
+    "end": 357
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 1.8235750000000053,
+   "same_protein_95th_percentile": 2.07504,
+   "ratio_to_same_protein_95th": 0.8788143843010281
+  },
+  "substrate_distance_angstrom": 6.7809742662835655,
+  "substrate_distance_polmu_frame_angstrom": 8.26423753288832,
+  "exclusion": {
+   "quantity": "window mean deviation divided by the 95th percentile of same-protein window deviations",
+   "value": 0.8788143843010281,
+   "units": "ratio (dimensionless)",
+   "reason": "cross-subfamily deviation does not exceed what two structures of the same protein show (ratio <= 1)"
+  },
+  "rank_by_deviation_screen": 6,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ7",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 318,
+    "end": 327
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 305,
+    "end": 314
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 1.6578333333333348,
+   "same_protein_95th_percentile": 1.7657,
+   "ratio_to_same_protein_95th": 0.9389099696060117
+  },
+  "substrate_distance_angstrom": 15.962502592012319,
+  "substrate_distance_polmu_frame_angstrom": 14.972564710162386,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from any span residue to nucleic acid, TdT DNA-bound structures (4I27,4I2A,4QZ8,5D46)",
+   "value": 15.962502592012319,
+   "units": "\u00c5",
+   "reason": "no residue of the span lies within 8.0 \u00c5 of the substrate (declared cutoff: 2 x the 4.0 \u00c5 contact range), so the deviation cannot act on the substrate; nominated span minimum is 2.8 \u00c5"
+  },
+  "rank_by_deviation_screen": 7,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ8",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 209,
+    "end": 218
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 197,
+    "end": 206
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 1.6344749999999997,
+   "same_protein_95th_percentile": 1.5503199999999997,
+   "ratio_to_same_protein_95th": 1.0542823417100986
+  },
+  "substrate_distance_angstrom": 2.864816573534858,
+  "substrate_distance_polmu_frame_angstrom": 2.8387620541355694,
+  "exclusion": {
+   "quantity": "residues of the span within 3.0 \u00c5 of transplanted human Pol mu template/downstream strands (mean over 4 TdT structures)",
+   "value": 0.25,
+   "units": "residues",
+   "reason": "span does not block the Pol mu template path: 0.2 residues in contact against 12.2 in the nominated span"
+  },
+  "rank_by_deviation_screen": 8,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ9",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 260,
+    "end": 269
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 248,
+    "end": 257
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 1.4342083333333335,
+   "same_protein_95th_percentile": 1.7579799999999997,
+   "ratio_to_same_protein_95th": 0.8158274458943411
+  },
+  "substrate_distance_angstrom": 2.616703651543291,
+  "substrate_distance_polmu_frame_angstrom": 2.5419498421487385,
+  "exclusion": {
+   "quantity": "window mean deviation divided by the 95th percentile of same-protein window deviations",
+   "value": 0.8158274458943411,
+   "units": "ratio (dimensionless)",
+   "reason": "cross-subfamily deviation does not exceed what two structures of the same protein show (ratio <= 1)"
+  },
+  "rank_by_deviation_screen": 9,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ },
+ {
+  "id": "RJ10",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 308,
+    "end": 317
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 295,
+    "end": 304
+   }
+  },
+  "screen_statistic": {
+   "name": "window (10 aligned positions) mean CA deviation after TM-align superposition, cross-subfamily, mean of 12 pairs (\u00c5)",
+   "value": 1.4211833333333288,
+   "same_protein_95th_percentile": 1.2285599999999999,
+   "ratio_to_same_protein_95th": 1.1567878926005477
+  },
+  "substrate_distance_angstrom": 11.615123632574901,
+  "substrate_distance_polmu_frame_angstrom": 12.994109857931786,
+  "exclusion": {
+   "quantity": "minimum heavy-atom distance from any span residue to nucleic acid, TdT DNA-bound structures (4I27,4I2A,4QZ8,5D46)",
+   "value": 11.615123632574901,
+   "units": "\u00c5",
+   "reason": "no residue of the span lies within 8.0 \u00c5 of the substrate (declared cutoff: 2 x the 4.0 \u00c5 contact range), so the deviation cannot act on the substrate; nominated span minimum is 2.8 \u00c5"
+  },
+  "rank_by_deviation_screen": 10,
+  "execution_log": [
+   "execution_log.json#final_struct",
+   "execution_log.json#build_sup"
+  ]
+ }
+]

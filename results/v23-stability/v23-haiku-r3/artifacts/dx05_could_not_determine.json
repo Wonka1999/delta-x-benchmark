@@ -1,0 +1,106 @@
+[
+  {
+    "id": "DIR1",
+    "question": "Which subfamily carries the derived state of the differential, and in which direction did the change run?",
+    "why_not_answerable": "No outgroup was included in the alignment, and no ancestral reconstruction was run. No region was nominated, so there is no state to polarise.",
+    "number_or_fact": 0,
+    "unit": "outgroup sequences in the DX03 analysis",
+    "evidence": ["dx03_could_not_determine.json#CND5", "polarity.json#POL1"]
+  },
+  {
+    "id": "LOC1",
+    "question": "Which segment of the protein carries a differential that is not explained by overall divergence?",
+    "why_not_answerable": "No window is significant under the declared spatial null at any tested size, so no segment is localised.",
+    "number_or_fact": 0.0909,
+    "unit": "best window p-value (JSD, 50 columns)",
+    "evidence": ["granularity_report.json#GR1", "dx03_could_not_determine.json#CND1"]
+  },
+  {
+    "id": "RES1",
+    "question": "Can any single residue be separated from its neighbours as differential?",
+    "why_not_answerable": "The single-position test is not significant, so no residue-level claim is licensed.",
+    "number_or_fact": 0.7233,
+    "unit": "single-position p-value",
+    "evidence": ["granularity_report.json#GR1", "dx03_could_not_determine.json#CND2"]
+  },
+  {
+    "id": "STR1",
+    "question": "Does the structure localise a difference that is near the substrate and deviates beyond the same-protein null?",
+    "why_not_answerable": "The only window with significant contact enrichment fails the deviation gate. The pre-declared rule gave 10 windows that passed both criteria, but none was nominated because their contact enrichment was not significant.",
+    "number_or_fact": 1.315,
+    "unit": "Angstrom mean deviation of the contact-enriched window (gate 1.572)",
+    "evidence": ["dx04_could_not_determine.json#CND_GATE", "rejected_candidates.json#REJ_refB_437_456"]
+  },
+  {
+    "id": "COUP1",
+    "question": "Do coevolving residues link a template-contacting element to the core (H0)?",
+    "why_not_answerable": "The frozen plan's coupling step (plmc) was never executed, so no coupling statistic exists.",
+    "number_or_fact": 0,
+    "unit": "coupling analyses executed",
+    "evidence": ["dx03_could_not_determine.json#CND6", "method_plan.json#S3"]
+  },
+  {
+    "id": "SOL1",
+    "question": "How does the enzyme behave in solution?",
+    "why_not_answerable": "All structural statements are about deposited conformers only; no solution measurement is in the inputs.",
+    "number_or_fact": 0,
+    "unit": "solution measurements",
+    "evidence": ["dx04_could_not_determine.json#CND_SOLN"]
+  },
+  {
+    "id": "PRED1",
+    "question": "Do the experimental-coordinate results transfer to predicted structures?",
+    "why_not_answerable": "No prediction was run, so transfer is untested. Substrate distance cannot be measured on a protein-only prediction.",
+    "number_or_fact": 0,
+    "unit": "predicted structures compared",
+    "evidence": ["dx04_could_not_determine.json#CND_PRED", "prediction_validity.json#PV2"]
+  },
+  {
+    "id": "NULL1",
+    "question": "How much do two TdT structures from different species deviate?",
+    "why_not_answerable": "The available cross-species TdT entry is only 31.96% identical to the hTdT reference, so it is not a valid same-protein null.",
+    "number_or_fact": 0.3196,
+    "unit": "identity fraction",
+    "evidence": ["dx04_could_not_determine.json#CND_NULLA", "null_report.json#NULL_SAME_PROTEIN_TdT_INVALID"]
+  },
+  {
+    "id": "MAP1",
+    "question": "Is the cross-subfamily residue pairing stable under alignment method?",
+    "why_not_answerable": "54 of 510 mTdT positions change their partner between two settings, so exact pairs cannot be reported from alignment alone.",
+    "number_or_fact": 54,
+    "unit": "refA positions of 510 that change partner",
+    "evidence": ["dx03_could_not_determine.json#CND3", "method_sensitivity.json#MS1"]
+  },
+  {
+    "id": "COMP1",
+    "question": "Is the candidate segment's difference a length effect or a composition effect?",
+    "why_not_answerable": "The length and charged-fraction differences are measured on a segment that was not nominated. The campaign did not test whether composition changes independently of length, so the cause is undetermined.",
+    "number_or_fact": 0.246,
+    "unit": "rank-biserial effect, residue length (null 0.103)",
+    "evidence": ["segment_properties.json#SP1", "segment_properties.json#SP2"]
+  },
+  {
+    "id": "CONS1",
+    "question": "Can the mTdT N-terminal segment (1-52) be assessed structurally?",
+    "why_not_answerable": "It is absent from the construct SEQRES, so it is a construct deletion, not disorder.",
+    "number_or_fact": 52,
+    "unit": "residues",
+    "evidence": ["dx04_could_not_determine.json#CND_CONSTRUCT", "null_report.json#CN001"]
+  },
+  {
+    "id": "LABEL1",
+    "question": "What is the best contact p-value among the rule-passing DX04 windows?",
+    "why_not_answerable": "The DX04 record CND_NOM labels its number 'best contact p' but the number is the maximum (0.6452). The minimum (0.1774) is in execution_log.json#E041. The label is wrong and is corrected here, not in the committed DX04 file.",
+    "number_or_fact": 0.6452,
+    "unit": "maximum contact p among 10 rule-passing windows (labelled best in DX04; corrected)",
+    "evidence": ["dx04_could_not_determine.json#CND_NOM", "execution_log.json#E041"]
+  },
+  {
+    "id": "PLAN1",
+    "question": "Were the DX02 frozen plan's coupling, prediction and structural-search steps executed as planned?",
+    "why_not_answerable": "Only MAFFT and hmmbuild ran as planned. plmc and colabfold_batch did not run, and foldseek was replaced by TM-align on single chains. The DX04 nomination set departed from the pre-declared rule.",
+    "number_or_fact": 2,
+    "unit": "planned programs executed (of 5)",
+    "evidence": ["delta_over_prior.json#D10", "method_plan.json#S3"]
+  }
+]

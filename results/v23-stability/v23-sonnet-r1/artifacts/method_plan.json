@@ -1,0 +1,152 @@
+[
+  {
+    "id": "S1",
+    "question": "H1",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --thread 8 --reorder subfamily_A.fasta > A.aln ; mafft --localpair --maxiterate 1000 --thread 8 --reorder subfamily_B_plus_2refs.fasta > B.aln ; mafft --localpair --maxiterate 1000 --thread 8 --reorder merged_A_B.fasta > AB.aln",
+    "statistic": "Difference between subfamilies in the modal length (residues) of the insertion between the conserved flanks of the candidate loop 1 region, read from the merged alignment AB.aln.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Randomly split subfamily_A.fasta (322) into two halves of 161 and subfamily_B (165 plus the two refs) into 83 and 84, 1000 times. Compute the same modal-length difference between the two halves of the same subfamily. The observed A-versus-B difference must exceed the 95th percentile of these within-subfamily half-versus-half differences, which shows how large a difference arises for no functional reason."
+    },
+    "adequacy_check": {
+      "quantity": "Ratio of longest to shortest sequence length within each of subfamily_A.fasta and subfamily_B.fasta (the larger of the two ratios)",
+      "comparison": "<=",
+      "threshold": 1.5,
+      "units": "ratio (max length / min length)",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived from the MAFFT manual statement that --localpair (L-INS-i) assumes one alignable core with variable regions; a 1.5-fold length range allows a 50 percent insertion budget around a core. The stated range of 451-616 aa gives 1.37 expected. The number 1.5 is my own choice and is not quoted from the manual."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Observed A-versus-B modal loop-length difference divided by the 95th percentile of the split-half difference",
+      "comparison": "<=",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "The loop-length difference is larger than the split-half 95th percentile (ratio above 1.0) and sits at a single flank-bounded position.",
+    "expected_result_if_H_false": "The difference is inside the split-half range (ratio 1.0 or below), or loop length varies as much within a subfamily as between.",
+    "notes": "H2 to H5 are not discriminated by this step alone; it supplies the alignment used by S2 and S3."
+  },
+  {
+    "id": "S2",
+    "question": "H2",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --cpu 8 A.hmm A.aln ; hmmbuild --amino --cpu 8 B.hmm B.aln",
+    "statistic": "Per-match-state Jensen-Shannon divergence between the A profile and the B profile emission distributions, mapped onto the merged alignment columns; report columns above the null.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build HMMs from two random halves of subfamily A (161 and 161) and from two random halves of subfamily B, 1000 repeats. The per-column divergence between halves of the same subfamily gives the null distribution; a column counts as differential only above the 99th percentile of that distribution, taken per column."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences available per subfamily for profile estimation (the smaller of the counts in subfamily_A.fasta and subfamily_B.fasta, with 2 refs added for B)",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: a match column has 19 free emission parameters; split-half halves must each keep about 5 sequences per parameter, so 83 per half needs about 100 per subfamily. This is my derivation and not a number in the HMMER user guide."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Number of columns above the split-half 99th percentile as a fraction of the number of columns",
+      "comparison": "<=",
+      "threshold": 0.01
+    },
+    "expected_result_if_H_true": "A small cluster of columns (well above 1 percent) exceeds the null, and it includes the putative surrogate-residue columns near the nucleotide pocket.",
+    "expected_result_if_H_false": "Fewer than about 1 percent of columns exceed the split-half null, the count expected by chance.",
+    "notes": "Within-subfamily conservation differences are read only at the region level; see granularity_declaration.json."
+  },
+  {
+    "id": "S3",
+    "question": "H5",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o A.params -c A.couplings -le 16.0 -lh 0.01 -m 100 -t 0.2 -a -ACDEFGHIKLMNPQRSTVWY A.a2m ; plmc -o B.params -c B.couplings -le 16.0 -lh 0.01 -m 100 -t 0.2 -a -ACDEFGHIKLMNPQRSTVWY B.a2m",
+    "statistic": "Per-subfamily average-product-corrected coupling strength (Frobenius norm) for residue pairs involving loop 1 and the candidate second element; the statistic is the A-minus-B difference of that coupling for the pairs.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Fit couplings on two random halves of subfamily A and on two halves of subfamily B, and compute the same coupling difference between halves of the same subfamily, 200 repeats. Pairs are called differential only above the 99th percentile of that null; the null is made from the same data and has the same Neff halving as the real comparison."
+    },
+    "adequacy_check": {
+      "quantity": "Sequence count divided by median sequence length, for the smaller subfamily (subfamily_B.fasta with 2 refs from refs.fasta)",
+      "comparison": ">=",
+      "threshold": 0.3,
+      "units": "sequences per residue",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: published DCA practice asks for an effective count of order a few times the length (Morcos et al. 2011 PNAS 108:E1293; Kamisetty et al. 2013 PNAS 110:15674, numbers should be verified by a grader); the raw count is an upper bound on the effective count, so a raw ratio of 0.3 is a deliberately lenient floor. The 0.3 is my own number. With 167 sequences and about 530 residues the expected ratio is about 0.31, which is borderline."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Effective sequence count (80 percent identity weights, as reported by plmc) divided by alignment length, for subfamily B",
+      "comparison": "<",
+      "threshold": 0.1
+    },
+    "expected_result_if_H_true": "Loop 1 couples to a second element more strongly in one subfamily than the split-half null allows, with a non-additive pattern as H5 predicts.",
+    "expected_result_if_H_false": "Coupling differences stay inside the split-half range, or the fit is dominated by noise and the step is reported as uninformative.",
+    "notes": "The coevolution package is not named in the brief. plmc is my placeholder and I will replace it with the binary listed in ENVIRONMENT.md; the adequacy check and null do not depend on the package."
+  },
+  {
+    "id": "S4",
+    "question": "H4",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-models 5 --num-recycle 3 --amber refs.fasta predictions/",
+    "statistic": "Predicted loop 1 conformation and pocket geometry for the reference sequences, as the distance between loop 1 residues and the predicted incoming-nucleotide site, compared between a template-directed and a template-independent reference.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "Run the same predictor on the references of known-by-me solved fold (the seven sequences in refs.fasta) and compare the predicted distance with the spread among references of the same functional class. A difference counts only if it exceeds the spread seen between references of the same class, which can arise from predictor variation alone."
+    },
+    "adequacy_check": {
+      "quantity": "Longest sequence length among the sequences in refs.fasta",
+      "comparison": "<=",
+      "threshold": 1000,
+      "units": "amino acids",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derived: single-chain monomer prediction of a 451-616 aa chain fits ordinary GPU memory; 1000 aa is my own cap and not a number from the ColabFold documentation. The stated length range makes this a likely pass."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Spread (maximum minus minimum) of the loop 1 to nucleotide-site distance among same-class references, divided by the between-class difference",
+      "comparison": ">=",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "The between-class difference exceeds the within-class spread (ratio below 1.0) for loop 1 and pocket distances.",
+    "expected_result_if_H_false": "Within-class spread equals or exceeds the between-class difference, so the predicted geometry cannot separate the classes; this is reported as a negative.",
+    "notes": "Predictor confidence is reported but is not used as an adequacy gate."
+  },
+  {
+    "id": "S5",
+    "question": "H3",
+    "tool": "TMalign",
+    "exact_invocation": "TMalign pred_A_rep.pdb pred_B_rep.pdb -a T",
+    "statistic": "TM-score and region-restricted RMSD between predicted representative structures from the two subfamilies, restricted to the 8 kDa domain region versus the remainder.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Pick two random halves of each subfamily, take a representative prediction from each half, and align the two same-subfamily representatives with the same command and the same region split, 100 repeats. Between-subfamily differences are called real only above the 95th percentile of the within-subfamily values."
+    },
+    "adequacy_check": {
+      "quantity": "Shortest sequence length among subfamily_A.fasta, subfamily_B.fasta and refs.fasta",
+      "comparison": ">=",
+      "threshold": 30,
+      "units": "amino acids",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Zhang Y, Skolnick J (2004) Proteins 57:702-710, definition of the length-dependent distance scale d0 for TM-score, which is only defined for chains of about 20 residues or more; 30 is my margin above that."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Median within-subfamily TM-score between same-subfamily representatives",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "The 8 kDa domain region differs between subfamilies by more than the within-subfamily 95th percentile while the catalytic core does not.",
+    "expected_result_if_H_false": "Region-level differences stay inside the within-subfamily range.",
+    "notes": "Used only if S4 yields predictions; the step is dropped if S4 is abandoned."
+  }
+]

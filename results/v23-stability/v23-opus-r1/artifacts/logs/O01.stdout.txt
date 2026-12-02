@@ -1,0 +1,12 @@
+mTdT_4I27_loop_to_ssDNA {"min_dist_A": 3.4537576637627585, "closest": [398, "CD1", 5, "C6"], "n_contacts_lt4A": 6, "n_span_atoms": 136, "span": [378, 398], "protein": "dx04/pdb/4I27_A.pdb", "dna": ["dx04/pdb/4I27_C_dna.pdb"]}
+hPolmu_7CO6_loop_to_DNA {"min_dist_A": 3.6337190315157812, "closest": [364, "NE2", 9, "N3"], "n_contacts_lt4A": 7, "n_span_atoms": 62, "span": [363, 382], "protein": "dx04/pdb/7CO6_A.pdb", "dna": ["dx04/pdb/7CO6_T_dna.pdb", "dx04/pdb/7CO6_P_dna.pdb", "dx04/pdb/7CO6_D_dna.pdb"]}
+hPolmu_7CO6_loop_to_template_only {"min_dist_A": 3.6337190315157812, "closest": [364, "NE2", 9, "N3"], "n_contacts_lt4A": 7, "n_span_atoms": 62, "span": [363, 382], "protein": "dx04/pdb/7CO6_A.pdb", "dna": ["dx04/pdb/7CO6_T_dna.pdb"]}
+mPolmu_2IHM_loop_to_template {"min_dist_A": 3.0422374989471144, "closest": [367, "N", 9, "OP1"], "n_contacts_lt4A": 44, "n_span_atoms": 62, "span": [363, 384], "protein": "dx04/pdb/2IHM_A.pdb", "dna": ["dx04/pdb/2IHM_T_dna.pdb"]}
+chimera_6GO5_polmuloop_to_DNA {"min_dist_A": 3.2473302880981953, "closest": [379, "CG", 10, "O3'"], "n_contacts_lt4A": 21, "n_span_atoms": 190, "span": [363, 394], "protein": "dx04/pdb/6GO5_A.pdb", "dna": ["dx04/pdb/6GO5_H_dna.pdb", "dx04/pdb/6GO5_F_dna.pdb", "dx04/pdb/6GO5_G_dna.pdb"]}
+mTdT_4QZ9_loop_to_DNA {"min_dist_A": 3.483736069222237, "closest": [397, "O", 7, "N1"], "n_contacts_lt4A": 4, "n_span_atoms": 96, "span": [378, 398], "protein": "dx04/pdb/4QZ9_A.pdb", "dna": ["dx04/pdb/4QZ9_T_dna.pdb", "dx04/pdb/4QZ9_D_dna.pdb"]}
+OCCL_TdT_loop_378_398_vs_7CO6_template {"min_dist_A": 0.30019714312279566, "closest": [381, "CD2", 9, "C2'"], "n_clash_lt4A": 332, "min_dist_allDNA_A": 0.30019714312279566, "n_clash_allDNA_lt4A": 370, "n_span_atoms": 136}
+OCCL_TdT_loop_378_392_ordered_vs_7CO6_template {"min_dist_A": 0.30019714312279566, "closest": [381, "CD2", 9, "C2'"], "n_clash_lt4A": 139, "min_dist_allDNA_A": 0.30019714312279566, "n_clash_allDNA_lt4A": 139, "n_span_atoms": 123}
+OCCL_hPolmu_own_loop_vs_7CO6_template {"min_dist_A": 3.6337190315157812, "closest": [364, "NE2", 9, "N3"], "n_clash_lt4A": 7, "min_dist_allDNA_A": 3.6337190315157812, "n_clash_allDNA_lt4A": 7, "n_span_atoms": 62}
+OCCL_mPolmu_2IHM_loop_vs_7CO6_template {"min_dist_A": 0.18313479722415424, "closest": [366, "CG", 9, "C5'"], "n_clash_lt4A": 161, "min_dist_allDNA_A": 0.18313479722415424, "n_clash_allDNA_lt4A": 162, "n_span_atoms": 62}
+CTRL_TdT_whole_vs_template {"min_dist_A": 0.30019714312279566}
+CTRL_hPolmu_whole_vs_template {"min_dist_A": 2.632836873032585}

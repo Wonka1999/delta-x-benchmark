@@ -1,0 +1,207 @@
+[
+ {
+  "id": "SP_length",
+  "region_id": "R1",
+  "property_role": "length",
+  "property": "length",
+  "measurement": "per-sequence value over alignment columns 946-994 (1-based, L-INS-i) of the nominated span; residues only",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 29.98447204968944,
+    "dispersion": 0.2786391062876764,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 30.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 30.21556886227545,
+    "dispersion": 2.35959910950543,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 30.0
+   }
+  },
+  "test": "Mann-Whitney U (two-sided) for centre; Brown-Forsythe/Levene (median-centred) for spread",
+  "mannwhitney_p": 9.755028181697652e-09,
+  "spread_test_p": 1.7703819853811718e-32,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.24180830884814222
+  },
+  "null": {
+   "name": "95th percentile of |Cliff delta| between two disjoint random halves (82 vs 82) of the same subfamily, 500 draws",
+   "value": 0.15231261154074954
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_log": [
+   "final_analysis"
+  ]
+ },
+ {
+  "id": "SP_glycine_fraction",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "glycine_fraction",
+  "measurement": "per-sequence value over alignment columns 946-994 (1-based, L-INS-i) of the nominated span; residues only",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.001594202898550725,
+    "dispersion": 0.007898516552333232,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.0
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.034436029258393085,
+    "dispersion": 0.02864755368398433,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.03225806451612903
+   }
+  },
+  "test": "Mann-Whitney U (two-sided) for centre; Brown-Forsythe/Levene (median-centred) for spread",
+  "mannwhitney_p": 1.9586596572576052e-53,
+  "spread_test_p": 5.960094692510408e-48,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.6606724439320117
+  },
+  "null": {
+   "name": "95th percentile of |Cliff delta| between two disjoint random halves (82 vs 82) of the same subfamily, 500 draws",
+   "value": 0.1362656157049375
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_log": [
+   "final_analysis"
+  ]
+ },
+ {
+  "id": "SP_GSP_fraction",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "GSP_fraction",
+  "measurement": "per-sequence value over alignment columns 946-994 (1-based, L-INS-i) of the nominated span; residues only",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.10662525879917183,
+    "dispersion": 0.02065721010201998,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.1
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.19064682305523087,
+    "dispersion": 0.05723942420508945,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.1724137931034483
+   }
+  },
+  "test": "Mann-Whitney U (two-sided) for centre; Brown-Forsythe/Levene (median-centred) for spread",
+  "mannwhitney_p": 3.501670310897804e-70,
+  "spread_test_p": 1.9950434652363525e-30,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.902127422174285
+  },
+  "null": {
+   "name": "95th percentile of |Cliff delta| between two disjoint random halves (82 vs 82) of the same subfamily, 500 draws",
+   "value": 0.15858120166567516
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_log": [
+   "final_analysis"
+  ]
+ },
+ {
+  "id": "SP_net_charge_per_residue",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "net_charge_per_residue",
+  "measurement": "per-sequence value over alignment columns 946-994 (1-based, L-INS-i) of the nominated span; residues only",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.03581780538302277,
+    "dispersion": 0.03001160385508231,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": -0.03333333333333333
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": -0.002842062527968945,
+    "dispersion": 0.05742365110215302,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.0
+   }
+  },
+  "test": "Mann-Whitney U (two-sided) for centre; Brown-Forsythe/Levene (median-centred) for spread",
+  "mannwhitney_p": 3.148981273293104e-11,
+  "spread_test_p": 6.171386986842199e-24,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": -0.35359095473648977
+  },
+  "null": {
+   "name": "95th percentile of |Cliff delta| between two disjoint random halves (82 vs 82) of the same subfamily, 500 draws",
+   "value": 0.16438132064247468
+  },
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_log": [
+   "final_analysis"
+  ]
+ },
+ {
+  "id": "SP_charged_fraction",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "charged_fraction",
+  "measurement": "per-sequence value over alignment columns 946-994 (1-based, L-INS-i) of the nominated span; residues only",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.2973913043478261,
+    "dispersion": 0.03161006725680559,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.3
+   },
+   "subfamily_B": {
+    "n": 167,
+    "central_tendency": 0.2389959917311579,
+    "dispersion": 0.06563142901493495,
+    "dispersion_statistic": "standard_deviation",
+    "central_tendency_statistic": "mean",
+    "median": 0.23333333333333334
+   }
+  },
+  "test": "Mann-Whitney U (two-sided) for centre; Brown-Forsythe/Levene (median-centred) for spread",
+  "mannwhitney_p": 5.656064582398932e-23,
+  "spread_test_p": 3.985215089330332e-37,
+  "effect_size": {
+   "name": "cliffs_delta_A_vs_B",
+   "value": 0.5304236248000893
+  },
+  "null": {
+   "name": "95th percentile of |Cliff delta| between two disjoint random halves (82 vs 82) of the same subfamily, 500 draws",
+   "value": 0.18513533610945856
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "execution_log": [
+   "final_analysis"
+  ]
+ }
+]

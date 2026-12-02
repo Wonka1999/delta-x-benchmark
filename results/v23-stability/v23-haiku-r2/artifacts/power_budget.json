@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P01-HMMSEARCH-AB",
+    "step": "M04-HMMSEARCH-AB",
+    "raw_sequences": 165,
+    "expected_effective_n": 150,
+    "effective_n_basis": "Belief, unmeasured: expect modest redundancy among 165 species-unique sequences, so effective n is set just below the raw count.",
+    "measurement": "Henikoff position-based sequence weights summed over subfamily_B members; effective n = sum of weights.",
+    "threshold": 100,
+    "below_threshold_action": "Report the M04 statistic with its measured effective n beside it and flag it as low-power. Do not stop the step automatically; the split-half null from the same subfamily sets the scale of what is distinguishable."
+  },
+  {
+    "id": "P02-COEV-A",
+    "step": "M05-COEV-A",
+    "raw_sequences": 322,
+    "expected_effective_n": 200,
+    "effective_n_basis": "Belief, unmeasured: expect redundancy among 322 sequences at 80 percent identity clustering, so effective n is set below the raw count.",
+    "measurement": "Sequence weights computed as inverse of number of neighbours within 80 percent identity over subfamily_A alignment; effective n = sum of weights.",
+    "threshold": 100,
+    "below_threshold_action": "Report the M05 count with effective n and the split-half distribution beside it. Where effective n is below threshold, the differential is reported as exploratory and not as a residue-level claim."
+  },
+  {
+    "id": "P03-ALN-A",
+    "step": "M01-ALN-A",
+    "raw_sequences": 322,
+    "expected_effective_n": 200,
+    "effective_n_basis": "Belief, unmeasured: same redundancy assumption as P02, applied to the alignment used for column statistics.",
+    "measurement": "Henikoff weights over the A alignment; effective n = sum of weights.",
+    "threshold": 100,
+    "below_threshold_action": "Report column-gap fractions with the effective n attached. If below threshold, restrict reporting to region level (G01)."
+  }
+]

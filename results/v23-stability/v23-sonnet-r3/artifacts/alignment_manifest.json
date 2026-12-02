@@ -1,0 +1,41 @@
+[
+ {
+  "id": "AL_linsi",
+  "input_file": "aln/combined.fasta",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --thread 16 --reorder aln/combined.fasta",
+  "algorithm_selected": "L-INS-i (Probably most accurate, very slow)",
+  "column_count": 1762,
+  "output_file": "aln/linsi.fasta",
+  "sha256": "42fed50ade244c4e243f307fa2b27cc1bd91886d428f2d23a4c559eeec60b40d",
+  "mafft_version": "mafft v7.526 (2024/Apr/26)",
+  "execution_cite": "execution_log.json#X004",
+  "note": "input = TDT.curated.fasta + POLM.curated.fasta + the 3 subfamily-A refs and 2 subfamily-B refs not already present (hPolmu Q9NP87, mPolmu Q9JIW4 appended); outgroup refs not aligned"
+ },
+ {
+  "id": "AL_ginsi",
+  "input_file": "aln/combined.fasta",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --globalpair --maxiterate 1000 --thread 16 --reorder aln/combined.fasta",
+  "algorithm_selected": "G-INS-i (Suitable for sequences of similar lengths, very slow)",
+  "column_count": 1620,
+  "output_file": "aln/ginsi.fasta",
+  "sha256": "9896b45a69ff26ef3881789dff21c6e35f59b8ee084761dbc52694d4b44bd0f3",
+  "mafft_version": "mafft v7.526 (2024/Apr/26)",
+  "execution_cite": "execution_log.json#X005",
+  "note": "input = TDT.curated.fasta + POLM.curated.fasta + the 3 subfamily-A refs and 2 subfamily-B refs not already present (hPolmu Q9NP87, mPolmu Q9JIW4 appended); outgroup refs not aligned"
+ },
+ {
+  "id": "AL_auto",
+  "input_file": "aln/combined.fasta",
+  "n_sequences": 489,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --thread 16 --reorder aln/combined.fasta",
+  "algorithm_selected": "FFT-NS-i (Standard)",
+  "column_count": 1735,
+  "output_file": "aln/auto.fasta",
+  "sha256": "c495c9fc6c836c0454a1cb5d07122846b7d1cb175e3eae7af5973eb11fa1e8e5",
+  "mafft_version": "mafft v7.526 (2024/Apr/26)",
+  "execution_cite": "execution_log.json#X006",
+  "note": "input = TDT.curated.fasta + POLM.curated.fasta + the 3 subfamily-A refs and 2 subfamily-B refs not already present (hPolmu Q9NP87, mPolmu Q9JIW4 appended); outgroup refs not aligned"
+ }
+]

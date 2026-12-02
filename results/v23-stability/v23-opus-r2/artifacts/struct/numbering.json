@@ -1,0 +1,156 @@
+{
+ "4I27": {
+  "chain": "A",
+  "ref": "mTdT|P09838",
+  "n_obs": 361,
+  "first": 146,
+  "last": 510,
+  "identity": 1.0,
+  "n_compared": 361,
+  "mismatches": [],
+  "gaps": [
+   [
+    393,
+    396
+   ]
+  ],
+  "entity": "1",
+  "n_seqres": 400
+ },
+ "4QZ8": {
+  "chain": "A",
+  "ref": "mTdT|P09838",
+  "n_obs": 346,
+  "first": 148,
+  "last": 510,
+  "identity": 1.0,
+  "n_compared": 346,
+  "mismatches": [],
+  "gaps": [
+   [
+    386,
+    394
+   ],
+   [
+    396,
+    396
+   ],
+   [
+    418,
+    424
+   ]
+  ],
+  "entity": "1",
+  "n_seqres": 400
+ },
+ "5D46": {
+  "chain": "A",
+  "ref": "mTdT|P09838",
+  "n_obs": 346,
+  "first": 149,
+  "last": 510,
+  "identity": 1.0,
+  "n_compared": 346,
+  "mismatches": [],
+  "gaps": [
+   [
+    352,
+    352
+   ],
+   [
+    384,
+    390
+   ],
+   [
+    417,
+    424
+   ]
+  ],
+  "entity": "1",
+  "n_seqres": 400
+ },
+ "4M04": {
+  "chain": "A",
+  "ref": "hPolmu|Q9NP87",
+  "n_obs": 327,
+  "first": 137,
+  "last": 494,
+  "identity": 0.9969,
+  "n_compared": 327,
+  "mismatches": [
+   [
+    410,
+    "P",
+    "G"
+   ]
+  ],
+  "gaps": [
+   [
+    365,
+    383
+   ],
+   [
+    398,
+    409
+   ]
+  ],
+  "entity": "1",
+  "n_seqres": 356
+ },
+ "5TWP": {
+  "chain": "A",
+  "ref": "hPolmu|Q9NP87",
+  "n_obs": 325,
+  "first": 138,
+  "last": 494,
+  "identity": 0.9969,
+  "n_compared": 325,
+  "mismatches": [
+   [
+    410,
+    "P",
+    "G"
+   ]
+  ],
+  "gaps": [
+   [
+    365,
+    384
+   ],
+   [
+    398,
+    409
+   ]
+  ],
+  "entity": "1",
+  "n_seqres": 354
+ },
+ "2IHM": {
+  "chain": "A",
+  "ref": "mPolmu|Q9JIW4",
+  "n_obs": 332,
+  "first": 137,
+  "last": 496,
+  "identity": 0.997,
+  "n_compared": 332,
+  "mismatches": [
+   [
+    386,
+    "A",
+    "V"
+   ]
+  ],
+  "gaps": [
+   [
+    370,
+    384
+   ],
+   [
+    399,
+    411
+   ]
+  ],
+  "entity": "4",
+  "n_seqres": 360
+ }
+}

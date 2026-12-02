@@ -1,0 +1,12 @@
+[
+  {
+    "id": "IC1",
+    "plan_step": "method_plan.json#S3",
+    "statistic": "Mean APC-corrected coupling score between candidate-element columns and core columns (plmc, aligned_A.aln)",
+    "why_load_bearing": "H0 rests on this coupling statistic: it is the only sequence-level evidence that a template-contacting element is physically linked to the core, and S4 and S5 are interpreted against it.",
+    "control_measurement": "Ratio of the observed mean coupling score to the mean coupling score from plmc fitted to aligned_A.aln after independent shuffling of each column's residues across sequences (column composition preserved, pairwise linkage destroyed), computed from subfamily_A.fasta.",
+    "stop_value": {"value": 0.5, "units": "ratio (observed / column-shuffled mean)", "direction": "at or below"},
+    "confidence": 0.5,
+    "action_on_stop": "Report S3 as dominated by column composition and phylogenetic structure rather than element-core coupling. Withdraw the H0 coupling claim and report no coupling-based element assignment."
+  }
+]

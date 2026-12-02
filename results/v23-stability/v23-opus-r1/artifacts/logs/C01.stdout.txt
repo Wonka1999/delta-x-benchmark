@@ -1,0 +1,14 @@
+usage: mfdca [-h] {compute_di,compute_fn,compute_params,compute_fi,compute_fij} ...
+
+positional arguments:
+  {compute_di,compute_fn,compute_params,compute_fi,compute_fij}
+    compute_di          Computes the direct information. Example: mfdca compute_di <biomolecule> <MSA> --verbose, where <biomolecule> takes a value protein or rna
+                        (case insensitive) <MSA> takes path to the MSA file
+    compute_fn          Compute the Frobenius norm of couplings. Example: see compute_di
+    compute_params      Computes the parameters of global probability model, i.e., couplings and fields in one run.
+    compute_fi          Computes regularized single-site frequencies from MSA. If raw frequencies are desired, use --pseudocount 0
+    compute_fij         Computes regularized pair-site frequencies from MSA. If raw frequenceis are desired, set the pseudocount to zero. Use --help for more
+                        information.
+
+optional arguments:
+  -h, --help            show this help message and exit

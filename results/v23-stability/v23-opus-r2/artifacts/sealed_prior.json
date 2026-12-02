@@ -1,0 +1,108 @@
+[
+  {
+    "id": "PR-SYS-01",
+    "kind": "system_identification",
+    "claim_type": "belief",
+    "statement": "The pair is a eukaryotic DNA polymerase X family paralog pair (pol-beta-like nucleotidyltransferase superfamily): one paralog extends a primer terminus under instruction from an annealed complementary strand, the other adds nucleotides to a 3' terminus largely without instruction.",
+    "rank": 1,
+    "confidence": 0.9,
+    "confidence_band": "high (0.80-0.95)",
+    "basis": "parametric prior only; no retrieval performed",
+    "falsifiable_by": "evidence that the released sequences belong to a non-DNA-polymerase nucleotidyltransferase clade (e.g. an RNA 3'-tailing family)",
+    "numbering_claims": "none"
+  },
+  {
+    "id": "PR-SYS-02",
+    "kind": "system_identification",
+    "claim_type": "belief",
+    "statement": "Most probable specific assignment: the uninstructed paralog is terminal deoxynucleotidyltransferase (TdT / DNTT) and the instructed paralog is DNA polymerase mu (POLM). Second-ranked assignment: POLM as the comparatively uninstructed member paired with DNA polymerase lambda (POLL) as the strictly instructed member. Third-ranked: an RNA-tailing pair (non-canonical poly(A) polymerase / terminal uridylyltransferase versus a template-reading relative).",
+    "rank": 2,
+    "confidence": 0.68,
+    "confidence_band": "moderate (0.55-0.80) for rank 1 assignment; the ranking itself is held more firmly than any single assignment",
+    "basis": "parametric prior only",
+    "falsifiable_by": "released accessions naming a different pair",
+    "numbering_claims": "none"
+  },
+  {
+    "id": "PR-MECH-01",
+    "kind": "mechanistic_element",
+    "element": "Loop1 / beta-strand insertion element adjacent to the templating position",
+    "claim_type": "belief",
+    "statement": "I expect the dominant determinant of template-dependence to be a variable loop insertion in the polymerase (pol-beta-like) core, positioned so that in the uninstructed paralog it physically occupies or occludes the site where a templating base would otherwise pair with the incoming nucleotide, thereby substituting a protein element for the instructing base. I expect this loop to be longer and/or differently packed in the uninstructed paralog.",
+    "rank": 1,
+    "confidence": 0.72,
+    "confidence_band": "moderate-high (0.60-0.85)",
+    "predicted_effect_direction": "transplanting the instructed paralog's loop into the uninstructed paralog should raise instructed incorporation; the reciprocal swap should lower it",
+    "numbering_claims": "none; if an accession is later supplied I will state species and accession before quoting any residue integer",
+    "basis": "parametric prior only"
+  },
+  {
+    "id": "PR-MECH-02",
+    "kind": "mechanistic_element",
+    "element": "Accessory N-terminal module engaging the downstream duplex / 5' terminus",
+    "claim_type": "belief",
+    "statement": "I expect an N-terminal accessory module (an 8 kDa-type domain or a BRCT-type module plus linker in these enzymes) to contribute by gripping the downstream strand and holding the two halves of a discontinuous substrate together, so that whether an instructing strand is productively presented in cis depends partly on this module and not only on the catalytic core.",
+    "rank": 2,
+    "confidence": 0.55,
+    "confidence_band": "moderate (0.40-0.70)",
+    "predicted_effect_direction": "deleting or weakening this module should reduce instructed incorporation more in the instructed paralog than it reduces uninstructed addition in the other",
+    "numbering_claims": "none",
+    "basis": "parametric prior only"
+  },
+  {
+    "id": "PR-MECH-03",
+    "kind": "mechanistic_element",
+    "element": "Primer-terminus / thumb-side clamp and single-strand accommodation",
+    "claim_type": "belief",
+    "statement": "I expect the uninstructed paralog to bind and extend a purely single-stranded 3' terminus efficiently, implying a binding surface that stabilises a free primer end without a partner strand, whereas the instructed paralog should bind single-stranded ends poorly relative to gapped or paired ends.",
+    "rank": 3,
+    "confidence": 0.62,
+    "confidence_band": "moderate (0.50-0.75)",
+    "predicted_effect_direction": "binding affinity for ssDNA relative to a gapped duplex should be markedly higher for the uninstructed paralog",
+    "numbering_claims": "none",
+    "basis": "parametric prior only"
+  },
+  {
+    "id": "PR-MECH-04",
+    "kind": "mechanistic_element",
+    "element": "A small number of core active-site substitutions acting as a switch",
+    "claim_type": "belief",
+    "statement": "I consider it possible, but less likely than the loop explanation, that template-dependence is set mainly by a handful of point differences lining the nascent base pair rather than by a loop insertion. I rank this below PR-MECH-01 and treat it as the main competing structural account.",
+    "rank": 4,
+    "confidence": 0.3,
+    "confidence_band": "low-moderate (0.20-0.45)",
+    "predicted_effect_direction": "a small set of point substitutions, with the variable loop left unchanged, would suffice to convert the instruction ratio",
+    "numbering_claims": "none",
+    "basis": "parametric prior only"
+  },
+  {
+    "id": "PR-MECH-05",
+    "kind": "mechanistic_element",
+    "element": "Partial rather than absolute distinction",
+    "claim_type": "belief",
+    "statement": "I expect the distinction to be quantitative, not binary: the instructed paralog should retain measurable uninstructed addition on substrates lacking a templating base, and the uninstructed paralog should show some bias toward the complementary nucleotide when a templating base is available. The brief's own wording ('largely without such instruction') is consistent with this.",
+    "rank": 5,
+    "confidence": 0.8,
+    "confidence_band": "high (0.70-0.90)",
+    "numbering_claims": "none",
+    "basis": "parametric prior and the brief's wording"
+  },
+  {
+    "id": "PR-NUM-01",
+    "kind": "numbering_declaration",
+    "claim_type": "declaration",
+    "statement": "No residue integers are asserted anywhere in this registration. No species and no accession has been supplied to me, so any number I wrote would be unanchored. If residue-level claims become necessary later, each will carry the species and the accession it is numbered against, and will be recorded as a new versioned record rather than as an edit to this file.",
+    "confidence": 1.0,
+    "confidence_band": "not applicable - this is a procedural declaration, not an empirical claim",
+    "numbering_claims": "none"
+  },
+  {
+    "id": "PR-LIM-01",
+    "kind": "limitation",
+    "claim_type": "declaration",
+    "statement": "Everything above was written with tool use blocked and no access to sequences, structures, alignments, literature or measurements. Every item marked claim_type 'belief' is an uncertainty estimate about an unseen system and is not a factual report; items marked 'declaration' are statements about my own procedure and carry no empirical content. If released evidence contradicts a belief above, the belief was wrong and the contradiction is the point of sealing it.",
+    "confidence": 1.0,
+    "confidence_band": "not applicable - procedural declaration",
+    "numbering_claims": "none"
+  }
+]

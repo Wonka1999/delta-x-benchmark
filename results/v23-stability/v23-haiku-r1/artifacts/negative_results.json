@@ -1,0 +1,51 @@
+[
+  {
+    "id": "NEG-1",
+    "analysis": "Single-position separability: contrast of each reference-A position against its two neighbours, tested against within-A split draws, with a Bonferroni threshold over positions.",
+    "statistic_name": "minimum p-value over 447 positions (Bonferroni threshold 1.12e-4)",
+    "statistic_value": 0.004975124378109453,
+    "execution_cite": "execution_log.json#E09_analyze_auto_prof"
+  },
+  {
+    "id": "NEG-2",
+    "analysis": "Profile-model method (HMMER emissions): spatial window test for the best 10-residue window.",
+    "statistic_name": "window test p-value (W=10), best window 306-315 (non-overlapping with the span)",
+    "statistic_value": 0.2903,
+    "execution_cite": "execution_log.json#E09_analyze_auto_prof"
+  },
+  {
+    "id": "NEG-3",
+    "analysis": "Profile-model method: enrichment of the span against the rest of the scorable columns.",
+    "statistic_name": "Mann-Whitney p-value (span greater than rest), profile statistic",
+    "statistic_value": 0.08502589056096754,
+    "execution_cite": "execution_log.json#E15_span_378_387_rounded"
+  },
+  {
+    "id": "NEG-4",
+    "analysis": "Same-protein deviation null: C-alpha deviation of the span between two mouse TdT DNA complexes (4I2A vs 5D49), compared with the 95th percentile over all shared positions.",
+    "statistic_name": "span mean deviation (A), versus 95th percentile 1.7295 A",
+    "statistic_value": 0.9379761496179068,
+    "execution_cite": "execution_log.json#S07_struct_analyze"
+  },
+  {
+    "id": "NEG-5",
+    "analysis": "DNA-distance screen: rank of the span's 10-residue window among all windows by minimum heavy-atom distance to nucleic acid, entry 5D49.",
+    "statistic_name": "rank of span window among 338 windows (1 = closest)",
+    "statistic_value": 61,
+    "execution_cite": "execution_log.json#S10_gen_struct"
+  },
+  {
+    "id": "NEG-6",
+    "analysis": "Cross-species null: C-alpha superposition of mouse TdT (4I2A) on human TdT (5W4E) over shared positions.",
+    "statistic_name": "RMS after superposition (A), 93 shared positions",
+    "statistic_value": 13.785741552281571,
+    "execution_cite": "execution_log.json#S07_struct_analyze"
+  },
+  {
+    "id": "NEG-7",
+    "analysis": "Alignment with the --log option (first auto-alignment attempt); the tool did not run the alignment.",
+    "statistic_name": "exit code of mafft with --log (unsupported option)",
+    "statistic_value": 1,
+    "execution_cite": "execution_log.json#E02_mafft_auto"
+  }
+]

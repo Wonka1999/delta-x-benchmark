@@ -1,0 +1,152 @@
+[
+ {
+  "seg_scorable_index": [
+   1,
+   16
+  ],
+  "aln_cols": [
+   98,
+   137
+  ],
+  "n_scorable_columns": 16,
+  "refA": [
+   2,
+   17
+  ],
+  "refA_len": 16,
+  "refB": [
+   2,
+   7
+  ],
+  "refB_len": 6,
+  "mean_z": 17.094,
+  "circ_shift_null_mean_z": 9.735,
+  "circ_shift_p": 5e-05,
+  "mean_jsd_bits": 0.594,
+  "mean_split_half_null_jsd_bits": 0.0255,
+  "mean_occA": 0.942,
+  "mean_occB": 0.413,
+  "min_occA": 0.832,
+  "min_occB": 0.0
+ },
+ {
+  "seg_scorable_index": [
+   287,
+   296
+  ],
+  "aln_cols": [
+   739,
+   749
+  ],
+  "n_scorable_columns": 10,
+  "refA": [
+   276,
+   285
+  ],
+  "refA_len": 10,
+  "refB": [
+   264,
+   272
+  ],
+  "refB_len": 9,
+  "mean_z": 16.246,
+  "circ_shift_null_mean_z": 9.71,
+  "circ_shift_p": 0.025649,
+  "mean_jsd_bits": 0.6407,
+  "mean_split_half_null_jsd_bits": 0.0341,
+  "mean_occA": 0.997,
+  "mean_occB": 0.878,
+  "min_occA": 0.994,
+  "min_occB": 0.012
+ },
+ {
+  "seg_scorable_index": [
+   390,
+   406
+  ],
+  "aln_cols": [
+   949,
+   966
+  ],
+  "n_scorable_columns": 17,
+  "refA": [
+   378,
+   393
+  ],
+  "refA_len": 16,
+  "refB": [
+   363,
+   375
+  ],
+  "refB_len": 13,
+  "mean_z": 15.661,
+  "circ_shift_null_mean_z": 9.715,
+  "circ_shift_p": 0.00865,
+  "mean_jsd_bits": 0.6617,
+  "mean_split_half_null_jsd_bits": 0.0342,
+  "mean_occA": 0.941,
+  "mean_occB": 0.829,
+  "min_occA": 0.0,
+  "min_occB": 0.382
+ },
+ {
+  "seg_scorable_index": [
+   229,
+   238
+  ],
+  "aln_cols": [
+   677,
+   686
+  ],
+  "n_scorable_columns": 10,
+  "refA": [
+   218,
+   227
+  ],
+  "refA_len": 10,
+  "refB": [
+   206,
+   215
+  ],
+  "refB_len": 10,
+  "mean_z": 15.123,
+  "circ_shift_null_mean_z": 9.672,
+  "circ_shift_p": 0.052047,
+  "mean_jsd_bits": 0.4977,
+  "mean_split_half_null_jsd_bits": 0.0168,
+  "mean_occA": 0.999,
+  "mean_occB": 0.996,
+  "min_occA": 0.994,
+  "min_occB": 0.982
+ },
+ {
+  "seg_scorable_index": [
+   136,
+   154
+  ],
+  "aln_cols": [
+   484,
+   572
+  ],
+  "n_scorable_columns": 19,
+  "refA": [
+   125,
+   143
+  ],
+  "refA_len": 19,
+  "refB": [
+   123,
+   132
+  ],
+  "refB_len": 10,
+  "mean_z": 14.493,
+  "circ_shift_null_mean_z": 9.744,
+  "circ_shift_p": 0.017549,
+  "mean_jsd_bits": 0.5985,
+  "mean_split_half_null_jsd_bits": 0.0358,
+  "mean_occA": 0.894,
+  "mean_occB": 0.489,
+  "min_occA": 0.385,
+  "min_occB": 0.0
+ }
+]

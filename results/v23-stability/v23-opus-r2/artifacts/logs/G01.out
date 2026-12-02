@@ -1,0 +1,10 @@
+outgroups: ['hPollam|Q9UGP5', 'hPolbeta|P06746']
+mean JSD outgroup-vs-A 0.6742  outgroup-vs-B 0.6020  diff(A-B) 0.0722
+bootstrap over 28 segment columns: P(outgroup closer to B) = 0.8431, 95% CI of diff [-0.0678, 0.2165]
+  hPollam|Q9UGP5 len 2 KD -3.500 charge -2 DD
+  hPolbeta|P06746 len 2 KD -2.100 charge -1 DT
+  TDT|P09838|Mus_musculus len 20 KD -0.760 charge 0 CDILESTFEKFKQPSRKVDA
+  hPolmu|Q9NP87 len 19 KD -1.521 charge 0 HQHQHSCCESPTRLAQQSH
+len  A 19.98 B 20.00 OUT [2. 2.]
+KD   A -0.466 B -1.714 OUT [-3.5 -2.1]
+outgroup KD z vs A -9.84, vs B -2.55

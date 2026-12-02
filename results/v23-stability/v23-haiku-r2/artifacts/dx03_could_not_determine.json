@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CND-01",
+    "limit": "No direction of change (acquired or lost) can be assigned: no reconstruction under an outgroup was run.",
+    "number": 2,
+    "unit": "outgroup sequences present in the alignment, none used for reconstruction",
+    "evidence": "analysis script arguments; groups.tsv"
+  },
+  {
+    "id": "CND-02",
+    "limit": "Significance is uninformative: most alignable columns exceed the within-subfamily split-half null.",
+    "number": 0.2619589977220957,
+    "unit": "fraction of scorable columns with null quantile >= 0.95",
+    "evidence": "column_scores.tsv"
+  },
+  {
+    "id": "CND-03",
+    "limit": "Single-residue placement is not supported by the separability test.",
+    "number": 0.004975124378109453,
+    "unit": "p-value, single position test at peak column",
+    "evidence": "granularity_report.json#GRAN-01"
+  },
+  {
+    "id": "CND-04",
+    "limit": "Endpoints move under alignment-method change.",
+    "number": 59,
+    "unit": "refA positions with changed cross-subfamily mapping",
+    "evidence": "method_sensitivity.json#SENS-01"
+  },
+  {
+    "id": "CND-06",
+    "limit": "No region passes the 0.05 spatial placement enrichment threshold; NOM1 is exploratory and not a supported nomination.",
+    "number": 0.06744186046511629,
+    "unit": "spatial placement p-value of NOM1 (threshold 0.05)",
+    "evidence": "nominated_regions.json#NOM1"
+  },
+  {
+    "id": "CND-05",
+    "limit": "Exact cross-subfamily residue pairs inside the nominated segment are indel-rich and not supportable.",
+    "number": 0.4138157894736842,
+    "unit": "fraction of gapped alignment cells in NOM1 columns",
+    "evidence": "nominated_regions.json#NOM1"
+  }
+]

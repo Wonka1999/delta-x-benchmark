@@ -1,0 +1,8 @@
+analysis4/chains/4I28_A.pdb	atoms=2840
+analysis4/chains/4I28_C.pdb	atoms=119
+analysis4/chains/5W4E_B.pdb	atoms=3196
+analysis4/chains/4M04_A.pdb	atoms=2728
+analysis4/chains/4M04_D.pdb	atoms=124
+analysis4/chains/4M04_P.pdb	atoms=79
+analysis4/chains/4M04_T.pdb	atoms=182
+analysis4/chains/2IHM_A.pdb	atoms=2691

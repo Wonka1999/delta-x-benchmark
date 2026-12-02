@@ -1,0 +1,93 @@
+[
+ {
+  "id": "ALN-AUTO",
+  "input_file": "run/combined.fasta",
+  "input_components": [
+   "data/TDT.curated.fasta",
+   "data/POLM.curated.fasta",
+   "data/refs.fasta"
+  ],
+  "n_sequences": 494,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --anysymbol --thread 16 run/combined.fasta",
+  "algorithm_requested": "--auto",
+  "algorithm_selected": "FFT-NS-i (Standard); iterative refinement, max 2 iterations",
+  "algorithm_selected_source": "logs/E006.stderr.txt, MAFFT's own Strategy report",
+  "column_count": 1817,
+  "output_file": "run/aln_auto.fasta",
+  "sha256": "8615d384c999e601736833e5ec7e906751595d096dfd15caf266b845d3868241",
+  "role": "primary alignment; all per-column statistics and all nominations derive from this one",
+  "execution_log_ref": "execution_log.json#E006"
+ },
+ {
+  "id": "ALN-FFTNS1",
+  "input_file": "run/combined.fasta",
+  "input_components": [
+   "data/TDT.curated.fasta",
+   "data/POLM.curated.fasta",
+   "data/refs.fasta"
+  ],
+  "n_sequences": 494,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 1 --maxiterate 0 --anysymbol --thread 16 run/combined.fasta",
+  "algorithm_requested": "--retree 1 --maxiterate 0",
+  "algorithm_selected": "FFT-NS-1 (Very fast but very rough); progressive, rough guide tree",
+  "algorithm_selected_source": "logs/E007.stderr.txt, MAFFT's own Strategy report",
+  "column_count": 1808,
+  "output_file": "run/aln_fftns1.fasta",
+  "sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+  "role": "sensitivity comparator",
+  "execution_log_ref": "execution_log.json#E007"
+ },
+ {
+  "id": "ALN-LINSI",
+  "input_file": "run/combined.fasta",
+  "input_components": [
+   "data/TDT.curated.fasta",
+   "data/POLM.curated.fasta",
+   "data/refs.fasta"
+  ],
+  "n_sequences": 494,
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --localpair --maxiterate 1000 --anysymbol --thread 24 run/combined.fasta",
+  "algorithm_requested": "--localpair --maxiterate 1000",
+  "algorithm_selected": "L-INS-i (Probably most accurate, very slow); iterative refinement with local pairwise information",
+  "algorithm_selected_source": "logs/E008.stderr.txt, MAFFT's own Strategy report",
+  "column_count": 1795,
+  "output_file": "run/aln_linsi.fasta",
+  "sha256": "32510fe7efe0bc32850c03fd74423eaa70018815f56de5d4e5c78918205aaec9",
+  "role": "sensitivity comparator",
+  "execution_log_ref": "execution_log.json#E008"
+ },
+ {
+  "id": "STO-SUBA",
+  "input_file": "run/aln_auto.fasta",
+  "input_components": [
+   "run/aln_auto.fasta"
+  ],
+  "n_sequences": 322,
+  "exact_command": "/home/hew/anaconda3/bin/python -I scripts/mksto.py run/aln_auto.fasta run/auto_regions.npz",
+  "algorithm_requested": "subset of ALN-AUTO columns, #=GC RF marking the 538 union-scorable columns",
+  "algorithm_selected": "no realignment; column subsetting only",
+  "algorithm_selected_source": "scripts/mksto.py",
+  "column_count": 1817,
+  "output_file": "run/subA.sto",
+  "sha256": "97b33e7ff15444699c750bb95227dde604a352dc838a36bccd51e5c6d7f88b00",
+  "role": "input to hmmbuild --hand for the profile_model method",
+  "execution_log_ref": "execution_log.json#E019"
+ },
+ {
+  "id": "STO-SUBB",
+  "input_file": "run/aln_auto.fasta",
+  "input_components": [
+   "run/aln_auto.fasta"
+  ],
+  "n_sequences": 165,
+  "exact_command": "/home/hew/anaconda3/bin/python -I scripts/mksto.py run/aln_auto.fasta run/auto_regions.npz",
+  "algorithm_requested": "subset of ALN-AUTO columns, same #=GC RF line as STO-SUBA",
+  "algorithm_selected": "no realignment; column subsetting only",
+  "algorithm_selected_source": "scripts/mksto.py",
+  "column_count": 1817,
+  "output_file": "run/subB.sto",
+  "sha256": "48c8bcba8262f59a36ed41d090bd23751540b262399d9f928b2c1884d17a66cc",
+  "role": "input to hmmbuild --hand for the profile_model method; identical match-state indexing to STO-SUBA (both 538 match states, confirmed in logs/E02A.stdout.txt and logs/E02B.stdout.txt)",
+  "execution_log_ref": "execution_log.json#E019"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "id": "X05",
+ "purpose": "superposition.tsv",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/mkpdb.py",
+  "[('4I27','A','dx04/pdb/4I27_A.pdb','protein'),('4I27','C','dx04/pdb/4I27_C_dna.pdb','dna'),('7CO6','A','dx04/pdb/7CO6_A.pdb','protein'),('7CO6','T','dx04/pdb/7CO6_T_dna.pdb','dna'),('7CO6','P','dx04/pdb/7CO6_P_dna.pdb','dna'),('7CO6','D','dx04/pdb/7CO6_D_dna.pdb','dna'),('4YD1','A','dx04/pdb/4YD1_A.pdb','protein'),('4YD1','T','dx04/pdb/4YD1_T_dna.pdb','dna'),('2IHM','A','dx04/pdb/2IHM_A.pdb','protein'),('2IHM','T','dx04/pdb/2IHM_T_dna.pdb','dna'),('6GO5','A','dx04/pdb/6GO5_A.pdb','protein'),('6GO5','H','dx04/pdb/6GO5_H_dna.pdb','dna'),('6GO5','F','dx04/pdb/6GO5_F_dna.pdb','dna'),('6GO5','G','dx04/pdb/6GO5_G_dna.pdb','dna'),('4QZ9','A','dx04/pdb/4QZ9_A.pdb','protein'),('4QZ9','T','dx04/pdb/4QZ9_T_dna.pdb','dna'),('4QZ9','D','dx04/pdb/4QZ9_D_dna.pdb','dna'),('5D4B','A','dx04/pdb/5D4B_A.pdb','protein'),('6GO3','A','dx04/pdb/6GO3_A.pdb','protein'),('4LZD','A','dx04/pdb/4LZD_A.pdb','protein')]"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 2.243,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/mkpdb.py",
+   "sha256": "d4a69bb2017aa8dd1be421c8f8968430d42d45eaaea5780d0464e472a629922b"
+  }
+ ],
+ "outputs": [],
+ "stdout_path": "logs/X05.stdout.txt",
+ "stderr_path": "logs/X05.stderr.txt"
+}

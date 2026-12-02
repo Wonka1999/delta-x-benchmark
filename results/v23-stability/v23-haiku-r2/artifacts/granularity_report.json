@@ -1,0 +1,32 @@
+[
+  {
+    "id": "GRAN-01",
+    "window_tests": [
+      {
+        "window_residues": 5,
+        "p_value": 0.8201798201798202
+      },
+      {
+        "window_residues": 10,
+        "p_value": 0.7992007992007992
+      },
+      {
+        "window_residues": 20,
+        "p_value": 0.932067932067932
+      },
+      {
+        "window_residues": 40,
+        "p_value": 0.07992007992007992
+      },
+      {
+        "window_residues": 80,
+        "p_value": 0.8461538461538461
+      }
+    ],
+    "finest_significant_window_residues": null,
+    "single_position_separable": true,
+    "single_position_test": "two-sided split-half test: |JSD(i*)-JSD(i*+1)| at the peak column i*=1327 (alignment column) against the same difference in R=200 within-subfamily split-half draws; i* chosen on the observed data, so the test is conservative only if the null is re-selected",
+    "single_position_p_value": 0.004975124378109453,
+    "window_units": "alignment columns (equal to residues only where the reference row has no gap in the window)"
+  }
+]

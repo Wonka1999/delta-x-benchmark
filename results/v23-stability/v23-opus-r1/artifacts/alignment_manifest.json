@@ -1,0 +1,80 @@
+[
+ {
+  "id": "ALN-AUTO",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a",
+  "input_composition": "data/TDT.curated.fasta (322) + data/POLM.curated.fasta (165) + data/refs.fasta (7), concatenated; 494 records",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --anysymbol --thread 8 aln/all.fasta > aln/all.auto.aln",
+  "algorithm_selected": "FFT-NS-i (Standard); iterative refinement, max. 2 iterations (reported by MAFFT on stderr, logs/A01.stderr.txt)",
+  "column_count": 1783,
+  "output_file": "aln/all.auto.aln",
+  "checksum_sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59",
+  "role": "primary alignment; all reported statistics are computed on this alignment",
+  "execution_log_ref": "execution_log.json#A01"
+ },
+ {
+  "id": "ALN-NS1",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a",
+  "input_composition": "same 494-record concatenation as ALN-AUTO",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 1 --maxiterate 0 --anysymbol --thread 8 aln/all.fasta > aln/all.ns1.aln",
+  "algorithm_selected": "FFT-NS-1 (Very fast but very rough); progressive, rough guide tree (reported by MAFFT, logs/A02.stderr.txt)",
+  "column_count": 1808,
+  "output_file": "aln/all.ns1.aln",
+  "checksum_sha256": "9751c671895c9ff157d62c98c9ea3269e19aa2887c4ca20c808afe6de9879d58",
+  "role": "method-sensitivity replicate 2",
+  "execution_log_ref": "execution_log.json#A02"
+ },
+ {
+  "id": "ALN-OP30",
+  "input_file": "aln/all.fasta",
+  "input_sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a",
+  "input_composition": "same 494-record concatenation as ALN-AUTO",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 2 --op 3.0 --ep 0.5 --bl 45 --anysymbol --thread 8 aln/all.fasta > aln/all.op30.aln",
+  "algorithm_selected": "FFT-NS-i (Standard) with gap-open 3.0, gap-extend 0.5, BLOSUM45 (reported by MAFFT, logs/A04.stderr.txt)",
+  "column_count": 1459,
+  "output_file": "aln/all.op30.aln",
+  "checksum_sha256": "f7429cec3bef804ca6d1c6f6126be344e248dc174f67aa12afed850e4c8537c9",
+  "role": "method-sensitivity replicate 3",
+  "execution_log_ref": "execution_log.json#A04"
+ },
+ {
+  "id": "ALN-GINSI-FAILED",
+  "input_file": "aln/all.fasta",
+  "input_sha256": null,
+  "input_composition": "same 494-record concatenation as ALN-AUTO",
+  "exact_command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 2 --maxiterate 2 --globalpair --anysymbol --thread 8 aln/all.fasta > aln/all.ginsi.aln",
+  "algorithm_selected": "none - command failed, exit code 127, no alignment produced",
+  "column_count": 0,
+  "output_file": "aln/all.ginsi.aln (zero bytes, retained)",
+  "checksum_sha256": null,
+  "role": "intended method-sensitivity replicate 4 (G-INS-i). FAILED: the MAFFT path variable was unset in the backgrounded subshell, so the argv was dispatched to a non-existent command. Reported as a real negative; no statistic derives from it.",
+  "execution_log_ref": "execution_log.json#A03"
+ },
+ {
+  "id": "ALN-SUBA",
+  "input_file": "aln/all.auto.aln",
+  "input_sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59",
+  "input_composition": "subfamily-A rows of ALN-AUTO, de-duplicated by accession within the subfamily: 322 sequences",
+  "exact_command": "/home/hew/anaconda3/bin/python -I run/step3_split.py aln/all.auto.aln aln/subA.auto.aln aln/subB.auto.aln",
+  "algorithm_selected": "row subset of ALN-AUTO; no re-alignment performed",
+  "column_count": 1783,
+  "output_file": "aln/subA.auto.aln",
+  "checksum_sha256": "b6cb506d9f1b821c988578ccd2fb40c57bcad3b6f8e4e64329332e637900a366",
+  "role": "input to hmmbuild (profile-model method)",
+  "execution_log_ref": "execution_log.json#S03"
+ },
+ {
+  "id": "ALN-SUBB",
+  "input_file": "aln/all.auto.aln",
+  "input_sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59",
+  "input_composition": "subfamily-B rows of ALN-AUTO plus the two subfamily-B canonical references from refs.fasta appended before analysis: 167 sequences",
+  "exact_command": "/home/hew/anaconda3/bin/python -I run/step3_split.py aln/all.auto.aln aln/subA.auto.aln aln/subB.auto.aln",
+  "algorithm_selected": "row subset of ALN-AUTO; no re-alignment performed",
+  "column_count": 1783,
+  "output_file": "aln/subB.auto.aln",
+  "checksum_sha256": "ac660f27bc837e3cff12eedafebfc31ab5dcf3d5ffa8cb926afddff33b850c53",
+  "role": "input to hmmbuild (profile-model method)",
+  "execution_log_ref": "execution_log.json#S03"
+ }
+]

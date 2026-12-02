@@ -1,0 +1,32 @@
+[
+  {
+    "id": "PM-01",
+    "plan_step": "method_plan.json#S4",
+    "most_likely_reason": "Both of the plan's localising steps are retired by their own pre-declared floors, leaving a correct but un-localised answer. method_plan.json#S4 fails its depth floor because 322 sequences over a 451-616 aa chain cannot reach 5 effective sequences per residue under any reweighting, and method_plan.json#S5 fails its 4.0 Angstrom inter-model reproducibility floor because the thumb-proximal loop of hypotheses.json#H1 is a long, variable-length, solvent-exposed element and is exactly what a structure predictor places least reproducibly. The campaign therefore ends able to say that the two subfamilies differ, and roughly where along the chain, but unable to say at residue scale which positions carry the difference or whether those positions are coupled - so hypotheses.json#H1 cannot be separated from hypotheses.json#H2, and hypotheses.json#H4 is reported untested rather than resolved. The plan does not fail by producing a wrong answer; it fails by producing an answer coarser than the question.",
+    "single_reason_affirmation": "This is one reason, not a ranked list: the two floor failures are a single mechanism - a sequence set of 322 and 165 members is too small to support any method whose power scales with depth relative to chain length, and the structure predictor inherits that same shortfall through its MSA, which is why the loop it builds is irreproducible. Both floors are the same shortage of independent sequences expressed in two tools.",
+    "first_observation": {
+      "observation": "The measured sequence-depth-to-length ratio of subfamily_A.fasta - Neff at 62 percent identity divided by the number of alignment columns retained at occupancy 0.50 or above - computed as the adequacy check of method_plan.json#S4.",
+      "expected_value": 0.44,
+      "expected_interval_low": 0.2,
+      "expected_interval_high": 0.9,
+      "units": "effective sequences per retained alignment column",
+      "threshold_it_will_miss": 5.0,
+      "shortfall_factor": 11.4,
+      "stage_at_which_it_appears": "DX03, at the first adequacy check run after the alignments are built - before any differential statistic is computed, and before any structure is predicted.",
+      "confidence": 0.9,
+      "confidence_refers_to": "The probability I assign to this ratio coming in below 5.0 when measured. The high value is arithmetic rather than opinion: even with zero redundancy, 322 sequences over a minimum stated chain length of 451 aa gives 0.71, so the floor cannot be cleared by any reweighting outcome. The residual 0.10 covers the possibility that the retained-column count collapses far below 430 or that I have mis-specified which file or which normalisation the ratio is computed on."
+    },
+    "second_observation_expected": {
+      "observation": "Inter-model interquartile range of the loop-to-templating-position distance for the subfamily-B reference, from method_plan.json#S5.",
+      "expected_value": 6.0,
+      "units": "Angstrom",
+      "threshold_it_will_miss": 4.0,
+      "stage_at_which_it_appears": "DX04, after structure prediction.",
+      "confidence": 0.55,
+      "confidence_refers_to": "The probability I assign to this interquartile range reaching or exceeding 4.0 Angstrom. Stated at 0.55 rather than higher because loop reproducibility depends on how much of the loop is anchored by flanking secondary structure, which I cannot assess without the sequences. This is listed as a second observation for completeness; the single most likely reason and the single first observation are the ones above."
+    },
+    "confidence": 0.5,
+    "confidence_refers_to": "The probability I assign to the most_likely_reason above being the reason the plan fails, conditional on the plan failing. Stated at 0.50 because the two competing failure modes I consider live are (a) the phylogenetic confound of invalidation_control.json#IC-01 firing, which I weight at about 0.25, and (b) the subfamily difference turning out to be genuinely distributed rather than localised anywhere, which I weight at about 0.15, leaving about 0.10 for everything registered under hypotheses.json#H0.",
+    "what_would_make_this_wrong": "If the measured depth-to-length ratio clears 5.0, or if the structure predictor places the loop with an interquartile range below 2 Angstrom and the two references differ by more than 3 Angstrom, this pre-mortem is wrong in its first observation and the plan's localising steps survive. I record in advance that such an outcome makes branch_expectations.json#BE-S4-DEPTH and #BE-S5-IQR wrong commitments at the confidences stated there, and I will report them as such rather than reinterpreting them."
+  }
+]

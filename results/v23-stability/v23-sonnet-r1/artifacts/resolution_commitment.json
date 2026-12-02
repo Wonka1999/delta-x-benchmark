@@ -1,0 +1,11 @@
+[
+  {
+    "id": "RC1",
+    "finest_scale": 10,
+    "finest_scale_units": "residues",
+    "setting_measurement": "Smallest run of contiguous alignment columns, in residues, whose per-column A-versus-B divergence (S2) stays above the split-half 99th percentile in at least 90 percent of 1000 bootstrap resamples of sequences. The null is the split-half within-subfamily divergence, per column.",
+    "confidence": 0.5,
+    "confidence_meaning": "BELIEF (uncertain): the probability that the measured floor is 10 residues or finer.",
+    "if_floor_is_coarser": "Report region-level claims only at the measured floor (for example 20 or more residues or domain level), and make no loop-specific claim."
+  }
+]

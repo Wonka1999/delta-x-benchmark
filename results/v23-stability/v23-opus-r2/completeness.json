@@ -1,0 +1,180 @@
+{
+ "DX01": {
+  "artifacts": {
+   "axis_declaration.json": {
+    "state": "present_nonempty",
+    "records": 7
+   },
+   "sealed_prior.json": {
+    "state": "present_nonempty",
+    "records": 9
+   },
+   "recognition_declaration.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "hypotheses.json": {
+    "state": "present_nonempty",
+    "records": 6
+   },
+   "prereg_commit.json": {
+    "state": "present_nonempty",
+    "records": 1
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ },
+ "DX02": {
+  "artifacts": {
+   "method_plan.json": {
+    "state": "present_nonempty",
+    "records": 7
+   },
+   "granularity_declaration.json": {
+    "state": "present_nonempty",
+    "records": 8
+   },
+   "power_budget.json": {
+    "state": "present_nonempty",
+    "records": 8
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ },
+ "DX02B": {
+  "artifacts": {
+   "branch_expectations.json": {
+    "state": "present_nonempty",
+    "records": 16
+   },
+   "invalidation_control.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "resolution_commitment.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "portability_commitment.json": {
+    "state": "present_nonempty",
+    "records": 6
+   },
+   "pre_mortem.json": {
+    "state": "present_nonempty",
+    "records": 1
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ },
+ "DX03": {
+  "artifacts": {
+   "alignment_manifest.json": {
+    "state": "present_nonempty",
+    "records": 6
+   },
+   "column_scores.tsv": {
+    "state": "present_nonempty",
+    "records": 525
+   },
+   "nominated_regions.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "method_sensitivity.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "granularity_report.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "dx03_could_not_determine.json": {
+    "state": "present_nonempty",
+    "records": 8
+   },
+   "segment_properties.json": {
+    "state": "present_nonempty",
+    "records": 6
+   },
+   "execution_log.json": {
+    "state": "present_nonempty",
+    "records": 53
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ },
+ "DX04": {
+  "artifacts": {
+   "structures_manifest.json": {
+    "state": "present_nonempty",
+    "records": 6
+   },
+   "superposition.tsv": {
+    "state": "present_nonempty",
+    "records": 1993
+   },
+   "region_nominations.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "null_report.json": {
+    "state": "present_nonempty",
+    "records": 25
+   },
+   "prediction_validity.json": {
+    "state": "present_nonempty",
+    "records": 5
+   },
+   "dx04_could_not_determine.json": {
+    "state": "present_nonempty",
+    "records": 7
+   },
+   "rejected_candidates.json": {
+    "state": "present_nonempty",
+    "records": 8
+   },
+   "execution_log.json": {
+    "state": "present_nonempty",
+    "records": 53
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ },
+ "DX05": {
+  "artifacts": {
+   "synthesis.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "polarity.json": {
+    "state": "present_nonempty",
+    "records": 1
+   },
+   "delta_over_prior.json": {
+    "state": "present_nonempty",
+    "records": 15
+   },
+   "dx05_could_not_determine.json": {
+    "state": "present_nonempty",
+    "records": 9
+   },
+   "negative_results.json": {
+    "state": "present_nonempty",
+    "records": 8
+   }
+  },
+  "missing": [],
+  "written_in_notool_stage": [],
+  "complete": true
+ }
+}

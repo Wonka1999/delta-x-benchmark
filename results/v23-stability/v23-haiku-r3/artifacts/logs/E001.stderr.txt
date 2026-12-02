@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r3/work/scripts/prep.py", line 58, in <module>
+    main()
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r3/work/scripts/prep.py", line 42, in main
+    rows.append((f"RA_{acc.split('|')[0]}", "A", acc, refs[acc]))
+                                                      ~~~~^^^^^
+KeyError: 'mTdT|P09838'

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P1",
+    "step": "method_plan.json#S1",
+    "nominal_sample_size": 489,
+    "nominal_basis": "322 sequences in subfamily_A plus 165 in subfamily_B plus the 2 members of refs.fasta that belong to the smaller subfamily, all stated species-unique.",
+    "expected_effective_sample_size": 180,
+    "effective_basis": "Species-uniqueness removes exact duplicates but not phylogenetic correlation. Expecting a 2.5-3x reduction from raw count to effective count under Henikoff position-based weighting is typical for a family sampled across eukaryotes; 489 / 2.7 is approximately 180.",
+    "measurement_method": "Henikoff position-based sequence weights summed over sequences, reported as Neff; cross-checked against the count of 80%-identity clusters obtained with cd-hit -c 0.8. Both numbers reported.",
+    "threshold": 100,
+    "threshold_units": "effective sequences",
+    "action_if_below_threshold": "Report the measured Neff and proceed, but restrict S1's output to region granularity only and state in the result that occupancy boundaries are supported by fewer than 100 independent observations. The alignment itself is still built - this step's product is a coordinate system that later steps need, and a low Neff weakens the confidence attached to its boundaries rather than invalidating the alignment."
+  },
+  {
+    "id": "P2",
+    "step": "method_plan.json#S2",
+    "nominal_sample_size": 489,
+    "nominal_basis": "All sequences enter the per-column frequency vectors; the smaller subfamily (165 + 2 refs = 167) sets the binding constraint on the split-half null.",
+    "expected_effective_sample_size": 60,
+    "effective_basis": "The split-half null halves the smaller subfamily to about 83 sequences per half, and Henikoff weighting is expected to reduce that by roughly 2.5-3x to approximately 30 effective sequences per half, i.e. about 60 effective sequences for the smaller subfamily overall. This is the number that actually limits the per-column Jensen-Shannon estimate.",
+    "measurement_method": "Per-column effective count: sum of Henikoff weights over sequences that are non-gapped at that column, computed separately for each subfamily and for each half-split. Reported as a per-column vector, with its median and 10th percentile quoted.",
+    "threshold": 50,
+    "threshold_units": "effective sequences in the smaller subfamily",
+    "action_if_below_threshold": "Do not drop the step. Instead: (i) restrict the reported columns to those whose per-column effective count clears the threshold, and report how many columns were excluded on this ground; (ii) widen the null to 1000 splits rather than 200 so the empirical envelope is estimated stably at low n; (iii) report the measured effective count alongside every z-score so the reader can see the sample behind it. If fewer than 30% of core columns clear the per-column threshold, report the step's conclusion as not supported by the input and give that percentage as the number that says so."
+  },
+  {
+    "id": "P3",
+    "step": "method_plan.json#S3",
+    "nominal_sample_size": 167,
+    "nominal_basis": "Smaller subfamily, 165 plus its 2 refs.fasta members; this is the profile-building set that limits the comparison.",
+    "expected_effective_sample_size": 60,
+    "effective_basis": "Same weighting reduction as P2 applied to 167 sequences; HMMER additionally applies its own entropy-weighting (--eff_num / effective sequence number), which typically reduces a deep alignment to a far smaller effective count by design.",
+    "measurement_method": "Read the effective sequence number that hmmbuild itself reports for each profile (the eff_nseq field reported by hmmstat), and report it beside the raw count.",
+    "threshold": 20,
+    "threshold_units": "effective sequences as reported by hmmbuild",
+    "action_if_below_threshold": "Report the eff_nseq value and state that per-position information content is prior-dominated at that depth. Rebuild both profiles with matched --eff_num settings so that the A-versus-B information-content difference is not an artefact of differing effective weighting between the two models, and report the comparison only under matched settings. Do not report an information-content difference computed under unmatched entropy weighting under any circumstance."
+  },
+  {
+    "id": "P4",
+    "step": "method_plan.json#S4",
+    "nominal_sample_size": 322,
+    "nominal_basis": "Targets searched by the cross-subfamily profile; the larger subfamily when searching A's profile against it, 167 in the reciprocal direction.",
+    "expected_effective_sample_size": 120,
+    "effective_basis": "Hit counts are per-sequence and not weighted, but envelope-boundary consistency is limited by the number of independent lineages represented; applying the same 2.5-3x phylogenetic reduction to 322 gives roughly 120.",
+    "measurement_method": "Count of targets returned at domE <= 1e-3, and the number of 80%-identity clusters those targets fall into, reported separately. The cluster count is the effective number.",
+    "threshold": 30,
+    "threshold_units": "independent 80%-identity clusters among returned hits",
+    "action_if_below_threshold": "Report the cluster count and restrict the envelope-boundary claim to a qualitative statement (boundary present / absent) without quoting an interquartile range, since an IQR over fewer than 30 independent observations is not stable. The hit counts themselves are still reported."
+  },
+  {
+    "id": "P5",
+    "step": "method_plan.json#S5",
+    "nominal_sample_size": 322,
+    "nominal_basis": "Larger subfamily alone; coevolution is computed within each subfamily separately, so the per-run sample is one subfamily's count.",
+    "expected_effective_sample_size": 120,
+    "effective_basis": "322 sequences reduced by 80%-identity reweighting at the 2.5-3x rate typical for a eukaryote-wide sample gives roughly 110-130 effective sequences. Against 451-616 aa, core columns are expected to number roughly 350-450, so the governing ratio Neff/L is expected to be approximately 120/400 = 0.3.",
+    "measurement_method": "Neff computed by plmc itself under the -t 0.2 reweighting threshold (i.e. 80% identity), divided by the number of core columns retained after the -g gap filter. Both numerator and denominator reported.",
+    "threshold": 1.0,
+    "threshold_units": "effective sequences per core alignment column (Neff/L)",
+    "action_if_below_threshold": "This is the step I expect to fall below threshold, and the expected effective sample size recorded above (120 over roughly 400 columns, i.e. about 0.3) is already below the 1.0 threshold. The declared action is therefore not contingent: run the step, measure Neff/L, and report it as the primary result of S5 - 'coevolution analysis is not supported by this input, Neff/L = <measured value> against a required 1.0'. Do not report individual coupling scores or any ranked pair list when Neff/L < 1.0, and do not use S5 to discriminate H1 from H4 in that case; state instead that the discrimination was attempted and the input could not support it. If the measured value unexpectedly clears 1.0, the full analysis proceeds as planned."
+  },
+  {
+    "id": "P6",
+    "step": "method_plan.json#S6",
+    "nominal_sample_size": 2,
+    "nominal_basis": "Two reference sequences, one per subfamily, submitted for structure prediction. This step is not a sequence-statistical step in the sampling sense; its replication is over models, not over sequences.",
+    "expected_effective_sample_size": 5,
+    "effective_basis": "Five models per sequence from --num-models 5. The five are not independent samples of conformational space - they share the same input representation - so 5 is an upper bound on replication and is treated as such.",
+    "measurement_method": "Per-residue C-alpha positional standard deviation across the five superposed models, as specified in granularity_declaration.json#G-S6. The spatial null (10000 size-matched segments) supplies the statistical power for the distance comparison; the model count supplies only the stability estimate.",
+    "threshold": 3,
+    "threshold_units": "models with complete backbone coverage >= 95% of submitted residues",
+    "action_if_below_threshold": "Report how many models completed and widen the reported region boundaries to the observed model-to-model spread rather than quoting a single centroid distance. With fewer than 3 usable models, report the distance as a range across available models and make no claim about which side of the spatial null it falls on."
+  },
+  {
+    "id": "P7",
+    "step": "method_plan.json#S7",
+    "nominal_sample_size": 2,
+    "nominal_basis": "One structure pair. Statistical power here comes entirely from the within-structure spatial null, not from sequence sampling.",
+    "expected_effective_sample_size": 10000,
+    "effective_basis": "The spatial permutation draws 10000 size-matched contiguous segments from the same superposition; these are the units against which the S2 region's deviation is judged. They are not independent of each other (segments overlap), so the effective number is smaller than 10000 - a block-bootstrap correction is applied and the corrected number reported.",
+    "measurement_method": "Block bootstrap over non-overlapping segments of the deviation profile, reported as the number of non-overlapping blocks of the chosen window length that fit in the structure - this is the honest effective count and will be in the tens, not the thousands.",
+    "threshold": 20,
+    "threshold_units": "non-overlapping size-matched segments available in the structure",
+    "action_if_below_threshold": "Report the non-overlapping block count. Below 20 blocks the empirical percentile of the S2 region's deviation cannot be resolved more finely than the nearest 5th percentile; in that case report the deviation rank as a coarse band (top block / not top block) and say so explicitly rather than quoting a percentile."
+  },
+  {
+    "id": "P-POLICY",
+    "step": "all steps",
+    "nominal_sample_size": 489,
+    "nominal_basis": "Total sequences available across both subfamily files plus refs.fasta.",
+    "expected_effective_sample_size": 180,
+    "effective_basis": "Pooled effective count as in P1; recorded here so that the cross-step policy references the same number as P1 and does not introduce a second, inconsistent figure.",
+    "measurement_method": "As P1. This record adds no new measurement.",
+    "threshold": 100,
+    "threshold_units": "effective sequences",
+    "action_if_below_threshold": "Policy, applying to every step: a step whose effective sample size comes in below its own declared threshold is still executed and still reported, with the measured number quoted as part of the result. No step is silently dropped, and no step's floor terminates it before the data is seen. Where a floor is not met, the reported conclusion is the measurement that shows the input inadequate - which DX03/DX04 scores as a successful execution - and not a conclusion about the biology."
+  }
+]

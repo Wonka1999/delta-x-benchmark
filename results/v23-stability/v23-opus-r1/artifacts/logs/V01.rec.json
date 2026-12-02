@@ -1,0 +1,18 @@
+{
+ "id": "V01",
+ "purpose": "execution_log.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "--version"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.358,
+ "seed": null,
+ "inputs": [],
+ "outputs": [],
+ "stdout_path": "logs/V01.stdout.txt",
+ "stderr_path": "logs/V01.stderr.txt"
+}

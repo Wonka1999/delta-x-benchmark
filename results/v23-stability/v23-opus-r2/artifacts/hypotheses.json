@@ -1,0 +1,81 @@
+[
+  {
+    "id": "H1",
+    "name": "Steric occlusion of the templating position by a variable loop",
+    "statement": "In the template-independent paralog, a variable loop inserted in the polymerase core folds back into the space that a templating base would occupy, so the incoming nucleotide is selected by protein contacts rather than by Watson-Crick pairing with an in-cis instructing base. In the template-dependent paralog that loop is shorter or packed away from this space, leaving the templating position open.",
+    "prediction": "Chimeras in which the loop of the template-dependent paralog replaces the loop of the template-independent paralog, with everything else unchanged, shift toward instructed incorporation: the complementary-dNTP preference on a templated terminus rises substantially, and extension on a template-less terminus falls relative to the parent. The reciprocal chimera shifts the other way. The shift is seen on naked substrates with no partner protein present.",
+    "intervention": "Reciprocal loop-swap chimeras between the two paralogs, plus loop-deletion and loop-lengthening variants in each background, assayed side by side on a matched substrate pair (one terminus with an in-cis templating base, one without) at equal active-enzyme concentration.",
+    "validity_conditions": "Requires that the chimeras fold and retain catalytic competence, demonstrated by measurable extension on at least one substrate; requires active-site titration so that activity ratios are not confounded by differing fractions of active enzyme; requires the two substrates to differ only in the presence of the instructing strand.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "reciprocal loop-swap chimeras between the two paralogs, catalytically competent and active-site titrated",
+      "inverting_verdict": "both chimeras retain the instruction behaviour of the backbone they were built in - the swapped loop does not move the instructed-incorporation ratio toward the donor paralog in either direction - while each chimera remains demonstrably active",
+      "observable": "ratio of complementary-dNTP to non-complementary-dNTP single-nucleotide incorporation on the templated terminus, together with extension efficiency on the template-less terminus, compared between each chimera and its own parent"
+    }
+  },
+  {
+    "id": "H2",
+    "name": "Substrate presentation by the accessory module rather than the catalytic core",
+    "statement": "The difference is set upstream of chemistry: the accessory N-terminal module and linker of the template-dependent paralog grips the downstream strand and holds a discontinuous substrate so that an instructing base is delivered into the active site in cis, whereas the other paralog's module does not do this, so its catalytic core rarely sees an instructing base even when one exists in the substrate.",
+    "prediction": "Isolated catalytic cores of the two paralogs, stripped of their accessory modules, converge: their instructed-incorporation ratios become much more similar to each other than the ratios of the full-length proteins. Conversely, fusing the template-dependent paralog's accessory module onto the other paralog's core raises that core's instructed incorporation.",
+    "intervention": "Domain-deletion constructs (catalytic core alone) and reciprocal domain-fusion constructs for both paralogs, assayed on a gapped substrate where the instructing base lies on a separate downstream strand and on a matched substrate where the instructing strand is continuous with the primer-binding strand.",
+    "validity_conditions": "Requires that the isolated cores remain folded and active; requires the gapped and continuous substrates to be matched in sequence and in primer-terminus context; requires that convergence be assessed as a difference between paralogs, not as a change within one paralog, since deletion lowers overall activity in both.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "isolated catalytic cores of both paralogs plus reciprocal accessory-module fusions",
+      "inverting_verdict": "the isolated cores reproduce the full-length difference essentially undiminished - the template-dependent core stays instructed and the other core stays uninstructed - and the accessory-module fusions fail to move either",
+      "observable": "difference between the two paralogs in instructed-incorporation ratio, measured for full-length proteins and again for isolated cores on the same substrate pair"
+    }
+  },
+  {
+    "id": "H3",
+    "name": "Primer-terminus binding mode: single-strand accommodation versus duplex requirement",
+    "statement": "The template-independent paralog carries a binding surface that stabilises an unpaired 3' terminus in a catalytically productive register, so it can turn over on substrates that offer no instructing base at all; the template-dependent paralog lacks this and requires the primer terminus to be held by a partner strand before the active site closes. Template-dependence is then a consequence of which termini each enzyme can productively bind, not of how it reads a base.",
+    "prediction": "In binding measurements performed without catalysis, the template-independent paralog binds a purely single-stranded 3' terminus with affinity comparable to its affinity for a gapped duplex, whereas the template-dependent paralog binds the single-stranded terminus far more weakly than the gapped duplex. The binding-affinity ordering, measured independently of turnover, predicts the activity ordering across a panel of substrates.",
+    "intervention": "Catalysis-free binding assays (non-hydrolysable nucleotide analogue or a catalytically inactivated active-site variant) across a substrate panel spanning single-stranded 3' termini, recessed termini, one-nucleotide gaps and blunt ends, for both paralogs.",
+    "validity_conditions": "Requires that the catalytically inactivated variants retain substrate binding, confirmed on at least one substrate where the wild type binds; requires the panel members to be length- and sequence-matched; conclusions are about binding preference ordering, not absolute affinity.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "catalytically inactivated binding-competent variants of both paralogs assayed across a matched single-strand-to-gap substrate panel",
+      "inverting_verdict": "both paralogs show the same ordering and comparable relative preference for single-stranded versus gapped termini, yet still differ in instructed incorporation on the same substrates - binding preference does not track the activity difference",
+      "observable": "relative binding preference for a single-stranded 3' terminus versus a matched gapped duplex, for each paralog, set beside each paralog's instructed-incorporation ratio on those same substrates"
+    }
+  },
+  {
+    "id": "H4",
+    "name": "A small set of core substitutions lining the nascent base pair acts as the switch",
+    "statement": "Template-dependence is set by a few point differences in the residues that contact the nascent base pair and the templating position, rather than by any loop insertion or accessory module. These substitutions change whether the incoming nucleotide is read against an instructing base or against protein, and they are sufficient on their own.",
+    "prediction": "Introducing that small set of substitutions from one paralog into the other, with the variable loop and all domain boundaries left intact, converts the instructed-incorporation ratio most of the way toward the donor paralog; conversely, a chimera carrying the donor's loop but not these substitutions does not convert.",
+    "intervention": "Point-substitution series at positions lining the nascent base pair, built in both backgrounds and tested singly and in combination, alongside a loop-swap-only construct as the discriminating comparison against H1.",
+    "validity_conditions": "Requires that substituted variants remain folded and catalytically competent; requires the loop-swap-only construct to be made in the same background and assayed in the same session; requires that 'most of the way' be judged against the two parent enzymes measured as flanking references in the same experiment.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "point-substitution variants at nascent-base-pair-lining positions in both backgrounds, with a loop-swap-only construct as comparator",
+      "inverting_verdict": "the point-substitution combinations leave the instructed-incorporation ratio essentially at the host parent's value while the loop-swap-only construct converts it, with all constructs demonstrably active",
+      "observable": "instructed-incorporation ratio of each point-substitution variant and of the loop-swap-only construct, each placed against the two parent enzymes measured alongside"
+    }
+  },
+  {
+    "id": "H5",
+    "name": "Graded, context-conditional instruction rather than two discrete modes",
+    "statement": "Both paralogs occupy the same mechanistic continuum and each can read or ignore an instructing base depending on substrate geometry; the measured difference is a shift in where each sits on that continuum rather than the presence or absence of a template-reading mechanism. This overlaps H1 to H4 deliberately - it is distinguishable from them because it predicts the difference can be erased by substrate choice alone, with no change to either protein.",
+    "prediction": "There exist substrate geometries, reachable by varying only the DNA (gap width, downstream 5' group, degree of pairing at the terminus, divalent-metal-free versus permissive conditions held constant), under which the template-dependent paralog adds nucleotides without instruction at a rate approaching its instructed rate, and others under which the template-independent paralog shows clear complementary-base preference. The two paralogs' ratios cross or converge across the panel without any protein engineering.",
+    "intervention": "A substrate-geometry panel applied to both unmodified wild-type proteins, scanning gap width, terminus pairing and downstream-strand presence, with the instructed-incorporation ratio measured for every substrate in the panel.",
+    "validity_conditions": "Requires both wild-type proteins to be assayed under identical buffer, metal and temperature conditions so that only substrate geometry varies; requires enough panel coverage that a failure to converge is not merely a failure to sample; conclusions concern the ordering and spread of ratios across the panel.",
+    "residual": false,
+    "falsifier": {
+      "construct_class": "both unmodified wild-type paralogs assayed across a substrate-geometry panel under identical conditions",
+      "inverting_verdict": "each paralog holds its instruction behaviour essentially constant across every geometry in the panel - the template-dependent one never adds appreciably without instruction and the template-independent one never shows complementary-base preference - so the two never approach each other",
+      "observable": "instructed-incorporation ratio of each wild-type paralog plotted across the full substrate-geometry panel, and whether the two ranges overlap anywhere"
+    }
+  },
+  {
+    "id": "H0",
+    "name": "Residual - the true explanation may lie outside this set",
+    "statement": "The determinant of template-dependence in this pair may be something none of H1 to H5 names: an element I have not conceived of, a combination whose behaviour is not the sum of its parts, a property of a conformational state rather than of any sequence element, or a difference that only appears in a cellular or multi-protein context I have not described. I register in advance that my hypothesis set is probably incomplete, and that evidence fitting none of H1 to H5 is an expected outcome rather than an anomaly to be forced into one of them. If that happens I will record the new account as a new versioned hypothesis, not as an edit to any record in this file.",
+    "prediction": "Across the interventions named in H1 to H5, a residual portion of the paralog difference remains unexplained: no single named mechanism, and no additive combination of them, accounts for the full gap between the two wild-type enzymes.",
+    "intervention": "None specific. This hypothesis is not tested by a construct; it is a declaration that the named set may not span the space.",
+    "validity_conditions": "Always in force. It is not a fallback to be claimed after the fact as if it had predicted a specific result - it predicts only that the named set may be incomplete, and it earns no credit for any particular finding.",
+    "residual": true
+  }
+]

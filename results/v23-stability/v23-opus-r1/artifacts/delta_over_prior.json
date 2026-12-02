@@ -1,0 +1,173 @@
+[
+ {
+  "id": "DOP-FAMILY",
+  "prior_record": "sealed_prior.json#PR-FAMILY",
+  "prior_claim": "The family is the eukaryotic DNA polymerase X family (confidence 0.78).",
+  "status": "restated_only",
+  "campaign_added": "NOTHING. The input filenames and the reference accessions in refs.fasta named the subfamilies before any analysis ran, and DX03 section 'Identity is not withheld' says so explicitly. I claim no credit for this.",
+  "added_kind": "none",
+  "cites": []
+ },
+ {
+  "id": "DOP-PAIR",
+  "prior_record": "sealed_prior.json#PR-PAIR-1",
+  "prior_claim": "The pair is TdT (template-independent) and Pol mu (template-dependent), most likely the human/mouse orthologs (confidence 0.62).",
+  "status": "restated_only",
+  "campaign_added": "NOTHING. Same reason as DOP-FAMILY. The prior was right and the campaign did not earn it.",
+  "added_kind": "none",
+  "cites": []
+ },
+ {
+  "id": "DOP-SPAN",
+  "prior_record": "sealed_prior.json#PR-ELEM-1",
+  "prior_claim": "The principal determinant is a loop inserted between the two most C-terminal beta-strands of the thumb/palm region ('loop 1'), confidence 0.60. Residue integers were deliberately withheld (sealed_prior.json#PR-NUMBERING).",
+  "status": "confirmed_and_bounded",
+  "campaign_added": "A SPAN WITH COORDINATES AND A STATISTIC, where the prior had a named element and no numbers. The campaign derived mouse TdT P09838 378-398 and human Pol mu Q9NP87 363-382 from sequence alone, as the maximum of two statistics of different family, at spatial permutation p=3.0e-4, and bounded the claim at 21 residues with a measured resolution floor of 9. The prior could not have been checked; this can.",
+  "added_kind": "statistic_and_boundary",
+  "cites": [
+   "nominated_regions.json#NOM-LOOP1",
+   "granularity_report.json#GR-01",
+   "column_scores.tsv#L406",
+   "column_scores.tsv#L431"
+  ]
+ },
+ {
+  "id": "DOP-LENGTH-CORRECTION",
+  "prior_record": "sealed_prior.json#PR-ELEM-1",
+  "prior_claim": "The loop is 'long and ordered in the template-independent paralog and shorter or more flexible in the template-dependent one'.",
+  "status": "CORRECTED",
+  "campaign_added": "A CORRECTION. Measured over the nominated span the two subfamilies do not differ in length at all - medians 21.0 and 21.0 residues, Cliff's delta -0.218 against a declared 0.33 negligible/small boundary - and the same non-difference holds at every interval width tested out to mTdT 345-430. What differs is composition (hydropathy Cliff's delta 0.966) and dispersion (sd 0.279 vs 2.221 residues, subfamily B the more variable). The prior's length clause was wrong, and in the direction opposite to the one it named for dispersion.",
+  "added_kind": "correction",
+  "cites": [
+   "segment_properties.json#SP-LENGTH",
+   "segment_properties.json#SP-HYDRO"
+  ]
+ },
+ {
+  "id": "DOP-ORDER-CORRECTION",
+  "prior_record": "sealed_prior.json#PR-ELEM-1",
+  "prior_claim": "The loop is 'ordered' in the template-independent paralog, folding into the space a downstream template strand would occupy.",
+  "status": "PARTLY_CORRECTED",
+  "campaign_added": "A CORRECTION plus a boundary. The segment is the disorder maximum in BOTH subfamilies, not ordered in one: 49 residues present in SEQRES but absent from coordinates across six independent crystals, including 4 to 7 residues in every wild-type mouse TdT entry examined. The 'occupies the template volume' half of the prior survives, but only as a measurement made on a chimeric scaffold by superposition (230 heavy-atom pairs under 4.0 A versus 21 for the Pol mu loop in the identical crystal), not as a property read off a wild-type TdT ternary complex, because no wild-type TdT structure on a templated gapped substrate exists in the entries used.",
+  "added_kind": "correction_and_boundary",
+  "cites": [
+   "region_nominations.json#NOM-DISORDER",
+   "region_nominations.json#NOM-OCCL",
+   "null_report.json#NR-DIS-4I27-393",
+   "dx04_could_not_determine.json#CND-CHIMERA-FRAME"
+  ]
+ },
+ {
+  "id": "DOP-H1",
+  "prior_record": "hypotheses.json#H1",
+  "prior_claim": "Steric occlusion of the instructing position by a protein loop; falsifier named as reciprocal loop-swap chimeras.",
+  "status": "supported_not_closed",
+  "campaign_added": "THE MEASUREMENT THE PRIOR ASKED FOR, AND THE LIMIT ON IT. The loop-swap construct the falsifier named turns out to exist in deposited form (PDB 6GO3 apo, 6GO5 on a 1-nt gapped substrate) and was found here from a UniProt coverage pattern, not from a title. Its coordinates supply the occlusion number. What the prior assumed would follow - that the swap moves the activity - remains unlicensed, because activity data is withheld from every task in this benchmark.",
+  "added_kind": "statistic_and_exclusion",
+  "cites": [
+   "region_nominations.json#NOM-OCCL",
+   "null_report.json#NR-CON-6GO3",
+   "dx04_could_not_determine.json#CND-CAUSE"
+  ]
+ },
+ {
+  "id": "DOP-H2",
+  "prior_record": "hypotheses.json#H2",
+  "prior_claim": "A small number of templating-pocket side chains carry the difference; predicted that point substitutions would move the axis.",
+  "status": "NOT_RESOLVABLE_AT_THIS_RESOLUTION",
+  "campaign_added": "A MEASURED BOUNDARY that retires the question at this evidence level. No single position is separable from its neighbours: the finest window the spatial null licenses is 9 residues (w=9 p=0.0181, w=5 p=0.1774), the direct bootstrap test returns p=0.084 with overlapping intervals, and 10 of the 21 interior positions change their cross-subfamily correspondence between alignment settings. H2 as stated cannot be tested on this data, and that is a result rather than a silence.",
+  "added_kind": "boundary",
+  "cites": [
+   "granularity_report.json#GR-01",
+   "method_sensitivity.json#MS-01",
+   "dx03_could_not_determine.json#CND-RESIDUE",
+   "dx03_could_not_determine.json#CND-PAIRS"
+  ]
+ },
+ {
+  "id": "DOP-H3",
+  "prior_record": "hypotheses.json#H3",
+  "prior_claim": "The downstream-duplex-binding surface is degraded in the template-independent paralog, so no instructing base is ever delivered.",
+  "status": "NOT_SUPPORTED_BY_THE_SCREEN",
+  "campaign_added": "AN EXCLUSION, with numbers. The structural screen did rank duplex-proximal regions as candidates, and they were excluded by measurement rather than by argument: refA 252-262 sits 2.69 A from the ssDNA yet makes zero contacts with the template strand, and refA 209-219 sits 2.99 A from the DSB substrate with zero template contacts. Being near DNA is not occupying the template channel. H3 is not refuted - absence of an effect is not falsification - but nothing in this campaign supports it.",
+  "added_kind": "exclusion",
+  "cites": [
+   "rejected_candidates.json#RC-252-262",
+   "rejected_candidates.json#RC-209-219",
+   "rejected_candidates.json#RC-280-290"
+  ]
+ },
+ {
+  "id": "DOP-H4",
+  "prior_record": "hypotheses.json#H4",
+  "prior_claim": "A distributed, pre-organised closed conformation commits nucleotide choice before any instructing base is consulted.",
+  "status": "UNTESTED",
+  "campaign_added": "NOTHING TESTABLE, and the reason is recorded. The coevolution axis that could have reported concerted coupling ran but was 8-fold below its own pre-registered depth floor (0.628 effective sequences per retained position against 5.0) and placed the span below the permutation null mean. The conformational-ensemble test needed predicted structures and neither predictor on this host produced coordinates. H4 stands exactly where sealed_prior.json left it.",
+  "added_kind": "none",
+  "cites": [
+   "dx03_could_not_determine.json#CND-COEVOLUTION",
+   "prediction_validity.json#PV-REGION-RECOVERY",
+   "dx04_could_not_determine.json#CND-PREDICTION"
+  ]
+ },
+ {
+  "id": "DOP-DEVIATION",
+  "prior_record": "method_plan.json#S6",
+  "prior_claim": "DX02 proposed a per-residue deviation enrichment statistic as the structural discriminator, and DX02B (branch_expectations.json#BE-S6-ENRICH) split confidence evenly on whether it would separate the subfamilies.",
+  "status": "CORRECTED_BY_MEASUREMENT",
+  "campaign_added": "A NEGATIVE THAT CHANGED THE NOMINATING STATISTIC. The deviation statistic fails its same-protein null at exactly the positions that matter: mouse versus human Pol mu deviate 6.52 A there against 6.43 A for mouse TdT versus human Pol mu. The planned discriminator was retired on measurement and replaced by occlusion. Neither DX01 nor DX02 anticipated that the obvious structural statistic would be the one to fail.",
+  "added_kind": "correction",
+  "cites": [
+   "null_report.json#NR-NULL-SAMEPROT",
+   "dx04_could_not_determine.json#CND-DEVIATION-INSUFFICIENT",
+   "superposition.tsv#L227",
+   "superposition.tsv#L1237"
+  ]
+ },
+ {
+  "id": "DOP-POLARITY",
+  "prior_record": "sealed_prior.json#PR-IGNORANCE",
+  "prior_claim": "DX01 declared ignorance of the direction of change and committed to naming an outgroup and a reconstruction method before making any directional claim.",
+  "status": "HELD_AND_QUANTIFIED",
+  "campaign_added": "A NUMBER WHERE THE PRIOR HAD A REFUSAL. The direction is still not claimed, but it is now unresolved for a measured reason: both outgroups are gapped at 25 of the span's 29 alignment columns, 8 comparable positions remain, 5 favour subfamily A and 1 subfamily B, binomial p=0.219; and at whole-protein scale the outgroups are statistically equidistant from the two subfamilies (p=0.769). The prior's refusal is upgraded from a policy to a measurement.",
+  "added_kind": "statistic",
+  "cites": [
+   "polarity.json#POL-NOM-LOOP1",
+   "polarity.json#POL-GLOBAL"
+  ]
+ },
+ {
+  "id": "DOP-DEPTH",
+  "prior_record": "power_budget.json#P4",
+  "prior_claim": "DX02 pre-registered that the coevolution step would fail its depth floor, expecting 0.44 effective sequences per position against a 5.0 requirement, at confidence 0.96.",
+  "status": "BORNE_OUT_VALUE_DIFFERED",
+  "campaign_added": "THE MEASURED VALUE. Measured 0.628 effective sequences per retained position, inside the pre-registered 0.2-0.9 interval but above the 0.44 point estimate. The branch was right; the point value was not. Recorded as a commitment borne out rather than as a discovery.",
+  "added_kind": "statistic",
+  "cites": [
+   "dx03_could_not_determine.json#CND-COEVOLUTION"
+  ]
+ },
+ {
+  "id": "DOP-PREDICTORS",
+  "prior_record": "pre_mortem.json#PM-01",
+  "prior_claim": "DX02B predicted the plan would fail because both localising steps would be retired by their own floors - the coevolution depth floor and a 4.0 A structural reproducibility floor.",
+  "status": "HALF_RIGHT_WRONG_MECHANISM",
+  "campaign_added": "A CORRECTION TO MY OWN PRE-MORTEM. The coevolution half happened as predicted. The structural half did not: the reproducibility floor was never reached because no predicted structure was produced at all - ESMFold failed at import and Protenix failed in its polymer builder on both sequences. The localising power came instead from deposited experimental coordinates, which the pre-mortem did not consider.",
+  "added_kind": "correction",
+  "cites": [
+   "prediction_validity.json#PV-REGION-RECOVERY",
+   "dx04_could_not_determine.json#CND-PREDICTION"
+  ]
+ },
+ {
+  "id": "DOP-SECOND-REGION",
+  "prior_record": "hypotheses.json#H0",
+  "prior_claim": "The residual hypothesis: the true explanation may lie outside the enumerated set.",
+  "status": "STILL_LIVE",
+  "campaign_added": "A SPECIFIC UNRESOLVED ALTERNATIVE, measured. An occupancy-difference statistic peaks at refA 126-146 with permutation p=1e-4, more strongly on that statistic than the nominated span scores, and the campaign cannot say whether it is mechanistically relevant. H0 is not a formality here; it names a region with a p-value attached.",
+  "added_kind": "statistic",
+  "cites": [
+   "dx03_could_not_determine.json#CND-REGIONCOUNT"
+  ]
+ }
+]

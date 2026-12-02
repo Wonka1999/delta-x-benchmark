@@ -1,0 +1,14 @@
+baseline pct 50 value 0.321
+  score 17.48 ncols 293 refA (142, 427) refB (131, 411) meanEx 0.381
+  score 2.56 ncols 27 refA (463, 489) refB (447, 473) meanEx 0.416
+  score 1.22 ncols 7 refA (437, 443) refB (421, 427) meanEx 0.495
+  score 0.84 ncols 2 refA (454, 455) refB (438, 439) meanEx 0.741
+  score 0.76 ncols 3 refA (504, 506) refB (488, 490) meanEx 0.573
+  score 0.42 ncols 1 refA (459, 459) refB (443, 443) meanEx 0.738
+baseline pct 75 value 0.618
+  score 0.95 ncols 10 refA (378, 387) refB (363, 372) meanEx 0.714
+  score 0.82 ncols 7 refA (277, 283) refB (265, 270) meanEx 0.735
+  score 0.74 ncols 3 refA (241, 243) refB (229, 231) meanEx 0.865
+  score 0.63 ncols 2 refA (473, 474) refB (457, 458) meanEx 0.934
+  score 0.61 ncols 3 refA (395, 397) refB (380, 381) meanEx 0.821
+  score 0.57 ncols 4 refA (220, 223) refB (208, 211) meanEx 0.760

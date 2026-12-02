@@ -1,0 +1,3 @@
+{"id": "E02_mafft_auto", "exit_code": 1, "wall_clock_s": 0.396}
+{"id": "E03_mafft_ft1", "exit_code": 0, "wall_clock_s": 1.21}
+DONE

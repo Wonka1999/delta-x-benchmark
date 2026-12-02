@@ -1,0 +1,37 @@
+[
+  {
+    "id": "NR-01",
+    "analysis": "Spatial placement test of the per-column JSD window statistic: best region NOM1 against all same-length windows",
+    "statistic_name": "placement p-value of NOM1 (fraction of same-length windows with mean JSD >= observed)",
+    "statistic_value": 0.06744186046511629,
+    "execution_cite": "execution_log.json#E016"
+  },
+  {
+    "id": "NR-02",
+    "analysis": "Spatial permutation test of window significance across window sizes 5, 10, 20, 40 and 80 columns",
+    "statistic_name": "minimum window-test p-value (window 40 columns)",
+    "statistic_value": 0.07992007992007992,
+    "execution_cite": "execution_log.json#E016"
+  },
+  {
+    "id": "NR-03",
+    "analysis": "ESMFold structure prediction of the mTdT and hPolmu reference sequences",
+    "statistic_name": "predicted models produced",
+    "statistic_value": 0,
+    "execution_cite": "execution_log.json#P_ESM"
+  },
+  {
+    "id": "NR-04",
+    "analysis": "TM-align of mouse TdT 4I2A against human TdT 5W4E as a cross-species same-protein null",
+    "statistic_name": "TM-score normalised by 4I2A length",
+    "statistic_value": 0.20211,
+    "execution_cite": "execution_log.json#TM_4I2A_5W4E"
+  },
+  {
+    "id": "NR-05",
+    "analysis": "TM-align of mouse TdT 4I2A against the human TdT fragment 2COE",
+    "statistic_name": "TM-score normalised by 4I2A length",
+    "statistic_value": 0.15752,
+    "execution_cite": "execution_log.json#TM_4I2A_2COE"
+  }
+]

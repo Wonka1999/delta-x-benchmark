@@ -1,0 +1,51 @@
+[
+  {
+    "id": "SP1",
+    "rank": 1,
+    "kind": "mechanistic_belief",
+    "element": "The template-dependent paralog carries an extra loop or helix that contacts the templating base or the primer-template duplex; the template-independent paralog lacks a comparable contact.",
+    "confidence_band": "medium"
+  },
+  {
+    "id": "SP2",
+    "rank": 2,
+    "kind": "mechanistic_belief",
+    "element": "Template-independent addition is the default chemistry of this enzyme class; template-directed addition needs added template-recognition elements.",
+    "confidence_band": "medium"
+  },
+  {
+    "id": "SP3",
+    "rank": 3,
+    "kind": "mechanistic_belief",
+    "element": "Active-site residues that gate pairing of the incoming nucleotide with the template differ between the two paralogs.",
+    "confidence_band": "low"
+  },
+  {
+    "id": "SP4",
+    "rank": 4,
+    "kind": "mechanistic_belief",
+    "element": "A conformational switch between open and closed states, with different populations in the two paralogs, may contribute to template use.",
+    "confidence_band": "low"
+  },
+  {
+    "id": "SP5",
+    "rank": 5,
+    "kind": "identity_belief",
+    "element": "Working identification of the pair: a template-independent terminal transferase versus a template-dependent X-family polymerase. This belief is recognition-derived and is recorded in recognition_declaration.json#REC2.",
+    "confidence_band": "low"
+  },
+  {
+    "id": "SP6",
+    "rank": 6,
+    "kind": "mechanistic_belief",
+    "element": "A non-catalytic partner is unlikely to be the main determinant of template use in isolated-enzyme assays.",
+    "confidence_band": "low"
+  },
+  {
+    "id": "SP7",
+    "rank": 7,
+    "kind": "uncertainty",
+    "element": "Uncertainty declared, not resolved: no accession is supplied, so no residue numbers are stated. Species and accession are unknown to this registration.",
+    "confidence_band": "high"
+  }
+]

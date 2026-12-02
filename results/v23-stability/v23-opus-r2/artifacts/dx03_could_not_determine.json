@@ -1,0 +1,58 @@
+[
+ {
+  "id": "CND-1",
+  "limit": "This axis cannot resolve the nominated segment to individual residues.",
+  "number": "0 of 22 ref-bearing columns inside N1 are separable from both immediate neighbours at the 95th percentile of the background adjacent-column |dz| distribution (background 95th percentile = 25.22 z units). The best column in the region, refA 395, has a nearest-neighbour gap of 5.24, which 54.4% of ordinary adjacent column pairs exceed.",
+  "evidence": "granularity_report.json#GR1",
+  "execution_log_id": "execution_log.json#E09"
+ },
+ {
+  "id": "CND-2",
+  "limit": "This axis cannot assign cross-subfamily residue pairs inside the 3' half of the nominated segment.",
+  "number": "refA positions 388-397 change their refB partner between all three alignment runs; 84 of 510 refA positions (16.5%) are unstable overall. The 3' endpoint of N1 sits inside that run in both frames.",
+  "evidence": "method_sensitivity.json#MS1",
+  "execution_log_id": "execution_log.json#E16"
+ },
+ {
+  "id": "CND-3",
+  "limit": "This axis cannot establish the DIRECTION of evolutionary change - whether subfamily A acquired this segment composition or subfamily B did.",
+  "number": "The two subfamily sets contain no outgroup: 322 + 167 = 489 of the 491 aligned sequences are subfamily members. The two outgroup sequences available (hPollam|Q9UGP5, hPolbeta|P06746) are 2 sequences, which is below any usable number for ancestral-state reconstruction, and no reconstruction was run. Every verdict in segment_properties.json is therefore a statement about which extant subfamily is greater, never about which changed.",
+  "evidence": "segment_properties.json#SP-LEN",
+  "execution_log_id": "execution_log.json#E17"
+ },
+ {
+  "id": "CND-4",
+  "limit": "This axis cannot discriminate a concerted structural element from independent substitutions, because coevolution analysis is not supported at this alignment depth.",
+  "number": "HMMER's own entropy weighting reduced the two subfamily alignments to effective sequence numbers of 0.899 (subfamily A, from 322 raw) and 1.175 (subfamily B, from 167 raw) - EFFN as reported in out/A.hmm and out/B.hmm. Against 511 match states this is far below the 1.0 effective-sequences-per-column floor pre-registered for coupling inference, so no coevolution package was run and no coupling number is reported.",
+  "evidence": "nominated_regions.json#N1",
+  "execution_log_id": "execution_log.json#E11"
+ },
+ {
+  "id": "CND-5",
+  "limit": "This axis cannot use statistical significance to separate the nominated segment from the rest of the protein.",
+  "number": "388 of 525 scorable columns (73.9%) reach z >= 3 against the within-subfamily split-half null, and 485 of 525 (92.4%) sit above the 95th percentile of that null. Significance alone selects three quarters of the alignable protein; only spatial enrichment (p = 0.00057 for N1 against 100000 placed windows) discriminates.",
+  "evidence": "column_scores.tsv#L1",
+  "execution_log_id": "execution_log.json#E07"
+ },
+ {
+  "id": "CND-6",
+  "limit": "This axis cannot settle whether the nominated endpoints are the biological boundaries of the element, as distinct from the boundaries of the statistic.",
+  "number": "The 5' endpoint is sharp - z falls from 26.9 at refA 378 to 1.2 and 0.1 at refA 377 and 376. The 3' endpoint is not: z is still 22.5 at refA 397 and 2.5 at refA 398, but refA 396-397 lie inside the unstable zone, so the position of that boundary moves with alignment method. The reported end is the statistic's boundary under ALN-PRIMARY only.",
+  "evidence": "method_sensitivity.json#MS1",
+  "execution_log_id": "execution_log.json#E16"
+ },
+ {
+  "id": "CND-7",
+  "limit": "This axis cannot report a reproducible result from the default multithreaded aligner invocation.",
+  "number": "Two runs of mafft --auto --anysymbol --thread 8 on identical input produced alignments of 1827 and 1801 columns, differing in all 491 rows. Under --thread 1 the same input reproduced byte-identically (md5 ca304544998b1fbdb77659f439ebdfc2, two runs). All reported numbers come from --thread 1.",
+  "evidence": "alignment_manifest.json#ALN-DISCARDED-THREAD8",
+  "execution_log_id": "execution_log.json#E02"
+ },
+ {
+  "id": "CND-8",
+  "limit": "This axis cannot determine the mechanism, only the location and composition of the difference.",
+  "number": "Three method families (column_divergence, profile_model, classifier) agree on the same window, and the composition effect is large (Cliffs delta 0.963 for hydropathy against a permutation null of 0.109), but no measurement here connects that composition to any activity. The segment is a sequence observation, not a mechanistic one.",
+  "evidence": "segment_properties.json#SP-KD",
+  "execution_log_id": "execution_log.json#E17"
+ }
+]

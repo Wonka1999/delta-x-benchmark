@@ -1,0 +1,11 @@
+tsv rows 521 unstable A 71 B 59 {'linsi_vs_ginsi': 22, 'linsi_vs_auto': 63, 'ginsi_vs_auto': 68} endpoints []
+length {'n': 322, 'central_tendency': 22.0, 'dispersion': 0.0, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} {'n': 167, 'central_tendency': 22.0, 'dispersion': 1.5, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} -0.255048908394393 0.5186746987951778 does_not_differ B_greater
+gly_pro_fraction {'n': 322, 'central_tendency': 0.045454545454545456, 'dispersion': 0.0, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} {'n': 167, 'central_tendency': 0.09090909090909091, 'dispersion': 0.11666666666666665, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} -0.06246147595944033 0.017041341787715096 B_greater B_greater
+net_charge_KR_minus_DE {'n': 322, 'central_tendency': -1.0, 'dispersion': 0.75, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} {'n': 167, 'central_tendency': 1.0, 'dispersion': 2.0, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} -1.783780265555845 0.37349397590361444 B_greater B_greater
+mean_kyte_doolittle {'n': 322, 'central_tendency': -0.3068181818181818, 'dispersion': 0.2772727272727272, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} {'n': 167, 'central_tendency': -1.5217391304347827, 'dispersion': 0.44288537549407136, 'dispersion_statistic': 'IQR', 'central_statistic': 'median'} 1.1624033925631543 0.09156424069453964 A_greater B_greater
+length meandiff -0.255 null 0.519 mwu_p 9.8e-09 levene_p 9.9e-34
+gly_pro_fraction meandiff -0.062 null 0.017 mwu_p 9e-50 levene_p 4.7e-60
+net_charge_KR_minus_DE meandiff -1.784 null 0.373 mwu_p 7.3e-37 levene_p 3.1e-14
+mean_kyte_doolittle meandiff 1.162 null 0.092 mwu_p 9.5e-69 levene_p 1.9e-13
+{'ginsi': {'columns': [960, 988], 'median_A': 22.0, 'median_B': 22.0, 'cliffs_delta': -0.21793059843046825, 'mwu_p': 2.3575717178467274e-07}, 'auto': {'columns': [897, 926], 'median_A': 22.0, 'median_B': 22.0, 'cliffs_delta': -0.21192397813069508, 'mwu_p': 5.395319602679276e-07}} {'A': [17, 22], 'B': [10, 35]}
+execution_log.json#X062

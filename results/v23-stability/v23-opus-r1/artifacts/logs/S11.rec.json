@@ -1,0 +1,30 @@
+{
+ "id": "S11",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/crossnull.py",
+  "dx04/results/crossnull.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.173,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/crossnull.py",
+   "sha256": "5b20bf090f4dde0553b99d969bca551da745a7afdfae0e0df3e175773085347c"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/crossnull.json",
+   "sha256": "094c044131bdf0a6cd9d704821cf37b3cbe745c9c501ae773e727f295b12640a"
+  }
+ ],
+ "stdout_path": "logs/S11.stdout.txt",
+ "stderr_path": "logs/S11.stderr.txt"
+}

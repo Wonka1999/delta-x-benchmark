@@ -1,0 +1,66 @@
+[
+  {
+    "id": "G-S1",
+    "step": "method_plan.json#S1",
+    "finest_granularity": "region",
+    "establishing_measurement": "Column occupancy boundaries. A region is declared where the per-column occupancy vector crosses from >= 0.8 to <= 0.2 (or back) within 3 columns and holds for >= 5 consecutive columns; the boundary columns define the region. Occupancy is a property of a column block, not of a single position: a one-column occupancy change is indistinguishable from a single-sequence indel artefact, so no residue-level claim is made from this step.",
+    "may_not_report_at": "residue",
+    "reason_residue_withheld": "Alignment column identity is not stable to alignment method or gap-penalty choice at single-column resolution; nothing in S1 tests whether column i is separable from column i+1."
+  },
+  {
+    "id": "G-S2",
+    "step": "method_plan.json#S2",
+    "finest_granularity": "residue",
+    "establishing_measurement": "Adjacent-column separability test. For every column i that clears the split-half z >= 3 criterion, compute the same statistic at i-1 and i+1 and test whether column i's divergence exceeds its immediate neighbours' by more than the neighbour-difference distribution observed across all non-significant column pairs in the same alignment (empirical one-sided threshold at the 95th percentile of |z_i - z_{i+1}| over background pairs). A column is reportable at residue granularity only if it clears its own neighbours by that margin AND its alignment position is stable under a perturbation test: re-align with mafft --genafpair and with a second gap-open setting (--op 1.0 and --op 3.0) and require the column's assignment of the same residue in >= 90% of sequences across all three alignments. Columns clearing the z-criterion but failing either the neighbour-separability or the alignment-stability test are reported at region granularity only.",
+    "may_not_report_at": "none - residue granularity permitted for columns passing both named tests; all other columns drop to region",
+    "reason_residue_withheld": "Not withheld, but conditional: the two named measurements are what licenses a per-position claim, and columns that fail them will be reported as a block."
+  },
+  {
+    "id": "G-S3",
+    "step": "method_plan.json#S3",
+    "finest_granularity": "domain",
+    "establishing_measurement": "Profile-level relative entropy is a whole-model quantity and the per-position information content inherits the model's match-state assignment, which is itself a modelling decision made by hmmbuild's --symfrac rule. Granularity is therefore set by match-state block structure: contiguous runs of match states bounded by insert states define the reportable unit. No claim finer than such a block is made from this step.",
+    "may_not_report_at": "residue, region",
+    "reason_residue_withheld": "Match-state assignment at a single position depends on the symfrac occupancy cutoff; shifting that cutoff moves individual positions in and out of the model, and this step runs no test of per-position stability."
+  },
+  {
+    "id": "G-S4",
+    "step": "method_plan.json#S4",
+    "finest_granularity": "domain",
+    "establishing_measurement": "Envelope coordinate consistency. A boundary is reportable at domain granularity when the envelope start (or end) coordinate reported by hmmsearch across target sequences has an interquartile range <= 20 residues when mapped through the S1 alignment to common coordinates. Envelope coordinates are probabilistic and routinely vary by tens of residues between targets, so nothing finer than a module boundary is claimed.",
+    "may_not_report_at": "residue, region",
+    "reason_residue_withheld": "hmmsearch envelope ends are posterior-probability boundaries, not structural ones; no measurement in this step separates adjacent positions."
+  },
+  {
+    "id": "G-S5",
+    "step": "method_plan.json#S5",
+    "finest_granularity": "region",
+    "establishing_measurement": "Coupling scores are defined on residue pairs, so the raw output is nominally per-residue; but at the Neff/L this input is expected to provide, the scores of neighbouring positions are correlated through the shared reweighting and regularisation. Granularity is therefore established by a coupling-score autocorrelation measurement: compute the autocorrelation of the APC-corrected per-position coupling-sum along the alignment, and set the reportable unit to the lag at which autocorrelation first falls below 0.2. Results are reported in blocks of that width. If that lag is 1, residue granularity becomes available and will be declared then, not now.",
+    "may_not_report_at": "residue",
+    "reason_residue_withheld": "Declared in advance because the expected Neff/L for 322 and 165 sequences over ~500 columns is near or below the adequacy floor in method_plan.json#S5, a regime in which individual pair scores are not separable from their neighbours."
+  },
+  {
+    "id": "G-S6",
+    "step": "method_plan.json#S6",
+    "finest_granularity": "region",
+    "establishing_measurement": "Model-to-model positional agreement. The five ranked models are superposed pairwise; a region is reportable when the per-residue backbone positional spread across the five models, measured as the standard deviation of C-alpha position after superposition, is <= 2.0 angstroms over a window of >= 5 consecutive residues. Distances and solvent accessibility are reported as region centroid quantities over such windows. No single predicted residue position is reported.",
+    "may_not_report_at": "residue",
+    "reason_residue_withheld": "A single predicted C-alpha coordinate carries model-to-model spread of the same order as the distances being compared; nothing in this step demonstrates that one predicted position is separable from its neighbour."
+  },
+  {
+    "id": "G-S7",
+    "step": "method_plan.json#S7",
+    "finest_granularity": "region",
+    "establishing_measurement": "Deviation-profile smoothing length. The per-residue deviation profile after TMalign superposition is reported only after determining the window over which deviations are coherent: compute the autocorrelation of the per-residue deviation profile and report in windows equal to the lag at which it falls below 0.2, with a floor of 5 residues. A deviation spike narrower than that window is treated as superposition noise, not as a per-residue structural difference.",
+    "may_not_report_at": "residue",
+    "reason_residue_withheld": "Superposition is a global least-squares fit; per-residue deviation is not independent between neighbours, and this step runs no test establishing that it is."
+  },
+  {
+    "id": "G-POLICY",
+    "step": "all steps",
+    "finest_granularity": "none",
+    "establishing_measurement": "Cross-step policy, not a step. Any claim that combines steps inherits the COARSEST granularity of the steps it rests on. A residue-level claim from method_plan.json#S2 that is then located in a structure via method_plan.json#S6 is reported at region granularity, because S6 is region-limited. Separately: no residue integer is reported against any numbering unless the species and accession of that numbering are stated alongside it, per sealed_prior.json#PR-NUM-01.",
+    "may_not_report_at": "residue, region, domain",
+    "reason_residue_withheld": "This record states the combination rule; it makes no claim of its own."
+  }
+]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r3/work/scripts/analyze.py", line 186, in <module>
+    main()
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r3/work/scripts/analyze.py", line 130, in main
+    PH_A = parse_hmm(f"{OUT}/hmm_A.hmm")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r3/work/scripts/analyze.py", line 68, in parse_hmm
+    while not lines[i].startswith("COMPO"):
+              ~~~~~^^^
+IndexError: list index out of range

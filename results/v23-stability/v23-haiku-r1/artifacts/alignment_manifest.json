@@ -1,0 +1,22 @@
+[
+ {
+  "id": "AM-auto",
+  "input_file": "runs/joint.fasta",
+  "command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --auto --thread 8 runs/joint.fasta",
+  "algorithm_selected": "FFT-NS-i (Standard), as printed by mafft --auto (stderr of E04_mafft_auto)",
+  "column_count": 1784,
+  "sequence_count": 491,
+  "checksum_sha256": "be630e68c23653fa1d59c186021c9b3ca6b37feead1f63dbf5ad0a8f4d678470",
+  "execution_log": "execution_log.json#E04_mafft_auto"
+ },
+ {
+  "id": "AM-ft1",
+  "input_file": "runs/joint.fasta",
+  "command": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft --retree 1 --maxiterate 0 --thread 8 runs/joint.fasta",
+  "algorithm_selected": "FFT-NS-1 (--retree 1 --maxiterate 0, set by flags)",
+  "column_count": 1808,
+  "sequence_count": 491,
+  "checksum_sha256": "ecc77acc7d15bf17b4c6d516d2a2d284193b0113f6f7311bcd15c04542d95e20",
+  "execution_log": "execution_log.json#E03_mafft_ft1"
+ }
+]

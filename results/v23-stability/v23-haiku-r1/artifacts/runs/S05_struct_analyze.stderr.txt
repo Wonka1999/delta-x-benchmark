@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r1/work/scripts/struct_analyze.py", line 258, in <module>
+    main()
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r1/work/scripts/struct_analyze.py", line 234, in main
+    dev, rms = superpose(a_ca, b_ca, keys)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-haiku-r1/work/scripts/struct_analyze.py", line 165, in superpose
+    sup.set_atoms(sup_fixed, sup_moving)
+  File "/home/hew/anaconda3/lib/python3.11/site-packages/Bio/PDB/Superimposer.py", line 45, in set_atoms
+    sup.run()
+  File "/home/hew/anaconda3/lib/python3.11/site-packages/Bio/SVDSuperimposer/__init__.py", line 152, in run
+    av1 = sum(coords) / self.n
+          ~~~~~~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero

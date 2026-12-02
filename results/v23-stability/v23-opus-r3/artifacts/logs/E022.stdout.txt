@@ -1,0 +1,10 @@
+match_states A=538 B=538
+{"rank": 1, "mean_emission_jsd_bits": 0.0888, "refA": [378, 395], "refB": [363, 376], "match_states": [391, 409]}
+{"rank": 2, "mean_emission_jsd_bits": 0.0842, "refA": [218, 236], "refB": [206, 224], "match_states": [230, 248]}
+{"rank": 3, "mean_emission_jsd_bits": 0.0715, "refA": [170, 188], "refB": [158, 176], "match_states": [182, 200]}
+{"rank": 4, "mean_emission_jsd_bits": 0.0643, "refA": [76, 94], "refB": [71, 89], "match_states": [83, 101]}
+{"rank": 5, "mean_emission_jsd_bits": 0.0632, "refA": [277, 295], "refB": [265, 282], "match_states": [289, 307]}
+{"rank": 6, "mean_emission_jsd_bits": 0.0584, "refA": [237, 255], "refB": [225, 243], "match_states": [249, 267]}
+{"rank": 7, "mean_emission_jsd_bits": 0.0564, "refA": [396, 411], "refB": [378, 395], "match_states": [411, 429]}
+{"rank": 8, "mean_emission_jsd_bits": 0.0561, "refA": [350, 368], "refB": [337, 353], "match_states": [363, 381]}
+{"window": 19, "best_mean_jsd": 0.0888, "perm_null_mean_of_max": 0.0759, "perm_null_p": 0.035648}

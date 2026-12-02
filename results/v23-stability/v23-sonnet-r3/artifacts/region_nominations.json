@@ -1,0 +1,64 @@
+[
+ {
+  "id": "RN1",
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 384,
+    "end": 396
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 369,
+    "end": 381
+   }
+  },
+  "statistic": {
+   "name": "difference in fraction of SEQRES residues missing from coordinates over the span (subfamily B mean minus subfamily A mean; 5 structures each)",
+   "family": "order_disorder",
+   "value": 0.5692307692307694,
+   "null_name": "largest within-protein difference: 2-vs-3 splits of the 5 same-protein structures (10 splits in A, 10 in B, B including a mouse structure)",
+   "null_value": 0.4230769230769231,
+   "p_value": 0.047619047619047616
+  },
+  "substrate_distance_angstrom": 2.72331599341685,
+  "substrate_distance_refB_angstrom": 2.5971902125181354,
+  "distance_method": "minimum heavy-atom distance from observed residues of the span to any nucleic-acid atom, over ternary/DNA-bound deposited structures (A: 4QZ9, 5D49, 4I27, 4I2A; B: 4M04, 5TWQ, 7KTN, 2IHM); residues missing from coordinates cannot be measured",
+  "per_structure_disorder_fraction": {
+   "subfamily_A": {
+    "1JMS": 0.0,
+    "4I27": 0.3076923076923077,
+    "4I2A": 0.0,
+    "4QZ9": 0.5384615384615384,
+    "5D49": 0.0
+   },
+   "subfamily_B": {
+    "4M04": 0.6153846153846154,
+    "4LZD": 0.8461538461538461,
+    "5TWQ": 0.6923076923076923,
+    "7KTN": 0.6923076923076923,
+    "2IHM": 0.8461538461538461
+   }
+  },
+  "supporting_statistics": {
+   "dna_contacts_within_4.5A_refA_structures": {
+    "4QZ9": 0,
+    "5D49": 3
+   },
+   "dna_contacts_within_4.5A_refB_structures": {
+    "4M04": 3,
+    "5TWQ": 3,
+    "7KTN": 3,
+    "2IHM": 2
+   },
+   "mean_excess_JSD_from_DX03_over_span": 0.6485653846153846,
+   "cross_subfamily_deviation_in_span_mean_pair_A": 11.385430666666668,
+   "cross_dev_n_observed_position_rows": 73,
+   "same_protein_deviation_max_pair_mean_A": 5.801615384615384,
+   "same_protein_deviation_max_pair_mean_B": 7.133
+  },
+  "scope": "statement about deposited conformers: the span is missing from the coordinates of subfamily B structures far more often than subfamily A; it does not say the segment is disordered in solution",
+  "execution_cite": "execution_log.json#X087",
+  "deviation_screen_note": "The nominated span contains the window ranked first by cross-subfamily deviation (11-residue window A 387-397, mean 15.66 A); the same-protein maximum window means there are 5.80 (A pairs) and 7.13 (B pairs) at span level, with only 73 observed position-rows of 325 possible (13 residues x 25 pairs), so deviation is poorly supported where coordinates are missing"
+ }
+]

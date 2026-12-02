@@ -1,0 +1,393 @@
+{
+  "query_id" : "598de9b3-1e98-4294-b779-31b00624093b",
+  "result_type" : "entry",
+  "total_count" : 129,
+  "result_set" : [ {
+    "identifier" : "2DUN",
+    "score" : 1.0
+  }, {
+    "identifier" : "2HTF",
+    "score" : 1.0
+  }, {
+    "identifier" : "4LZD",
+    "score" : 1.0
+  }, {
+    "identifier" : "4LZG",
+    "score" : 1.0
+  }, {
+    "identifier" : "4M04",
+    "score" : 1.0
+  }, {
+    "identifier" : "4M0A",
+    "score" : 1.0
+  }, {
+    "identifier" : "4YCX",
+    "score" : 1.0
+  }, {
+    "identifier" : "4YD1",
+    "score" : 1.0
+  }, {
+    "identifier" : "4YD2",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TWP",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TWQ",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TWR",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TWS",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TXX",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TXZ",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYB",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYC",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYD",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYE",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYF",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYG",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYU",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYV",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYW",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYX",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYY",
+    "score" : 1.0
+  }, {
+    "identifier" : "5TYZ",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZ7",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZ8",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZ9",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZA",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZB",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZC",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZD",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZE",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZF",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZG",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZH",
+    "score" : 1.0
+  }, {
+    "identifier" : "5VZI",
+    "score" : 1.0
+  }, {
+    "identifier" : "5W4F",
+    "score" : 1.0
+  }, {
+    "identifier" : "5ZLC",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AEC",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AEH",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AK5",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AK6",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AK8",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AK9",
+    "score" : 1.0
+  }, {
+    "identifier" : "6AKH",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPD",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPE",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPF",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPG",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPH",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPI",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPJ",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPK",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPL",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPM",
+    "score" : 1.0
+  }, {
+    "identifier" : "6IPN",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1M",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1N",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1O",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1P",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1Q",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1R",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1S",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1T",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1U",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1V",
+    "score" : 1.0
+  }, {
+    "identifier" : "6P1W",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VEZ",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF0",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF1",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF2",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF3",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF4",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF5",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF6",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF7",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF8",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VF9",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VFA",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VFB",
+    "score" : 1.0
+  }, {
+    "identifier" : "6VFC",
+    "score" : 1.0
+  }, {
+    "identifier" : "6WIC",
+    "score" : 1.0
+  }, {
+    "identifier" : "6WID",
+    "score" : 1.0
+  }, {
+    "identifier" : "6WIE",
+    "score" : 1.0
+  }, {
+    "identifier" : "7CO6",
+    "score" : 1.0
+  }, {
+    "identifier" : "7CO8",
+    "score" : 1.0
+  }, {
+    "identifier" : "7CO9",
+    "score" : 1.0
+  }, {
+    "identifier" : "7COA",
+    "score" : 1.0
+  }, {
+    "identifier" : "7COB",
+    "score" : 1.0
+  }, {
+    "identifier" : "7COC",
+    "score" : 1.0
+  }, {
+    "identifier" : "7COD",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSS",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KST",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSU",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSV",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSW",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSX",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSY",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KSZ",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT0",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT1",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT2",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT3",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT4",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT5",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT6",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT7",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT8",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KT9",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTA",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTB",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTC",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTD",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTE",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTF",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTG",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTH",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTI",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTJ",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTK",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTL",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTM",
+    "score" : 1.0
+  }, {
+    "identifier" : "7KTN",
+    "score" : 1.0
+  }, {
+    "identifier" : "9CQ3",
+    "score" : 1.0
+  }, {
+    "identifier" : "9I04",
+    "score" : 1.0
+  }, {
+    "identifier" : "9N81",
+    "score" : 1.0
+  } ]
+}

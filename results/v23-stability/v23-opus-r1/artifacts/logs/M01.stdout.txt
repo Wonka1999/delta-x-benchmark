@@ -1,0 +1,1 @@
+wrote structures_manifest.json region_nominations.json

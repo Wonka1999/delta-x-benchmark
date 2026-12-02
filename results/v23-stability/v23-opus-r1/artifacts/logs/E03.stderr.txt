@@ -1,0 +1,46 @@
+2026-12-01 17:14:37,669 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:835] INFO runner.batch_inference: Run infer with input=dx04/pred/hPolmu.json, out_dir=dx04/pred/out_hPolmu, sample=1
+2026-12-01 17:14:37,669 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:863] INFO runner.batch_inference: Using default params for model protenix_base_default_v1.0.0: cycle=4, step=50, use_msa=False
+2026-12-01 17:14:37,669 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:511] INFO runner.batch_inference: Will infer with 1 jsons
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:413] INFO runner.batch_inference: Inference by Protenix: model_size: base, with_feature: default, model_version: v1.0.0, dtype: bf16
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:418] INFO runner.batch_inference: Triangle_multiplicative kernel: cuequivariance, Triangle_attention kernel: cuequivariance
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/batch_inference.py:422] INFO runner.batch_inference: enable_diffusion_shared_vars_cache: True, enable_efficient_fusion: True, enable_tf32: True
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:246] INFO runner.inference: Distributed environment: world size: 1, global rank: 0, local rank: 0
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:98] INFO root: LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:123] INFO root: Kernels will be compiled when fast_layernorm is first called.
+2026-12-01 17:14:37,719 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:127] INFO root: Finished environment initialization.
+2026-12-01 17:16:31,541 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:246] INFO runner.inference: Loading from /home/hew/checkpoint/protenix_base_default_v1.0.0.pt, strict: True
+2026-12-01 17:16:33,261 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:246] INFO runner.inference: Sampled key: module.input_embedder.atom_attention_encoder.linear_no_bias_ref_pos.weight
+2026-12-01 17:16:33,435 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:246] INFO runner.inference: Finish loading checkpoint.
+2026-12-01 17:16:33,447 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:246] INFO runner.inference: Model parameters: 368.48M
+  0%|                                                                                                                                         | 0/1 [00:00<?, ?it/s]2026-12-01 17:16:33,484 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/msa_search.py:243] WARNING runner.msa_search: the inference json file dx04/pred/hPolmu.json 
+do not contain msa and will not be updated,
+and you set not using msa, in this mode, 
+if you do not use esm feature, model performance might degrade significantly
+2026-12-01 17:16:33,484 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:428] INFO runner.inference: Loading data from dx04/pred/hPolmu.json
+2026-12-01 17:16:33,487 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/infer_dataloader.py:283] INFO protenix.data.inference.infer_dataloader: Featurizing hPolmu...
+2026-12-01 17:16:34,600 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/core/ccd.py:92] WARNING protenix.data.core.ccd: Warning: get_component_atom_array() can not parse PRO
+2026-12-01 17:16:34,602 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:469] ERROR runner.inference: Data error for hPolmu: 'NoneType' object has no attribute 'res_id':
+Traceback (most recent call last):
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/infer_dataloader.py", line 285, in __getitem__
+    data, atom_array, _ = self.process_one(
+                          ^^^^^^^^^^^^^^^^^
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/infer_dataloader.py", line 158, in process_one
+    sample2feat = SampleDictToFeatures(
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/json_to_feature.py", line 43, in __init__
+    self.input_dict = add_entity_atom_array(single_sample_dict)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/json_parser.py", line 625, in add_entity_atom_array
+    atom_info = build_polymer(entity_info)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/json_parser.py", line 344, in build_polymer
+    chain_array = _build_polymer_atom_array(ccd_seqs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/protenix/data/inference/json_parser.py", line 292, in _build_polymer_atom_array
+    residue.res_id[:] = res_id + 1
+    ^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'res_id'
+
+2026-12-01 17:16:34,602 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:520] INFO runner.inference: [Rank 0] Seed 101 completed in 1.12s.
+2026-12-01 17:16:34,602 [/home/hew/anaconda3/envs/protenix/lib/python3.11/site-packages/runner/inference.py:532] INFO runner.inference: [Rank 0] Job completed in 1.12s.
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.12s/it]100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.12s/it]

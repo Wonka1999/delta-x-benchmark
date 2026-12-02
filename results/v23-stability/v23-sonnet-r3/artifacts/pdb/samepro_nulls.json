@@ -1,0 +1,54 @@
+[
+ {
+  "id": "SP1",
+  "record_type": "same_protein_null",
+  "protein": "mTdT (subfamily A)",
+  "statistic": "mean Calpha deviation over nominated span refA 384-396 between two independent structures of the same protein (10 pairs among 1JMS,4I27,4I2A,4QZ9,5D49)",
+  "value_max_pair_mean": 5.801615384615384,
+  "value_median_pair_mean": 3.091916666666667,
+  "n_pairs": 10,
+  "n_position_rows": 89,
+  "species": "all mouse",
+  "evidence_cite": "execution_log.json#X087"
+ },
+ {
+  "id": "SP2",
+  "record_type": "same_protein_null",
+  "protein": "hPolmu (subfamily B), including a different-species structure (2IHM mouse vs 4M04/4LZD/5TWQ/7KTN human)",
+  "statistic": "mean Calpha deviation over nominated span refB 369-381 between two structures of the same protein (10 pairs)",
+  "value_max_pair_mean": 7.133,
+  "value_median_pair_mean": 3.6605,
+  "n_pairs": 6,
+  "n_position_rows": 15,
+  "evidence_cite": "execution_log.json#X087",
+  "cross_species_pairs_only": {}
+ },
+ {
+  "id": "SP3",
+  "record_type": "same_protein_null",
+  "protein": "cross-subfamily deviation in the nominated span versus the two above",
+  "statistic": "mean Calpha deviation over refA 384-396, 25 cross-subfamily pairs",
+  "value": 11.385430666666668,
+  "n_position_rows": 73,
+  "conclusion": "deviation in the span is above the largest same-protein value, so deviation alone does  distinguish a cross-subfamily difference here",
+  "evidence_cite": "execution_log.json#X087"
+ },
+ {
+  "id": "SP4",
+  "record_type": "same_protein_null",
+  "protein": "TdT, different species",
+  "statistic": "no experimental structure of TdT from a second species was found in the RCSB search (bovine P06526: 0 entries; human P04053 entries are an NMR domain structure and an importin fusion with a peptide); the different-species check for subfamily A is done on predicted structures only, see prediction_validity.json",
+  "value": null,
+  "evidence_cite": "execution_log.json#X064"
+ },
+ {
+  "id": "SP5",
+  "record_type": "order_disorder_null",
+  "statistic": "largest |difference| of mean disorder fraction between random 2-vs-3 subsets of same-protein structures",
+  "value": 0.4230769230769231,
+  "n_splits": 20,
+  "observed_cross_subfamily_difference": 0.5692307692307694,
+  "p_value": 0.047619047619047616,
+  "evidence_cite": "execution_log.json#X087"
+ }
+]

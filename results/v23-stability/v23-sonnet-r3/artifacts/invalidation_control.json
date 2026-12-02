@@ -1,0 +1,13 @@
+[
+  {
+    "id": "IC1",
+    "plan_step": "method_plan.json#S1",
+    "statistic": "Per-column A-vs-B Jensen-Shannon divergence",
+    "why_load_bearing": "Every other step is read against the regions this one nominates, and the other four depend on it for localisation.",
+    "control_measurement": "Ratio of the median per-column divergence between two clade-defined halves of subfamily A (split at the deepest branch of a guide tree built from the subfamily_A.fasta alignment) to the median per-column A-vs-B divergence, over columns with gap fraction <= 0.2. It is computable from subfamily_A.fasta and subfamily_B.fasta alone.",
+    "stop_value": {"value": 0.5, "units": "ratio (dimensionless)", "direction": "at or above"},
+    "confidence": 0.40,
+    "confidence_note": "My probability that the stop value is reached, i.e. that phylogenetic spread inside subfamily A is at least half the A-vs-B divergence.",
+    "action_on_stop": "Report S1 as dominated by within-subfamily phylogenetic structure, state the measured ratio, make no column-level or region-level differential claim from S1, and report all downstream S1-dependent steps as unlocalised."
+  }
+]

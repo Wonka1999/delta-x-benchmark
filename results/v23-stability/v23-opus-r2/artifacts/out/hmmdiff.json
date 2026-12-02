@@ -1,0 +1,20 @@
+{
+ "method": "profile_model",
+ "states": 511,
+ "thr90": 0.11297332275114168,
+ "state_window": [
+  390,
+  394
+ ],
+ "refA_start": 393,
+ "refA_end": 397,
+ "refB_start": 375,
+ "refB_end": 381,
+ "mean_jsd_window": 0.09657340657798785,
+ "null_mean": 0.042846122635965024,
+ "p_value": 0.02805,
+ "n_perm": 20000,
+ "seed": 31337,
+ "effn_A": 0.899139,
+ "effn_B": 1.174728
+}

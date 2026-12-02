@@ -1,0 +1,69 @@
+[
+ {
+  "id": "N1",
+  "rank": 1,
+  "span": {
+   "refA": {
+    "accession": "P09838",
+    "start": 378,
+    "end": 387
+   },
+   "refB": {
+    "accession": "Q9NP87",
+    "start": 363,
+    "end": 372
+   }
+  },
+  "statistic": {
+   "name": "mean JSD (bits) A vs B over span, primary alignment",
+   "value": 0.6889504908680423,
+   "null_name": "within-A split null, 95th percentile of window mean (W=10)",
+   "null_value": 0.019974120956813817,
+   "execution_log": "execution_log.json#E15_span_378_387_rounded"
+  },
+  "methods": [
+   {
+    "id": "M1",
+    "family": "column_divergence",
+    "statistic_name": "window mean JSD, W=10",
+    "value": 0.6889504908680436,
+    "p_value": 0.004975124378109453,
+    "span_refA": {
+     "start": 378,
+     "end": 387
+    },
+    "execution_log": "execution_log.json#E09_analyze_auto_prof"
+   },
+   {
+    "id": "M2",
+    "family": "classifier",
+    "statistic_name": "balanced accuracy minus 0.5, W=10 nearest-centroid CV",
+    "value": 0.4984375,
+    "p_value": 0.0196078431372549,
+    "span_refA": {
+     "start": 375,
+     "end": 384
+    },
+    "execution_log": "execution_log.json#E12_classifier_auto"
+   },
+   {
+    "id": "M3",
+    "family": "profile_model",
+    "statistic_name": "window mean profile JSD, W=10 (HMMER emissions)",
+    "value": 0.3974192677722229,
+    "p_value": 0.2903225806451613,
+    "span_refA": {
+     "start": 306,
+     "end": 315
+    },
+    "execution_log": "execution_log.json#E09_analyze_auto_prof"
+   }
+  ],
+  "enrichment": {
+   "test": "Mann-Whitney U, span vs rest of scorable columns (column statistic); AUC reported as statistic",
+   "statistic": 0.8603896103896104,
+   "p_value": 4.799242702597406e-05,
+   "execution_log": "execution_log.json#E15_span_378_387_rounded"
+  }
+ }
+]

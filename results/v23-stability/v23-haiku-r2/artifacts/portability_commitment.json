@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PC-M01",
+    "plan_step": "method_plan.json#M01-ALN-A",
+    "transfers": "yes",
+    "confidence": 0.60,
+    "deciding_evidence": "Column gap fraction computed on the same sequence set with and without a structure-derived annotation step. Transfers yes if the two values differ by less than 0.01; transfers no if they differ by more than 0.05."
+  },
+  {
+    "id": "PC-M02",
+    "plan_step": "method_plan.json#M02-ALN-B",
+    "transfers": "yes",
+    "confidence": 0.60,
+    "deciding_evidence": "Same test as PC-M01 applied to the B set. Transfers yes if the difference is below 0.01; no if above 0.05."
+  },
+  {
+    "id": "PC-M04",
+    "plan_step": "method_plan.json#M04-HMMSEARCH-AB",
+    "transfers": "unknown",
+    "confidence": 0.50,
+    "deciding_evidence": "Repeat M04 on the subset of sequences whose structures are experimentally determined, if any are available. Transfers yes if the B-minus-A bit-score difference stays within the split-half spread; no if it moves outside that spread in the same direction as the full set."
+  },
+  {
+    "id": "PC-M05",
+    "plan_step": "method_plan.json#M05-COEV-A",
+    "transfers": "unknown",
+    "confidence": 0.50,
+    "deciding_evidence": "Coupling is computed from the alignment, not from structure. Transfers yes if the ratio computed with alignment-only inputs matches the ratio computed after restricting to sequences with experimentally determined structures to within 0.2; no if the difference exceeds 0.5."
+  },
+  {
+    "id": "PC-M06",
+    "plan_step": "method_plan.json#M06-PREDICT-REF",
+    "transfers": "no",
+    "confidence": 0.70,
+    "deciding_evidence": "pLDDT is produced by the structure predictor and is absent from experimentally determined structures. Transfers no is settled by the absence of a pLDDT field in the experimental input; transfers yes is not reachable for this measurement."
+  },
+  {
+    "id": "PC-M07",
+    "plan_step": "method_plan.json#M07-STRUCTALN-REF",
+    "transfers": "yes",
+    "confidence": 0.60,
+    "deciding_evidence": "TM-score between the experimental and predicted element regions of the same protein. Transfers yes if TM-score is at or above 0.70; transfers no if below 0.50."
+  }
+]

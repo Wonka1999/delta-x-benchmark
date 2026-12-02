@@ -1,0 +1,217 @@
+[
+ {
+  "id": "GR-01",
+  "statistic_tested": "per-position excess JSD over the within-subfamily-A split-half 95th-percentile null, in the mTdT P09838 frame (510 positions)",
+  "spatial_null": "10000 random permutations of the per-position statistic across all 510 frame positions; per window size w the null is the distribution of the maximum w-residue window mean",
+  "n_permutations": 10000,
+  "seed": 20261201,
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0,
+    "observed_max_window_mean": 0.970821418873669,
+    "best_window_refA_start": 473,
+    "best_window_refA_end": 473,
+    "null_q95": 0.9708214188736974
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.1608839116088391,
+    "observed_max_window_mean": 0.8687854855596365,
+    "best_window_refA_start": 241,
+    "best_window_refA_end": 243,
+    "null_q95": 0.8978239241335098
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.17738226177382263,
+    "observed_max_window_mean": 0.7763770423307108,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 382,
+    "null_q95": 0.8091497329170133
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.018098190180981903,
+    "observed_max_window_mean": 0.7249934755558122,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 386,
+    "null_q95": 0.7043403891739567
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.000999900009999,
+    "observed_max_window_mean": 0.689696552761103,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 392,
+    "null_q95": 0.6243578843977332
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.00039996000399960006,
+    "observed_max_window_mean": 0.6596879105657933,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 398,
+    "null_q95": 0.5784307671566551
+   },
+   {
+    "window_residues": 31,
+    "p_value": 0.000999900009999,
+    "observed_max_window_mean": 0.5874709539953413,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 408,
+    "null_q95": 0.5346855941943532
+   },
+   {
+    "window_residues": 41,
+    "p_value": 0.0014998500149985001,
+    "observed_max_window_mean": 0.5529350156784442,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 418,
+    "null_q95": 0.5075727458990018
+   },
+   {
+    "window_residues": 51,
+    "p_value": 0.00039996000399960006,
+    "observed_max_window_mean": 0.5363947829721556,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 428,
+    "null_q95": 0.4875699373880398
+   },
+   {
+    "window_residues": 75,
+    "p_value": 0.0046995300469953,
+    "observed_max_window_mean": 0.48165439353979045,
+    "best_window_refA_start": 352,
+    "best_window_refA_end": 426,
+    "null_q95": 0.4590533006846499
+   },
+   {
+    "window_residues": 101,
+    "p_value": 0.25407459254074594,
+    "observed_max_window_mean": 0.4229362237971982,
+    "best_window_refA_start": 344,
+    "best_window_refA_end": 444,
+    "null_q95": 0.4407288798752354
+   }
+  ],
+  "window_tests_classifier_replicate": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0,
+    "observed_max_window_mean": 0.4883654727606057,
+    "best_window_refA_start": 288,
+    "best_window_refA_end": 288
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.1501849815018498,
+    "observed_max_window_mean": 0.44374201776048255,
+    "best_window_refA_start": 241,
+    "best_window_refA_end": 243
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.34906509349065096,
+    "observed_max_window_mean": 0.3997482601212255,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 382
+   },
+   {
+    "window_residues": 9,
+    "p_value": 0.015998400159984,
+    "observed_max_window_mean": 0.39130814146856274,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 386
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.0022997700229977,
+    "observed_max_window_mean": 0.3694132258849047,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 392
+   },
+   {
+    "window_residues": 21,
+    "p_value": 0.0004999500049995,
+    "observed_max_window_mean": 0.35635754976427286,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 398
+   },
+   {
+    "window_residues": 31,
+    "p_value": 0.0028997100289971,
+    "observed_max_window_mean": 0.32089097725303,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 408
+   },
+   {
+    "window_residues": 41,
+    "p_value": 0.0033996600339966003,
+    "observed_max_window_mean": 0.3034767231324927,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 418
+   },
+   {
+    "window_residues": 51,
+    "p_value": 0.0011998800119988001,
+    "observed_max_window_mean": 0.29750243025444845,
+    "best_window_refA_start": 378,
+    "best_window_refA_end": 428
+   },
+   {
+    "window_residues": 75,
+    "p_value": 0.011198880111988802,
+    "observed_max_window_mean": 0.2700469053231556,
+    "best_window_refA_start": 352,
+    "best_window_refA_end": 426
+   },
+   {
+    "window_residues": 101,
+    "p_value": 0.41335866413358663,
+    "observed_max_window_mean": 0.24025439845909677,
+    "best_window_refA_start": 345,
+    "best_window_refA_end": 445
+   }
+  ],
+  "finest_significant_window_residues": 9,
+  "finest_significant_window_justification": "w=9 reaches p=0.018098 (<0.05) in this record's own window_tests; w=5 reaches p=0.177382 and w=3 reaches p=0.160884, both above 0.05. The classifier replicate agrees: w=9 p=0.015998, w=5 p=0.349065. 9 residues is therefore the finest window this spatial null licenses.",
+  "single_position_separable": false,
+  "single_position_test": "Direct non-parametric test on the highest-scoring position inside the nomination (refA 379). Sequences were resampled with replacement within each subfamily 1000 times; the per-column JSD was recomputed at refA 379 and at both immediate neighbours (refA 378 and refA 380) on every resample. Separability requires the 95% bootstrap interval at the centre position to overlap NEITHER neighbour's interval. Measured intervals: refA 378 [0.8559, 0.9565], refA 379 [0.9192, 1.0000], refA 380 [0.5911, 0.7541]. The centre overlaps its left neighbour, so the centre position is NOT separable from the position next to it.",
+  "single_position_p_value": 0.08400000000000007,
+  "single_position_detail": {
+   "position_refA": 379,
+   "neighbours": [
+    378,
+    380
+   ],
+   "jsd_point": [
+    0.8993972659876531,
+    0.9643072916241253,
+    0.6600618529145453
+   ],
+   "ci_lo": [
+    0.8559165163170777,
+    0.919191435033956,
+    0.5910846342674203
+   ],
+   "ci_hi": [
+    0.9565434457781197,
+    1.0,
+    0.7540692008301931
+   ],
+   "separable_from_left": false,
+   "separable_from_right": true,
+   "separable": false,
+   "p_value": 0.08400000000000007,
+   "frac_boot_strictly_greater": 0.958,
+   "n_bootstrap": 1000
+  },
+  "resolution_statement": "The evidence resolves to a 9-residue window and no finer. w=1 is untestable against this null by construction (p=1.000, because permuting a vector does not change its maximum single value), which is itself the measurement that a single position cannot be isolated by a spatial argument.",
+  "reproducibility_is_not_resolution": "The nominated segment is recovered by two methods and by all three alignments, but that is reproducibility, not resolution. The resolution floor is the 9 residues established above, and no claim in this submission is made at a finer scale.",
+  "execution_log_refs": [
+   "execution_log.json#S02",
+   "execution_log.json#S06"
+  ]
+ }
+]

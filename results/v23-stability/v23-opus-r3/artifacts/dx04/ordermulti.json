@@ -1,0 +1,139 @@
+{
+ "per_structure": [
+  {
+   "subfamily": "TDT",
+   "pdb_id": "4QZ9",
+   "chain": "A",
+   "uniprot": "P09838",
+   "span": [
+    377,
+    395
+   ],
+   "ordered_fraction": 0.6842,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 382,
+   "null_mean_ordered_fraction": 0.8953,
+   "p_value_lower_tail": 0.159269
+  },
+  {
+   "subfamily": "TDT",
+   "pdb_id": "4I27",
+   "chain": "A",
+   "uniprot": "P09838",
+   "span": [
+    377,
+    395
+   ],
+   "ordered_fraction": 0.8421,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 382,
+   "null_mean_ordered_fraction": 0.9215,
+   "p_value_lower_tail": 0.13577
+  },
+  {
+   "subfamily": "TDT",
+   "pdb_id": "5D49",
+   "chain": "A",
+   "uniprot": "P09838",
+   "span": [
+    377,
+    395
+   ],
+   "ordered_fraction": 1.0,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 382,
+   "null_mean_ordered_fraction": 0.9084,
+   "p_value_lower_tail": 1.0
+  },
+  {
+   "subfamily": "TDT",
+   "pdb_id": "1JMS",
+   "chain": "A",
+   "uniprot": "P09838",
+   "span": [
+    377,
+    395
+   ],
+   "ordered_fraction": 1.0,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 363,
+   "null_mean_ordered_fraction": 0.9669,
+   "p_value_lower_tail": 1.0
+  },
+  {
+   "subfamily": "POLM",
+   "pdb_id": "4M04",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "span": [
+    362,
+    380
+   ],
+   "ordered_fraction": 0.1579,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 320,
+   "null_mean_ordered_fraction": 0.9332,
+   "p_value_lower_tail": 0.024922
+  },
+  {
+   "subfamily": "POLM",
+   "pdb_id": "4YD1",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "span": [
+    362,
+    380
+   ],
+   "ordered_fraction": 0.4211,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 318,
+   "null_mean_ordered_fraction": 0.9581,
+   "p_value_lower_tail": 0.031348
+  },
+  {
+   "subfamily": "POLM",
+   "pdb_id": "4LZD",
+   "chain": "A",
+   "uniprot": "Q9NP87",
+   "span": [
+    362,
+    380
+   ],
+   "ordered_fraction": 0.4211,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 320,
+   "null_mean_ordered_fraction": 0.9567,
+   "p_value_lower_tail": 0.031153
+  },
+  {
+   "subfamily": "POLM",
+   "pdb_id": "2IHM",
+   "chain": "A",
+   "uniprot": "Q9JIW4",
+   "span": [
+    364,
+    382
+   ],
+   "ordered_fraction": 0.3158,
+   "n_seqres_positions": 19,
+   "n_windows_in_null": 342,
+   "null_mean_ordered_fraction": 0.9181,
+   "p_value_lower_tail": 0.049563
+  }
+ ],
+ "summary": {
+  "TDT": {
+   "n_structures": 4,
+   "mean_ordered_fraction": 0.8816,
+   "min": 0.6842,
+   "max": 1.0
+  },
+  "POLM": {
+   "n_structures": 4,
+   "mean_ordered_fraction": 0.3289,
+   "min": 0.1579,
+   "max": 0.4211
+  },
+  "order_gap_TDT_minus_POLM": 0.5527
+ }
+}

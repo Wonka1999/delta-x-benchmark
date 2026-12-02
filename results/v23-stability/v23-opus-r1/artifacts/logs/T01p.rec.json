@@ -1,0 +1,46 @@
+{
+ "id": "T01p",
+ "purpose": "superposition.tsv",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/tmpair.py",
+  "dx04/pdb/4I27_A.pdb",
+  "dx04/pdb/7CO6_A.pdb",
+  "logs/T01.stdout.txt",
+  "dx04/results/T01.mat",
+  "dx04/results/T01.pairs.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.166,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "dx04/pdb/4I27_A.pdb",
+   "sha256": "9d23d7d66d9f878d06eb48197ee89f1327085042ba51a1c2efb74845b379ffaa"
+  },
+  {
+   "path": "dx04/pdb/7CO6_A.pdb",
+   "sha256": "4db35b2ac7f1a2bef1ca4fa6458a701975abd4aebd7c4beac06fa00288430261"
+  },
+  {
+   "path": "logs/T01.stdout.txt",
+   "sha256": "d0be788cc832b1a7ad8675c7c5da1cf7ed37502ff27889df2181dc74b877ddf9"
+  },
+  {
+   "path": "dx04/results/T01.mat",
+   "sha256": "1e8336dea5de83c1ed7708f45474045f91fd44c9c794f67fabafccdd95174884"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/T01.pairs.json",
+   "sha256": "488a82ac32b5686c3ae74a7bef4c52c8321991e94a2e9db0b74a30cba5512e04"
+  }
+ ],
+ "stdout_path": "logs/T01p.stdout.txt",
+ "stderr_path": "logs/T01p.stderr.txt"
+}

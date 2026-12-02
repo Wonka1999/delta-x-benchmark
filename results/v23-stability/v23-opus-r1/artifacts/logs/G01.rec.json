@@ -1,0 +1,34 @@
+{
+ "id": "G01",
+ "purpose": "polarity.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/polarity.py",
+  "dx04/results/polarity.json"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.699,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  },
+  {
+   "path": "run/polarity.py",
+   "sha256": "16906a7bce223bef89ad5c833e68624c656744651ef47edf1e271f0b0b461c0f"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "dx04/results/polarity.json",
+   "sha256": "bcb31960b3540ea2fb7388b7ed636cdd8129c5de6929949468076f29beb1d780"
+  }
+ ],
+ "stdout_path": "logs/G01.stdout.txt",
+ "stderr_path": "logs/G01.stderr.txt"
+}

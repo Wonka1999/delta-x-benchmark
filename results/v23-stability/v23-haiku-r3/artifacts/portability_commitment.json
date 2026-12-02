@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PT1",
+    "plan_step": "method_plan.json#S1",
+    "measurement": "MAFFT column gap-fraction statistic",
+    "transfers": "yes",
+    "confidence": 0.7,
+    "deciding_evidence": "Recompute the gap-fraction statistic on the subset of subfamily_A sequences that have experimentally determined structures, if any exist in the input. A difference of 0.10 or less from the full-set value means yes; a difference of 0.20 or more means no."
+  },
+  {
+    "id": "PT2",
+    "plan_step": "method_plan.json#S2",
+    "measurement": "hmmbuild count of positions with IC >= 1.0 bit",
+    "transfers": "yes",
+    "confidence": 0.7,
+    "deciding_evidence": "Build the HMM from the same alignment restricted to any sequences with experimentally determined structures. A change in the count of 10% or less means yes; a change of 25% or more means no."
+  },
+  {
+    "id": "PT3",
+    "plan_step": "method_plan.json#S3",
+    "measurement": "plmc coupling statistic between candidate-element and core columns",
+    "transfers": "yes",
+    "confidence": 0.6,
+    "deciding_evidence": "Coupling is computed from sequences, so it is input-independent of structure. It transfers if the S3 coupling statistic is unchanged within the split-half spread when the alignment is restricted to sequences with experimental structures. A shift beyond the split-half 95th percentile means no."
+  },
+  {
+    "id": "PT4",
+    "plan_step": "method_plan.json#S4",
+    "measurement": "colabfold_batch median per-model mean pLDDT",
+    "transfers": "unknown",
+    "confidence": 0.5,
+    "deciding_evidence": "Compare per-residue pLDDT with experimental B-factor or order flags on any experimentally solved member of subfamily_A. A Spearman correlation of 0.5 or more means yes; 0.3 or less means no. If no experimental member is available, the question stays unknown."
+  },
+  {
+    "id": "PT5",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "foldseek median best-hit alntmscore",
+    "transfers": "no",
+    "confidence": 0.5,
+    "deciding_evidence": "Run the same search with experimental structures in place of predicted ones for any available subfamily_A member. A median difference of 0.10 or less means yes; 0.20 or more means no. The prior is no, because the input structures are themselves predictions."
+  }
+]

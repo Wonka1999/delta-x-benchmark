@@ -1,0 +1,68 @@
+[
+ {
+  "id": "SP-length",
+  "region": "N1",
+  "property": "length",
+  "property_role": "length",
+  "measurement": "per-sequence residues in the reference-A span",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 10.0,
+    "dispersion": 0.0,
+    "dispersion_statistic": "IQR"
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 10.0,
+    "dispersion": 0.0,
+    "dispersion_statistic": "IQR"
+   }
+  },
+  "test": "Mann-Whitney U two-sided, p=3.42e-07; rank-biserial effect",
+  "effect_size": {
+   "name": "rank_biserial",
+   "value": 0.07878787878787885
+  },
+  "null": {
+   "name": "95th percentile of |rank_biserial| under 1000 label relabelings",
+   "value": 0.031150009410878976
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "does_not_differ",
+  "execution_log": "execution_log.json#E15_span_378_387_rounded"
+ },
+ {
+  "id": "SP-hydrophobic_fraction",
+  "region": "N1",
+  "property": "hydrophobic_fraction",
+  "property_role": "other",
+  "measurement": "per-sequence hydrophobic fraction (AILMFVWY) of the residues in the span",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.4,
+    "dispersion": 0.1,
+    "dispersion_statistic": "IQR"
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 0.2,
+    "dispersion": 0.1,
+    "dispersion_statistic": "IQR"
+   }
+  },
+  "test": "Mann-Whitney U two-sided, p=1.1e-72; rank-biserial effect",
+  "effect_size": {
+   "name": "rank_biserial",
+   "value": 0.9378505552418597
+  },
+  "null": {
+   "name": "95th percentile of |rank_biserial| under 1000 label relabelings",
+   "value": 0.09807453416149058
+  },
+  "verdict": "A_greater",
+  "dispersion_verdict": "does_not_differ",
+  "execution_log": "execution_log.json#E15_span_378_387_rounded"
+ }
+]

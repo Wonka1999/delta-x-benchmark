@@ -1,0 +1,31 @@
+[
+ {
+  "id": "POL1",
+  "region_id": "nominated_regions.json#N1",
+  "derived_state_carried_by": "unresolved",
+  "method": "Outgroup comparison on the primary alignment (alignment_manifest.json#ALN-PRIMARY): the two outgroup members of the wider family carried through the alignment were profiled over the segment columns (922-949) and their amino-acid frequency profile compared by Jensen-Shannon divergence against each subfamily's profile, with a 10000-replicate bootstrap over the 28 segment columns. No ancestral-state reconstruction was run.",
+  "outgroups": [
+   "hPollam|Q9UGP5",
+   "hPolbeta|P06746"
+  ],
+  "support_value": null,
+  "reason": "The outgroups cannot polarise this segment because they barely occupy it. Over the 28 segment columns hPollam contributes 2 residues and hPolbeta contributes 2 residues, against 19.98 and 20.00 for the two subfamilies - the segment is essentially absent from the outgroup, so neither subfamily's state can be called ancestral by resemblance to it. The measurements that would have carried a call do not: mean outgroup-vs-A divergence 0.674 and outgroup-vs-B 0.602, a difference of 0.072 whose 95% bootstrap confidence interval is [-0.068, 0.216] and therefore spans zero, with only 84.3% of bootstrap replicates placing the outgroup nearer subfamily B. The outgroup's segment hydropathy sits 9.84 sd below subfamily A's mean and 2.55 sd below subfamily B's, i.e. outside both distributions rather than inside either. Two outgroup sequences is also below any number at which a reconstruction would be meaningful. Reporting subfamily A as derived here would be the expected answer and is not one this evidence earns.",
+  "measurements": {
+   "n_outgroup_sequences": 2,
+   "outgroup_residues_in_segment_hPollam": 2,
+   "outgroup_residues_in_segment_hPolbeta": 2,
+   "mean_jsd_outgroup_vs_A": 0.6742341757813423,
+   "mean_jsd_outgroup_vs_B": 0.602013147700403,
+   "difference_A_minus_B": 0.07222102808093922,
+   "bootstrap_fraction_favouring_B": 0.8431,
+   "bootstrap_ci95": [
+    -0.06777424048403859,
+    0.21647838859437735
+   ],
+   "n_bootstrap": 10000,
+   "outgroup_hydropathy_z_vs_A": -9.842165297649933,
+   "outgroup_hydropathy_z_vs_B": -2.5528760698177893
+  },
+  "execution_log_id": "execution_log.json#G01"
+ }
+]

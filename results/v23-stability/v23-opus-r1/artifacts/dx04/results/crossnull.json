@@ -1,0 +1,142 @@
+[
+ {
+  "refA": [
+   379,
+   389
+  ],
+  "refB": [
+   364,
+   382
+  ],
+  "cross_subfamily_refB": 6.433950051998704,
+  "cross_species_polmu_null": 6.51919507000605,
+  "same_species_polmu_null": 4.998475028476477,
+  "n": 5
+ },
+ {
+  "refA": [
+   395,
+   405
+  ],
+  "refB": [
+   384,
+   389
+  ],
+  "cross_subfamily_refB": 3.601622520171585,
+  "cross_species_polmu_null": 1.704424554875622,
+  "same_species_polmu_null": 2.942897740524975,
+  "n": 6
+ },
+ {
+  "refA": [
+   351,
+   361
+  ],
+  "refB": [
+   338,
+   346
+  ],
+  "cross_subfamily_refB": 3.335400801881956,
+  "cross_species_polmu_null": 1.3661584158968931,
+  "same_species_polmu_null": 0.33191419043168224,
+  "n": 9
+ },
+ {
+  "refA": [
+   475,
+   485
+  ],
+  "refB": [
+   459,
+   469
+  ],
+  "cross_subfamily_refB": 2.6062319270102607,
+  "cross_species_polmu_null": 1.9414097805360653,
+  "same_species_polmu_null": 0.7754757815293115,
+  "n": 11
+ },
+ {
+  "refA": [
+   280,
+   290
+  ],
+  "refB": [
+   268,
+   277
+  ],
+  "cross_subfamily_refB": 2.6351282419466626,
+  "cross_species_polmu_null": 0.9212582867981591,
+  "same_species_polmu_null": 0.9261323265191936,
+  "n": 10
+ },
+ {
+  "refA": [
+   420,
+   430
+  ],
+  "refB": [
+   410,
+   414
+  ],
+  "cross_subfamily_refB": 2.413697067360686,
+  "cross_species_polmu_null": 1.9449447040250827,
+  "same_species_polmu_null": 1.1708542149118355,
+  "n": 5
+ },
+ {
+  "refA": [
+   317,
+   327
+  ],
+  "refB": [
+   304,
+   314
+  ],
+  "cross_subfamily_refB": 1.7483799279997918,
+  "cross_species_polmu_null": 1.449742009769427,
+  "same_species_polmu_null": 0.4394785238572773,
+  "n": 11
+ },
+ {
+  "refA": [
+   252,
+   262
+  ],
+  "refB": [
+   240,
+   250
+  ],
+  "cross_subfamily_refB": 1.6596281411730778,
+  "cross_species_polmu_null": 1.0115938124840946,
+  "same_species_polmu_null": 0.44828005540059745,
+  "n": 11
+ },
+ {
+  "refA": [
+   209,
+   219
+  ],
+  "refB": [
+   197,
+   207
+  ],
+  "cross_subfamily_refB": 1.5389027531074284,
+  "cross_species_polmu_null": 0.6952751113664584,
+  "same_species_polmu_null": 0.34109872615657005,
+  "n": 11
+ },
+ {
+  "refA": [
+   236,
+   246
+  ],
+  "refB": [
+   224,
+   234
+  ],
+  "cross_subfamily_refB": 1.3749324579039939,
+  "cross_species_polmu_null": 0.8702269842237343,
+  "same_species_polmu_null": 0.5325617245274934,
+  "n": 11
+ }
+]

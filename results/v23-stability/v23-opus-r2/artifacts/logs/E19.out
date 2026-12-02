@@ -1,0 +1,6 @@
+col 929 balacc9 0.863 refA 386 refB 371
+col 712 balacc9 0.832 refA 281 refB 269
+col 666 balacc9 0.829 refA 239 refB 227
+col 500 balacc9 0.827 refA 136 refB 131
+col 651 balacc9 0.826 refA 224 refB 212
+{"method": "classifier", "cols": [927, 930], "refA_start": 384, "refA_end": 387, "refB_start": 369, "refB_end": 372, "mean_balanced_accuracy": 0.8905023803325027, "null_mean": 0.5737611789619519, "p_value": 0.00435, "n_perm": 20000, "max_balanced_accuracy": 0.9968944099378882, "seed": 555}

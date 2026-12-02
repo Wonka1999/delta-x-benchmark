@@ -1,0 +1,147 @@
+[
+  {
+    "id": "S1",
+    "question": "H0",
+    "tool": "MAFFT",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --thread 8 subfamily_A.fasta > aligned_A.aln",
+    "statistic": "Fraction of alignment columns in aligned_A.aln with gap fraction <= 0.5",
+    "null": {
+      "kind": "other",
+      "description": "Same statistic from a MAFFT run on subfamily_A.fasta with record order randomised. Input-order and random-order alignments should agree within 0.05 on this fraction; a larger gap indicates the alignment depends on input order rather than on sequence signal."
+    },
+    "adequacy_check": {
+      "quantity": "Number of records in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S1 adequacy derivation: threshold = floor(322/3) = 100; a gap-fraction proportion p sampled from n sequences has standard error sqrt(p(1-p)/n) <= 0.05 at p = 0.5 only if n >= 100"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of columns in aligned_A.aln with gap fraction <= 0.5",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Most columns are gap-sparse; the alignment is stable under record-order randomisation; column-level comparison within the template-contacting region is meaningful.",
+    "expected_result_if_H_false": "Gap-sparse columns are a minority or the alignment changes with input order; then no position-level claim is made from aligned_A.aln."
+  },
+  {
+    "id": "S2",
+    "question": "H1",
+    "tool": "hmmbuild (HMMER)",
+    "exact_invocation": "hmmbuild --amino --hand subfamily_A.hmm aligned_A.aln",
+    "statistic": "Number of match positions in subfamily_A.hmm with per-position information content >= 1.0 bit",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build subfamily_A.hmm from each of 100 random halves of the subfamily_A alignment (about 161 sequences each, same columns). The count of positions with IC >= 1.0 bit in each half-HMM is the within-subfamily spread; the full-set count must lie inside the 2.5th to 97.5th percentile range of that spread to be treated as stable."
+    },
+    "adequacy_check": {
+      "quantity": "Number of records in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 150,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S2 adequacy derivation: the split-half null in S2 needs two halves of at least 75 sequences each; 2 x 75 = 150"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Number of match positions in subfamily_A.hmm with per-position information content >= 1.0 bit",
+      "comparison": "<",
+      "threshold": 5
+    },
+    "expected_result_if_H_true": "A small set of positions is strongly conserved in subfamily_A and differs in subfamily_B, located in or near the candidate gate region; the count falls inside the split-half spread.",
+    "expected_result_if_H_false": "The count of strongly conserved positions falls within the split-half spread for subfamily_A, so no subfamily-specific gate position is distinguishable from within-subfamily variation."
+  },
+  {
+    "id": "S3",
+    "question": "H0",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o params_A.j -c contacts_A.txt -le 16 -lh 0.01 -m 100 -g aligned_A.aln",
+    "statistic": "Mean APC-corrected coupling score between candidate-element columns (columns whose HMM information content differs between subfamily_A and subfamily_B by >= 1.0 bit, from S2) and core columns, from contacts_A.txt",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Recompute the same statistic from plmc fitted to each of 1000 random halves of the subfamily_A alignment (about 161 sequences each, same columns). The observed value must exceed the 95th percentile of the half-split distribution to count as a coupling signal beyond within-subfamily sampling variation."
+    },
+    "adequacy_check": {
+      "quantity": "Number of records in subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 200,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S3 adequacy derivation: each split half in the S3 null must retain at least 100 sequences (the S1 threshold); 2 x 100 = 200"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Observed statistic minus 95th percentile of the split-half distribution",
+      "comparison": "<",
+      "threshold": 0
+    },
+    "expected_result_if_H_true": "Candidate-element columns couple with core columns above the within-subfamily split-half 95th percentile.",
+    "expected_result_if_H_false": "The observed coupling statistic sits inside the split-half distribution; no element-to-core coupling is distinguishable from within-subfamily sampling variation."
+  },
+  {
+    "id": "S4",
+    "question": "H0",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch subfamily_A.fasta structures_A --num-recycle 3",
+    "statistic": "Median across structures_A of the per-model mean pLDDT over residues",
+    "null": {
+      "kind": "other",
+      "description": "Same predictor run on 20 scrambled controls: sequences from subfamily_A.fasta with residues shuffled within each sequence, keeping composition and length. The median pLDDT of the real structures should exceed the median pLDDT of the scrambled controls; equality would mean the predictor reports confidence without sequence-specific fold signal."
+    },
+    "adequacy_check": {
+      "quantity": "Maximum sequence length in subfamily_A.fasta",
+      "comparison": "<=",
+      "threshold": 1000,
+      "units": "residues",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S4 adequacy derivation: stated maximum length is 616 aa (brief); 1000 aa is set as the ceiling, a margin of about 1.6 x the stated maximum"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Median across structures_A of the per-model mean pLDDT over residues",
+      "comparison": "<",
+      "threshold": 70
+    },
+    "expected_result_if_H_true": "Median confidence is high and exceeds the scrambled-control median, so predicted models can support region-level structural comparison.",
+    "expected_result_if_H_false": "Median confidence is low or indistinguishable from scrambled controls; the predicted structures are not used for any structural claim."
+  },
+  {
+    "id": "S5",
+    "question": "H4",
+    "tool": "foldseek",
+    "exact_invocation": "foldseek easy-search structures_B structures_A hits_B_vs_A.m8 tmp --format-output query,target,alntmscore,qstart,qend,tstart,tend",
+    "statistic": "Median across structures_B of the best-hit alntmscore against structures_A, restricted to the candidate-element region",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Run the identical search with two random halves of structures_A (about 161 structures each) in place of structures_B. The best-hit alntmscore median between halves is the within-subfamily structural spread. The observed median must exceed the 97.5th percentile of that spread."
+    },
+    "adequacy_check": {
+      "quantity": "Number of records in subfamily_B.fasta plus records in refs.fasta",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "method_plan.json#S5 adequacy derivation: the same threshold of 100 as S1, applied to the smaller subfamily after the two references are appended; 165 + 2 = 167 records; the threshold is 100 so that the split-half structural null retains at least 50 structures per half"
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Median across structures_B of the best-hit alntmscore against structures_A",
+      "comparison": "<",
+      "threshold": 0.4
+    },
+    "expected_result_if_H_true": "Subfamily_B structures match subfamily_A structures with high TM-score over the candidate element, above the within-subfamily spread, indicating a conserved element that is absent in the template-independent paralog.",
+    "expected_result_if_H_false": "Structural matches are no better than the within-subfamily spread; no structural evidence for a subfamily-specific element."
+  }
+]

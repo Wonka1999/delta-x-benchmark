@@ -1,0 +1,284 @@
+[
+ {
+  "id": "ST-4I27",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "uniprot_accession": "P09838",
+  "description": "mouse TdT",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "39 polymer entities returned for P09838; 4I27 selected as the TdT entry whose chain A has the largest observed residue count (361) among those carrying a nucleic-acid chain.",
+  "file": "struct/4I27.cif",
+  "file_sha256": "d146caf8edc1cfc63aedcdb4b6e5a0843d491eeb4f816a4d40cd555159277a69",
+  "span_in_coordinates": {
+   "start": 146,
+   "end": 510,
+   "n_observed_residues": 361,
+   "internal_coordinate_gaps": [
+    [
+     393,
+     396
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510,
+   "n_seqres_residues": 400,
+   "internal_positions_absent_from_seqres": []
+  },
+  "identity_to_uniprot_reference": 1.0,
+  "identity_n_compared": 361,
+  "identity_mismatches": [],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 361 of 361 observed residues match (identity 1.000). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "C",
+  "execution_log_id": "execution_log.json#F14"
+ },
+ {
+  "id": "ST-4QZ8",
+  "pdb_id": "4QZ8",
+  "chain": "A",
+  "uniprot_accession": "P09838",
+  "description": "mouse TdT",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "second independent mouse TdT entry, selected to give a same-protein same-species deviation null against 4I27.",
+  "file": "struct/4QZ8.cif",
+  "file_sha256": "b8b2e62548113f32ed307f447630187653188d577b84981d387edf4a2a77c219",
+  "span_in_coordinates": {
+   "start": 148,
+   "end": 510,
+   "n_observed_residues": 346,
+   "internal_coordinate_gaps": [
+    [
+     386,
+     394
+    ],
+    [
+     396,
+     396
+    ],
+    [
+     418,
+     424
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510,
+   "n_seqres_residues": 400,
+   "internal_positions_absent_from_seqres": []
+  },
+  "identity_to_uniprot_reference": 1.0,
+  "identity_n_compared": 346,
+  "identity_mismatches": [],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 346 of 346 observed residues match (identity 1.000). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "D,T,U",
+  "execution_log_id": "execution_log.json#F14"
+ },
+ {
+  "id": "ST-5D46",
+  "pdb_id": "5D46",
+  "chain": "A",
+  "uniprot_accession": "P09838",
+  "description": "mouse TdT",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "third independent mouse TdT entry (deposited under accession Q3UZ80 for the same mouse protein), second same-protein null.",
+  "file": "struct/5D46.cif",
+  "file_sha256": "1a35b3b56e5201f5b00b268aaefefdc606c352b5d561596f52334080dd31a771",
+  "span_in_coordinates": {
+   "start": 149,
+   "end": 510,
+   "n_observed_residues": 346,
+   "internal_coordinate_gaps": [
+    [
+     352,
+     352
+    ],
+    [
+     384,
+     390
+    ],
+    [
+     417,
+     424
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 111,
+   "end": 510,
+   "n_seqres_residues": 400,
+   "internal_positions_absent_from_seqres": []
+  },
+  "identity_to_uniprot_reference": 1.0,
+  "identity_n_compared": 346,
+  "identity_mismatches": [],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 346 of 346 observed residues match (identity 1.000). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "B,C,D,E",
+  "execution_log_id": "execution_log.json#F14"
+ },
+ {
+  "id": "ST-4M04",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "uniprot_accession": "Q9NP87",
+  "description": "human Pol mu",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "100 polymer entities returned for Q9NP87; 4M04 selected as a Pol mu entry carrying a three-strand DNA assembly including a template strand (chain T), which the occlusion test requires.",
+  "file": "struct/4M04.cif",
+  "file_sha256": "852038a6037b74a4866b646901db028c1d649799b09b7dd2d2ccd69cdfcda20b",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 494,
+   "n_observed_residues": 327,
+   "internal_coordinate_gaps": [
+    [
+     365,
+     383
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 127,
+   "end": 494,
+   "n_seqres_residues": 356,
+   "internal_positions_absent_from_seqres": [
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409
+   ]
+  },
+  "identity_to_uniprot_reference": 0.9969,
+  "identity_n_compared": 327,
+  "identity_mismatches": [
+   {
+    "position": 410,
+    "reference_residue": "P",
+    "coordinate_residue": "G"
+   }
+  ],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 326 of 327 observed residues match (identity 0.997). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "D,P,T",
+  "execution_log_id": "execution_log.json#F14"
+ },
+ {
+  "id": "ST-5TWP",
+  "pdb_id": "5TWP",
+  "chain": "A",
+  "uniprot_accession": "Q9NP87",
+  "description": "human Pol mu",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "second independent human Pol mu entry with the same DNA architecture, same-protein same-species null.",
+  "file": "struct/5TWP.cif",
+  "file_sha256": "e5389877c5c6c2e77cea7b28d38074ee2c724091d5a971b7b1151360e7663834",
+  "span_in_coordinates": {
+   "start": 138,
+   "end": 494,
+   "n_observed_residues": 325,
+   "internal_coordinate_gaps": [
+    [
+     365,
+     384
+    ],
+    [
+     398,
+     409
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 129,
+   "end": 494,
+   "n_seqres_residues": 354,
+   "internal_positions_absent_from_seqres": [
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409
+   ]
+  },
+  "identity_to_uniprot_reference": 0.9969,
+  "identity_n_compared": 325,
+  "identity_mismatches": [
+   {
+    "position": 410,
+    "reference_residue": "P",
+    "coordinate_residue": "G"
+   }
+  ],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 324 of 325 observed residues match (identity 0.997). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "D,P,T",
+  "execution_log_id": "execution_log.json#F14"
+ },
+ {
+  "id": "ST-2IHM",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "uniprot_accession": "Q9JIW4",
+  "description": "mouse Pol mu",
+  "how_found": "RCSB search API (https://search.rcsb.org/rcsbsearch/v2/query), text query on rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession, run at execution_log.json#F16. No accession was supplied in the brief; entries were selected from the returned sets on the measured criteria recorded in `selection_reason`, not from entry titles.",
+  "selection_reason": "selected from the 6 entities returned for Q9JIW4 as a Pol mu structure from a DIFFERENT SPECIES carrying a template strand; supplies the cross-species same-protein null the brief requires.",
+  "file": "struct/2IHM.cif",
+  "file_sha256": "bc18e70622bdd1dfc01f6d972660c5bbfdb50ace1ff1085be05138cde40c8f44",
+  "span_in_coordinates": {
+   "start": 137,
+   "end": 496,
+   "n_observed_residues": 332,
+   "internal_coordinate_gaps": [
+    [
+     370,
+     384
+    ],
+    [
+     399,
+     411
+    ]
+   ]
+  },
+  "span_in_seqres": {
+   "start": 137,
+   "end": 496,
+   "n_seqres_residues": 360,
+   "internal_positions_absent_from_seqres": []
+  },
+  "identity_to_uniprot_reference": 0.997,
+  "identity_n_compared": 332,
+  "identity_mismatches": [
+   {
+    "position": 386,
+    "reference_residue": "A",
+    "coordinate_residue": "V"
+   }
+  ],
+  "numbering_verified": true,
+  "numbering_note": "Author numbering was checked residue-by-residue against the reference sequence supplied in data/refs.fasta: 331 of 332 observed residues match (identity 0.997). Numbering in every claim below is this verified author numbering, which equals the UniProt numbering of the reference supplied.",
+  "nucleic_acid_chains": "D,E,P,Q,T,U",
+  "execution_log_id": "execution_log.json#F14"
+ }
+]

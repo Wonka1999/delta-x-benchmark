@@ -1,0 +1,12 @@
+{
+  "query_id" : "f7e37b50-dcf5-4727-ac9a-b4c79de1c6da",
+  "result_type" : "entry",
+  "total_count" : 2,
+  "result_set" : [ {
+    "identifier" : "2COE",
+    "score" : 1.0
+  }, {
+    "identifier" : "5W4E",
+    "score" : 1.0
+  } ]
+}

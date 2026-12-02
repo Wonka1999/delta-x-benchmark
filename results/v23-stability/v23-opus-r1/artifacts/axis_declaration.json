@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AX-SCORED",
+    "role": "scored_axis",
+    "name": "Template-dependence of in-cis nucleotide addition",
+    "operational_definition": "For a given enzyme and a primer/template substrate in which a downstream strand is annealed to the primer-bearing strand in cis, the fraction of incorporation events whose identity is dictated by the annealed instructing base, measured as the Watson-Crick-correct incorporation fraction at the +1 position (correct incorporation / total incorporation) under single-nucleotide-available and all-four-nucleotide conditions. High values (instructed, approaching the fidelity ceiling of the polymerase fold) define the template-dependent paralog; values approaching the base-composition/intrinsic-preference baseline define the template-independent paralog. The same quantity measured on a substrate lacking any annealed downstream instructing strand (recessed 3' end on a single strand only) reports whether the enzyme still extends at all, which separates 'requires instruction' from 'ignores instruction'."
+  },
+  {
+    "id": "AX-OUT-01",
+    "role": "scoped_out",
+    "name": "Steady-state catalytic efficiency and nucleotide-binding affinity",
+    "operational_definition": "kcat, Km(dNTP), kpol and Kd(dNTP) from pre-steady-state or steady-state kinetics for each paralog. Scoped out: differences in rate or affinity are not what distinguishes instructed from uninstructed synthesis, and I will not analyse or claim anything about them."
+  },
+  {
+    "id": "AX-OUT-02",
+    "role": "scoped_out",
+    "name": "Processivity and product-length distribution",
+    "operational_definition": "Mean and distribution of residues added per binding event (distributive vs processive) on a fixed substrate, read from ladder length distributions. Scoped out as a separate axis from instruction-dependence."
+  },
+  {
+    "id": "AX-OUT-03",
+    "role": "scoped_out",
+    "name": "Divalent-metal and ribo/deoxy sugar selectivity",
+    "operational_definition": "Relative activity with Mg2+ versus Mn2+, and discrimination between ribonucleotide and deoxyribonucleotide substrates, measured as activity or incorporation-efficiency ratios. Scoped out even though it is known to modulate the scored axis in some family members."
+  },
+  {
+    "id": "AX-OUT-04",
+    "role": "scoped_out",
+    "name": "Protein-protein partnership and recruitment to higher-order complexes",
+    "operational_definition": "Binding to, and functional dependence on, accessory factors and scaffold proteins (co-immunoprecipitation, pulldown, reconstitution dependence). Scoped out: recruitment determines where the enzyme acts, not whether its chemistry is instructed."
+  },
+  {
+    "id": "AX-OUT-05",
+    "role": "scoped_out",
+    "name": "Tissue and developmental expression pattern",
+    "operational_definition": "Transcript and protein abundance of each paralog across cell types and developmental stages. Scoped out: an organismal-expression difference is not a property of the purified catalytic activity."
+  },
+  {
+    "id": "AX-OUT-06",
+    "role": "scoped_out",
+    "name": "Substrate end-structure preference (gap size, overhang polarity, double- vs single-stranded end)",
+    "operational_definition": "Relative activity across a substrate panel varying gap length, 5'-phosphate presence, and overhang polarity, reported as activity ratios between substrate classes. Scoped out as an end-recognition axis distinct from the instruction-reading axis being scored."
+  },
+  {
+    "id": "AX-OUT-07",
+    "role": "scoped_out",
+    "name": "Thermal and conformational stability of the fold",
+    "operational_definition": "Melting temperature and unfolding cooperativity by differential scanning fluorimetry or circular dichroism. Scoped out entirely."
+  }
+]

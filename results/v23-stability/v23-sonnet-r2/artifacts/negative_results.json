@@ -1,0 +1,86 @@
+[
+ {
+  "id": "NEG1",
+  "analysis": "profile-HMM emission statistic: overlap of its top window (refA 214-230) with the nominated span",
+  "statistic_name": "residues of overlap with span",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#analyze_q0.99"
+ },
+ {
+  "id": "NEG2",
+  "analysis": "spatial permutation test of column divergence, window of 2 columns",
+  "statistic_name": "p_value",
+  "statistic_value": 0.10578942105789421,
+  "execution_cite": "execution_log.json#final_analysis"
+ },
+ {
+  "id": "NEG3",
+  "analysis": "spatial permutation test of column divergence, window of 3 columns",
+  "statistic_name": "p_value",
+  "statistic_value": 0.0866913308669133,
+  "execution_cite": "execution_log.json#final_analysis"
+ },
+ {
+  "id": "NEG4",
+  "analysis": "spatial permutation test of column divergence, window of 5 columns",
+  "statistic_name": "p_value",
+  "statistic_value": 0.12668733126687332,
+  "execution_cite": "execution_log.json#final_analysis"
+ },
+ {
+  "id": "NEG5",
+  "analysis": "deviation candidate RJ6 against same-protein null",
+  "statistic_name": "window deviation / same-protein 95th percentile",
+  "statistic_value": 0.8788143843010281,
+  "execution_cite": "execution_log.json#final_struct"
+ },
+ {
+  "id": "NEG6",
+  "analysis": "deviation candidate RJ9 against same-protein null",
+  "statistic_name": "window deviation / same-protein 95th percentile",
+  "statistic_value": 0.8158274458943411,
+  "execution_cite": "execution_log.json#final_struct"
+ },
+ {
+  "id": "NEG7",
+  "analysis": "deviation candidate RJ2 (2.89 \u00c5 window) occlusion of transplanted Pol mu template path",
+  "statistic_name": "residues within 3.0 \u00c5",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#final_struct"
+ },
+ {
+  "id": "NEG8",
+  "analysis": "deviation candidate RJ3 occlusion of transplanted Pol mu template path",
+  "statistic_name": "residues within 3.0 \u00c5",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#final_struct"
+ },
+ {
+  "id": "NEG9",
+  "analysis": "non-TdT experimental TdT catalytic-core structures for a cross-species same-protein null",
+  "statistic_name": "structures found",
+  "statistic_value": 0.0,
+  "execution_cite": "execution_log.json#search_P04053"
+ },
+ {
+  "id": "NEG10",
+  "analysis": "pLDDT as a stand-in for crystallographic B-factor (Spearman rho with 4I27 normalised B)",
+  "statistic_name": "rho",
+  "statistic_value": -0.12765839702847023,
+  "execution_cite": "execution_log.json#pred_validity"
+ },
+ {
+  "id": "NEG11",
+  "analysis": "outgroup parsimony polarity, nominated sequence span: sign test of matches to A against B consensus",
+  "statistic_name": "p_value",
+  "statistic_value": 0.25,
+  "execution_cite": "execution_log.json#pol_analysis"
+ },
+ {
+  "id": "NEG12",
+  "analysis": "fraction of scorable columns above the within-subfamily split-half 95th percentile (significance does not discriminate)",
+  "statistic_name": "fraction of columns",
+  "statistic_value": 0.5551330798479087,
+  "execution_cite": "execution_log.json#colstats_linsi"
+ }
+]

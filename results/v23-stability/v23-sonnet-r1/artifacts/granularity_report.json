@@ -1,0 +1,45 @@
+[
+ {
+  "id": "G1",
+  "window_tests": [
+   {
+    "window_residues": 1,
+    "p_value": 1.0
+   },
+   {
+    "window_residues": 3,
+    "p_value": 0.06846576711644178
+   },
+   {
+    "window_residues": 5,
+    "p_value": 0.08345827086456771
+   },
+   {
+    "window_residues": 10,
+    "p_value": 0.005997001499250375
+   },
+   {
+    "window_residues": 15,
+    "p_value": 0.009495252373813094
+   },
+   {
+    "window_residues": 20,
+    "p_value": 0.006496751624187906
+   },
+   {
+    "window_residues": 30,
+    "p_value": 0.04447776111944028
+   },
+   {
+    "window_residues": 40,
+    "p_value": 0.07746126936531735
+   }
+  ],
+  "finest_significant_window_residues": 10,
+  "single_position_separable": false,
+  "single_position_test": "Two tests. (a) spatial block-permutation null at window=1 (max single-position excess vs block-permuted maxima, 2000 perms): p=1.000. (b) bootstrap over sequences (500 resamples) of whether the sharpest local peak (mTdT 350) exceeds both neighbours: p=0.0020, and 25% of positions exceed both neighbours in >=95% of resamples. (b) measures reproducibility of a local ordering, not localisation of the enrichment signal; separability is called only if (a) also passes, and it does not.",
+  "single_position_p_value": 1.0,
+  "provenance": "execution_log.json#A1_analysis",
+  "note": "Window tests are global (maximum over the whole protein) so the finest significant window (10) is set by the strongest window anywhere (mTdT 130-139), not by the nominated region."
+ }
+]

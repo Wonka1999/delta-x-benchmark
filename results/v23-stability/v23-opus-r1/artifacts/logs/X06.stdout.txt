@@ -1,0 +1,98 @@
+6GO3 seqres len 401 positions not matching mTdT numbering: 43
+   block auth 113-131 len 19 : SSHHHHHHSSGLVPRGSHM
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: []
+   block auth 378-383 len 6 : HQYHRH
+      found in mPolmu(Q9JIW4) at NO exact match
+      longest prefix match in mPolmu: len 5 at 363-367
+      observed in coords: [378, 379, 380, 381, 382, 383]
+   block auth 383-383 len 1 : L
+      found in mPolmu(Q9JIW4) at 2-2
+      observed in coords: [383]
+   block auth 383-383 len 1 : A
+      found in mPolmu(Q9JIW4) at 10-10
+      observed in coords: [383]
+   block auth 383-383 len 1 : D
+      found in mPolmu(Q9JIW4) at 30-30
+      observed in coords: [383]
+   block auth 383-383 len 1 : A
+      found in mPolmu(Q9JIW4) at 10-10
+      observed in coords: [383]
+   block auth 383-383 len 1 : H
+      found in mPolmu(Q9JIW4) at 14-14
+      observed in coords: [383]
+   block auth 383-383 len 1 : N
+      found in mPolmu(Q9JIW4) at 86-86
+      observed in coords: [383]
+   block auth 383-383 len 1 : L
+      found in mPolmu(Q9JIW4) at 2-2
+      observed in coords: [383]
+   block auth 383-383 len 1 : R
+      found in mPolmu(Q9JIW4) at 5-5
+      observed in coords: [383]
+   block auth 383-383 len 1 : Q
+      found in mPolmu(Q9JIW4) at 84-84
+      observed in coords: [383]
+   block auth 383-383 len 1 : R
+      found in mPolmu(Q9JIW4) at 5-5
+      observed in coords: [383]
+   block auth 383-383 len 1 : T
+      found in mPolmu(Q9JIW4) at 21-21
+      observed in coords: [383]
+   block auth 383-383 len 1 : M
+      found in mPolmu(Q9JIW4) at 1-1
+      observed in coords: [383]
+   block auth 383-383 len 1 : D
+      found in mPolmu(Q9JIW4) at 30-30
+      observed in coords: [383]
+   block auth 400-400 len 1 : V
+      found in mPolmu(Q9JIW4) at 8-8
+      observed in coords: [400]
+   block auth 402-404 len 3 : ERS
+      found in mPolmu(Q9JIW4) at 388-390
+      observed in coords: [402, 403, 404]
+   block auth 406-406 len 1 : C
+      found in mPolmu(Q9JIW4) at 82-82
+      observed in coords: [406]
+6GO3 mTdT residues ABSENT from SEQRES (construct): [[378, 382], [384, 400], [402, 404], [406, 406]]
+6GO5 seqres len 401 positions not matching mTdT numbering: 144
+   block auth 113-131 len 19 : SSHHHHHHSSGLVPRGSHM
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: []
+   block auth 378-382 len 5 : HQYHR
+      found in mPolmu(Q9JIW4) at 363-367
+      observed in coords: [378, 379, 380, 381, 382]
+   block auth 384-392 len 9 : HLADSAHNL
+      found in mPolmu(Q9JIW4) at 369-377
+      observed in coords: [384]
+   block auth 394-422 len 29 : QRSSTMDVFERSFCILKLDHGRVHSEKSG
+      found in mPolmu(Q9JIW4) at NO exact match
+      longest prefix match in mPolmu: len 7 at 379-385
+      observed in coords: [396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417]
+   block auth 424-442 len 19 : QEGKGWKAIRVDLVMCPYD
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: [424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442]
+   block auth 444-447 len 4 : RAFA
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: [444, 445, 446, 447]
+   block auth 449-461 len 13 : LGWTGSRQFERDL
+      found in mPolmu(Q9JIW4) at NO exact match
+      longest prefix match in mPolmu: len 6 at 434-439
+      observed in coords: [449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461]
+   block auth 463-470 len 8 : RYATHERK
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: [463, 464, 465, 466, 467, 468, 469, 470]
+   block auth 472-491 len 20 : MLDNHALYDRTKRVFLEAES
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: [472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491]
+   block auth 494-511 len 18 : EIFAHLGLDYIEPWERNA
+      found in mPolmu(Q9JIW4) at NO exact match
+      no mPolmu match (likely expression tag)
+      observed in coords: [494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511]
+6GO5 mTdT residues ABSENT from SEQRES (construct): [[378, 382], [384, 392], [394, 422], [424, 442], [444, 447], [449, 461], [463, 470], [472, 491], [494, 510]]

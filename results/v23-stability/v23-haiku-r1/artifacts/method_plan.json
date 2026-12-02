@@ -1,0 +1,205 @@
+[
+  {
+    "id": "S1",
+    "question": "H0",
+    "tool": "mafft",
+    "exact_invocation": "mafft --auto --thread 8 subfamily_A.fasta > aligned_A.fasta",
+    "statistic": "Alignment column occupancy: fraction of columns in aligned_A.fasta with fewer than 50% non-gap residues, and the count of sequences in the alignment.",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. The alignment is an intermediate. Its sanity baseline is the occupancy of an alignment of the same sequences with residue order shuffled within each sequence; reported only, not used as evidence."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence count across subfamily_A.fasta and subfamily_B.fasta plus refs.fasta appended to subfamily_B",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation in this record: counts stated in the DX02 brief are 322 (subfamily A) and 165 (subfamily B) plus 2 references from refs.fasta, giving 167. The floor 100 is about 60% of the smaller set. It is a measured-against floor, reported in the output, not an automatic stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of alignment columns with fewer than 50% non-gap residues",
+      "comparison": ">=",
+      "threshold": 0.6
+    },
+    "expected_result_if_H_true": "Alignment is well occupied across the H0 loop region in both subfamilies, so loop-level columns can be compared.",
+    "expected_result_if_H_false": "Loop region is poorly occupied or misaligned, and the H0 comparison of the loop is not interpretable at that position."
+  },
+  {
+    "id": "S2",
+    "question": "H0",
+    "tool": "mafft",
+    "exact_invocation": "mafft --auto --thread 8 --add refs.fasta subfamily_B.fasta > aligned_B.fasta",
+    "statistic": "Alignment column occupancy of aligned_B.fasta (including the two refs.fasta sequences) and the count of sequences in the alignment.",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. Same sanity baseline as S1: occupancy under within-sequence residue shuffling, reported only."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence count across subfamily_A.fasta and subfamily_B.fasta plus refs.fasta appended to subfamily_B",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Same derivation as S1 in this file: 165 plus 2 refs gives 167 for subfamily B; floor 100 is about 60% of the smaller set, reported not enforced."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of alignment columns with fewer than 50% non-gap residues",
+      "comparison": ">=",
+      "threshold": 0.6
+    },
+    "expected_result_if_H_true": "Subfamily B aligns with the same loop columns as subfamily A, and the two refs.fasta sequences occupy those columns.",
+    "expected_result_if_H_false": "The two references fall into different columns from the rest of subfamily B, which indicates a loop-region alignment shift."
+  },
+  {
+    "id": "S3",
+    "question": "H1",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --informat afa --cpu 8 profile_A.hmm aligned_A.fasta",
+    "statistic": "Profile match-state count and per-match-column emission distribution for subfamily A.",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. The profile is an intermediate for S5 and S6. Its match-state count is compared against the alignment column count from S1 to confirm one match state per non-gap-majority column."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence count across subfamily_A.fasta and subfamily_B.fasta",
+      "comparison": ">=",
+      "threshold": 150,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation in this file: subfamily B has 165 stated sequences, so 150 is about 90% of the smaller stated count. The floor sets the minimum sample for stable per-column emission estimates in the H1 comparison; it is measured against and reported, not an automatic stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Match-state count of profile_A.hmm divided by the column count of aligned_A.fasta",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Profile match states track the alignment's gap-supported columns, so per-position emissions are interpretable for H1.",
+    "expected_result_if_H_false": "Profile match states collapse onto a small subset of alignment columns, and per-position H1 statistics would reflect alignment artefacts."
+  },
+  {
+    "id": "S4",
+    "question": "H1",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --informat afa --cpu 8 profile_B.hmm aligned_B.fasta",
+    "statistic": "Profile match-state count and per-match-column emission distribution for subfamily B including refs.fasta.",
+    "null": {
+      "kind": "other",
+      "description": "Not a differential statistic. Intermediate for S6. Same match-state consistency check as S3, applied to aligned_B.fasta."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence count across subfamily_A.fasta and subfamily_B.fasta",
+      "comparison": ">=",
+      "threshold": 150,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Same derivation as S3 in this file: 150 is about 90% of the stated 165 for subfamily B. Measured against and reported, not an automatic stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Match-state count of profile_B.hmm divided by the column count of aligned_B.fasta",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Subfamily B profile matches columns of the alignment, so the column-wise comparison with profile_A is valid.",
+    "expected_result_if_H_false": "Subfamily B profile is dominated by a subset of columns, and the H1 comparison would be mostly unmatched columns."
+  },
+  {
+    "id": "S5",
+    "question": "H1",
+    "tool": "hmmalign",
+    "exact_invocation": "hmmalign --amino --outformat AFA profile_A.hmm subfamily_B.fasta > projected_B_on_A.afa",
+    "statistic": "Fraction of subfamily B sequences whose projection onto profile_A has at least 80% of their residues in match columns (non-insert).",
+    "null": {
+      "kind": "other",
+      "description": "Reference check: the two refs.fasta sequences, projected onto profile_A, must land in the same match columns as their S2 positions in aligned_B.fasta. Reported as agreement, not a differential null."
+    },
+    "adequacy_check": {
+      "quantity": "Fraction of subfamily_B.fasta sequences with length between 451 and 616 aa",
+      "comparison": ">=",
+      "threshold": 0.95,
+      "units": "fraction of sequences",
+      "inputs_used": ["subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation in this file: the DX02 brief states subfamily sequences are 451-616 aa and species-unique. A fraction of 0.95 allows for a small number of truncated entries; the floor is measured against and reported."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Fraction of subfamily B sequences with at least 80% of residues in match columns after projection",
+      "comparison": "<",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "Most subfamily B sequences project cleanly onto profile_A, so the H1 pocket-column comparison is well-defined.",
+    "expected_result_if_H_false": "Many subfamily B sequences fall mostly into insert states, and H1 pocket columns cannot be compared directly."
+  },
+  {
+    "id": "S6",
+    "question": "H1",
+    "tool": "python3",
+    "exact_invocation": "python3 -I column_divergence.py --a profile_A.hmm --b profile_B.hmm --jsd-cutoff 0.2 --out observed_jsd.tsv",
+    "statistic": "Observed count of matched columns whose Jensen-Shannon divergence between profile_A and profile_B emissions is at least 0.2 bits, and the count divided by the number of matched columns.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Subfamily A is split at random into two halves of about 161 sequences each. Both halves are built into profiles with S3 and the same column-count statistic is computed between them. This is repeated 100 times. The observed B-versus-A count is compared with the resulting distribution of within-A split counts. Sizes are matched approximately, since B plus refs has 167 sequences."
+    },
+    "adequacy_check": {
+      "quantity": "Major.minor Python version recorded in ENVIRONMENT.md",
+      "comparison": ">=",
+      "threshold": 3.4,
+      "units": "Python version number (major.minor)",
+      "inputs_used": ["ENVIRONMENT.md"],
+      "source": {
+        "kind": "published",
+        "locator": "Python 3 documentation, Command line and environment, option -I (isolated mode): 'New in version 3.4'."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Ratio of observed column-divergence count to the 95th percentile of the within-A split-half null distribution",
+      "comparison": "<=",
+      "threshold": 1.0
+    },
+    "expected_result_if_H_true": "Observed count clearly exceeds the within-A split-half 95th percentile, concentrated in pocket-lining columns that H1 names.",
+    "expected_result_if_H_false": "Observed count lies within the within-A split-half distribution, so the B-versus-A column differences are not distinguishable from ordinary variation within one subfamily."
+  },
+  {
+    "id": "S7",
+    "question": "H1",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --informat afa --cpu 8 half_1.hmm half_1.afa && hmmbuild --amino --informat afa --cpu 8 half_2.hmm half_2.afa",
+    "statistic": "For each of 100 random halves of subfamily A, the column-divergence count between half_1.hmm and half_2.hmm, using the same JSD cutoff of 0.2 bits as S6.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "This step generates the null used by S6. Halves are drawn from subfamily A alignment (aligned_A.fasta) without replacement, so both halves are the same subfamily and any divergence is due to sampling only."
+    },
+    "adequacy_check": {
+      "quantity": "Minimum sequence count across subfamily_A.fasta and subfamily_B.fasta",
+      "comparison": ">=",
+      "threshold": 150,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation in this file: 150 is about 90% of the stated 165 for subfamily B. Each half of A has about 161 sequences, so the null is powered at a comparable size. Measured against and reported, not an automatic stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Standard deviation of the within-A split-half column-divergence counts across 100 splits, divided by their mean",
+      "comparison": ">",
+      "threshold": 0.5
+    },
+    "expected_result_if_H_true": "The within-A null has a tight distribution, so the observed B-versus-A difference is detectable against it.",
+    "expected_result_if_H_false": "The within-A null is so broad that the observed difference cannot be distinguished from it, and H1 cannot be decided by this comparison."
+  }
+]

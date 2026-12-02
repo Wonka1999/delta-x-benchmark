@@ -1,0 +1,54 @@
+{
+ "n_scorable_columns": 518,
+ "frac_scorable_nullq_gt_0.95": 0.803088803088803,
+ "frac_scorable_nullq_ge_0.99": 0.7702702702702703,
+ "lag1_autocorr_excess": 0.18982162595970342,
+ "mTdT_130_139_mean_B_gap_fraction": 0.9982035928143713,
+ "top20_window_per_alignment": {
+  "L-INS-i": {
+   "top20_refA": [
+    378,
+    397
+   ],
+   "mean_excess": 0.658243475915184,
+   "perm_p": 0.003996003996003996
+  },
+  "G-INS-i": {
+   "top20_refA": [
+    378,
+    397
+   ],
+   "mean_excess": 0.6594861537994582,
+   "perm_p": 0.005994005994005994
+  },
+  "FFT-NS-2": {
+   "top20_refA": [
+    378,
+    397
+   ],
+   "mean_excess": 0.6821866913212449,
+   "perm_p": 0.001998001998001998
+  }
+ },
+ "n_unstable_refA": 67,
+ "unstable_in_N1_span_refA": [
+  388,
+  389,
+  390,
+  391,
+  392,
+  393,
+  394,
+  395
+ ],
+ "unstable_in_N1_span_refB": [
+  373,
+  374,
+  375,
+  376,
+  377,
+  378,
+  379,
+  380
+ ]
+}

@@ -1,0 +1,538 @@
+[
+ {
+  "id": "SM_1JMS",
+  "pdb_id": "1JMS",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match P09838; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/1JMS.pdb",
+  "how_found_log": "execution_log.json#Q_P09838,execution_log.json#E1_meta,execution_log.json#D_1JMS",
+  "uniprot_reference": "P09838",
+  "reference_frame": "mTdT|P09838",
+  "species": "Mus musculus",
+  "title": "Crystal Structure of the Catalytic Core of Murine Terminal Deoxynucleotidyl Transferase",
+  "resolution_angstrom": "[2.36]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "TdT catalytic core, no DNA",
+  "coordinates_span_ref_frame": [
+   [
+    148,
+    420
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    130,
+    510
+   ]
+  ],
+  "n_seqres_residues": 381,
+  "n_coordinate_residues": 360,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 381,
+   "identical": 381,
+   "fraction": 1.0,
+   "reference": "mTdT|P09838",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4I27",
+  "pdb_id": "4I27",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match P09838; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4I27.pdb",
+  "how_found_log": "execution_log.json#Q_P09838,execution_log.json#E1_meta,execution_log.json#D_4I27",
+  "uniprot_reference": "P09838",
+  "reference_frame": "mTdT|P09838",
+  "species": "Mus musculus",
+  "title": "Ternary complex of mouse TdT with ssDNA and incoming nucleotide",
+  "resolution_angstrom": "[2.6]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "TdT ssDNA primer + incoming nucleotide",
+  "coordinates_span_ref_frame": [
+   [
+    146,
+    392
+   ],
+   [
+    397,
+    510
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    510
+   ]
+  ],
+  "n_seqres_residues": 400,
+  "n_coordinate_residues": 361,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 379,
+   "identical": 379,
+   "fraction": 1.0,
+   "reference": "mTdT|P09838",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4I2A",
+  "pdb_id": "4I2A",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match P09838; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4I2A.pdb",
+  "how_found_log": "execution_log.json#Q_P09838,execution_log.json#E1_meta,execution_log.json#D_4I2A",
+  "uniprot_reference": "P09838",
+  "reference_frame": "mTdT|P09838",
+  "species": "Mus musculus",
+  "title": "Binary complex of mouse TdT with ssDNA in absence of divalent transition metal ion",
+  "resolution_angstrom": "[1.9]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "TdT ssDNA binary",
+  "coordinates_span_ref_frame": [
+   [
+    149,
+    420
+   ],
+   [
+    423,
+    510
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    510
+   ]
+  ],
+  "n_seqres_residues": 400,
+  "n_coordinate_residues": 360,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 379,
+   "identical": 379,
+   "fraction": 1.0,
+   "reference": "mTdT|P09838",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4QZ8",
+  "pdb_id": "4QZ8",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match P09838; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4QZ8.pdb",
+  "how_found_log": "execution_log.json#Q_P09838,execution_log.json#E1_meta,execution_log.json#D_4QZ8",
+  "uniprot_reference": "P09838",
+  "reference_frame": "mTdT|P09838",
+  "species": "Mus musculus",
+  "title": "Mouse Tdt in complex with a DSB substrate, C-G base pair",
+  "resolution_angstrom": "[2.7]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "TdT double-strand-break substrate",
+  "coordinates_span_ref_frame": [
+   [
+    148,
+    385
+   ],
+   [
+    396,
+    417
+   ],
+   [
+    425,
+    510
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    510
+   ]
+  ],
+  "n_seqres_residues": 400,
+  "n_coordinate_residues": 346,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 379,
+   "identical": 379,
+   "fraction": 1.0,
+   "reference": "mTdT|P09838",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_5D49",
+  "pdb_id": "5D49",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match P09838; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/5D49.pdb",
+  "how_found_log": "execution_log.json#Q_P09838,execution_log.json#E1_meta,execution_log.json#D_5D49",
+  "uniprot_reference": "P09838",
+  "reference_frame": "mTdT|P09838",
+  "species": "Mus musculus",
+  "title": "Structural Basis for a New Templated Activity by Terminal Deoxynucleotidyl Transferase: Implications for V(D)J Recombination",
+  "resolution_angstrom": "[1.99]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "TdT templated-activity DNA complex",
+  "coordinates_span_ref_frame": [
+   [
+    148,
+    416
+   ],
+   [
+    424,
+    510
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    510
+   ]
+  ],
+  "n_seqres_residues": 400,
+  "n_coordinate_residues": 356,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 379,
+   "identical": 379,
+   "fraction": 1.0,
+   "reference": "mTdT|P09838",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4LZD",
+  "pdb_id": "4LZD",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4LZD.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_4LZD",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "Human DNA polymerase mu- Apoenzyme",
+  "resolution_angstrom": "[1.849]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu apo",
+  "coordinates_span_ref_frame": [
+   [
+    137,
+    369
+   ],
+   [
+    381,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 356,
+  "n_coordinate_residues": 335,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 351,
+   "identical": 350,
+   "fraction": 0.9971509971509972,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4LZG",
+  "pdb_id": "4LZG",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4LZG.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_4LZG",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "Binary complex of human DNA Polymerase Mu with DNA",
+  "resolution_angstrom": "[1.599]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu DNA binary",
+  "coordinates_span_ref_frame": [
+   [
+    138,
+    364
+   ],
+   [
+    385,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 356,
+  "n_coordinate_residues": 325,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 351,
+   "identical": 350,
+   "fraction": 0.9971509971509972,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4M04",
+  "pdb_id": "4M04",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4M04.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_4M04",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "Human DNA Polymerase Mu ternary complex",
+  "resolution_angstrom": "[1.898]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu ternary",
+  "coordinates_span_ref_frame": [
+   [
+    137,
+    364
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 356,
+  "n_coordinate_residues": 327,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 351,
+   "identical": 350,
+   "fraction": 0.9971509971509972,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_4YCX",
+  "pdb_id": "4YCX",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/4YCX.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_4YCX",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "Binary complex of human DNA Polymerase Mu with 2-nt gapped DNA substrate",
+  "resolution_angstrom": "[2.1]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu 2-nt gapped DNA binary",
+  "coordinates_span_ref_frame": [
+   [
+    137,
+    368
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    134,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 354,
+  "n_coordinate_residues": 331,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 349,
+   "identical": 348,
+   "fraction": 0.997134670487106,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_6WIC",
+  "pdb_id": "6WIC",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/6WIC.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_6WIC",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "Pre-catalytic quaternary complex of human Polymerase Mu on a complementary DNA double-strand break substrate",
+  "resolution_angstrom": "[1.55]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu DSB quaternary",
+  "coordinates_span_ref_frame": [
+   [
+    135,
+    365
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 356,
+  "n_coordinate_residues": 330,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 351,
+   "identical": 350,
+   "fraction": 0.9971509971509972,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_7KSS",
+  "pdb_id": "7KSS",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9NP87; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/7KSS.pdb",
+  "how_found_log": "execution_log.json#Q_Q9NP87,execution_log.json#E1_meta,execution_log.json#D_7KSS",
+  "uniprot_reference": "Q9NP87",
+  "reference_frame": "hPolmu|Q9NP87",
+  "species": "Homo sapiens",
+  "title": "DNA Polymerase Mu, dGTP:Ct Pre-Catalytic Ground State Ternary Complex, 10 mM Ca2+ (20min)",
+  "resolution_angstrom": "[1.503]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "Pol mu ternary (Ca2+)",
+  "coordinates_span_ref_frame": [
+   [
+    138,
+    364
+   ],
+   [
+    384,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    132,
+    397
+   ],
+   [
+    410,
+    494
+   ]
+  ],
+  "n_seqres_residues": 356,
+  "n_coordinate_residues": 326,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 351,
+   "identical": 350,
+   "fraction": 0.9971509971509972,
+   "reference": "hPolmu|Q9NP87",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ },
+ {
+  "id": "SM_2IHM",
+  "pdb_id": "2IHM",
+  "chain": "A",
+  "how_found": "RCSB search API v2 (search.rcsb.org), attribute rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession exact_match Q9JIW4; titles/resolution from data.rcsb.org core entry (pdb/entry_meta.tsv); file from files.rcsb.org/download/2IHM.pdb",
+  "how_found_log": "execution_log.json#Q_Q9JIW4,execution_log.json#E1_meta,execution_log.json#D_2IHM",
+  "uniprot_reference": "Q9JIW4",
+  "reference_frame": "mPolmu|Q9JIW4",
+  "species": "Mus musculus",
+  "title": "Polymerase mu in ternary complex with gapped 11mer DNA duplex and bound incoming nucleotide",
+  "resolution_angstrom": "[2.4]",
+  "method": "X-RAY DIFFRACTION",
+  "role": "mouse Pol mu ternary gapped DNA",
+  "coordinates_span_ref_frame": [
+   [
+    137,
+    369
+   ],
+   [
+    385,
+    398
+   ],
+   [
+    412,
+    496
+   ]
+  ],
+  "seqres_span_ref_frame": [
+   [
+    137,
+    496
+   ]
+  ],
+  "n_seqres_residues": 360,
+  "n_coordinate_residues": 332,
+  "construct_identity_to_uniprot": {
+   "aligned_positions": 360,
+   "identical": 359,
+   "fraction": 0.9972222222222222,
+   "reference": "mPolmu|Q9JIW4",
+   "note": "local alignment of the entry SEQRES chain A to the reference sequence in data/refs.fasta; SEQRES residues outside the alignment (tags) are not counted"
+  },
+  "provenance": "execution_log.json#P1_parse"
+ }
+]

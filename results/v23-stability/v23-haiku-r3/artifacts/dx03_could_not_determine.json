@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CND1",
+    "limit": "No differential window is significant under the declared spatial null. The sequence axis did not localise a segment that the two subfamilies differ in beyond background.",
+    "number": 0.0909,
+    "unit": "p-value, best window (JSD, 50 scorable columns)",
+    "evidence": "execution_log.json#E028; HMM divergence best p = 0.0849 (20 columns)"
+  },
+  {
+    "id": "CND2",
+    "limit": "No single position is separable from its neighbours, so no residue-level differential claim can be made.",
+    "number": 0.7233,
+    "unit": "p-value, single-position excess test (JSD)",
+    "evidence": "execution_log.json#E028"
+  },
+  {
+    "id": "CND3",
+    "limit": "Cross-subfamily residue pairing is alignment-method dependent. Changing MAFFT from FFT-NS-i to FFT-NS-1 changes the partner of this many mTdT positions, so exact pairs cannot be reported from alignment alone.",
+    "number": 54,
+    "unit": "refA positions of 510 whose hPolmu partner changes",
+    "evidence": "execution_log.json#E029, method_sensitivity.json#MS1"
+  },
+  {
+    "id": "CND4",
+    "limit": "Most of the alignment carries no scorable signal. Only columns with gap fraction <= 0.5 in both subfamilies are scored, so the sequence axis cannot evaluate the remaining columns.",
+    "number": 476,
+    "unit": "scorable columns of 1739 (27.4%)",
+    "evidence": "execution_log.json#E015 (stdout: columns=1739 scorable=476)"
+  },
+  {
+    "id": "CND5",
+    "limit": "Direction of change (which subfamily acquired or lost the feature) cannot be determined. No outgroup was included in the differential analysis, and no ancestral reconstruction was run.",
+    "number": 0,
+    "unit": "outgroup sequences in the analysis",
+    "evidence": "execution_log.json#E002 (input built without hPollam and hPolbeta); analysis/membership.tsv"
+  },
+  {
+    "id": "CND6",
+    "limit": "Structure-based and coupling-based resolution were not measured in this stage, so no claim about contacts or fold-level placement is made.",
+    "number": 0,
+    "unit": "coupling or structural analyses run",
+    "evidence": "execution_log.json (no coupling or structure-prediction command recorded)"
+  }
+]

@@ -1,0 +1,590 @@
+nthread = 16
+nthreadpair = 16
+nthreadtb = 16
+ppenalty_ex = 0
+stacksize: -1 kb
+rescale = 1
+Gap Penalty = -1.53, +0.00, +0.00
+
+
+
+Making a distance matrix ..
+
+There are 36 ambiguous characters.
+
+    1 / 492 (thread    0)
+  101 / 492 (thread   13)
+  201 / 492 (thread    2)
+  301 / 492 (thread    7)
+  401 / 492 (thread    5)
+done.
+
+Constructing a UPGMA tree (efffree=1) ... 
+
+    0 / 492
+   10 / 492
+   20 / 492
+   30 / 492
+   40 / 492
+   50 / 492
+   60 / 492
+   70 / 492
+   80 / 492
+   90 / 492
+  100 / 492
+  110 / 492
+  120 / 492
+  130 / 492
+  140 / 492
+  150 / 492
+  160 / 492
+  170 / 492
+  180 / 492
+  190 / 492
+  200 / 492
+  210 / 492
+  220 / 492
+  230 / 492
+  240 / 492
+  250 / 492
+  260 / 492
+  270 / 492
+  280 / 492
+  290 / 492
+  300 / 492
+  310 / 492
+  320 / 492
+  330 / 492
+  340 / 492
+  350 / 492
+  360 / 492
+  370 / 492
+  380 / 492
+  390 / 492
+  400 / 492
+  410 / 492
+  420 / 492
+  430 / 492
+  440 / 492
+  450 / 492
+  460 / 492
+  470 / 492
+  480 / 492
+  490 / 492
+done.
+
+Progressive alignment 1/1... 
+
+STEP     1 / 491 (thread    0) f
+STEP     5 / 491 (thread    4) f
+STEP     6 / 491 (thread    5) f
+STEP     7 / 491 (thread    6) f
+STEP     8 / 491 (thread    7) f
+STEP     9 / 491 (thread    8) f
+STEP    10 / 491 (thread    9) f
+STEP    11 / 491 (thread   10) f
+STEP    13 / 491 (thread   13) f
+STEP    14 / 491 (thread   11) f
+STEP    15 / 491 (thread   15) f
+STEP    12 / 491 (thread   12) f
+STEP    17 / 491 (thread    5) f
+STEP    18 / 491 (thread    9) f
+STEP    19 / 491 (thread    7) f
+STEP    20 / 491 (thread    6) f
+STEP    21 / 491 (thread    5) f
+STEP    22 / 491 (thread    9) f
+STEP    23 / 491 (thread    8) f
+STEP    24 / 491 (thread    7) f
+STEP    25 / 491 (thread    6) f
+STEP    27 / 491 (thread    0) f
+STEP     2 / 491 (thread    1) f
+STEP    30 / 491 (thread    6) f
+STEP    16 / 491 (thread   14) f
+STEP    32 / 491 (thread   12) f
+STEP    33 / 491 (thread   10) f
+STEP    34 / 491 (thread    5) f
+STEP    35 / 491 (thread    6) f
+STEP    36 / 491 (thread   11) f
+STEP    37 / 491 (thread    8) f
+STEP    38 / 491 (thread    9) f
+STEP    28 / 491 (thread    7) f
+STEP    39 / 491 (thread    5) f
+STEP    41 / 491 (thread    9) f
+STEP    43 / 491 (thread    1) f
+STEP     3 / 491 (thread    2) f
+STEP    44 / 491 (thread    0) f
+STEP    26 / 491 (thread   15) f
+STEP    46 / 491 (thread   12) f
+STEP    47 / 491 (thread   10) f
+STEP    48 / 491 (thread   11)
+STEP    45 / 491 (thread   14) f f
+STEP    49 / 491 (thread    5) f
+STEP    50 / 491 (thread    0) f
+STEP    51 / 491 (thread    9) f
+STEP    42 / 491 (thread    6) f
+STEP    52 / 491 (thread    7) f
+STEP    29 / 491 (thread    4) f
+STEP    54 / 491 (thread   11) f
+STEP    55 / 491 (thread   10) f
+STEP    56 / 491 (thread    9) f
+STEP    57 / 491 (thread   15) f
+STEP    58 / 491 (thread    0) f
+STEP    59 / 491 (thread    5) f
+STEP    60 / 491 (thread    7) f
+STEP    61 / 491 (thread    2) f
+STEP     4 / 491 (thread    3) f
+STEP    62 / 491 (thread   12) f
+STEP    63 / 491 (thread   14)
+STEP    53 / 491 (thread    1) f f
+STEP    64 / 491 (thread    5) f
+STEP    65 / 491 (thread   15) f
+STEP    66 / 491 (thread    9) f
+STEP    69 / 491 (thread   11) f
+STEP    70 / 491 (thread   10) f
+STEP    72 / 491 (thread    6) f
+STEP    67 / 491 (thread    7) f
+STEP    73 / 491 (thread    5) f
+STEP    74 / 491 (thread    4) f
+STEP    75 / 491 (thread   11) f
+STEP    76 / 491 (thread   12) f
+STEP    77 / 491 (thread    5) f
+STEP    68 / 491 (thread    0) f
+STEP    78 / 491 (thread    1) f
+STEP    79 / 491 (thread    9) f
+STEP    80 / 491 (thread   14) f
+STEP    81 / 491 (thread   11) f
+STEP    83 / 491 (thread   10) f
+STEP    84 / 491 (thread    7) f
+STEP    86 / 491 (thread   11) f
+STEP    87 / 491 (thread    1) f
+STEP    88 / 491 (thread   12) f
+STEP    85 / 491 (thread    6) f
+STEP    82 / 491 (thread    2) f
+STEP    89 / 491 (thread    5) f
+STEP    90 / 491 (thread    4) f
+STEP    91 / 491 (thread    7) f
+STEP    93 / 491 (thread   11) f
+STEP    71 / 491 (thread   15) f
+STEP    94 / 491 (thread    0) f
+STEP    95 / 491 (thread   10) f
+STEP    96 / 491 (thread    3) f
+STEP    31 / 491 (thread   13) f
+STEP    97 / 491 (thread    4) f
+STEP    98 / 491 (thread   10) f
+STEP    99 / 491 (thread   14) f
+STEP   100 / 491 (thread   12) f
+STEP   101 / 491 (thread    5) f
+STEP   103 / 491 (thread    7) f
+STEP   107 / 491 (thread   10) f
+STEP    92 / 491 (thread    9) f
+STEP   109 / 491 (thread   15) f
+STEP   110 / 491 (thread   12) f
+STEP   106 / 491 (thread   11) f
+STEP   102 / 491 (thread    1) f
+STEP   111 / 491 (thread    0) f
+STEP   113 / 491 (thread    3) f
+STEP    40 / 491 (thread    8) f
+STEP   118 / 491 (thread   15) f
+STEP   119 / 491 (thread   11) f
+STEP   120 / 491 (thread    9) f
+STEP   105 / 491 (thread    4) f
+STEP   121 / 491 (thread   12) f
+STEP   123 / 491 (thread    1) f
+STEP   124 / 491 (thread    3) f
+STEP   116 / 491 (thread    7) f
+STEP   125 / 491 (thread    9) f
+STEP   126 / 491 (thread   11) f
+STEP   127 / 491 (thread    9) f
+STEP   128 / 491 (thread   12) f
+STEP   108 / 491 (thread    6) f
+STEP   130 / 491 (thread    3) f
+STEP   129 / 491 (thread    4) f
+STEP   132 / 491 (thread    1) f
+STEP   133 / 491 (thread    7) f
+STEP   134 / 491 (thread    8) f
+STEP   104 / 491 (thread    2) f
+STEP   135 / 491 (thread   12) f
+STEP   138 / 491 (thread   11) f
+STEP   139 / 491 (thread    1) f
+STEP   140 / 491 (thread    8) f
+STEP   142 / 491 (thread    6) f
+STEP   112 / 491 (thread   10) f
+STEP   143 / 491 (thread   12) f
+STEP   144 / 491 (thread    4) f
+STEP   145 / 491 (thread   11) f
+STEP   147 / 491 (thread   12) f
+STEP   137 / 491 (thread    9) f
+STEP   149 / 491 (thread    1) f
+STEP   148 / 491 (thread    6) f
+STEP   150 / 491 (thread    4) f
+STEP   151 / 491 (thread   10) f
+STEP   114 / 491 (thread   14) f
+STEP   141 / 491 (thread    2) f
+STEP   155 / 491 (thread   11) f
+STEP   152 / 491 (thread   12) f
+STEP   154 / 491 (thread    8) f
+STEP   160 / 491 (thread    2) f
+STEP   161 / 491 (thread   14) f
+STEP   115 / 491 (thread    5) f
+STEP   162 / 491 (thread   11) f
+STEP   163 / 491 (thread   12) f
+STEP   164 / 491 (thread   14) f
+STEP   166 / 491 (thread    8) f
+STEP   158 / 491 (thread    9) f
+STEP   167 / 491 (thread   12) f
+STEP   168 / 491 (thread    2) f
+STEP   117 / 491 (thread   13) f
+STEP   169 / 491 (thread    5) f
+STEP   170 / 491 (thread   14) f
+STEP   173 / 491 (thread   12) f
+STEP   174 / 491 (thread    9) f
+STEP   172 / 491 (thread    8) f
+STEP   176 / 491 (thread    9) f
+STEP   177 / 491 (thread   13) f
+STEP   122 / 491 (thread    0) f
+STEP   179 / 491 (thread    9) f
+STEP   180 / 491 (thread   13) f
+STEP   182 / 491 (thread   12) f
+STEP   183 / 491 (thread    9) f
+STEP   185 / 491 (thread   13) f
+STEP   184 / 491 (thread    9) f
+STEP   187 / 491 (thread    0) f
+STEP   131 / 491 (thread   15) f
+STEP   188 / 491 (thread   13) f
+STEP   190 / 491 (thread    9) f
+STEP   191 / 491 (thread   13) f
+STEP   192 / 491 (thread    9) f
+STEP   194 / 491 (thread   13) f
+STEP   195 / 491 (thread   15) f
+STEP   136 / 491 (thread    7) f
+STEP   196 / 491 (thread   13) f
+STEP   198 / 491 (thread   13) f
+STEP   199 / 491 (thread    7) f
+STEP   146 / 491 (thread    3) f
+STEP   200 / 491 (thread    7) f
+STEP   202 / 491 (thread    7) f
+STEP   203 / 491 (thread    7) f
+STEP   204 / 491 (thread    3) f
+STEP   153 / 491 (thread    4) f
+STEP   206 / 491 (thread    7) f
+STEP   207 / 491 (thread    4) f
+STEP   156 / 491 (thread    6) f
+STEP   208 / 491 (thread    7) f
+STEP   209 / 491 (thread    4) f
+STEP   210 / 491 (thread    6) f
+STEP   157 / 491 (thread   10) f
+STEP   211 / 491 (thread    4) f
+STEP   212 / 491 (thread    7) f
+STEP   214 / 491 (thread    6) f
+STEP   215 / 491 (thread    7) f
+STEP   216 / 491 (thread    7) f
+STEP   217 / 491 (thread    7) f
+STEP   159 / 491 (thread    1) f
+STEP   218 / 491 (thread   10) f
+STEP   219 / 491 (thread    6) f
+STEP   220 / 491 (thread    6) f
+STEP   221 / 491 (thread    7) f
+STEP   223 / 491 (thread    1) f
+STEP   165 / 491 (thread   11) f
+STEP   224 / 491 (thread    7) f
+STEP   225 / 491 (thread    1) f
+STEP   226 / 491 (thread    6) f
+STEP   228 / 491 (thread    1) f
+STEP   229 / 491 (thread    1) f
+STEP   230 / 491 (thread   11) f
+STEP   231 / 491 (thread    6)
+STEP   171 / 491 (thread   14) f f
+STEP   233 / 491 (thread    1) f
+STEP   234 / 491 (thread    1) f
+STEP   235 / 491 (thread   14) f
+STEP   175 / 491 (thread    2) f
+STEP   236 / 491 (thread   14) f
+STEP   237 / 491 (thread   11) f
+STEP   238 / 491 (thread    1) f
+STEP   240 / 491 (thread    1) f
+STEP   241 / 491 (thread    1) f
+STEP   242 / 491 (thread   11) f
+STEP   243 / 491 (thread    2) f
+STEP   178 / 491 (thread    5) f
+STEP   244 / 491 (thread    1) f
+STEP   245 / 491 (thread   11) f
+STEP   246 / 491 (thread    1) f
+STEP   247 / 491 (thread   11) f
+STEP   250 / 491 (thread   11) f
+STEP   251 / 491 (thread    5) f
+STEP   181 / 491 (thread    8) f
+STEP   252 / 491 (thread   11) f
+STEP   253 / 491 (thread   11) f
+STEP   186 / 491 (thread   12) f
+STEP   255 / 491 (thread    5) f
+STEP   256 / 491 (thread   11) f
+Reallocating..done. *alloclen = 2233
+
+STEP   258 / 491 (thread    5) f
+STEP   257 / 491 (thread   11) f
+STEP   259 / 491 (thread   12) f
+STEP   189 / 491 (thread    0) f
+STEP   261 / 491 (thread   11) f
+STEP   263 / 491 (thread   11) f
+STEP   264 / 491 (thread   11) f
+STEP   265 / 491 (thread    0) f
+STEP   193 / 491 (thread    9) f
+STEP   266 / 491 (thread    0) f
+STEP   268 / 491 (thread    0) f
+STEP   269 / 491 (thread    9) f
+STEP   197 / 491 (thread   15) f
+STEP   270 / 491 (thread    0) f
+STEP   271 / 491 (thread    9) f
+STEP   272 / 491 (thread   15) f
+STEP   201 / 491 (thread   13) f
+STEP   273 / 491 (thread    9) f
+STEP   275 / 491 (thread    9) f
+STEP   276 / 491 (thread   13) f
+STEP   277 / 491 (thread   15) f
+STEP   205 / 491 (thread    3) f
+STEP   278 / 491 (thread    9) f
+STEP   281 / 491 (thread   15) f
+STEP   280 / 491 (thread   13) f
+STEP   213 / 491 (thread    4) f
+STEP   282 / 491 (thread    3) f
+STEP   283 / 491 (thread   15) f
+STEP   284 / 491 (thread   13) f
+STEP   285 / 491 (thread   15) f
+STEP   286 / 491 (thread   13) f
+STEP   287 / 491 (thread   13) f
+STEP   288 / 491 (thread    3) f
+STEP   289 / 491 (thread   15) f
+STEP   290 / 491 (thread    4) f
+STEP   222 / 491 (thread   10) f
+STEP   291 / 491 (thread   13) f
+STEP   293 / 491 (thread    4) f
+STEP   294 / 491 (thread   15) f
+STEP   295 / 491 (thread   13) f
+STEP   292 / 491 (thread    3) f
+STEP   296 / 491 (thread   15) f
+STEP   298 / 491 (thread   10) f
+STEP   227 / 491 (thread    7) f
+STEP   299 / 491 (thread   13) f
+STEP   301 / 491 (thread   10) f
+STEP   300 / 491 (thread    3) f
+STEP   304 / 491 (thread    3) f
+STEP   302 / 491 (thread   15) f
+STEP   305 / 491 (thread   10) f
+STEP   303 / 491 (thread   13) f
+STEP   307 / 491 (thread    7) f
+STEP   232 / 491 (thread    6) f
+STEP   308 / 491 (thread   15) f
+STEP   311 / 491 (thread   15) f
+STEP   313 / 491 (thread   15) f
+STEP   314 / 491 (thread   15) f
+STEP   315 / 491 (thread    6) f
+STEP   239 / 491 (thread   14) f
+STEP   316 / 491 (thread   15) f
+STEP   317 / 491 (thread   15) f
+STEP   318 / 491 (thread    6) f
+STEP   319 / 491 (thread   14) f
+STEP   248 / 491 (thread    2) f
+STEP   320 / 491 (thread    6) f
+STEP   321 / 491 (thread    6) f
+STEP   323 / 491 (thread    6) f
+STEP   325 / 491 (thread    6) f
+STEP   249 / 491 (thread    1) f
+STEP   327 / 491 (thread    6) f
+STEP   328 / 491 (thread    6) f
+STEP   329 / 491 (thread    6) f
+STEP   330 / 491 (thread    1) f
+STEP   254 / 491 (thread    8) f
+STEP   331 / 491 (thread    6) f
+STEP   332 / 491 (thread    1) f
+STEP   334 / 491 (thread    8) f
+STEP   260 / 491 (thread    5) f
+STEP   335 / 491 (thread    8) f
+STEP   336 / 491 (thread    6) f
+STEP   337 / 491 (thread    8) f
+STEP   338 / 491 (thread    8) f
+STEP   340 / 491 (thread    8) f
+STEP   341 / 491 (thread    5) f
+STEP   262 / 491 (thread   12) f
+STEP   342 / 491 (thread    8) f
+STEP   343 / 491 (thread    5) f
+STEP   344 / 491 (thread    5) f
+STEP   345 / 491 (thread    8) f
+STEP   267 / 491 (thread   11) f
+STEP   347 / 491 (thread    8) f
+STEP   348 / 491 (thread    8) f
+STEP   349 / 491 (thread    5) f
+STEP   346 / 491 (thread   12) f
+STEP   350 / 491 (thread    8) f
+STEP   352 / 491 (thread    8) f
+STEP   353 / 491 (thread   12) f
+STEP   351 / 491 (thread    5) f
+STEP   354 / 491 (thread   11) f
+STEP   274 / 491 (thread    0) f
+STEP   356 / 491 (thread   12) f
+STEP   357 / 491 (thread   12) f
+STEP   359 / 491 (thread    5) f
+STEP   355 / 491 (thread    8) f
+STEP   360 / 491 (thread   12) f
+STEP   358 / 491 (thread   11) f
+STEP   361 / 491 (thread    5) f
+STEP   363 / 491 (thread   11) f
+STEP   364 / 491 (thread    8) f
+STEP   362 / 491 (thread    5) f
+STEP   365 / 491 (thread   12) f
+STEP   279 / 491 (thread    9) f
+STEP   367 / 491 (thread   12) f
+STEP   368 / 491 (thread    8) f
+STEP   366 / 491 (thread    0) f
+STEP   369 / 491 (thread   11) f
+STEP   370 / 491 (thread    8) f
+STEP   371 / 491 (thread    5) f
+STEP   372 / 491 (thread   11) f
+STEP   374 / 491 (thread    0) f
+STEP   373 / 491 (thread   12) f
+STEP   375 / 491 (thread   11) f
+STEP   376 / 491 (thread    5) f
+STEP   377 / 491 (thread    8) f
+STEP   297 / 491 (thread    4) f
+STEP   379 / 491 (thread   12) f
+STEP   380 / 491 (thread   11) f
+STEP   381 / 491 (thread    0) f
+STEP   382 / 491 (thread   11) f
+STEP   383 / 491 (thread    5) f
+STEP   378 / 491 (thread    9) f
+STEP   385 / 491 (thread    0) f
+STEP   384 / 491 (thread    8) f
+STEP   388 / 491 (thread   11) f
+STEP   386 / 491 (thread   12) f
+STEP   390 / 491 (thread    4) f
+STEP   306 / 491 (thread    3) f
+STEP   391 / 491 (thread    9) f
+STEP   387 / 491 (thread    0) f
+STEP   393 / 491 (thread    4) f
+STEP   394 / 491 (thread   12) f
+STEP   389 / 491 (thread    5) f
+STEP   395 / 491 (thread    8) f
+STEP   397 / 491 (thread    9) f
+STEP   399 / 491 (thread    4) f
+STEP   400 / 491 (thread    5) f
+STEP   392 / 491 (thread   11) f
+STEP   401 / 491 (thread    9) f
+STEP   309 / 491 (thread   10) f
+STEP   404 / 491 (thread    5) f
+STEP   406 / 491 (thread   11) f
+STEP   407 / 491 (thread    4) f
+STEP   403 / 491 (thread    8) f
+STEP   396 / 491 (thread    0) f
+STEP   408 / 491 (thread    4) f
+STEP   409 / 491 (thread   11) f
+STEP   410 / 491 (thread    5) f
+STEP   411 / 491 (thread    0) f
+STEP   398 / 491 (thread   12) f
+STEP   413 / 491 (thread   11) f
+STEP   415 / 491 (thread   10) f
+STEP   310 / 491 (thread   13) f
+STEP   416 / 491 (thread    0) f
+STEP   417 / 491 (thread    8) f
+STEP   414 / 491 (thread    5) f
+STEP   418 / 491 (thread   11) f
+STEP   402 / 491 (thread    3) f
+STEP   421 / 491 (thread   11) f
+STEP   423 / 491 (thread   10) f
+STEP   420 / 491 (thread    0) f
+STEP   405 / 491 (thread    9) f
+STEP   426 / 491 (thread   10) f
+STEP   419 / 491 (thread   12) f
+STEP   312 / 491 (thread    7) f
+STEP   425 / 491 (thread   11) f
+STEP   412 / 491 (thread    4) f
+STEP   431 / 491 (thread    9) f
+STEP   432 / 491 (thread   11) f
+STEP   433 / 491 (thread    9) f
+STEP   434 / 491 (thread   11) f
+STEP   422 / 491 (thread    8) f
+STEP   436 / 491 (thread    4) f
+STEP   427 / 491 (thread    5) f
+STEP   437 / 491 (thread   11) f
+STEP   439 / 491 (thread    7) f
+STEP   322 / 491 (thread   15) f
+STEP   440 / 491 (thread    4) f
+STEP   441 / 491 (thread    5) f
+STEP   438 / 491 (thread    9) f
+STEP   443 / 491 (thread   11) f
+STEP   445 / 491 (thread   11) f
+STEP   446 / 491 (thread    4) f
+STEP   447 / 491 (thread    9) f
+STEP   448 / 491 (thread   11) f
+STEP   424 / 491 (thread    3) f
+STEP   449 / 491 (thread    8) f
+STEP   324 / 491 (thread   14) f
+STEP   452 / 491 (thread    9) f
+STEP   451 / 491 (thread   15) f
+STEP   455 / 491 (thread    9) f
+STEP   456 / 491 (thread   15) f
+STEP   459 / 491 (thread   14) f
+STEP   326 / 491 (thread    2) f
+STEP   460 / 491 (thread    3) f
+STEP   429 / 491 (thread    0) f
+STEP   461 / 491 (thread   14) f
+STEP   463 / 491 (thread    0) f
+STEP   430 / 491 (thread   10) f
+STEP   333 / 491 (thread    1) f
+STEP   465 / 491 (thread   14) f
+STEP   462 / 491 (thread    3) f
+STEP   466 / 491 (thread    0) f
+STEP   467 / 491 (thread   14) f
+STEP   435 / 491 (thread   12) f
+STEP   339 / 491 (thread    6) f
+STEP   470 / 491 (thread    3) f
+STEP   464 / 491 (thread    2) f
+STEP   469 / 491 (thread    1) f
+STEP   472 / 491 (thread    0) f
+STEP   473 / 491 (thread    3) f
+STEP   428 / 491 (thread   13) f
+STEP   475 / 491 (thread    0) f
+STEP   476 / 491 (thread    2) f
+STEP   442 / 491 (thread    7) f
+STEP   477 / 491 (thread    1) f
+STEP   480 / 491 (thread    3) f
+STEP   450 / 491 (thread    4) f
+STEP   484 / 491 (thread    1) f
+STEP   479 / 491 (thread    0) f
+STEP   485 / 491 (thread    1) f
+STEP   453 / 491 (thread   11) f
+STEP   482 / 491 (thread    2) f
+STEP   444 / 491 (thread    5) f
+STEP   483 / 491 (thread    3) f
+STEP   454 / 491 (thread    8) f
+STEP   457 / 491 (thread    9) f
+STEP   468 / 491 (thread   10) f
+STEP   458 / 491 (thread   15) f
+STEP   474 / 491 (thread    6) f
+STEP   481 / 491 (thread   13) f
+STEP   471 / 491 (thread   14) f
+STEP   486 / 491 (thread    4) f
+STEP   478 / 491 (thread   12) f
+STEP   487 / 491 (thread    0) f
+STEP   488 / 491 (thread    7) f
+STEP   489 / 491 (thread    1) f
+STEP   490 / 491 (thread    2) f
+Reallocating..done. *alloclen = 3370
+
+STEP   491 / 491 (thread   11) f
+done.
+
+disttbfast (aa) Version 7.526
+alg=A, model=BLOSUM62, 1.53, -0.00, -0.00, noshift, amax=0.0
+16 thread(s)
+
+
+Strategy:
+ FFT-NS-1 (Very fast but very rough)
+ Progressive method (rough guide tree was used.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+

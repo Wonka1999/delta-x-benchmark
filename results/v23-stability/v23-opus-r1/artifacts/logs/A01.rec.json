@@ -1,0 +1,32 @@
+{
+ "id": "A01",
+ "purpose": "alignment_manifest.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_mafft/bin/mafft",
+  "--auto",
+  "--anysymbol",
+  "--thread",
+  "8",
+  "aln/all.fasta"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 16.829,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/all.fasta",
+   "sha256": "c92fb3c40adaa98c996378161cc1052509ea3c2db1f6346109e2d19b262c168a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  }
+ ],
+ "stdout_path": "aln/all.auto.aln",
+ "stderr_path": "logs/A01.stderr.txt"
+}

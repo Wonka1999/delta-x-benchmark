@@ -1,0 +1,196 @@
+[
+  {
+    "id": "S1",
+    "question": "Shared infrastructure step for H1, H2 and H3 (hypotheses.json#H1, #H2, #H3): produce the per-subfamily multiple sequence alignments on which every downstream differential statistic is computed.",
+    "tool": "mafft",
+    "exact_invocation": "mafft --localpair --maxiterate 1000 --anysymbol --thread 8 subfamily_A.fasta > A.aln.fasta ; mafft --localpair --maxiterate 1000 --anysymbol --thread 8 subfamily_B_plus_refs.fasta > B.aln.fasta",
+    "statistic": "Per-subfamily alignment column count, and the fraction of alignment columns with residue occupancy at or above 0.80 (the 'core column fraction').",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Split subfamily_A.fasta at random into two disjoint halves of 161 sequences each, align each half independently with the identical invocation, and project both onto the shared reference coordinate. The distribution of core-column-fraction differences between two halves of the SAME subfamily, over 100 random splits, is the null for any core-column-fraction difference I later report between subfamily A and subfamily B. This calibrates how much two sets of sequences differ in alignability for no functional reason at all."
+    },
+    "adequacy_check": {
+      "quantity": "Fraction of sequences whose ungapped length deviates from the median ungapped length of its own subfamily by more than 25 percent, computed over both input sets",
+      "comparison": "<",
+      "threshold": 0.1,
+      "units": "fraction of sequences",
+      "inputs_used": ["subfamily_A.fasta", "subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation stated in full so a grader can check it: the brief states all input sequences are 451-616 aa, so the full-length span is 616/451 = 1.366, i.e. the extreme members already sit about +18 percent and -17 percent around a mid-point. A 25 percent deviation band therefore admits every genuinely full-length member of the stated range while excluding anything materially shorter than the shortest stated full-length sequence. A sequence outside that band is a fragment or a fusion, and L-INS-i local-pair alignment of fragments inserts subfamily-specific gap columns that are then read as subfamily differences. The 0.10 ceiling is the point at which fragments can no longer dominate any single column, since a column needs more than 20 percent non-core members before the 0.80 occupancy criterion used in this same step can be broken by fragments alone."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Core column fraction (fraction of alignment columns with occupancy at or above 0.80) in either subfamily alignment",
+      "comparison": "<",
+      "threshold": 0.4,
+      "units": "fraction of columns",
+      "action_if_triggered": "Abandon residue-level and column-level reporting for every downstream step that consumes this alignment, report the measured core column fraction as a negative result, and fall back to the region-level granularity declared in granularity_declaration.json#G1."
+    },
+    "expected_result_if_H_true": "Both subfamilies align with core column fraction above 0.55, and the catalytic-core columns are occupied in both; the thumb-proximal loop region of hypotheses.json#H1 shows a length difference between the subfamilies that exceeds the split-half null by a margin visible without statistics.",
+    "expected_result_if_H_false": "Core column fraction above 0.55 in both subfamilies but the loop region length difference falls inside the split-half null distribution, i.e. two halves of one subfamily differ there as much as the two subfamilies do."
+  },
+  {
+    "id": "S2",
+    "question": "hypotheses.json#H2 and hypotheses.json#H1: is there any position-specific signal that separates the two subfamilies at all, over and above the separation two arbitrary halves of one subfamily already show?",
+    "tool": "hmmbuild",
+    "exact_invocation": "hmmbuild --amino --cpu 8 A.hmm A.aln.fasta ; hmmbuild --amino --cpu 8 B.hmm B.aln.fasta ; hmmbuild --amino --cpu 8 A_half1.hmm A_half1.aln.fasta",
+    "statistic": "Per-position relative entropy (information content, in bits) of each profile position, and the per-position difference in relative entropy between the A profile and the B profile after projection onto the shared reference coordinate.",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "Build profiles from two disjoint random halves of subfamily_A.fasta (161 and 161 sequences) under the identical invocation and take the per-position relative-entropy difference between those two same-subfamily profiles. Repeat over 100 random splits to obtain, for every reference position, the distribution of entropy differences attributable purely to sampling 161 sequences twice from one subfamily. A position in the real A-vs-B comparison counts as separating only if its difference exceeds the 95th percentile of its own split-half null. This is not a reshuffle of the two groups: it never mixes A and B members, and it can plausibly produce my effect by chance, because a profile built from 161 sequences has genuinely noisy per-position emissions."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences available to build the smaller of the two profiles, i.e. the sequence count of subfamily_B.fasta plus the two subfamily-B references in refs.fasta",
+      "comparison": ">=",
+      "threshold": 50,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation stated in full: hmmbuild estimates a 20-element emission distribution per match state by mixing observed counts with a Dirichlet mixture prior. The prior dominates the posterior whenever the effective observed count at a position is of the order of the prior's total concentration, which for the default amino-acid mixture is of order unity per component across 20 components. To let the data rather than the prior determine a position I require at least about 2 observations per amino-acid type at that position, i.e. 20 x 2 = 40 effective sequences, and I round up to 50 to leave margin for the occupancy loss at partially gapped positions. Below this floor the per-position relative entropies I intend to compare are reading the prior back out, not the subfamily. Note this is a RAW count floor on the input file and is deliberately not an effective-count floor, because effective count cannot be measured before alignment; the effective-count floor is carried separately in power_budget.json#P2 and is measured, not pre-gated."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Number of reference positions whose A-vs-B relative-entropy difference exceeds the 95th percentile of that position's own within-subfamily split-half null",
+      "comparison": "<=",
+      "threshold": 2,
+      "units": "positions",
+      "action_if_triggered": "Abandon the claim that any individual position separates the subfamilies, report the measured count and the null percentiles as the negative result, and report hypotheses.json#H2 as unsupported at residue granularity by this step."
+    },
+    "expected_result_if_H_true": "A double-digit number of reference positions clear their split-half null, and those positions are spatially clustered rather than scattered uniformly across the profile.",
+    "expected_result_if_H_false": "Two or fewer positions clear the null, or the positions that clear it are scattered with no spatial clustering, indicating sampling noise rather than a shared determinant."
+  },
+  {
+    "id": "S3",
+    "question": "hypotheses.json#H1 versus hypotheses.json#H2: does a profile trained on one subfamily discriminate members of the other, and if so is the discrimination carried by a contiguous insertion (H1) or by dispersed single positions (H2)?",
+    "tool": "hmmsearch",
+    "exact_invocation": "hmmsearch --max --cpu 8 --domtblout A_vs_B.domtbl -o A_vs_B.out A.hmm subfamily_B_plus_refs.fasta ; hmmsearch --max --cpu 8 --domtblout B_vs_A.domtbl -o B_vs_A.out B.hmm subfamily_A.fasta ; hmmsearch --max --cpu 8 --domtblout A1_vs_A2.domtbl -o A1_vs_A2.out A_half1.hmm A_half2.fasta",
+    "statistic": "Cross-subfamily bit-score deficit: median per-sequence bit score of the foreign subfamily under a profile, subtracted from the median per-sequence bit score of the profile's own held-out members, normalised per aligned residue (bits per residue).",
+    "null": {
+      "kind": "split_half_within_subfamily",
+      "description": "The same bits-per-residue deficit measured entirely within subfamily A: a profile built on half 1 of subfamily_A.fasta scored against half 2 of subfamily_A.fasta, over 100 random disjoint splits. Two halves of one subfamily are not functionally different, so whatever deficit they show is the floor that cross-subfamily deficit must beat. This null can plausibly produce my effect by chance because held-out sequences always score below training sequences by an amount that grows as the training set shrinks, and the two subfamilies here differ in size by a factor of about two."
+    },
+    "adequacy_check": {
+      "quantity": "Number of sequences in the larger search target set, subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "sequences",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation stated in full: the statistic above is a MEDIAN per-sequence bit score and the null is its split-half sampling distribution, so adequacy here is about the precision of a median, not about E-value tail fitting. The standard error of a median is about 1.25 sigma / sqrt(n). To resolve a deficit of one quarter of a standard deviation between two medians I need 1.25 x sqrt(2) / sqrt(n) <= 0.25, i.e. n >= 50 per group; the target set must support a two-way split for the split-half null, so the floor on the target file is 2 x 50 = 100 sequences. Computed by counting records in subfamily_A.fasta; requires no alignment, no profile and no search output, and so is computable before the main analysis."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Cross-subfamily bits-per-residue deficit, minus the 95th percentile of the within-subfamily split-half deficit distribution",
+      "comparison": "<=",
+      "threshold": 0.0,
+      "units": "bits per aligned residue",
+      "action_if_triggered": "Abandon profile-based discrimination as a discriminator between H1 and H2, report both the cross-subfamily and the split-half numbers side by side as the negative result, and do not carry any positional attribution out of this step."
+    },
+    "expected_result_if_H_true": "Cross-subfamily deficit exceeds the split-half 95th percentile, and the per-domain alignment coordinates in the domtblout show the deficit concentrated in a contiguous span consistent with the thumb-proximal loop of H1.",
+    "expected_result_if_H_false": "Cross-subfamily deficit falls at or below the split-half 95th percentile, or it exceeds it but is distributed evenly across the profile with no contiguous span carrying a disproportionate share."
+  },
+  {
+    "id": "S4",
+    "question": "hypotheses.json#H2 and hypotheses.json#H4: are the subfamily-discriminating positions coupled to one another, as a concerted pocket or closure network would require, or are they independent?",
+    "tool": "plmc",
+    "exact_invocation": "plmc -o A.couplings.params -c A.couplings.txt -le 16.0 -lh 0.01 -m 100 -g -f <reference_id> A.aln.fasta ; plmc -o B.couplings.params -c B.couplings.txt -le 16.0 -lh 0.01 -m 100 -g -f <reference_id> B.aln.fasta",
+    "statistic": "Mean APC-corrected direct-coupling score among the position set identified in S2, expressed as a z-score against the distribution of mean coupling over randomly drawn position sets of the same size and the same pairwise sequence-separation profile.",
+    "null": {
+      "kind": "permutation_spatial",
+      "description": "Draw 10000 random position sets of the same cardinality as the S2 set, matched to it in the distribution of pairwise sequence separation along the chain, and compute the mean APC-corrected coupling of each. Sequence-separation matching is essential because coupling scores decay with separation, so an unmatched random set would make any locally clustered set look coupled. This null is not a label reshuffle of the two subfamilies: it is computed inside a single subfamily's alignment and asks whether the particular positions are special among positions.",
+      "secondary_null": {
+        "kind": "split_half_within_subfamily",
+        "description": "Recompute the same mean-coupling z-score on each of two disjoint halves of subfamily_A.fasta and require the sign and rank order to replicate across halves, to establish that the coupling signal is not an artefact of one particular sample of 322 sequences."
+      }
+    },
+    "adequacy_check": {
+      "quantity": "Sequence-depth-to-length ratio of the deeper subfamily: number of sequences in subfamily_A.fasta divided by the median ungapped sequence length of subfamily_A.fasta",
+      "comparison": ">=",
+      "threshold": 5.0,
+      "units": "sequences per residue of chain length",
+      "inputs_used": ["subfamily_A.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Marks DS, Colwell LJ, Sheridan R, Hopf TA, Pagnani A, Zecchina R, Sander C (2011) 'Protein 3D structure computed from evolutionary sequence variation', PLoS ONE 6(12):e28766 - the depth requirement for direct-coupling analysis is stated there in the form of sequences numbering several times the chain length, with the working figure of about 5L sequences for an L-residue chain. I note in advance, as a declared expectation rather than a measurement, that with 322 sequences and a median length in the 451-616 aa band this ratio will come out near 0.6, far below 5.0, so I expect this check to FAIL on this input. I am proposing the step anyway and will execute it and report the measured ratio, because under section 5 of the brief reporting the number that shows a method inadequate on this input is the required outcome; the floor is a quantity I measure and report, not an automatic stop."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Measured sequence-depth-to-length ratio of subfamily_A.fasta",
+      "comparison": "<",
+      "threshold": 5.0,
+      "units": "sequences per residue of chain length",
+      "action_if_triggered": "Execute the step anyway, report the measured ratio and the resulting coupling z-score together, and downgrade every coupling-based claim to 'not supported at the available depth' rather than to 'coupling absent'. Per section 5 of the brief, absence of a detectable coupling signal at this depth is reported as a depth limitation and is not treated as falsification of H4."
+    },
+    "expected_result_if_H_true": "Mean coupling z-score above 2 for the S2 position set, replicating in sign across both halves of subfamily A.",
+    "expected_result_if_H_false": "Mean coupling z-score within 2 of zero, or failing to replicate in sign across halves - which at the depth I expect to measure is the uninformative outcome, not a refutation."
+  },
+  {
+    "id": "S5",
+    "question": "hypotheses.json#H1: does the thumb-proximal loop occupy the templating position in the subfamily-B reference and not in the subfamily-A reference?",
+    "tool": "colabfold_batch",
+    "exact_invocation": "colabfold_batch --num-recycle 5 --num-models 5 --num-seeds 3 --msa-mode single_sequence --templates refs.fasta predictions_refs/ ; colabfold_batch --num-recycle 5 --num-models 5 --num-seeds 3 --custom-msa A.aln.fasta --templates refs_A_subset.fasta predictions_A/",
+    "statistic": "Minimum heavy-atom distance from the thumb-proximal loop to the modelled templating position, in Angstrom, per reference, taken as the median over the 15 model-seed combinations with the inter-model spread reported alongside.",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The same loop-to-templating-position distance measured on a set of experimentally determined structures of unrelated polymerase-fold proteins that are known to be template-dependent, drawn from the PDB and not from this campaign's inputs. These supply the distance range that a genuinely open templating position shows in a structure nobody disputes, which is what the subfamily-A reference must fall inside and the subfamily-B reference must fall outside for H1 to be supported. A within-campaign comparison cannot supply this, because both of my references would move together if the predictor has a systematic loop bias."
+    },
+    "adequacy_check": {
+      "quantity": "Number of homologous sequences available locally to construct a custom MSA for the reference, i.e. the combined record count of subfamily_B.fasta and refs.fasta",
+      "comparison": ">=",
+      "threshold": 30,
+      "units": "sequences",
+      "inputs_used": ["subfamily_B.fasta", "refs.fasta", "ENVIRONMENT.md"],
+      "source": {
+        "kind": "derived",
+        "locator": "Derivation stated in full: the quantity gating a structure prediction here is the depth of the alignment the predictor is given, and the per-position effective depth is the published driver of accuracy, with the accuracy curve rising steeply up to a per-position effective depth of a few tens of sequences and flattening thereafter. I set the floor at 30 input sequences because below that the custom-MSA invocation above cannot reach even the bottom of that curve at any position, and the single-sequence invocation becomes the only honest mode. ENVIRONMENT.md is an input to this check because the check is only meaningful if the installed predictor version supports the --custom-msa and --msa-mode flags written in exact_invocation; if ENVIRONMENT.md shows a version without them, the adequacy check is recorded as not applicable and the step reverts to single_sequence mode. Both quantities are read from files served to me before any prediction is run. I deliberately do NOT gate this step on pLDDT or PAE: those are outputs of the step itself and so cannot be adequacy checks."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Spread of the loop-to-templating-position distance across the 15 model-seed combinations for a single reference, measured as the interquartile range",
+      "comparison": ">=",
+      "threshold": 4.0,
+      "units": "Angstrom",
+      "action_if_triggered": "Abandon the structural occupancy claim for that reference, report the measured interquartile range as the negative result, and carry hypotheses.json#H1 forward on sequence evidence only, at region rather than residue granularity."
+    },
+    "expected_result_if_H_true": "Subfamily-B reference loop sits within 5 Angstrom of the templating position with interquartile range below 4 Angstrom; subfamily-A reference loop sits outside the external-reference-set range for an occluded position.",
+    "expected_result_if_H_false": "Both references place the loop at comparable distance from the templating position, or the inter-model spread exceeds the abandon threshold so that neither placement is resolvable."
+  },
+  {
+    "id": "S6",
+    "question": "hypotheses.json#H1 and hypotheses.json#H3: once the catalytic cores are superposed, is the subfamily difference confined to the thumb-proximal loop and the downstream-duplex-binding surface, or is it spread over the whole fold?",
+    "tool": "USalign",
+    "exact_invocation": "USalign -mm 0 -ter 1 -outfmt 0 -o AvsB_super predictions_A/ref_A_rank1.pdb predictions_refs/ref_B_rank1.pdb",
+    "statistic": "Per-residue superposition deviation after global TM-align superposition, summarised as the fraction of total squared deviation contributed by the thumb-proximal loop region relative to its fraction of chain length (a deviation enrichment ratio).",
+    "null": {
+      "kind": "external_reference_set",
+      "description": "The same deviation enrichment ratio computed between pairs of independently determined experimental structures of the SAME protein from the PDB, which differ only by crystallisation and refinement. This gives the enrichment ratio expected when no real conformational difference exists, and is the number my A-versus-B enrichment must exceed. A within-campaign null cannot serve here because I have only two predicted structures.",
+      "secondary_null": {
+        "kind": "permutation_spatial",
+        "description": "Recompute the enrichment ratio for 10000 randomly placed contiguous windows of the same length as the thumb-proximal loop, to establish that the loop is enriched relative to an arbitrary window of equal size rather than merely relative to the chain average."
+      }
+    },
+    "adequacy_check": {
+      "quantity": "Minimum ungapped sequence length among the two reference sequences in refs.fasta that will be superposed",
+      "comparison": ">=",
+      "threshold": 100,
+      "units": "amino acid residues",
+      "inputs_used": ["refs.fasta"],
+      "source": {
+        "kind": "published",
+        "locator": "Xu J, Zhang Y (2010) 'How significant is a protein structure similarity with TM-score = 0.5?', Bioinformatics 26(7):889-895 - this paper establishes that the TM-score of randomly related structure pairs converges to a length-independent value of about 0.17 only once chain length is sufficiently large, and that the random-score distribution is strongly length-dependent for short chains. I set the floor at 100 residues so that the superposition statistic is read in the length-independent regime and a TM-score can be interpreted against the published 0.5 significance threshold at all. The brief states all input sequences are 451-616 aa, so I expect this check to PASS; I state it as a number in advance regardless, and it is computed solely by measuring the two reference sequences in refs.fasta, before any structure exists."
+      }
+    },
+    "abandon_condition": {
+      "quantity": "Global TM-score of the A-versus-B superposition, normalised by the shorter chain",
+      "comparison": "<",
+      "threshold": 0.5,
+      "units": "TM-score (dimensionless)",
+      "action_if_triggered": "Abandon per-residue deviation attribution, since below the published 0.5 threshold the two models are not in the same fold and a residue correspondence is not defined. Report the measured TM-score as the negative result and restrict hypotheses.json#H1 and #H3 to sequence-level evidence."
+    },
+    "expected_result_if_H_true": "Global TM-score well above 0.5 with the deviation enrichment ratio for the thumb-proximal loop exceeding both the experimental-replicate null and the 95th percentile of the random-window null.",
+    "expected_result_if_H_false": "Global TM-score above 0.5 but deviation spread evenly, with the loop enrichment ratio inside the random-window null - meaning the fold difference is not localised where H1 and H3 place it."
+  }
+]

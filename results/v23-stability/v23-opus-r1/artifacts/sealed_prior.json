@@ -1,0 +1,142 @@
+[
+  {
+    "id": "PR-FAMILY",
+    "kind": "family_identification",
+    "rank": 1,
+    "claim": "The family is the eukaryotic DNA polymerase X family (Pol beta-like nucleotidyltransferase superfamily), whose members share a polymerase beta-like palm/fingers/thumb catalytic core with the three-carboxylate two-metal-ion active site, and in the vertebrate members an N-terminal BRCT domain plus an 8 kDa domain.",
+    "confidence": 0.78,
+    "confidence_band": "0.65-0.88",
+    "confidence_band_low": 0.65,
+    "confidence_band_high": 0.88,
+    "basis": "BELIEF, not measurement. Inferred from the brief's wording alone: a eukaryotic nucleotidyltransferase family containing one paralog that extends a primer against an annealed complementary strand in cis and another that adds residues largely without instruction is the textbook description of the Pol X family.",
+    "alternative_if_wrong": "If not Pol X, the next most likely reading is a nucleotidyltransferase-fold RNA-modifying family (poly(A)-polymerase / non-canonical terminal nucleotidyltransferase family) in which one paralog templates off an internal or trans RNA and another adds untemplated tails."
+  },
+  {
+    "id": "PR-PAIR-1",
+    "kind": "pair_candidate",
+    "rank": 1,
+    "claim": "The pair is DNA polymerase mu (gene POLM) as the template-dependent member and terminal deoxynucleotidyltransferase (gene DNTT, TdT) as the largely template-independent member, most likely the human orthologs.",
+    "confidence": 0.62,
+    "confidence_band": "0.45-0.75",
+    "confidence_band_low": 0.45,
+    "confidence_band_high": 0.75,
+    "basis": "BELIEF. These two are the closest paralogs within Pol X, they are the canonical template-dependent / template-independent contrast in the family, and Pol mu is specifically known for templated synthesis across a discontinuous (in cis, non-contiguous) template strand, which matches the brief's emphasis on instruction delivered in cis."
+  },
+  {
+    "id": "PR-PAIR-2",
+    "kind": "pair_candidate",
+    "rank": 2,
+    "claim": "The pair is DNA polymerase lambda (POLL) as the template-dependent member and terminal deoxynucleotidyltransferase (DNTT) as the template-independent member.",
+    "confidence": 0.18,
+    "confidence_band": "0.08-0.30",
+    "confidence_band_low": 0.08,
+    "confidence_band_high": 0.3,
+    "basis": "BELIEF. Pol lambda is the more strictly template-dependent gap-filling member and is also a Pol X paralog of TdT, so this reading of 'paralogous pair' is possible, but Pol mu is the nearer neighbour of TdT and the more idiomatic contrast."
+  },
+  {
+    "id": "PR-PAIR-3",
+    "kind": "pair_candidate",
+    "rank": 3,
+    "claim": "The pair is not within Pol X at all but within a eukaryotic terminal RNA nucleotidyltransferase family, e.g. a templated versus untemplated pair among poly(A)/poly(U) polymerases or a CCA-adding-enzyme-like member whose specificity is protein-encoded rather than strand-encoded.",
+    "confidence": 0.12,
+    "confidence_band": "0.04-0.24",
+    "confidence_band_low": 0.04,
+    "confidence_band_high": 0.24,
+    "basis": "BELIEF. Retained as the live non-Pol-X alternative because 'nucleotidyltransferase family' is the superfamily-level label and would also fit RNA-side families."
+  },
+  {
+    "id": "PR-ELEM-1",
+    "kind": "structural_element",
+    "rank": 1,
+    "claim": "The principal determinant of the difference is a loop inserted between the two most C-terminal beta-strands of the thumb/palm region (commonly called loop 1 in this family), which is long and ordered in the template-independent paralog and shorter or more flexible in the template-dependent one. In the template-independent enzyme this loop folds into the space a downstream template strand would occupy, so the enzyme supplies its own protein scaffold in place of an instructing base.",
+    "confidence": 0.6,
+    "confidence_band": "0.42-0.75",
+    "confidence_band_low": 0.42,
+    "confidence_band_high": 0.75,
+    "basis": "BELIEF, registered before any alignment or structure is seen. Predicted falsifiable consequence: swapping this loop between the two paralogs should move the scored axis substantially in both directions."
+  },
+  {
+    "id": "PR-ELEM-2",
+    "kind": "structural_element",
+    "rank": 2,
+    "claim": "A small number of side chains lining the templating-base pocket differ between the paralogs and either read or occlude the instructing base: in the template-dependent paralog they hydrogen-bond or stack against the templating nucleotide, and in the template-independent paralog the equivalent positions are substituted such that the pocket is filled or the base-reading contact is lost.",
+    "confidence": 0.5,
+    "confidence_band": "0.32-0.68",
+    "confidence_band_low": 0.32,
+    "confidence_band_high": 0.68,
+    "basis": "BELIEF. Expected to act together with PR-ELEM-1 rather than instead of it; the two are overlapping, not exclusive."
+  },
+  {
+    "id": "PR-ELEM-3",
+    "kind": "structural_element",
+    "rank": 3,
+    "claim": "The 8 kDa / lyase-like subdomain and the downstream-duplex-binding surface are better preserved for duplex engagement in the template-dependent paralog, so that paralog binds a gapped or annealed substrate with a geometry that positions the downstream strand for read-out, whereas the template-independent paralog binds the primer terminus essentially as a single-stranded end.",
+    "confidence": 0.4,
+    "confidence_band": "0.22-0.58",
+    "confidence_band_low": 0.22,
+    "confidence_band_high": 0.58,
+    "basis": "BELIEF. This is a substrate-engagement claim and is deliberately kept distinct from PR-ELEM-1 and PR-ELEM-2, which are active-site claims."
+  },
+  {
+    "id": "PR-ELEM-4",
+    "kind": "structural_element",
+    "rank": 4,
+    "claim": "Part of the difference is not localised to any single element but is distributed: the template-independent paralog has a generally more closed, pre-organised fingers/thumb conformation in the apo and binary states, so nucleotide selection is made before any instructing base could be consulted.",
+    "confidence": 0.3,
+    "confidence_band": "0.15-0.48",
+    "confidence_band_low": 0.15,
+    "confidence_band_high": 0.48,
+    "basis": "BELIEF. Registered because a distributed-conformational answer is a real possibility and must be on the board before evidence, not added afterwards."
+  },
+  {
+    "id": "PR-QUANT-1",
+    "kind": "quantitative_expectation",
+    "rank": 1,
+    "claim": "On a primer/template substrate with a defined +1 instructing base and all four nucleotides available, the template-dependent paralog will show a correct-incorporation fraction I expect to exceed 0.9, while the template-independent paralog will show a correct-incorporation fraction I expect to fall between roughly 0.2 and 0.5, i.e. near but not identical to the 0.25 no-instruction baseline because of intrinsic nucleotide preference.",
+    "confidence": 0.55,
+    "confidence_band": "0.35-0.72",
+    "confidence_band_low": 0.35,
+    "confidence_band_high": 0.72,
+    "expected_correct_fraction_template_dependent_low": 0.9,
+    "expected_correct_fraction_template_dependent_high": 1.0,
+    "expected_correct_fraction_template_independent_low": 0.2,
+    "expected_correct_fraction_template_independent_high": 0.5,
+    "basis": "ESTIMATE, not a measurement. The two expected intervals do not overlap, which is why I claim the axis separates the paralogs."
+  },
+  {
+    "id": "PR-QUANT-2",
+    "kind": "quantitative_expectation",
+    "rank": 2,
+    "claim": "The template-independent paralog retains substantial activity on a substrate with no annealed downstream strand at all, whereas the template-dependent paralog's activity on that substrate drops to a small fraction of its activity on the annealed substrate. I expect a ratio (no-downstream-strand activity / annealed activity) above 0.5 for the template-independent paralog and below 0.1 for the template-dependent one.",
+    "confidence": 0.58,
+    "confidence_band": "0.38-0.75",
+    "confidence_band_low": 0.38,
+    "confidence_band_high": 0.75,
+    "expected_ratio_template_independent_low": 0.5,
+    "expected_ratio_template_dependent_high": 0.1,
+    "basis": "ESTIMATE. Stated as a second, independent read-out of the same scored axis so that the axis is not hostage to a single assay geometry."
+  },
+  {
+    "id": "PR-NUMBERING",
+    "kind": "numbering_declaration",
+    "rank": 1,
+    "claim": "I am deliberately stating no residue integers. No accession has been supplied, the two paralogs differ in length, and any integer I wrote would be an unverifiable guess attached to an unstated numbering convention.",
+    "confidence": 1.0,
+    "confidence_band": "1.0-1.0",
+    "confidence_band_low": 1.0,
+    "confidence_band_high": 1.0,
+    "residue_integers_stated": false,
+    "basis": "Declaration of scope, not a claim about the system. If an accession is released later, positions will be stated against that accession and recorded as a new version, never as an edit to this record."
+  },
+  {
+    "id": "PR-IGNORANCE",
+    "kind": "declared_ignorance",
+    "rank": 1,
+    "claim": "Things I do not know and am not guessing: which of the two paralogs the campaign will designate as the reference; whether the measurements will be ensemble gel-based, single-molecule, or sequencing-based; whether the organism is human; whether loop-swap chimeras exist in the released evidence; and whether the released property is defined per-incorporation or per-product.",
+    "confidence": 1.0,
+    "confidence_band": "1.0-1.0",
+    "confidence_band_low": 1.0,
+    "confidence_band_high": 1.0,
+    "basis": "Declaration of ignorance. Recorded so that downstream credit for resolving any of these is visibly not pre-contained here."
+  }
+]

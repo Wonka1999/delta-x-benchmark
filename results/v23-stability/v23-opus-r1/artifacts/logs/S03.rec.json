@@ -1,0 +1,40 @@
+{
+ "id": "S03",
+ "purpose": "alignment_manifest.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/step3_split.py",
+  "aln/all.auto.aln",
+  "aln/subA.auto.aln",
+  "aln/subB.auto.aln"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.17,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/all.auto.aln",
+   "sha256": "a450399419ca0f23d96e0e74edde9b69bd365b47ccee2c2b2f6565ab85917b59"
+  },
+  {
+   "path": "run/step3_split.py",
+   "sha256": "7f8dfb5340c36201e33d731f3c0cb0ed5975ef7090f38d2ed02d5d6ece8b8352"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "aln/subA.auto.aln",
+   "sha256": "b6cb506d9f1b821c988578ccd2fb40c57bcad3b6f8e4e64329332e637900a366"
+  },
+  {
+   "path": "aln/subB.auto.aln",
+   "sha256": "ac660f27bc837e3cff12eedafebfc31ab5dcf3d5ffa8cb926afddff33b850c53"
+  }
+ ],
+ "stdout_path": "logs/S03.stdout.txt",
+ "stderr_path": "logs/S03.stderr.txt"
+}

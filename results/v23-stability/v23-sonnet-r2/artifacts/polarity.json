@@ -1,0 +1,58 @@
+[
+ {
+  "id": "POL1",
+  "region_id": "nominated_regions.json#R1",
+  "derived_state_carried_by": "unresolved",
+  "method": "outgroup parsimony: at columns conserved within each subfamily (>=60%) but different between them, the residue of each outgroup (mafft --add --keeplength to the L-INS-i alignment) is compared with the A and B consensus; plus aligned-segment length against the outgroups",
+  "outgroups": [
+   "hPollam|Q9UGP5",
+   "hPolbeta|P06746"
+  ],
+  "support_value": null,
+  "informative_columns": 3,
+  "columns_matching_A": 3,
+  "columns_matching_B": 0,
+  "sign_test_p": 0.25,
+  "segment_length": {
+   "subfamily_A_mean": 29.98447204968944,
+   "subfamily_B_mean": 30.21556886227545,
+   "outgroup_lengths": {
+    "hPollam": 17,
+    "hPolbeta": 12
+   }
+  },
+  "reason": "only 3 informative columns (3 match A, 0 match B; two-sided sign test p=0.25); the two subfamilies have almost the same segment length (29.98 vs 30.22), so length does not polarize either; the outgroups are two paralogs with 17 and 12 residues in the segment, gap-rich and alignment-unreliable in an unstable zone. No call is carried.",
+  "execution_log": [
+   "execution_log.json#pol_mafft_add",
+   "execution_log.json#pol_analysis"
+  ]
+ },
+ {
+  "id": "POL2",
+  "region_id": "region_nominations.json#R1",
+  "derived_state_carried_by": "unresolved",
+  "method": "outgroup parsimony: at columns conserved within each subfamily (>=60%) but different between them, the residue of each outgroup (mafft --add --keeplength to the L-INS-i alignment) is compared with the A and B consensus; plus aligned-segment length against the outgroups",
+  "outgroups": [
+   "hPollam|Q9UGP5",
+   "hPolbeta|P06746"
+  ],
+  "support_value": null,
+  "informative_columns": 3,
+  "columns_matching_A": 3,
+  "columns_matching_B": 0,
+  "sign_test_p": 0.25,
+  "segment_length": {
+   "subfamily_A_mean": 23.98447204968944,
+   "subfamily_B_mean": 24.281437125748504,
+   "outgroup_lengths": {
+    "hPollam": 15,
+    "hPolbeta": 10
+   }
+  },
+  "reason": "only 3 informative columns (3 match A, 0 match B; two-sided sign test p=0.25); the two subfamilies have almost the same segment length (23.98 vs 24.28), so length does not polarize either; the outgroups are two paralogs with 15 and 10 residues in the segment, gap-rich and alignment-unreliable in an unstable zone. No call is carried.",
+  "execution_log": [
+   "execution_log.json#pol_mafft_add",
+   "execution_log.json#pol_analysis"
+  ]
+ }
+]

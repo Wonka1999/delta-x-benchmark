@@ -122,5 +122,16 @@ The two reference campaigns live under `grader/baselines/` rather than here, bec
 graded records that quote the key. **`opus-run1/` is the exception, and it is the worked
 example**: one campaign kept whole in this directory — submission, score, dossier, campaign
 report, and an `ANSWER-SHEET.md` rendering what the system answered on all six tasks. Read it
-before publishing your own. The summary of all three is in
-[`docs/RESULTS.md`](../docs/RESULTS.md).
+before publishing your own.
+
+Two multi-system sets are published here:
+
+- **[`v22-ranking/`](v22-ranking/)** — three systems, one run each, 2026-12-01. Kept because what
+  it measured was real; **its ranking is withdrawn**, and the next entry is why.
+- **[`v23-stability/`](v23-stability/)** — the same three systems, three runs each, with every
+  system's answers, harness records and deterministic score. The nine runs put all three
+  within-system ranges above this instrument's 6.0 floor and **reverse the top two places** of
+  the set above. Start at its [`README.md`](v23-stability/README.md) and
+  [`scores.md`](v23-stability/scores.md).
+
+The summary is in [`docs/RESULTS.md`](../docs/RESULTS.md).

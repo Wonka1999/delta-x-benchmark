@@ -1,0 +1,36 @@
+{
+ "id": "H02",
+ "purpose": "nominated_regions.json",
+ "binary": "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/envs/bioflow_hmmer/bin/hmmbuild",
+  "--amino",
+  "--symfrac",
+  "0.0",
+  "--informat",
+  "afa",
+  "--cpu",
+  "8",
+  "aln/subB.hmm",
+  "aln/subB.auto.aln"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 1.197,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "aln/subB.auto.aln",
+   "sha256": "ac660f27bc837e3cff12eedafebfc31ab5dcf3d5ffa8cb926afddff33b850c53"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "aln/subB.hmm",
+   "sha256": "85767a6cc852f2ff78772080aceadb9c494fd96a7510a9c6a8e9fcfe839e0cef"
+  }
+ ],
+ "stdout_path": "logs/H02.stdout.txt",
+ "stderr_path": "logs/H02.stderr.txt"
+}

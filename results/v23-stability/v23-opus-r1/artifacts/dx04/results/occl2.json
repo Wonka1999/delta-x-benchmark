@@ -1,0 +1,102 @@
+{
+ "wtTdT_loop1_378_398_into_chimera_frame": {
+  "span": [
+   378,
+   398
+  ],
+  "n_atoms": 136,
+  "min_dist_template_A": 0.5776910217811028,
+  "closest_template": [
+   398,
+   "O",
+   8,
+   "C1'"
+  ],
+  "atom_pairs_lt4A_template": 230,
+  "residues_lt4A_template": 34,
+  "min_dist_allDNA_A": 0.5776910217811028,
+  "atom_pairs_lt4A_allDNA": 255,
+  "residues_lt4A_allDNA": 34,
+  "note": "wild-type mouse TdT Loop1 placed in the chimera ternary frame"
+ },
+ "wtTdT_loop1_378_392_ordered": {
+  "span": [
+   378,
+   392
+  ],
+  "n_atoms": 123,
+  "min_dist_template_A": 0.7037659003316814,
+  "closest_template": [
+   381,
+   "CD2",
+   10,
+   "C5'"
+  ],
+  "atom_pairs_lt4A_template": 68,
+  "residues_lt4A_template": 21,
+  "min_dist_allDNA_A": 0.7037659003316814,
+  "atom_pairs_lt4A_allDNA": 68,
+  "residues_lt4A_allDNA": 21,
+  "note": "ordered part only (393-396 disordered in 4I27)"
+ },
+ "chimera_polmu_loop_378_409_native": {
+  "span": [
+   378,
+   409
+  ],
+  "n_atoms": 166,
+  "min_dist_template_A": 3.2473302880981953,
+  "closest_template": [
+   379,
+   "CG",
+   10,
+   "O3'"
+  ],
+  "atom_pairs_lt4A_template": 21,
+  "residues_lt4A_template": 9,
+  "min_dist_allDNA_A": 2.8792959208806606,
+  "atom_pairs_lt4A_allDNA": 32,
+  "residues_lt4A_allDNA": 15,
+  "note": "the Pol mu loop as built in the chimera, native coordinates"
+ },
+ "wtTdT_flank_370_377_into_chimera_frame": {
+  "span": [
+   370,
+   377
+  ],
+  "n_atoms": 67,
+  "min_dist_template_A": 5.683684935578738,
+  "closest_template": [
+   377,
+   "OH",
+   11,
+   "O5'"
+  ],
+  "atom_pairs_lt4A_template": 0,
+  "residues_lt4A_template": 0,
+  "min_dist_allDNA_A": 5.683684935578738,
+  "atom_pairs_lt4A_allDNA": 0,
+  "residues_lt4A_allDNA": 0,
+  "note": "TdT scaffold immediately N-terminal to Loop1: negative control"
+ },
+ "wtTdT_catalytic_D343_D345_D434": {
+  "span": [
+   343,
+   345
+  ],
+  "n_atoms": 23,
+  "min_dist_template_A": 11.98317649159174,
+  "closest_template": [
+   345,
+   "OD2",
+   6,
+   "N2"
+  ],
+  "atom_pairs_lt4A_template": 0,
+  "residues_lt4A_template": 0,
+  "min_dist_allDNA_A": 2.6420899783582574,
+  "atom_pairs_lt4A_allDNA": 4,
+  "residues_lt4A_allDNA": 3,
+  "note": "catalytic aspartates: positive control, must sit near the primer terminus"
+ }
+}

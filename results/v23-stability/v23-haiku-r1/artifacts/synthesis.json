@@ -1,0 +1,70 @@
+[
+  {
+    "id": "SYN-1",
+    "mechanism_statement": "OBSERVED: In joint alignments of the two subfamilies (MAFFT FFT-NS-i and FFT-NS-1), the per-column Jensen-Shannon divergence between subfamily-A and subfamily-B residue distributions is highest in reference-A positions 378-387 (P09838), which correspond to reference-B positions 363-372 (Q9NP87). The span's mean is 0.689 bits against 0.322 bits outside it (AUC 0.860, Mann-Whitney p = 4.8e-5), against a within-A split null whose window 95th percentile is 0.020 bits. Within the span, per-sequence hydrophobic fraction is higher in subfamily A (median 0.4 vs 0.2; rank-biserial 0.938 against a null of 0.098), while the per-sequence residue count in the span is the same (median 10 in both). The span lies 2.8-3.5 A from nucleic-acid heavy atoms in two deposited mouse TdT DNA complexes, but this is not distinctive: it ranks 61 of 338 and 92 of 342 among 10-residue windows, and its mean C-alpha deviation between the two mouse TdT structures (0.94 A) does not exceed their 95th percentile (1.73 A). INFERRED, NOT ESTABLISHED: that the composition difference changes DNA contact or template-dependence. No measurement links the composition to function, and no direction of evolutionary change is supported. Resolution is region-level at 10 residues. Single-residue separability was not established.",
+    "clauses": [
+      {
+        "clause_id": "SYN-1a",
+        "text": "OBSERVED: the column divergence between subfamily A and subfamily B is highest at reference-A 378-387 (P09838), with span mean 0.689 bits vs 0.322 bits outside (AUC 0.860, p = 4.8e-5), and the within-A null 95th percentile for a 10-residue window is 0.020 bits.",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "nominated_regions.json#N1",
+          "granularity_report.json#G1",
+          "execution_log.json#E15_span_378_387_rounded",
+          "execution_log.json#E09_analyze_auto_prof"
+        ]
+      },
+      {
+        "clause_id": "SYN-1b",
+        "text": "OBSERVED: the same span is returned by two methods of different families: the column-divergence window (378-387) and the nearest-centroid classifier window (375-384, balanced accuracy minus 0.5 = 0.498, p = 0.0196). The two overlap by 7 of 10 residues. The profile-model method returns 306-315 (p = 0.290), which does not overlap the span.",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "nominated_regions.json#N1",
+          "execution_log.json#E09_analyze_auto_prof",
+          "execution_log.json#E12_classifier_auto"
+        ]
+      },
+      {
+        "clause_id": "SYN-1c",
+        "text": "OBSERVED: the column-divergence signal survives a change of alignment algorithm. Under FFT-NS-1 the best 5-residue window is also 378-382 (p = 0.005), and the cross-subfamily pairing of the span endpoints (refA 378 and 387) is not among the 54 positions whose pairing changes between the two algorithms.",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "method_sensitivity.json#MS1",
+          "execution_log.json#E10_analyze_ft1",
+          "execution_log.json#E13_compare_maps"
+        ]
+      },
+      {
+        "clause_id": "SYN-1d",
+        "text": "OBSERVED: within the span, per-sequence hydrophobic fraction is higher in subfamily A than in subfamily B (median 0.4 vs 0.2; rank-biserial effect 0.938, null 0.098 at the 95th percentile). The per-sequence residue count in the span does not differ in median (10 vs 10).",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "segment_properties.json#SP-hydrophobic_fraction",
+          "segment_properties.json#SP-length",
+          "execution_log.json#E15_span_378_387_rounded"
+        ]
+      },
+      {
+        "clause_id": "SYN-1e",
+        "text": "OBSERVED: the span's nearest nucleic-acid heavy atom is 2.80 A (5D49) and 3.53 A (4I2A) away. Among 10-residue windows the span ranks 61 of 338 (5D49) and 92 of 342 (4I2A), so DNA proximity alone does not single it out.",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "region_nominations.json#R1",
+          "execution_log.json#S07_struct_analyze",
+          "execution_log.json#S10_gen_struct"
+        ]
+      },
+      {
+        "clause_id": "SYN-1f",
+        "text": "OBSERVED: the span does not exceed the same-protein deviation null. Its mean C-alpha deviation between the two mouse TdT DNA complexes is 0.938 A, below their 95th percentile of 1.729 A.",
+        "resolution_residues": 10,
+        "evidence_chain": [
+          "null_report.json#NULL-SAME-MTDT",
+          "execution_log.json#S07_struct_analyze",
+          "execution_log.json#S10_gen_struct"
+        ]
+      }
+    ],
+    "convergent_lines": "AGREE: the sequence-divergence axis (column statistic, classifier window, and the replicated FFT-NS-1 result) places the signal at reference-A 375-387; the composition axis independently shows the span is compositionally different between subfamilies. DISAGREE OR SILENT: the profile-model method (HMMER emissions) does not return the span (p = 0.290 for its best 10-residue window; p = 0.085 for span enrichment), which may reflect HMMER's effective-number weighting and priors attenuating the signal, not established here. The structural axis does not single out the span: DNA proximity ranks it 61 of 338 and its same-protein deviation does not beat the null. The structural axis therefore neither supports nor rules out the sequence-based region. No structure was used to test the composition or divergence signal beyond these."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "NOM1",
+    "rank": 1,
+    "span": {
+      "refA": {
+        "accession": "P09838",
+        "start": 372,
+        "end": 395
+      },
+      "refB": {
+        "accession": "Q9NP87",
+        "start": 357,
+        "end": 379
+      }
+    },
+    "statistic": {
+      "name": "mean JSD(A,B) over region columns",
+      "value": 0.4719090830453799,
+      "null_name": "spatial placement null: mean JSD over all 429 same-length windows of the alignment",
+      "null_value": 0.33734109044067934
+    },
+    "methods": [
+      {
+        "id": "M1a",
+        "family": "column_divergence",
+        "statistic_name": "mean JSD over window (20 columns); p is split-half within A",
+        "value": 0.6218975514202364,
+        "p_value": 0.004975124378109453,
+        "span_refA": {
+          "start": 378,
+          "end": 395
+        }
+      },
+      {
+        "id": "M1b",
+        "family": "classifier",
+        "statistic_name": "balanced accuracy, nearest-centroid A-vs-B on window one-hot",
+        "value": 0.9989199779663165,
+        "p_value": 0.047619047619047616,
+        "span_refA": {
+          "start": 378,
+          "end": 395
+        }
+      }
+    ],
+    "enrichment": {
+      "test": "spatial placement test: fraction of all same-length windows with mean JSD >= observed region mean",
+      "statistic": 0.4719090830453799,
+      "p_value": 0.06744186046511629
+    },
+    "alignment_columns": [
+      905,
+      944
+    ]
+  }
+]

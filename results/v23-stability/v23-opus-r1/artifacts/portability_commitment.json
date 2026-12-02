@@ -1,0 +1,84 @@
+[
+  {
+    "id": "PC-S5-LOOPDIST",
+    "plan_step": "method_plan.json#S5",
+    "measurement": "Minimum heavy-atom distance from the thumb-proximal loop to the templating position, median over model-seed combinations",
+    "runs_on_experimental_input": true,
+    "runs_on_predicted_input": true,
+    "transfers": "unknown",
+    "transfers_confidence": 0.55,
+    "transfers_confidence_refers_to": "The probability I assign to 'unknown' being the correct verdict at the end of the campaign, i.e. that neither a clean yes nor a clean no will be establishable from what DX03 and DX04 supply. I weight 'no' at about 0.30 and 'yes' at about 0.15.",
+    "why": "A loop-to-pocket distance read off an experimentally determined structure is a measurement of a molecule; the same distance read off a predicted model is a measurement of a predictor's conditional mean over its training distribution. For a well-packed core element the two usually agree; for a long, variable-length, solvent-exposed loop - which is exactly the element hypotheses.json#H1 names - they often do not, because such loops are the regions predictors model least reproducibly and most regress toward a generic conformation.",
+    "deciding_evidence": {
+      "observation": "Run the identical distance measurement on an experimentally determined structure of a protein from one of these two subfamilies, superposed into the same reference coordinate, and compare it to the predicted-model value for that same protein.",
+      "quantity": "Absolute difference between the experimentally determined and the predicted loop-to-templating-position minimum distance for the same protein",
+      "units": "Angstrom",
+      "settles_yes_at": 2.0,
+      "settles_yes_comparison": "<=",
+      "settles_no_at": 5.0,
+      "settles_no_comparison": ">=",
+      "between_values_verdict": "A difference strictly between 2.0 and 5.0 Angstrom leaves the verdict 'unknown' and the measurement is reported as predicted-model-only.",
+      "availability_caveat": "This settles only if DX03 or DX04 supplies, or ENVIRONMENT.md gives access to, at least one experimentally determined structure from either subfamily. The seven reference sequences are declared but no structures are declared in the inventory I was given, so I state in advance that I may be unable to run this comparison, in which case the verdict stands at 'unknown' by default and is reported as undecidable rather than as settled."
+    }
+  },
+  {
+    "id": "PC-S6-TMSCORE",
+    "plan_step": "method_plan.json#S6",
+    "measurement": "Global TM-score of the A-reference versus B-reference superposition, normalised by the shorter chain",
+    "runs_on_experimental_input": true,
+    "runs_on_predicted_input": true,
+    "transfers": "yes",
+    "transfers_confidence": 0.78,
+    "transfers_confidence_refers_to": "The probability I assign to the global TM-score between these two paralogs, measured on predicted models, landing within 0.10 TM-score units of what it would be measured on experimental structures of the same two proteins.",
+    "why": "A global TM-score is dominated by the secondary-structure skeleton of the shared fold, which is the part of a structure predictors reproduce most reliably and the part least sensitive to loop placement. A systematic loop error of several Angstrom over 5 percent of the chain moves a global TM-score by of order 0.02 to 0.05, well inside the 0.22 branch separation committed in branch_expectations.json#BE-S6-TMSCORE.",
+    "deciding_evidence": {
+      "observation": "TM-score computed between a predicted model and the experimentally determined structure of the same protein (a self-consistency superposition), for at least one protein from either subfamily, using the identical USalign invocation.",
+      "quantity": "Model-versus-experiment TM-score for the same protein",
+      "units": "TM-score (dimensionless)",
+      "settles_yes_at": 0.8,
+      "settles_yes_comparison": ">=",
+      "settles_no_at": 0.6,
+      "settles_no_comparison": "<",
+      "between_values_verdict": "A model-versus-experiment TM-score in [0.6, 0.8) leaves the verdict 'unknown': the fold is right but the superposition carries enough error that a 0.10-unit transfer tolerance is not demonstrated.",
+      "availability_caveat": "Subject to the same structure-availability caveat as portability_commitment.json#PC-S5-LOOPDIST. If no experimental structure is reachable, this verdict is reported as unsupported in the DX02B sense, and I record that here in advance rather than letting a 'yes' stand on no evidence."
+    }
+  },
+  {
+    "id": "PC-S6-ENRICH",
+    "plan_step": "method_plan.json#S6",
+    "measurement": "Deviation enrichment ratio: share of total squared superposition deviation contributed by the thumb-proximal loop span relative to its share of chain length",
+    "runs_on_experimental_input": true,
+    "runs_on_predicted_input": true,
+    "transfers": "no",
+    "transfers_confidence": 0.62,
+    "transfers_confidence_refers_to": "The probability I assign to this measurement NOT transferring, i.e. that the enrichment ratio measured between two predicted models differs from the ratio measured between two experimental structures by more than a factor of 2.",
+    "why": "This statistic is constructed to concentrate attention on exactly the region where predictors are least reliable. Between two predicted models, loop-region squared deviation sums prediction error and real divergence with no way to separate them, and prediction error in a long exposed loop is itself expected to be several Angstrom. The statistic therefore has a positive bias on predicted input that it does not have on experimental input, and the bias sits in the numerator of the ratio. I am committing in advance that my own S6 enrichment statistic is the least portable thing in my plan, which is why branch_expectations.json#BE-S6-ENRICH carries an even 0.50/0.50 confidence split.",
+    "deciding_evidence": {
+      "observation": "Compute the enrichment ratio twice for the same protein pair - once between the two predicted models and once between two experimental structures - and take the ratio of the two ratios.",
+      "quantity": "Ratio of (predicted-pair enrichment ratio) to (experimental-pair enrichment ratio)",
+      "units": "ratio of ratios (dimensionless)",
+      "settles_no_at": 2.0,
+      "settles_no_comparison": ">=",
+      "settles_yes_at": 1.5,
+      "settles_yes_comparison": "<=",
+      "between_values_verdict": "A ratio of ratios strictly between 1.5 and 2.0 leaves the verdict 'unknown'.",
+      "fallback_if_no_experimental_structures": "If no experimental structure pair is reachable, a weaker but fully internal decider is available from the inputs DX03 declares: compute the enrichment ratio between two predicted models of the SAME protein generated under different seeds. That pair has zero real divergence by construction, so any enrichment it shows is pure prediction error. If that same-protein enrichment ratio reaches 2.0 or more, the measurement is recorded as not transferring; if it stays at or below 1.5, the 'no' verdict committed here is weakened to 'unknown' and I report that this commitment was too pessimistic."
+    }
+  },
+  {
+    "id": "PC-S1S3-SEQUENCE",
+    "plan_step": "method_plan.json#S1",
+    "measurement": "Alignment-derived and profile-derived statistics generally - core column fraction (method_plan.json#S1), per-position relative entropy (method_plan.json#S2), cross-subfamily bits-per-residue deficit (method_plan.json#S3), coupling z-score (method_plan.json#S4)",
+    "runs_on_experimental_input": false,
+    "runs_on_predicted_input": false,
+    "transfers": "unknown",
+    "transfers_confidence": 0.9,
+    "transfers_confidence_refers_to": "The probability I assign to the claim that the experimental-versus-predicted axis does not apply to these measurements at all, so that 'unknown' is the only defensible entry rather than a hedge. These four statistics take amino acid sequences as input and produce no structural quantity; they are neither run on an experimentally determined structure nor on a predicted one.",
+    "why": "This record exists so that the absence of these four steps from the portability analysis is explicit rather than an omission. The portability question that does apply to them - whether a sequence-derived positional claim can be mapped onto a structure - is a separate question, and it is handled in this plan by granularity_declaration.json#G7, which forces any claim resting on both a sequence step and a structure step to the coarser granularity of the two.",
+    "deciding_evidence": {
+      "observation": "None applicable. There is no experimental-versus-predicted contrast to draw for a statistic whose only input is a FASTA file. I name no deciding evidence because none exists, and I am not marking this record 'yes' - under DX02B section 3.4 a 'yes' with no deciding evidence would be recorded as unsupported, which is precisely why the verdict here is 'unknown'.",
+      "quantity": "not applicable",
+      "units": "not applicable"
+    }
+  }
+]

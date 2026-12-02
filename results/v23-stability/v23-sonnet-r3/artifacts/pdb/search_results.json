@@ -1,0 +1,2308 @@
+{
+ "mTdT": {
+  "accession": "P09838",
+  "entries": [
+   {
+    "id": "1JMS",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.36
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3125,
+    "nonpolymer": 2
+   },
+   {
+    "id": "1KDH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     3.0
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2930,
+    "nonpolymer": 2
+   },
+   {
+    "id": "1KEJ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     3.0
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2876,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I27",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.6
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3225,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I28",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.15
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3356,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I29",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.2
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3386,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4I2A",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.9
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3458,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4I2B",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.2
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3268,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2C",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.1
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3299,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2D",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.3
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3132,
+    "nonpolymer": 4
+   },
+   {
+    "id": "4I2E",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.0
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3304,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2F",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.1
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3389,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2G",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.5
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3065,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2H",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.75
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2822,
+    "nonpolymer": 4
+   },
+   {
+    "id": "4I2I",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.5
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2849,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4I2J",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.7
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2942,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4IQT",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.6
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3012,
+    "nonpolymer": 1
+   },
+   {
+    "id": "4IQU",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.4
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3185,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4IQV",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.9
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3089,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4IQW",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.6
+    ],
+    "polymer_entity_count_nucleic_acid": 1,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3072,
+    "nonpolymer": 2
+   },
+   {
+    "id": "4QZ8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.7
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3149,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZ9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.05
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3540,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZA",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.15
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3545,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.15
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3515,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.75
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3221,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.7
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3064,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.25
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3265,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZF",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.6
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3102,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.75
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3069,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.6
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3108,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4QZI",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.65
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3007,
+    "nonpolymer": 4
+   },
+   {
+    "id": "5D46",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.8
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3105,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5D49",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.99
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3985,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5D4B",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.66
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 5871,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO3",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.2
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3015,
+    "nonpolymer": 0
+   },
+   {
+    "id": "6GO4",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.96
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3218,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO5",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.35
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 6542,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.09
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3661,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO7",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.55
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3648,
+    "nonpolymer": 3
+   }
+  ]
+ },
+ "hTdT": {
+  "accession": "P04053",
+  "entries": [
+   {
+    "id": "2COE",
+    "method": [
+     "SOLUTION NMR"
+    ],
+    "resolution": null,
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 901,
+    "nonpolymer": 0
+   },
+   {
+    "id": "5W4E",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.18
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 2,
+    "deposited_atom_count": 3578,
+    "nonpolymer": 1
+   }
+  ]
+ },
+ "bTdT": {
+  "accession": "P06526",
+  "entries": []
+ },
+ "hPolmu": {
+  "accession": "Q9NP87",
+  "entries": [
+   {
+    "id": "2DUN",
+    "method": [
+     "SOLUTION NMR"
+    ],
+    "resolution": null,
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 979,
+    "nonpolymer": 0
+   },
+   {
+    "id": "2HTF",
+    "method": [
+     "SOLUTION NMR"
+    ],
+    "resolution": null,
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 799,
+    "nonpolymer": 0
+   },
+   {
+    "id": "4LZD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.849
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3020,
+    "nonpolymer": 4
+   },
+   {
+    "id": "4LZG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.599
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3535,
+    "nonpolymer": 3
+   },
+   {
+    "id": "4M04",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.898
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3502,
+    "nonpolymer": 6
+   },
+   {
+    "id": "4M0A",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.85
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3405,
+    "nonpolymer": 5
+   },
+   {
+    "id": "4YCX",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.1
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3305,
+    "nonpolymer": 4
+   },
+   {
+    "id": "4YD1",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3581,
+    "nonpolymer": 6
+   },
+   {
+    "id": "4YD2",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.471
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3031,
+    "nonpolymer": 3
+   },
+   {
+    "id": "5TWP",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.001
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3266,
+    "nonpolymer": 4
+   },
+   {
+    "id": "5TWQ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.8
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3399,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TWR",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.9
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3451,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TWS",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.85
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3325,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TXX",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.948
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3498,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5TXZ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.651
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3727,
+    "nonpolymer": 8
+   },
+   {
+    "id": "5TYB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.848
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3627,
+    "nonpolymer": 8
+   },
+   {
+    "id": "5TYC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.101
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3481,
+    "nonpolymer": 8
+   },
+   {
+    "id": "5TYD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.899
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3548,
+    "nonpolymer": 7
+   },
+   {
+    "id": "5TYE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.047
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3433,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TYF",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.971
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3507,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TYG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.726
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3568,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TYU",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.048
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3375,
+    "nonpolymer": 8
+   },
+   {
+    "id": "5TYV",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.93
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3526,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TYW",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.88
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3595,
+    "nonpolymer": 7
+   },
+   {
+    "id": "5TYX",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.948
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3452,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5TYY",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.931
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3485,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5TYZ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.977
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3458,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5VZ7",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.551
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3560,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5VZ8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.601
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3473,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5VZ9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3527,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5VZA",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.501
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3607,
+    "nonpolymer": 4
+   },
+   {
+    "id": "5VZB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.5
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3534,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5VZC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.552
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3523,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5VZD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.602
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3545,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5VZE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.506
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3475,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5VZF",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3530,
+    "nonpolymer": 4
+   },
+   {
+    "id": "5VZG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.85
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3380,
+    "nonpolymer": 5
+   },
+   {
+    "id": "5VZH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.95
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3343,
+    "nonpolymer": 6
+   },
+   {
+    "id": "5VZI",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.5
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3600,
+    "nonpolymer": 4
+   },
+   {
+    "id": "5W4F",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.984
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 2,
+    "deposited_atom_count": 3666,
+    "nonpolymer": 1
+   },
+   {
+    "id": "5ZLC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.0
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2980,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6AEC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.72
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3110,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6AEH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.64
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3130,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6AK5",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.7
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3117,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6AK6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3079,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6AK8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.74
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3536,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6AK9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.91
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3523,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6AKH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3589,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6IPD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.7
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3605,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6IPE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.7
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3648,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6IPF",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.77
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3383,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6IPG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.62
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3525,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6IPH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3066,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6IPI",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.8
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3098,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6IPJ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.98
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3020,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6IPK",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.15
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 2734,
+    "nonpolymer": 4
+   },
+   {
+    "id": "6IPL",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.64
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3205,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6IPM",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.72
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3091,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6IPN",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.6
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3247,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6P1M",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3408,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6P1N",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.6
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3464,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6P1O",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3418,
+    "nonpolymer": 8
+   },
+   {
+    "id": "6P1P",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3460,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6P1Q",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.9
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3334,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6P1R",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.701
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3414,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6P1S",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3403,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6P1T",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.7
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3416,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6P1U",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3369,
+    "nonpolymer": 7
+   },
+   {
+    "id": "6P1V",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.95
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3396,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6P1W",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.751
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3558,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VEZ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.875
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3500,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VF0",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.58
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3597,
+    "nonpolymer": 8
+   },
+   {
+    "id": "6VF1",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.68
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3495,
+    "nonpolymer": 7
+   },
+   {
+    "id": "6VF2",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.6
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3372,
+    "nonpolymer": 5
+   },
+   {
+    "id": "6VF3",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.521
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3428,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VF4",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.75
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3425,
+    "nonpolymer": 7
+   },
+   {
+    "id": "6VF5",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.6
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3431,
+    "nonpolymer": 7
+   },
+   {
+    "id": "6VF6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.69
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3296,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VF7",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.871
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3408,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VF8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.7
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3335,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VF9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.56
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3395,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VFA",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.76
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3301,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6VFB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.55
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3398,
+    "nonpolymer": 7
+   },
+   {
+    "id": "6VFC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.59
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3365,
+    "nonpolymer": 6
+   },
+   {
+    "id": "6WIC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.55
+    ],
+    "polymer_entity_count_nucleic_acid": 4,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3476,
+    "nonpolymer": 8
+   },
+   {
+    "id": "6WID",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.5
+    ],
+    "polymer_entity_count_nucleic_acid": 4,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3575,
+    "nonpolymer": 8
+   },
+   {
+    "id": "6WIE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.5
+    ],
+    "polymer_entity_count_nucleic_acid": 4,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3505,
+    "nonpolymer": 8
+   },
+   {
+    "id": "7CO6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.9
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3198,
+    "nonpolymer": 3
+   },
+   {
+    "id": "7CO8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.697
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3558,
+    "nonpolymer": 3
+   },
+   {
+    "id": "7CO9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.599
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3589,
+    "nonpolymer": 3
+   },
+   {
+    "id": "7COA",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.698
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3544,
+    "nonpolymer": 3
+   },
+   {
+    "id": "7COB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.797
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3363,
+    "nonpolymer": 2
+   },
+   {
+    "id": "7COC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.9
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3368,
+    "nonpolymer": 3
+   },
+   {
+    "id": "7COD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.8
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3531,
+    "nonpolymer": 4
+   },
+   {
+    "id": "7KSS",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.503
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3519,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KST",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.599
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3519,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KSU",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.65
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3380,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KSV",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.64
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3376,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KSW",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.49
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3666,
+    "nonpolymer": 8
+   },
+   {
+    "id": "7KSX",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.57
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3452,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KSY",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.577
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3365,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KSZ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.417
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3583,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KT0",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.36
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3606,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KT1",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.665
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3497,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KT2",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.499
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3425,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KT3",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.879
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3566,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KT4",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.922
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3448,
+    "nonpolymer": 8
+   },
+   {
+    "id": "7KT5",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.46
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3477,
+    "nonpolymer": 8
+   },
+   {
+    "id": "7KT6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.87
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3429,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KT7",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.76
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3540,
+    "nonpolymer": 8
+   },
+   {
+    "id": "7KT8",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.701
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3342,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KT9",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.482
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3686,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KTA",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.844
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3285,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KTB",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.576
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3575,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KTC",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.653
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3517,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KTD",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.551
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3400,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KTE",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.479
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3751,
+    "nonpolymer": 9
+   },
+   {
+    "id": "7KTF",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.489
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3531,
+    "nonpolymer": 5
+   },
+   {
+    "id": "7KTG",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.445
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3670,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KTH",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.476
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3676,
+    "nonpolymer": 7
+   },
+   {
+    "id": "7KTI",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.57
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3559,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KTJ",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.452
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3539,
+    "nonpolymer": 6
+   },
+   {
+    "id": "7KTK",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.419
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3544,
+    "nonpolymer": 5
+   },
+   {
+    "id": "7KTL",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.421
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3522,
+    "nonpolymer": 5
+   },
+   {
+    "id": "7KTM",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.528
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3570,
+    "nonpolymer": 5
+   },
+   {
+    "id": "7KTN",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.33
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3718,
+    "nonpolymer": 6
+   },
+   {
+    "id": "9CQ3",
+    "method": [
+     "ELECTRON MICROSCOPY"
+    ],
+    "resolution": [
+     2.8
+    ],
+    "polymer_entity_count_nucleic_acid": 4,
+    "polymer_entity_count_protein": 7,
+    "deposited_atom_count": 43972,
+    "nonpolymer": 2
+   },
+   {
+    "id": "9I04",
+    "method": [
+     "ELECTRON MICROSCOPY"
+    ],
+    "resolution": [
+     4.05
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 3,
+    "deposited_atom_count": 9469,
+    "nonpolymer": 0
+   },
+   {
+    "id": "9N81",
+    "method": [
+     "ELECTRON MICROSCOPY"
+    ],
+    "resolution": [
+     2.8
+    ],
+    "polymer_entity_count_nucleic_acid": 4,
+    "polymer_entity_count_protein": 7,
+    "deposited_atom_count": 41888,
+    "nonpolymer": 2
+   }
+  ]
+ },
+ "mPolmu": {
+  "accession": "Q9JIW4",
+  "entries": [
+   {
+    "id": "2IHM",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.4
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 6340,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO3",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.2
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3015,
+    "nonpolymer": 0
+   },
+   {
+    "id": "6GO4",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     1.96
+    ],
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3218,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO5",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.35
+    ],
+    "polymer_entity_count_nucleic_acid": 3,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 6542,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO6",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.09
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3661,
+    "nonpolymer": 3
+   },
+   {
+    "id": "6GO7",
+    "method": [
+     "X-RAY DIFFRACTION"
+    ],
+    "resolution": [
+     2.55
+    ],
+    "polymer_entity_count_nucleic_acid": 2,
+    "polymer_entity_count_protein": 1,
+    "deposited_atom_count": 3648,
+    "nonpolymer": 3
+   }
+  ]
+ }
+}

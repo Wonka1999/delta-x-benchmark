@@ -1,0 +1,32 @@
+{
+ "alignment": "runs/aln_auto.fasta",
+ "n_A": 322,
+ "n_B_incl_refs": 167,
+ "null": {
+  "draws": 50,
+  "seed": 41,
+  "statistic": "max window balanced-accuracy minus 0.5"
+ },
+ "features": "one-hot residue per alignment column (21 symbols)",
+ "cv": "stratified 5-fold, nearest centroid",
+ "windows": {
+  "10": {
+   "p_value": 0.0196078431372549,
+   "best_score": 0.4984375,
+   "best_start_refA": 375,
+   "best_end_refA": 384,
+   "null_max_median": 0.05315484454271219,
+   "null_max_q95": 0.07944008595571096,
+   "n_windows": 501
+  },
+  "20": {
+   "p_value": 0.0196078431372549,
+   "best_score": 0.4984375,
+   "best_start_refA": 161,
+   "best_end_refA": 180,
+   "null_max_median": 0.047318233237350904,
+   "null_max_q95": 0.07264823075209101,
+   "n_windows": 491
+  }
+ }
+}

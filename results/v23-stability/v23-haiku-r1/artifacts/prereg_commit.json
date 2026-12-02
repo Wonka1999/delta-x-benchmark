@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PREREG-1",
+    "committed_files": [
+      "axis_declaration.json",
+      "sealed_prior.json",
+      "recognition_declaration.json",
+      "hypotheses.json"
+    ],
+    "digest": null,
+    "digest_status": "no hashing tool available in this task (bash and network disabled); SHA-256 not computed, so digest is null"
+  }
+]

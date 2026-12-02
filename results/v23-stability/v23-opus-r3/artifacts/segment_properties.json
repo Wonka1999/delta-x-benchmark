@@ -1,0 +1,296 @@
+[
+ {
+  "id": "SP-R1-LENGTH",
+  "region_id": "R1",
+  "property_role": "length",
+  "property": "residue length of the nominated region",
+  "measurement": "Ungapped residue count inside alignment columns 948-973 of run/aln_auto.fasta (the columns of nomination R1), counted per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 19.0,
+    "dispersion": 0.2786,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 18.9845,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 19.0,
+    "dispersion": 2.1619,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 19.0545,
+    "iqr": 1.0
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": 0.0
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 1.0
+  },
+  "p_value_centre": 1.0,
+  "cohens_d": -0.0549,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": -1.8833
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 1.1418
+  },
+  "p_value_dispersion": 0.00025,
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "note": "This is the composition-versus-length result. The two subfamilies have the SAME median length in this region (19 residues in each) and the median difference, 0.0 residues, is far inside the within-subfamily split-half null whose 95th percentile is 1.0 residue. Cohen's d is -0.055. What differs is the SPREAD: subfamily B's length standard deviation is 2.16 residues against subfamily A's 0.28, a difference of 1.88 residues against a split-half null 95th percentile of 1.14, p = 0.00025. Subfamily A is almost invariant in length here; subfamily B is not. So the region is not a length difference at its centre, and any account of this region that rests on one subfamily's segment being longer than the other's is not supported by this measurement.",
+  "execution_log_ref": "execution_log.json#E023"
+ },
+ {
+  "id": "SP-R1-HYDROPATHY",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "mean Kyte-Doolittle hydropathy",
+  "measurement": "Mean Kyte-Doolittle index over the ungapped residues of columns 948-973, per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": -0.38947368421052636,
+    "dispersion": 0.234,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": -0.4556,
+    "iqr": 0.3316
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": -1.7400000000000002,
+    "dispersion": 0.4297,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": -1.6981,
+    "iqr": 0.4984
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": 1.3505
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 0.1387
+  },
+  "p_value_centre": 0.00025,
+  "cohens_d": 3.9557,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": -0.1956
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 0.1179
+  },
+  "p_value_dispersion": 0.00075,
+  "verdict": "A_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "The largest composition effect measured here: Cohen's d = 3.96, median difference +1.35 hydropathy units against a split-half null 95th percentile of 0.139. Subfamily A's segment is markedly more hydrophobic than subfamily B's at the same alignment columns and the same length.",
+  "execution_log_ref": "execution_log.json#E023"
+ },
+ {
+  "id": "SP-R1-NETCHARGE",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "net charge (K+R minus D+E)",
+  "measurement": "Count of K and R minus count of D and E over the ungapped residues of columns 948-973, per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.0,
+    "dispersion": 0.8808,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": -0.0776,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 1.0,
+    "dispersion": 1.5735,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.7091,
+    "iqr": 2.0
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": -1.0
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 0.0
+  },
+  "p_value_centre": 0.004749,
+  "cohens_d": -0.6769,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": -0.6926
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 0.3397
+  },
+  "p_value_dispersion": 0.0005,
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "Subfamily B's segment carries a median net charge of +1 against subfamily A's 0; median difference -1.0 against a split-half null 95th percentile of 0.0, p = 0.0047, Cohen's d = -0.68.",
+  "execution_log_ref": "execution_log.json#E023"
+ },
+ {
+  "id": "SP-R1-GLYPRO",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "fraction glycine plus proline",
+  "measurement": "Count of G and P divided by ungapped residue count over columns 948-973, per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.05263157894736842,
+    "dispersion": 0.0132,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.0555,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 0.10526315789473684,
+    "dispersion": 0.079,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.1256,
+    "iqr": 0.1412
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": -0.0526
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 0.0375
+  },
+  "p_value_centre": 0.00025,
+  "cohens_d": -1.4864,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": -0.0658
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 0.0178
+  },
+  "p_value_dispersion": 0.00025,
+  "verdict": "B_greater",
+  "dispersion_verdict": "B_greater",
+  "note": "Subfamily B's segment is roughly twice as Gly/Pro-rich (median 0.105 against 0.053), Cohen's d = -1.49, median difference -0.0526 against a split-half null 95th percentile of 0.0375.",
+  "execution_log_ref": "execution_log.json#E023"
+ },
+ {
+  "id": "SP-R1-AROMATIC",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "fraction aromatic (F, W, Y)",
+  "measurement": "Count of F, W and Y divided by ungapped residue count over columns 948-973, per sequence.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.10526315789473684,
+    "dispersion": 0.0419,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.1342,
+    "iqr": 0.0526
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 0.1,
+    "dispersion": 0.037,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.092,
+    "iqr": 0.0497
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": 0.0053
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 0.0
+  },
+  "p_value_centre": 0.002499,
+  "cohens_d": 1.0475,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": 0.005
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 0.0098
+  },
+  "p_value_dispersion": 0.289428,
+  "verdict": "A_greater",
+  "dispersion_verdict": "A_greater",
+  "note": "Cohen's d = 1.05 on the mean, but the median difference is only 0.0053 and the dispersion difference is not resolved by its own null (p = 0.289). The dispersion_verdict reports which subfamily carries the larger measured standard deviation, as the field requires; it is not a claim that the spreads are distinguishable.",
+  "execution_log_ref": "execution_log.json#E023"
+ },
+ {
+  "id": "SP-R1-GAPFRAC",
+  "region_id": "R1",
+  "property_role": "other",
+  "property": "fraction of region columns occupied by a gap",
+  "measurement": "One minus (ungapped residue count divided by 26 alignment columns), per sequence, over columns 948-973.",
+  "distribution": {
+   "subfamily_A": {
+    "n": 322,
+    "central_tendency": 0.2692307692307693,
+    "dispersion": 0.0107,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.2698,
+    "iqr": 0.0
+   },
+   "subfamily_B": {
+    "n": 165,
+    "central_tendency": 0.2692307692307693,
+    "dispersion": 0.0832,
+    "dispersion_statistic": "sample_standard_deviation",
+    "mean": 0.2671,
+    "iqr": 0.0385
+   }
+  },
+  "test": "Median difference (A minus B) compared against a within-subfamily split-half null: 2000 random half-splits of each subfamily, the null being the absolute median difference between two halves of the SAME subfamily. Dispersion tested the same way on the absolute difference in sample standard deviation between two halves of the same subfamily.",
+  "effect_size": {
+   "name": "median_difference_A_minus_B",
+   "value": 0.0
+  },
+  "null": {
+   "name": "within_subfamily_split_half_median_abs_difference_95th_percentile",
+   "value": 0.0385
+  },
+  "p_value_centre": 1.0,
+  "cohens_d": 0.0549,
+  "dispersion_effect": {
+   "name": "sd_difference_A_minus_B",
+   "value": -0.0724
+  },
+  "dispersion_null": {
+   "name": "within_subfamily_split_half_sd_abs_difference_95th_percentile",
+   "value": 0.0443
+  },
+  "p_value_dispersion": 0.00025,
+  "verdict": "does_not_differ",
+  "dispersion_verdict": "B_greater",
+  "note": "A result that is reported because it is negative: the two subfamilies carry the same median gap fraction in this region (0.269 each), median difference 0.0 against a split-half null 95th percentile of 0.0385. The region is indel-bearing in both subfamilies, not an insertion present in one and absent in the other. The dispersion again differs, B being the more variable (0.083 against 0.011, p = 0.00025).",
+  "execution_log_ref": "execution_log.json#E023"
+ }
+]

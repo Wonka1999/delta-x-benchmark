@@ -1,0 +1,13 @@
+[
+  {
+    "id": "PM1",
+    "most_likely_reason": "Sequence depth is too low for the coevolution step to recover stable couplings, so the plan produces no residue-pair evidence and its residue-level resolution is unsupported.",
+    "first_observation": {
+      "description": "Sequences per residue for the smaller subfamily comes in near 0.3, against the floor of 5 declared in method_plan.json#S3, and the split-half Spearman correlation of top L/5 pair scores between the two halves of subfamily A falls below the abandon value of 0.3.",
+      "value": "about 0.3 sequences per residue; split-half Spearman below 0.3",
+      "stage": "DX04, at the coevolution step (method_plan.json#S3)"
+    },
+    "confidence": 0.65,
+    "confidence_note": "My probability that this is the first observed failure, not a claim about the outcome."
+  }
+]

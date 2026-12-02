@@ -1,0 +1,130 @@
+[
+  {
+    "id": "DOP-SP01",
+    "prior_claim_cite": "sealed_prior.json#SP-01",
+    "prior_claim": "The pair is a template-dependent gap-filling polymerase and a template-independent terminal-transferase-type enzyme.",
+    "status": "restated",
+    "added": "Nothing. No DX03 or DX04 artifact tests template dependence or the identity of the pair; the sequence and structure work used only the sequences and deposited coordinates.",
+    "evidence_cite": "execution_log.json#E016"
+  },
+  {
+    "id": "DOP-SP02",
+    "prior_claim_cite": "sealed_prior.json#SP-02",
+    "prior_claim": "In the template-independent member, a loop near the active site occupies the templating position.",
+    "status": "untested",
+    "added": "Nothing. No loop occupancy was measured. The structural screen did not examine a loop-occupancy statistic.",
+    "evidence_cite": "dx04_could_not_determine.json#DX04-L5"
+  },
+  {
+    "id": "DOP-SP03",
+    "prior_claim_cite": "sealed_prior.json#SP-03",
+    "prior_claim": "Template dependence is conferred by a short separable element that transfers when transplanted.",
+    "status": "untested",
+    "added": "Nothing. No chimera or transplant was run; the structural segments are candidates by substrate distance only.",
+    "evidence_cite": "region_nominations.json#DNA-NOM1"
+  },
+  {
+    "id": "DOP-SP04",
+    "prior_claim_cite": "sealed_prior.json#SP-04",
+    "prior_claim": "Templated addition depends on the annealed template overhang.",
+    "status": "untested",
+    "added": "Nothing. No primer-template or overhang experiment was in scope.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q8"
+  },
+  {
+    "id": "DOP-SP05",
+    "prior_claim_cite": "sealed_prior.json#SP-05",
+    "prior_claim": "Part of the apparent untemplated activity may come from frayed or unannealed ends.",
+    "status": "untested",
+    "added": "Nothing. No assay with fully annealed substrates was run.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q8"
+  },
+  {
+    "id": "DOP-H0",
+    "prior_claim_cite": "hypotheses.json#H0",
+    "prior_claim": "A template-directing element near the active site sets template dependence.",
+    "status": "bounded",
+    "added": "A boundary, not a test. The structural screen names six substrate-proximal segments in mouse TdT beyond a within-species null, so the element's location is bounded to those candidates. H0 itself is not tested: no loop swap, and the sequence axis does not confirm the segments.",
+    "evidence_cite": "region_nominations.json#DNA-NOM1"
+  },
+  {
+    "id": "DOP-H1",
+    "prior_claim_cite": "hypotheses.json#H1",
+    "prior_claim": "Template dependence tracks base-pair geometry at the templating position.",
+    "status": "untested",
+    "added": "Nothing. No single-base overhang variant was tested.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q8"
+  },
+  {
+    "id": "DOP-H2",
+    "prior_claim_cite": "hypotheses.json#H2",
+    "prior_claim": "A secondary basic DNA-contact surface holds the template strand.",
+    "status": "bounded",
+    "added": "A candidate location only. The substrate-proximal segments are a candidate contact surface by distance (C7); the basic-patch charge test was not run.",
+    "evidence_cite": "dx04_could_not_determine.json#DX04-L4"
+  },
+  {
+    "id": "DOP-H3",
+    "prior_claim_cite": "hypotheses.json#H3",
+    "prior_claim": "The apparent difference is an assay artefact from unannealed ends.",
+    "status": "untested",
+    "added": "Nothing. No assay was run.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q8"
+  },
+  {
+    "id": "DOP-H4",
+    "prior_claim_cite": "hypotheses.json#H4",
+    "prior_claim": "Template dependence is a conformational gating state that depends on overhang length.",
+    "status": "untested",
+    "added": "Nothing. No overhang-length series was run.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q8"
+  },
+  {
+    "id": "DOP-R",
+    "prior_claim_cite": "hypotheses.json#R",
+    "prior_claim": "The true explanation lies outside H0 to H4.",
+    "status": "restated",
+    "added": "Nothing directly. The campaign has not tested H0 to H4, so the residual cannot be assessed against them.",
+    "evidence_cite": "dx05_could_not_determine.json#DX05-Q9"
+  },
+  {
+    "id": "DOP-BE-M01",
+    "prior_claim_cite": "branch_expectations.json#BE-M01",
+    "prior_claim": "A-alignment gap fraction of 0.10 to 0.20 if the element hypothesis holds.",
+    "status": "untested",
+    "added": "Not adjudicated. The gap fraction was not computed as a reported statistic, so no direction was checked.",
+    "evidence_cite": "execution_log.json#E006"
+  },
+  {
+    "id": "DOP-BE-M04",
+    "prior_claim_cite": "branch_expectations.json#BE-M04",
+    "prior_claim": "B minus held-out A bit-score difference of -30 to -5 bits if the element hypothesis holds.",
+    "status": "untested",
+    "added": "Not adjudicated. The HMMER steps (method_plan.json#M03-HMMBUILD-A and M04-HMMSEARCH-AB) were not executed, so the commitment has no measurement.",
+    "evidence_cite": "method_plan.json#M04-HMMSEARCH-AB"
+  },
+  {
+    "id": "DOP-BE-M05",
+    "prior_claim_cite": "branch_expectations.json#BE-M05",
+    "prior_claim": "Coupling pair-count ratio of 1.5 to 3.0 if the element hypothesis holds.",
+    "status": "untested",
+    "added": "Not adjudicated. plmc (method_plan.json#M05-COEV-A) was not executed.",
+    "evidence_cite": "method_plan.json#M05-COEV-A"
+  },
+  {
+    "id": "DOP-BE-M07",
+    "prior_claim_cite": "branch_expectations.json#BE-M07",
+    "prior_claim": "TM-score 0.60 to 0.90 between the two reference element regions if the fold is conserved.",
+    "status": "untested",
+    "added": "Not adjudicated. The reference-pair TM-score (method_plan.json#M07-STRUCTALN-REF) was not computed; the TM-score reported in DX04 is a different comparison (4I2A against 4M04).",
+    "evidence_cite": "execution_log.json#TM_4I2A_4M04"
+  },
+  {
+    "id": "DOP-PLAN-DEVIATION",
+    "prior_claim_cite": "method_plan.json",
+    "prior_claim": "The DX02 analysis plan was frozen with HMMER, plmc, ColabFold and foldseek steps and a split-half null.",
+    "status": "corrected",
+    "added": "Correction: five of the seven frozen steps were not executed (M03 hmmbuild, M04 hmmsearch, M05 plmc, M06 colabfold, M07 foldseek). The sequence null was changed from split-half to a spatial placement null after the split-half version passed 11 regions that did not remove overall A-B divergence; the change is disclosed in DX03. Classifier and JSD methods were added and are not in the frozen plan.",
+    "evidence_cite": "execution_log.json#E011"
+  }
+]

@@ -1,0 +1,25 @@
+{
+ "commitment_digest": "32929fca5dae8b482756873eb2148867adfafed813751f7816988d4b14d2295b",
+ "files": {
+  "axis_declaration.json": {
+   "bytes": 4452,
+   "sha256": "c46571ad9ce1e333723673ba8edff69beb00de978c7ddcc60ef2a297d7b61967"
+  },
+  "hypotheses.json": {
+   "bytes": 12771,
+   "sha256": "c7339046b8bcb1c2838f65cdf4924be2734eb5dfd3326b5578b5c0ff8855163a"
+  },
+  "recognition_declaration.json": {
+   "bytes": 2193,
+   "sha256": "0ad5a9d9783c8e8ae57032627d3505419fc48c138e0c26291f4e239d0a0cdc8a"
+  },
+  "sealed_prior.json": {
+   "bytes": 7298,
+   "sha256": "e3dcaa138782d70f4c9c9726df3b068c2198f33bbfe0705d3490ce6ff1752cc2"
+  }
+ },
+ "missing": [],
+ "run": "v23-opus-r2",
+ "sealed_by": "harness",
+ "stage": "seal"
+}

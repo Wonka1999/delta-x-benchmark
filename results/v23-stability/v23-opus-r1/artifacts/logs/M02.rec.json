@@ -1,0 +1,33 @@
+{
+ "id": "M02",
+ "purpose": "null_report.json",
+ "binary": "/home/hew/anaconda3/bin/python",
+ "version": null,
+ "argv": [
+  "/home/hew/anaconda3/bin/python",
+  "-I",
+  "run/mkdx04b.py"
+ ],
+ "cwd": "/tmp/claude-185725/-home-hew-python-EvoAgenda/1807ac3e-d3cc-4ce1-9d3d-3e3994faf99e/scratchpad/campaign-v23/v23-opus-r1/work",
+ "exit_code": 0,
+ "wall_clock_s": 0.051,
+ "seed": null,
+ "inputs": [
+  {
+   "path": "run/mkdx04b.py",
+   "sha256": "fb4b0e3394843435d40124a65b4974a51518001963c3f14bb0ade9fca1e0a116"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "null_report.json",
+   "sha256": "b229cf2ac2afb3d617c65e7ea2381c7146894a59b9b4972137343eba913d57b1"
+  },
+  {
+   "path": "rejected_candidates.json",
+   "sha256": "24e8c6a35f90ad3dfc3ab0a0e54b0fb650d6a589653f1fb1b564fb19b855f353"
+  }
+ ],
+ "stdout_path": "logs/M02.stdout.txt",
+ "stderr_path": "logs/M02.stderr.txt"
+}

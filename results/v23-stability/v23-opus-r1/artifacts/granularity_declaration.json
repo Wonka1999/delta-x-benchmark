@@ -1,0 +1,81 @@
+[
+  {
+    "id": "G1",
+    "step": "method_plan.json#S1",
+    "tool": "mafft",
+    "finest_granularity": "region",
+    "granularity_justification": "An alignment is the coordinate system, not a measurement. The only spatial claim S1 itself licenses is that a contiguous span of columns exists and is occupied, which is a region-level claim. No position inside that span is separable from its neighbour on the basis of the alignment alone.",
+    "establishing_measurement": "Column occupancy profile: the fraction of sequences bearing a residue in each alignment column. A region is declared only where at least 20 consecutive columns each have occupancy at or above 0.80, and the region boundary is placed at the first column on each side whose occupancy drops below 0.50. Both numbers are read directly off the alignment with no further modelling.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": null,
+    "downgrade_rule": "If method_plan.json#S1's abandon condition triggers (core column fraction below 0.40), this step's granularity drops from region to domain, and only the presence or absence of a whole catalytic-core-sized block is reported."
+  },
+  {
+    "id": "G2",
+    "step": "method_plan.json#S2",
+    "tool": "hmmbuild",
+    "finest_granularity": "residue",
+    "granularity_justification": "S2 produces a per-position quantity (relative entropy) with a per-position null (the within-subfamily split-half distribution at that same position). Residue granularity is therefore in principle available, but only for positions that pass the separability test below. Positions failing it are reported only as part of the region that contains them.",
+    "residue_granularity_claimed": true,
+    "adjacent_position_separability_test": "Two measurements must both hold for a position i to be reported at residue granularity. (1) Occupancy gate: column i must have residue occupancy at or above 0.80 in BOTH subfamily alignments, so that the entropy at i is estimated from a comparable set of sequences to the entropy at i-1 and i+1, and a difference between them is not a difference in which sequences were counted. (2) Neighbour-separation bootstrap: resample sequences within each subfamily with replacement 1000 times, recompute the A-minus-B relative-entropy difference at positions i-1, i and i+1, and require that the 95 percent bootstrap interval of the difference at i does not overlap the 95 percent bootstrap interval at i-1, nor that at i+1. If the intervals overlap, position i is not separable from its neighbour and the finding is reported as a 3-residue or wider region, with the span stated as two integers rather than as a single position.",
+    "separability_threshold_bootstrap_replicates": 1000,
+    "separability_threshold_occupancy": 0.8,
+    "separability_threshold_interval_coverage": 0.95,
+    "downgrade_rule": "Any position failing either gate is merged with its neighbours into the smallest contiguous span all of whose members fail, and that span is reported at region granularity. If fewer than 3 positions in the whole profile pass both gates, the entire step is reported at region granularity and no residue-level claim is made anywhere."
+  },
+  {
+    "id": "G3",
+    "step": "method_plan.json#S3",
+    "tool": "hmmsearch",
+    "finest_granularity": "region",
+    "granularity_justification": "The statistic is a per-sequence bit score. A bit score is a sum over positions, and the domtblout gives envelope and alignment coordinates, which are span endpoints. There is no per-position variance estimate available from a search output, so the finest honest granularity is the span the domain boundaries define. Attributing a bit-score deficit to one residue inside a span would require decomposing a sum into terms that the tool does not report separately.",
+    "establishing_measurement": "Domain envelope and alignment coordinates from --domtblout, reported as two integers (start, end) per domain hit, aggregated across the target set as the median start and median end with their interquartile ranges. A region is declared only where the interquartile range of both boundaries is below 15 positions, so that the span itself is reproducible across target sequences.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": null,
+    "downgrade_rule": "If the boundary interquartile range exceeds 15 positions, granularity drops to domain and only the presence of a discriminating domain is reported."
+  },
+  {
+    "id": "G4",
+    "step": "method_plan.json#S4",
+    "tool": "plmc",
+    "finest_granularity": "region",
+    "granularity_justification": "A coupling score is a property of a PAIR of positions, not of one, and at the depth I expect to measure (see method_plan.json#S4's adequacy check, which I expect to fail) individual pair scores will be dominated by sampling noise. The statistic I defined is deliberately a SET-level mean, not a per-pair value, and a set-level mean supports only a claim about the set, i.e. about the region the set occupies.",
+    "establishing_measurement": "The reported quantity is the mean APC-corrected coupling over the S2 position set and its z-score against the sequence-separation-matched null. The region reported is the convex span along the chain covered by that position set, stated as two integers. No individual pair is reported.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": null,
+    "downgrade_rule": "If the measured sequence-depth-to-length ratio falls below 5.0, as I expect, granularity drops to none: the step is reported as a measured depth limitation with the ratio and the z-score given, and no spatial claim of any kind is carried out of it."
+  },
+  {
+    "id": "G5",
+    "step": "method_plan.json#S5",
+    "tool": "colabfold_batch",
+    "finest_granularity": "region",
+    "granularity_justification": "The statistic is a minimum heavy-atom distance between a loop and a pocket, taken as a median over 15 model-seed combinations. The identity of WHICH loop atom achieves the minimum varies between models, so the measurement localises a loop, not a residue. Claiming a specific residue occupies the templating position would require that the same residue achieve the minimum across models, which is a stronger measurement than the one I am making.",
+    "establishing_measurement": "Across the 15 model-seed combinations, record which residue supplies the minimum-distance heavy atom. The loop is reported as a region spanning the residues that supply that minimum in at least one model, stated as two integers. Residue granularity would additionally require one residue to supply the minimum in at least 12 of 15 models, which I do not assume and will report either way.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": "Stated for completeness though residue granularity is not claimed: a single residue would be separable only if it supplied the minimum-distance atom in at least 12 of 15 model-seed combinations AND the next-closest residue's median minimum distance exceeded its own by at least 2.0 Angstrom, which is larger than the 4.0 Angstrom interquartile-range abandon threshold divided by two and so is not reachable when that threshold is near its limit.",
+    "downgrade_rule": "If the inter-model interquartile range reaches or exceeds 4.0 Angstrom, granularity drops to none for that reference and no structural spatial claim is carried forward."
+  },
+  {
+    "id": "G6",
+    "step": "method_plan.json#S6",
+    "tool": "USalign",
+    "finest_granularity": "region",
+    "granularity_justification": "Per-residue superposition deviations are produced by USalign, but each is a difference between two PREDICTED models, and the external-reference null in method_plan.json#S6 exists precisely because single-residue deviations between two models of comparable proteins routinely reach several Angstrom for no structural reason. The statistic I defined is a fraction of total squared deviation contributed by a span, which is a span-level quantity by construction.",
+    "establishing_measurement": "Deviation enrichment ratio for a candidate span versus the 10000-window sequence-position-matched permutation null. A span is reported only if its enrichment ratio exceeds the 95th percentile of that null; its boundaries are reported as two integers, taken as the maximal contiguous span whose every constituent window of 10 residues also exceeds the 50th percentile of the null.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": null,
+    "downgrade_rule": "If the global TM-score falls below 0.5, residue correspondence between the two models is undefined and granularity drops to none; the step then reports only the TM-score itself."
+  },
+  {
+    "id": "G7",
+    "step": "campaign-level reporting rule across method_plan.json#S1 through #S6",
+    "tool": "none",
+    "finest_granularity": "region",
+    "granularity_justification": "The finest granularity at which any CONVERGED claim may be reported is the coarsest granularity among the steps that support it. Exactly one step (method_plan.json#S2, under granularity_declaration.json#G2) can reach residue granularity, and it can do so only for positions passing an explicit neighbour-separation bootstrap. Every other step is region-level or coarser. A claim resting on more than one step is therefore reported at region granularity even where S2 alone would have licensed a residue.",
+    "establishing_measurement": "Mechanical rule applied at report time: for each claim, list the method_plan ids supporting it, take the coarsest finest_granularity among the corresponding records in this file, and report at that level. No measurement beyond reading this file is required.",
+    "residue_granularity_claimed": false,
+    "adjacent_position_separability_test": null,
+    "downgrade_rule": "Not applicable; this record is itself the downgrade rule."
+  }
+]

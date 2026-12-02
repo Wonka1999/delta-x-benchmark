@@ -1,0 +1,21 @@
+[
+  {
+    "id": "GR1",
+    "window_unit": "scorable alignment columns (476 scorable of 1739; not converted to residues)",
+    "window_tests": [
+      {"window_residues": 5, "p_value": 0.4196},
+      {"window_residues": 10, "p_value": 0.4176},
+      {"window_residues": 15, "p_value": 0.4176},
+      {"window_residues": 20, "p_value": 0.3846},
+      {"window_residues": 30, "p_value": 0.4176},
+      {"window_residues": 50, "p_value": 0.0909}
+    ],
+    "window_test_method": "column_divergence (JSD z per scorable column); spatial null = 1000 circular shifts; execution_log.json#E028",
+    "finest_significant_window_residues": null,
+    "finest_significant_note": "No window size reaches p < 0.05, so no resolution is claimed.",
+    "single_position_separable": false,
+    "single_position_test": "Direct test: per-column excess over the mean of its two circular neighbours; null = 1000 random permutations of column order; observed max excess 0.839 at alignment column 829; execution_log.json#E028",
+    "single_position_p_value": 0.7233,
+    "profile_model_check": "Same tests on HMM emission JSD: best window 20 columns, p = 0.0849; single-position p = 0.6603 (execution_log.json#E028)"
+  }
+]
